@@ -40,6 +40,8 @@ const MASK={"b:h:mops+neu":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVQAAA
 (function(){const s=document.createElement('style');s.textContent=Object.keys(MASK).map(k=>`.m-${k}{-webkit-mask-image:url(${MASK[k]});mask-image:url(${MASK[k]})}`).join('');document.head.appendChild(s)})();
 const T={cat:{n:'Katze',p:30,e:'😺'},dog:{n:'Hund',p:30,e:'🐶'},rabbit:{n:'Kaninchen',p:30,e:'🐰'},hamster:{n:'Hamster',p:30,e:'🐹'}};
 const COL=['#ffffff','#e0913f','#a85a24','#6b3615','#4a4240'];
+// Orange gibt es nur bei Katzen
+const ORANGE='#e86a10',farben=t=>t=='cat'?[...COL,ORANGE]:COL;
 const OLDC={'#f1c98e':'#e0913f','#d9a066':'#e0913f','#e8b4a0':'#e0913f','#f6d7a7':'#e0913f','#8a7258':'#a85a24','#e9b6a0':'#a85a24','#b9b0a5':'#4a4240','#3a3a3a':'#4a4240','#6b4a2f':'#6b3615','#c77b3b':'#a85a24','#c9d6e8':'#ffffff','#cfd8e8':'#ffffff','#c9e2b3':'#ffffff','#e8c9ee':'#ffffff'};
 const fix=c=>OLDC[c]||c;
 const NM={dog:'Windhund',dackel:'Dackel',mops:'Mops',cat:'Hauskatze',siam:'Siamkatze',perser:'Perserkatze',hamster:'Goldhamster',zwerg:'Zwerghamster',teddy:'Teddyhamster'};
@@ -71,7 +73,7 @@ function colorsOf(g){const n={};g.forEach(c=>n[c]=(n[c]||0)+1);return Object.ent
 const PC=[...COL,'#c4521e','#f3ddae','#9a948e'],PN={'#c4521e':'fuchsrot','#f3ddae':'creme','#9a948e':'grau'};
 function mkPat(g){const mu=pk([0,0,1,1,2,2]);return {mu,mc:mu?pk(PC.filter(c=>c!=colorsOf(g)[0][0])):null}}
 function fromG(g){const c=colorsOf(g);return {g,color:c[0][0],spotc:c[1]?c[1][0]:null,spots:c[1]?[[0,0,0]]:[],ps:1+Math.floor(Math.random()*9999),...mkPat(g)}}
-function look(base,sp){const a=base?fix(base):pk(COL),r=Math.random(),n=base?(sp?2:1):r<.4?1:r<.8?2:3;const c=[a];while(c.length<n){const x=pk(COL);if(!c.includes(x))c.push(x)}
+function look(base,sp,t){const a=base?fix(base):pk(farben(t)),r=Math.random(),n=base?(sp?2:1):r<.4?1:r<.8?2:3;const c=[a];while(c.length<n){const x=pk(farben(t));if(!c.includes(x))c.push(x)}
  return fromG(n==1?[a,a,a]:n==2?[a,a,c[1]]:[a,c[1],c[2]])}
 function kidGenes(m,pr){const take=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n),n=Math.random()<.5?1:2,c=HX.test(pr.pc)?fix(pr.pc):'#ffffff';return fromG([...take(genesOf(m),n),...take(okG(pr.fg)?three(pr.fg):[c,c,c],3-n)])}
 function kidLook(m,pr){const k=kidGenes(m,pr),r=Math.random();if(r<.45)Object.assign(k,{mu:m.mu||0,mc:m.mc||null});else if(r<.9&&pr.fmu!=null)Object.assign(k,{mu:pr.fmu,mc:pr.fmc||null});return Object.assign(k,erbZeichen(m,pr,k))}
@@ -120,12 +122,12 @@ const boxGene=l=>Object.assign(l,{rz:!l.zm&&Math.random()<.03?pk([1,2,3]):0,rzc:
 const PREIS={tier:30,neu:[20,40],farbe:10,muster:5,zeichen:25};
 const wunsch=()=>pick.w||(pick.w={g:null,mu:null,zm:null,zc:'#ffffff'});
 const extra=w=>(w.g?PREIS.farbe:0)+(w.mu!=null?PREIS.muster:0)+(w.zm?PREIS.zeichen:0);
-function wurf(w){let l=look();if(w.g)l=fromG(w.g.slice());if(w.mu!=null)Object.assign(l,{mu:w.mu,mc:w.mu?pk(PC.filter(c=>c!=colorsOf(l.g)[0][0])):null});
+function wurf(w,t){let l=look(null,false,t);if(w.g)l=fromG(w.g.map(c=>farben(t).includes(c)?c:COL[1]));if(w.mu!=null)Object.assign(l,{mu:w.mu,mc:w.mu?pk(PC.filter(c=>c!=colorsOf(l.g)[0][0])):null});
  if(w.zm)Object.assign(l,{zm:w.zm,zc:w.zc});else Object.assign(l,Math.random()<.005?{zm:pk([1,2,3]),zc:zfarbe(colorsOf(l.g)[0][0])}:{zm:0,zc:null});return boxGene(l)}
 function wahl(k,v){const w=wunsch();if(k=='g')w.g=v?['#ffffff','#e0913f','#4a4240']:null;else if(k.startsWith('g'))w.g[+k[1]]=v;else w[k]=v;render()}
 function wunschKarte(sel){const w=wunsch(),t=sel?bk(pic(sel)):pick.t;
  const kn=(an,fn,txt)=>`<button class="b ${an?'':'o'}" style="padding:8px 11px" onclick="${fn}">${txt}</button>`;
- const punkte=(akt,fn)=>`<div class="row" style="margin-top:6px">${COL.map(c=>`<button aria-label="${CN[c]}" onclick="${fn(c)}" style="width:36px;height:36px;border-radius:50%;background:${c};border:${akt==c?'4px solid #2f9be0':'2px solid #bbb'};cursor:pointer"></button>`).join('')}</div>`;
+ const punkte=(akt,fn)=>`<div class="row" style="margin-top:6px;flex-wrap:wrap">${farben(pick.t).map(c=>`<button aria-label="${CN[c]}" onclick="${fn(c)}" style="width:36px;height:36px;border-radius:50%;background:${c};border:${akt==c?'4px solid #2f9be0':'2px solid #bbb'};cursor:pointer"></button>`).join('')}</div>`;
  return `<div class="stage">${art(t,{g:w.g||['#ffffff','#ffffff','#ffffff'],mu:w.mu||0,mc:w.mu?'#6b3615':null,zm:w.zm,zc:w.zc,ps:7,age:99})}</div>
  <div class="mut">Alles, was du nicht festlegst, bleibt Zufall. Wünsche kosten 🍪 Leckerlies.</div>
  <h3 style="margin-top:10px">Farben</h3><div class="row">${kn(!w.g,"wahl('g',0)",'Zufall')}${kn(w.g,"wahl('g',1)",'Selbst wählen · '+PREIS.farbe+' 🍪')}</div>${w.g?w.g.map((c,i)=>`<div class="mut" style="margin-top:6px">Farbgen ${i+1}</div>`+punkte(c,x=>`wahl('g${i}','${x}')`)).join(''):''}
@@ -141,7 +143,7 @@ function boxZeigen(){const b=S.box;let o=$('#box');if(!b){if(o)o.remove();return
  card(`<h2>${k.zm?ZI[k.zm]+' Ein besonderes Tier!':'Da ist es!'}</h2><div class="stage">${art(b.br?bk(pic(b.br)):b.type,{...k,age:99})}</div>${rarRow(k)}
  <p><b>${bname(b.type,b.br)} ${b.sex=='w'?'♀':'♂'}</b><br><span class="mut">${colorsOf(k.g).map(c=>CN[c[0]]||'bunt').join(', ')} · ${k.mu==1?'gefleckt':k.mu==2?'gestreift':'ohne Muster'}${k.zm?' · Zeichen '+ZN[k.zm]:''}</span></p>
  <button class="b big" onclick="behalten()">Behalten</button>${n?`<button class="b o big" ${S.money<n?'disabled':''} onclick="neuWuerfeln()">Neu würfeln · ${n} 🪙</button><div class="mut" style="margin-top:6px">Noch ${2-b.n}× möglich. Dieses Aussehen ist dann weg.</div>`:''}`)}
-function neuWuerfeln(){const b=S.box,n=b&&PREIS.neu[b.n];if(!n)return;if(S.money<n)return toast('Zu wenig Münzen.');S.money-=n;b.n++;b.zu=1;b.k=wurf(b.w);save();render()}
+function neuWuerfeln(){const b=S.box,n=b&&PREIS.neu[b.n];if(!n)return;if(S.money<n)return toast('Zu wenig Münzen.');S.money-=n;b.n++;b.zu=1;b.k=wurf(b.w,b.type);save();render()}
 function behalten(){const b=S.box;if(!b||b.zu)return;S.pets.push({id:S.nid++,type:b.type,breed:b.br,name:T[b.type].n+' '+S.nid,...b.k,pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,sex:b.sex,mat:0,cool:0});
  S.sel=S.nid-1;S.box=null;pick={t:null,c:COL[0]};tab='stall';save();render();toast('Neues Tier im Stall!')}
 function coat(p){const c=colorsOf(genesOf(p)).slice(0,3),base=c[0][0];const mu=HX.test(p.mc)?+p.mu||0:0;if(c.length<2&&!mu)return `linear-gradient(${base},${base})`;
@@ -336,12 +338,12 @@ function nextDay(){
   S.pets.forEach(p=>p.week=0)}
  toast(msg.join(' ')||'Neuer Tag: '+(S.day+1));save();render()}
 function buy(){if(!pick.t||S.box)return;const w=wunsch(),x=extra(w);if(S.money<PREIS.tier)return toast('Zu wenig Münzen.');if((S.treats||0)<x)return toast('Zu wenig Leckerlies.');
- S.money-=PREIS.tier;S.treats=(S.treats||0)-x;const wv=JSON.parse(JSON.stringify(w));S.box={type:pick.t,br:vb(pick.t,pick.br),sex:Math.random()<.5?'w':'m',w:wv,k:wurf(wv),n:0,zu:1};save();render()}
+ S.money-=PREIS.tier;S.treats=(S.treats||0)-x;const wv=JSON.parse(JSON.stringify(w));S.box={type:pick.t,br:vb(pick.t,pick.br),sex:Math.random()<.5?'w':'m',w:wv,k:wurf(wv,pick.t),n:0,zu:1};save();render()}
 function rename(id){const p=S.pets.find(x=>x.id==id);if(p.ren)return;const n=prompt?null:null;
  const v=$('#rn'+id).value.trim();if(!v)return;p.name=v;p.ren=1;save();render()}
 const MAT={cat:10,dog:10,rabbit:7,hamster:5};
 const NPCN=['Bruno','Luna','Max','Mimi','Rocky','Flocke','Emma','Felix','Pepper','Nala'];
-const CN={'#ffffff':'weiß','#e0913f':'hellbraun','#a85a24':'braun','#6b3615':'dunkelbraun','#4a4240':'schwarz'};
+const CN={'#ffffff':'weiß','#e0913f':'hellbraun','#a85a24':'braun','#6b3615':'dunkelbraun','#4a4240':'schwarz','#e86a10':'orange'};
 function pdesc(g,t){return [bname(t,g.pb),CN[fix(g.pc)],g.sp?'gefleckt':''].filter(Boolean).join(', ')}
 const DAYS={dog:7,cat:5,rabbit:3,hamster:3};
 function mate(id){const p=S.pets.find(x=>x.id==id);
@@ -353,7 +355,7 @@ function mate(id){const p=S.pets.find(x=>x.id==id);
  const LIT={cat:[3,4],dog:[2,3],hamster:[4,6],rabbit:[1,5]}[p.type],n=LIT[0]+Math.floor(Math.random()*(LIT[1]-LIT[0]+1));
  p.mat++;const pn=x?x.name:pk(NPCN)+' (Zoohandlung)';
  p.preg={t:Date.now()+DAYS[p.type]*864e5,n,pc,mb,pb,pn,pu:c?c.u:null,pp:x?x.id:0,po:c?c.o:'',sp:x?!!(x.spots&&x.spots.length):Math.random()<.4};
- p.preg.ff=x&&x.fam?x.fam:null;p.preg.od=c&&c.u===UID?x.id:0;const fl=x?null:look();p.preg.fg=x?genesOf(x):fl.g;p.preg.fmu=(x||fl).mu||0;p.preg.fmc=(x||fl).mc||null;p.preg.fzm=x?zok(x.zm):0;p.preg.fzc=x&&x.zc||null;p.preg.frz=x?zok(x.rz):0;p.preg.frzc=x&&x.rzc||null;p.preg.fre=x&&x.re?1:0;p.preg.pc=colorsOf(p.preg.fg)[0][0];p.preg.sp=colorsOf(p.preg.fg).length>1;
+ p.preg.ff=x&&x.fam?x.fam:null;p.preg.od=c&&c.u===UID?x.id:0;const fl=x?null:look(null,false,p.type);p.preg.fg=x?genesOf(x):fl.g;p.preg.fmu=(x||fl).mu||0;p.preg.fmc=(x||fl).mc||null;p.preg.fzm=x?zok(x.zm):0;p.preg.fzc=x&&x.zc||null;p.preg.frz=x?zok(x.rz):0;p.preg.frzc=x&&x.rzc||null;p.preg.fre=x&&x.re?1:0;p.preg.pc=colorsOf(p.preg.fg)[0][0];p.preg.sp=colorsOf(p.preg.fg).length>1;
  toast(p.name+' paart sich mit '+pn+(c&&c.u!==UID?' von '+c.o:'')+' und ist jetzt schwanger.');save();render()}
 function birth(p){const g=p.preg;p.preg=null;p.cool=5;
  const st=S.pets.length;for(let i=0;i<g.n;i++)S.pets.push({id:S.nid++,type:p.type,breed:BB[p.type]?cross(p.type,g.mb,g.pb):null,name:'Baby '+T[p.type].n,fam:{m:node(p.name,p.breed,p.color,p.fam,(UID||'')+'_'+p.id,snap(p)),f:node(g.pn,g.pb,g.pc,g.ff,g.pp?(g.pu||'')+'_'+g.pp:null,g.fg?{g:g.fg,mu:g.fmu||0,mc:g.fmc||null,zm:g.fzm||0,zc:g.fzc||null}:null)},...kidLook(p,g),pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,sex:Math.random()<.5?'w':'m',mat:0,cool:0});
@@ -868,7 +870,7 @@ kalender(){const g=heuteGeholt(),n=kal().n,tag=g?(n?(n-1)%7+1:1):n%7+1;zeig('�
 freunde(){const t=tagNr(),g=S.gift||{},ge=geschenke(),an=anfragen(),l=freunde(),w=gesendet(),name=u=>esc(PL[u].name);
  zeig('👭 Freunde',(an.length?'<h3>Anfragen an dich</h3>'+an.map(u=>`<div class="z"><span><b>${name(u)}</b></span><button class="b" data-i="annfr" data-n="${esc(u)}">Annehmen</button><button class="b o" data-i="ablfr" data-n="${esc(u)}">Ablehnen</button></div>`).join(''):'')+'<h3>Deine Freunde</h3><div class="mut">Schenke jedem Freund einmal am Tag ein Futter. Es kostet dich nichts.</div>'+(l.map(u=>`<div class="z"><span><b>${Date.now()-(PL[u].seen||0)<18e4?'🟢 ':''}${name(u)}</b>${ge.includes(u)?'<div class="mut">hat dir Futter geschenkt</div>':''}</span>${ge.includes(u)&&annOk()?`<button class="b" data-i="annehmen" data-n="${esc(u)}">Annehmen</button>`:''}${g[u]===t?'✅':`<button class="b o" data-i="schenken" data-n="${esc(u)}">🍖 Schenken</button>`}<button class="b o" aria-label="Freund entfernen" data-i="weg" data-n="${esc(u)}">✕</button></div>`).join('')||'<p>Noch keine Freunde.</p>')+(w.length?'<h3>Wartet auf Antwort</h3>'+w.map(u=>`<div class="z"><span><b>${name(u)}</b></span><button class="b o" data-i="weg" data-n="${esc(u)}">Zurückziehen</button></div>`).join(''):'')+'<h3>Neue Anfrage</h3><input type="text" id="fname" maxlength="24" placeholder="Spielername"><button class="b big" data-i="freundneu">Freundschaftsanfrage senden</button>')},
 einladen(){const n=Math.min(5,geworben().length);zeig('💌 Freunde einladen',`<div class="mut">Lade 5 Freunde ein und gestalte dir ein <b>legendäres Tier</b> ganz nach Wunsch. Ein Freund zählt, wenn er über deinen Link neu anfängt, die „Ersten Schritte“ schafft und an 3 Tagen spielt. Zweitkonten auf demselben Gerät zählen nicht.</div><div class="z"><span><b>${n} von 5 Freunden</b><div class="balken"><b style="width:${n*20}%"></b></div>${unterwegs().length?`<div class="mut">${unterwegs().length} noch unterwegs (noch keine 3 Tage gespielt)</div>`:''}</span></div>${S.einTier?'<div class="z"><span>✅ Dein Wunschtier hast du schon bekommen.</span></div>':n>=5?'<button class="b big" data-i="gestalten">✨ Wunschtier gestalten</button>':'<button class="b big" data-i="teilen">Einladungslink verschicken</button>'}`)},
-gestalten(){const w=S.wunsch||(S.wunsch={type:'dog',breed:'dog',sex:'w',g:[COL[2],COL[2],COL[0]],mu:0,mc:COL[0],zm:1,zc:COL[0]});const k=(feld,wert,text,an)=>`<button class="wk ${an?'an':''}" data-i="w" data-f="${feld}" data-v="${wert}">${text}</button>`,farbe=(feld,akt)=>COL.map(c=>`<button class="farbe ${akt===c?'an':''}" style="background:${c}" aria-label="${CN[c]}" data-i="w" data-f="${feld}" data-v="${c}"></button>`).join('');
+gestalten(){const w=S.wunsch||(S.wunsch={type:'dog',breed:'dog',sex:'w',g:[COL[2],COL[2],COL[0]],mu:0,mc:COL[0],zm:1,zc:COL[0]});const k=(feld,wert,text,an)=>`<button class="wk ${an?'an':''}" data-i="w" data-f="${feld}" data-v="${wert}">${text}</button>`,farbe=(feld,akt)=>farben(w.type).map(c=>`<button class="farbe ${akt===c?'an':''}" style="background:${c}" aria-label="${CN[c]}" data-i="w" data-f="${feld}" data-v="${c}"></button>`).join('');
  zeig('✨ Dein Wunschtier',`<div class="vorschau">${art(pic(w.breed),Object.assign({age:12},w))}<div><b>${bname(w.type,w.breed)}</b> ${w.sex=='w'?'♀':'♂'}</div></div><h3>Tierart</h3>${Object.keys(SHOP).map(t=>k('type',t,T[t].e+' '+T[t].n,w.type==t)).join('')}<h3>Rasse</h3>${SHOP[w.type].map(b=>k('breed',b,bname(w.type,b),w.breed==b)).join('')}<h3>Geschlecht</h3>${k('sex','w','♀ Weibchen',w.sex=='w')}${k('sex','m','♂ Männchen',w.sex=='m')}<h3>Fellfarbe 1</h3>${farbe('g0',w.g[0])}<h3>Fellfarbe 2</h3>${farbe('g1',w.g[1])}<h3>Fellfarbe 3</h3>${farbe('g2',w.g[2])}<h3>Muster</h3>${['ohne','gefleckt','gestreift'].map((t,x)=>k('mu',x,t,w.mu==x)).join('')}${w.mu?'<h3>Musterfarbe</h3>'+farbe('mc',w.mc):''}<h3>Zeichen (macht es legendär)</h3>${[1,2,3].map(z=>k('zm',z,ZI[z]+' '+ZN[z],w.zm==z)).join('')}<h3>Zeichenfarbe</h3>${farbe('zc',w.zc)}<button class="b big" data-i="nehmen">Dieses Tier nehmen</button>`)},
 zurueck(){zeig('👋 Schön, dass du wieder da bist!','<p>Deine Tiere haben dich vermisst. Hier ist ein kleines Willkommensgeschenk: <b>3× Futter für jede Tierart</b>.</p><button class="b big" data-i="backholen">🎁 Annehmen</button>')}};
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-i]');if(!b){if(ev.target.id==='blatt')zu();return}const a=b.dataset.i,n=b.dataset.n;
@@ -889,7 +891,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
  if(a==='annehmen'){if(!geschenke().includes(n)||!annOk())return;const t=tagNr();if(!S.ann||S.ann.t!==t)S.ann={t,v:{}};S.ann.v[n]=1;const arten=S.pets.length?[...new Set(S.pets.map(p=>p.type))]:Object.keys(FN),art1=arten.sort((x,y)=>fd()[x]-fd()[y])[0];fd()[art1]+=1;toast('+1 '+FN[art1]);fertig();S2.freunde()}
  if(a==='backholen'){if(!S.wieder)return zu();S.wieder=0;futter(3);toast('+3 Futter je Tierart');fertig();zu()}
  if(a==='teilen'){const url=LINK+'?einladung='+encodeURIComponent(UID),text='Spiel mit mir Fellnest! Mein Spielername ist '+S.pname+'.';if(navigator.share)navigator.share({title:'Fellnest',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(()=>toast('Link kopiert'),()=>zeig('💌 Dein Link',`<p style="word-break:break-all;user-select:all">${esc(url)}</p>`));else zeig('💌 Dein Link',`<p style="word-break:break-all;user-select:all">${esc(url)}</p>`)}
- if(a==='w'){const w=S.wunsch,f=b.dataset.f,v=b.dataset.v,oben=document.querySelector('#blatt>div').scrollTop;if(f[0]==='g')w.g[+f[1]]=v;else if(f==='mu'||f==='zm')w[f]=+v;else w[f]=v;if(f==='type')w.breed=SHOP[v][0];S2.gestalten();document.querySelector('#blatt>div').scrollTop=oben}
+ if(a==='w'){const w=S.wunsch,f=b.dataset.f,v=b.dataset.v,oben=document.querySelector('#blatt>div').scrollTop;if(f[0]==='g')w.g[+f[1]]=v;else if(f==='mu'||f==='zm')w[f]=+v;else w[f]=v;if(f==='type'){w.breed=SHOP[v][0];const ok=c=>farben(v).includes(c)?c:COL[1];w.g=w.g.map(ok);w.mc=ok(w.mc);w.zc=ok(w.zc)}S2.gestalten();document.querySelector('#blatt>div').scrollTop=oben}
  if(a==='nehmen'){if(S.einTier||geworben().length<5)return zu();const w=S.wunsch;S.einTier=1;S.pets.push({id:S.nid++,type:w.type,breed:w.breed,name:T[w.type].n+' '+S.nid,g:[...w.g],mu:w.mu,mc:w.mc,zm:w.zm,zc:w.zc,sex:w.sex,pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,mat:0,cool:0,bowl:0,toy:0,kids:[]});S.sel=S.pets[S.pets.length-1].id;zu();nav2('stall');fertig();toast('✨ Dein legendäres Tier ist da!')}
 });
 const frei=()=>!document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte');
