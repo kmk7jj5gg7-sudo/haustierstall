@@ -15,17 +15,21 @@
       return doc().set({ subs: l.slice(-5) });
     });
   }
+  // merkt sich, wenn jemand selbst ausschaltet; sonst bleibt es an
+  function merke(aus) { try { aus ? localStorage.setItem('hs_push_aus', '1') : localStorage.removeItem('hs_push_aus'); } catch (e) {} }
+  function selbstAus() { try { return localStorage.getItem('hs_push_aus') === '1'; } catch (e) { return false; } }
+  function abo() {
+    return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) }).then(function (s) { sub = s; return speichern(s.toJSON()); });
+  }
   function ein() {
-    if (busy) return; busy = true;
+    if (busy) return; busy = true; merke(false);
     Notification.requestPermission().then(function (p) {
       if (p !== 'granted') { toast('Nicht erlaubt. Du kannst es in den Einstellungen deines Handys ändern.'); return; }
-      return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) }).then(function (s) {
-        sub = s; return speichern(s.toJSON()).then(function () { toast('Benachrichtigungen sind an.'); });
-      });
+      return abo().then(function () { toast('Benachrichtigungen sind an.'); });
     }).catch(function () { toast('Das hat nicht geklappt.'); }).then(function () { busy = false; render(); });
   }
   function aus() {
-    var alt = sub.endpoint; sub.unsubscribe().then(function () { sub = null; return speichern(null, alt); })
+    merke(true); var alt = sub.endpoint; sub.unsubscribe().then(function () { sub = null; return speichern(null, alt); })
       .catch(function () {}).then(render);
   }
   function karte() {
@@ -53,6 +57,9 @@
       geht ? navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
         reg = r; return r.pushManager.getSubscription().then(function (s) { sub = s; if (s) return speichern(s.toJSON()); });
       }).catch(function () {}) : null
-    ]).then(function () { bereit = true; render(); });
+    ]).then(function () {
+      // Schon einmal erlaubt, aber Verbindung verloren: still wieder anmelden
+      if (geht && reg && key && !sub && Notification.permission === 'granted' && !selbstAus()) return abo().catch(function () {});
+    }).then(function () { bereit = true; render(); });
   }, 1000);
 })();
