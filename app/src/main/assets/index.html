@@ -722,4 +722,25 @@ addEventListener('scroll',leiste,{passive:true});addEventListener('resize',leist
 new MutationObserver(()=>requestAnimationFrame(leiste)).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});setTimeout(leiste,200);
 })();
 </script>
+<!-- Erste Schritte fuer neue Spieler mit Starterpaket -->
+<style>#erste .sch{display:flex;align-items:center;gap:10px;margin-top:10px}#erste .sch span{flex:1;font-weight:700}#erste .sch.ok span{opacity:.5}</style>
+<script>
+(function(){
+const m=document.getElementById('m');
+function karte(){
+ const alt=document.getElementById('erste');
+ if(tab!=='stall'||window.uiPage){return}
+ if(!S.erst){if(S.pets.length||S.nid>1){if(alt)alt.remove();return}S.erst={}}const e=S.erst;if(e.ok){if(alt)alt.remove();return}
+ if(S.pets.length)e.t=1;if(S.pets.some(p=>p.done&&p.done.feed))e.f=1;if(S.pets.some(p=>p.done&&p.done.pet))e.s=1;
+ const napf=S.pets.some(p=>p.bowl),n=(e.t?1:0)+(e.f?1:0)+(e.s?1:0);
+ const z=(ok,text,knopf,ziel)=>`<div class="sch ${ok?'ok':''}">${ok?'✅':'⬜'}<span>${text}</span>${!ok&&knopf?`<button class="b o" data-z="${ziel}">${knopf}</button>`:''}</div>`;
+ const h=`<h3>Erste Schritte · ${n}/3</h3>`+z(e.t,'Hol dir dein erstes Tier','Los','new')+z(e.f,napf||!e.t?'Füttere dein Tier':'Kauf einen Napf und füttere dein Tier',e.t&&!napf?'Zum Napf':'',"gear")+z(e.s,'Streichle dein Tier','','')+(n===3?'<button class="b big" data-z="paket">🎁 Starterpaket abholen</button>':'<div class="mut" style="margin-top:10px">Belohnung: Starterpaket mit 5× Futter für jede Tierart</div>');
+ let c=alt;if(!c){c=document.createElement('div');c.id='erste';c.className='card';m.prepend(c)}
+ if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#erste [data-z]');if(!b)return;const z=b.dataset.z;
+ if(z==='paket'){Object.keys(FN).forEach(t=>fd()[t]+=5);S.erst.ok=1;save();render();toast('🎁 Starterpaket: je 5× Futter für Katze, Hund, Kaninchen und Hamster')}else{nav2('shop');seite(z)}});
+new MutationObserver(karte).observe(m,{childList:true,subtree:true});setTimeout(karte,100);
+})();
+</script>
 </body></html>
