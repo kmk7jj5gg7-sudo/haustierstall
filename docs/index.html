@@ -307,4 +307,4 @@ function render(){chk();
  if(tab=='players'&&view&&view.pid&&!view.sc){const e=document.getElementById('pp'+view.pid);if(e){view.sc=1;e.scrollIntoView({block:'center'})}}}
 tick();render();initNet().finally(()=>{render();askName()});
 setInterval(()=>{tick();ssettle();vsettle();if(S.pets.some(p=>p.preg&&Date.now()>=p.preg.t))render()},30000);
-</script></body></html>
+</script><script src="chat.js"></script></body></html>
