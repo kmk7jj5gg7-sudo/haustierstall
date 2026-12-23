@@ -918,4 +918,16 @@ new MutationObserver(karte).observe(m,{childList:true,subtree:true});setTimeout(
 function bisMitternacht(){const [h,m,s]=berlin(Date.now(),{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).split(':').map(Number);const r=86400-(h*3600+m*60+s),z=x=>String(x).padStart(2,'0');return z(Math.floor(r/3600))+':'+z(Math.floor(r/60)%60)+':'+z(r%60)}
 setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)return;if(ausMin()>0)return render();const t=bisMitternacht();l.forEach(e=>{if(e.textContent!==t)e.textContent=t})},1000);
 </script>
+<script>
+// Einmalig auf seinen Wunsch (23.12.): beim Spieler Admin AG alle Hunde ersetzen durch vier Test-Hunde fuer die Gene
+(function(){const t=setInterval(()=>{if(!SYNC||!S.plock)return;clearInterval(t);if(nk(S.pname)!=='adminag'||S.hundeTest)return;S.hundeTest=1;
+ const weg=S.pets.filter(p=>p.type==='dog'&&!heldL(p.id));S.hundeAlt=weg; // Sicherung, falls er sie zurueckhaben will
+ weg.forEach(p=>{if(S.mk&&S.mk[p.id])unlist(p.id)});S.pets=S.pets.filter(p=>!weg.includes(p));
+ const W='#ffffff',B='#a85a24',S2='#4a4240';
+ const hund=(name,breed,sex,g,gene)=>({id:S.nid++,type:'dog',breed,name,...fromG(g),pts:0,care:5,gain:0,miss:0,age:0,born:Date.now()-36*864e5,done:{},ren:0,sex,mat:0,cool:0,bowl:1,toy:1,kids:[],...gene});
+ const aktiv=(z,zc)=>({mu:1,mc:'#6b3615',zm:z,zc,rz:0,rzc:null,re:0}),ruht=(z,zc)=>({mu:0,mc:null,zm:0,zc:null,rz:z,rzc:zc,re:1});
+ S.pets.push(hund('Aktiv Weibchen','mops','w',[W,B,S2],aktiv(1,B)),hund('Aktiv Männchen','dackel','m',[W,S2,B],aktiv(2,W)),
+  hund('Ruht Weibchen','mops','w',[W,W,B],ruht(3,S2)),hund('Ruht Männchen','dackel','m',[S2,S2,W],ruht(2,W)));
+ S.sel=S.pets[S.pets.length-4].id;save();render();toast('🐶 Deine Hunde wurden ersetzt: 2× Gene aktiv, 2× Gene ruhend')},1000)})();
+</script>
 </body></html>
