@@ -39,7 +39,19 @@ export function faellig(d, now) {
       if (r < runde && runde - r <= 2) neu(uid, `${art}|${e.k}|${e.t}`, '🏆 Turnier entschieden', `Dein Ergebnis bei der ${TIER[e.k] || ''}-${art === 'aus' ? 'Ausstellung' : 'Abstimmung'} ist da.`);
     }
   };
-  ergebnis(d.shows, 'aus');
+  // Ausstellung: erst entschieden, wenn 10 Anmeldungen zusammen sind (aeltere Runden wie frueher)
+  const AUSAB = 1798002000000;
+  ergebnis(Object.fromEntries(Object.entries(d.shows).map(([u, x]) => [u, { e: (x.e || []).filter(e => e.t < AUSAB) }])), 'aus');
+  for (const k of Object.keys(TIER)) {
+    const a = Object.entries(d.shows).flatMap(([u, x]) => (x.e || []).filter(e => e.t >= AUSAB && (e.k || 'dog') === k).map(e => ({ ...e, u, r: Math.floor(e.t / RUNDE) })))
+      .sort((x, y) => x.t - y.t || (x.u < y.u ? -1 : 1));
+    let topf = [];
+    for (const r of [...new Set(a.map(e => e.r))].filter(r => r < runde).sort((x, y) => x - y)) {
+      topf = topf.concat(a.filter(e => e.r === r));
+      while (topf.length >= 10) for (const e of topf.splice(0, 10))
+        if (runde - r <= 2) neu(e.u, `aus|${k}|${e.t}`, '🏆 Turnier entschieden', `Dein Ergebnis bei der ${TIER[k]}-Ausstellung ist da.`);
+    }
+  }
   ergebnis(d.entries, 'ab');
   if (!leise) {
     const offen = Object.entries(d.entries).flatMap(([u, x]) => (x.e || []).filter(e => Math.floor(e.t / RUNDE) === runde).map(() => u));
