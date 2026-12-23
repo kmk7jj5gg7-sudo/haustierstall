@@ -93,7 +93,7 @@
     o.style.cssText = 'position:fixed;inset:0;z-index:990;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:12px;padding-top:max(12px,env(safe-area-inset-top))';
     var card = el('div', 'card'); card.style.cssText = 'width:100%;max-width:420px;height:70vh;display:flex;flex-direction:column;margin:0';
     var head = el('div'); head.style.cssText = 'display:flex;gap:6px;align-items:center';
-    var h = el('h3', '', nameOf(u)); h.style.cssText = 'flex:1;margin:0;overflow-wrap:anywhere';
+    var h = el('h3', '', dot(u) + ' ' + nameOf(u)); h.style.cssText = 'flex:1;margin:0;overflow-wrap:anywhere';
     var bl = el('button', 'b o', 'Blockieren'), zu = el('button', 'b o', 'Schließen');
     head.appendChild(h); head.appendChild(bl); head.appendChild(zu);
     var list = el('div'); list.style.cssText = 'flex:1;overflow-y:auto;margin:8px 0';
