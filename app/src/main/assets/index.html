@@ -62,7 +62,7 @@ const pk=a=>a[Math.floor(Math.random()*a.length)];
 function mkSpots(){return [...Array(5+Math.floor(Math.random()*5))].map(()=>[10+Math.random()*80,10+Math.random()*80,5+Math.random()*9])}
 const HX=/^#[0-9a-f]{6}$/i,okG=a=>Array.isArray(a)&&(a.length==3||a.length==6)&&a.every(c=>HX.test(c));
 // Aussehen eines Tieres fuer den Stammbaum
-const lk=l=>l&&okG(l.g)?{g:l.g.slice(),mu:l.mu==1||l.mu==2?+l.mu:0,mc:HX.test(l.mc)?l.mc:null,ps:+l.ps||1,zm:zok(l.zm),zc:HX.test(l.zc)?l.zc:null}:null,snap=q=>({g:genesOf(q),mu:q.mu||0,mc:q.mc||null,ps:q.ps||q.id,zm:q.zm||0,zc:q.zc||null});
+const lk=l=>l&&okG(l.g)?{g:l.g.slice(),mu:l.mu==1||l.mu==2?+l.mu:0,mc:HX.test(l.mc)?l.mc:null,ps:+l.ps||1,zm:zok(l.zm),zc:HX.test(l.zc)?l.zc:null,rz:zok(l.rz),rzc:HX.test(l.rzc)?l.rzc:null,re:l.re?1:0}:null,snap=q=>({g:genesOf(q),mu:q.mu||0,mc:q.mc||null,ps:q.ps||q.id,zm:q.zm||0,zc:q.zc||null,rz:q.rz||0,rzc:q.rzc||null,re:q.re?1:0});
 function petBy(key){if(!key)return null;const x=key.lastIndexOf('_'),u=key.slice(0,x),i=Number(key.slice(x+1));if(!i)return null;if(!u||u===UID)return S.pets.find(p=>p.id===i)||null;const m=((PL[u]&&PL[u].pets)||[]).find(p=>p&&+p.id===i);return m?clean(m):null}
 function portrait(type,breed,color,look,key){const q=petBy(key);if(q&&q.type===type)return art(ik(q),q);const b=vb(type,breed);return art(b?pic(b):type,{color,spots:[],...(lk(look)||{}),age:99})}
 const three=a=>(a.length==6?[a[0],a[3],a[5]]:a).map(fix);
@@ -336,7 +336,7 @@ const ck=a=>Array.isArray(a)?a.filter(k=>k&&typeof k=='object').slice(-60).map(k
 // Seltenheit als kleines Schild im Stammbaum
 document.head.insertAdjacentHTML('beforeend','<style>.mini .mut{font-size:11px;line-height:1.3;overflow-wrap:anywhere;hyphens:auto}.mini{padding-left:3px!important;padding-right:3px!important}</style>');
 const rarMini=l=>{if(!l||!l.g)return '';const i=stufe(l),[n,c]=SELTEN[i];return `<div style="display:inline-block;margin-top:3px;background:${c};color:#fff;border-radius:99px;padding:1px 6px;font-size:11px;font-weight:800;white-space:nowrap">${n}</div>`};
-function kidsHtml(q){const u=tab=='players'&&view?view.u:UID,mine=u===UID;
+function kidsHtml(q,ow){const u=ow||(tab=='players'&&view?view.u:UID),mine=u===UID;
  const stall=o=>(o===u&&mine?S.pets:(PL[o]&&PL[o].pets)||[]).filter(Boolean);
  let a=ck(q.kids).map(k=>({...k,src:u,kid:k.id}));
  if(u)Object.keys(PL).forEach(o=>{if(o===u)return;(PL[o].pets||[]).forEach(m=>{ck(m&&m.kids).forEach(k=>{if(k.d===u+'_'+q.id)a.push({...k,id:0,kid:k.id,src:o,mn:m.name,dk:o+'_'+k.id})})})});
@@ -347,11 +347,11 @@ function kidsHtml(q){const u=tab=='players'&&view?view.u:UID,mine=u===UID;
  a.forEach(k=>{const g=wuerfe.find(g=>g.some(x=>k.w&&x.w?nah(k.w,x.w)&&(x.src!==k.src||x.d===k.d):x.src===k.src&&x.d===k.d&&Math.abs(x.kid-k.kid)===1&&(!k.t||!x.t||nah(k.t,x.t))));if(g)g.push(k);else wuerfe.push([k])});
  wuerfe.sort((x,y)=>x[0].t-y[0].t);
  const partner=g=>{for(const k of g){const f=k.p&&k.p.fam,e=f&&(q.sex=='m'?f.m:f.f);if(e&&e.n)return e.n}const k=g[0];if(q.sex=='m'&&k.mn)return k.mn;const i=k.d.lastIndexOf('_'),v=stall(k.d.slice(0,i)||u).find(x=>x.id===+k.d.slice(i+1));return v&&v.id!==q.id?v.name:''};
- const bild=k=>{const l=mine&&k.id&&S.pets.find(x=>x.id==k.id),n=l?l.name:k.n,dk=k.dk||((u||'')+'_'+k.id);return `<div class="mini" style="flex:0 0 30%;min-width:0" data-k="${esc(dk)}" data-n="${esc(n)}" data-t="${esc('Kind · '+bname(q.type,k.b))}" onclick="about(this)">${portrait(q.type,k.b,k.c,k.l,dk)}<div>${esc(n)}${kreuz(dk)}</div>${BB[q.type]?`<div class="mut">${esc(bname(q.type,k.b))}</div>`:''}${rarMini(k.l&&k.l.g?k.l:k.p)}</div>`};
+ const bild=k=>{const l=mine&&k.id&&S.pets.find(x=>x.id==k.id),n=l?l.name:k.n,dk=k.dk||((u||'')+'_'+k.id);return `<div class="mini" style="flex:0 0 30%;min-width:0" data-k="${esc(dk)}" data-n="${esc(n)}" data-t="${esc('Kind · '+bname(q.type,k.b))}" data-y="${q.type}" data-b="${esc(k.b||'')}" data-c="${esc(k.c||'')}" data-l="${esc(JSON.stringify(k.l&&k.l.g?k.l:k.p&&k.p.g?snap(k.p):null))}" onclick="about(this)">${portrait(q.type,k.b,k.c,k.l,dk)}<div>${esc(n)}${kreuz(dk)}</div>${BB[q.type]?`<div class="mut">${esc(bname(q.type,k.b))}</div>`:''}${rarMini(k.l&&k.l.g?k.l:k.p)}</div>`};
  return `<div style="text-align:left;margin-top:8px"><b>Kinder (${a.length})</b>${wuerfe.map((g,i)=>{const p=partner(g);return `<div style="margin-top:8px;font-weight:800;font-size:13px">${i+1}. Paarung${p?' · mit '+esc(p):''}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${g.map(bild).join('')}</div>`}).join('')}</div>`}
-function tree(q){return parents(q)+kidsHtml(q)}
+function tree(q,ow){return parents(q)+kidsHtml(q,ow)}
 function parents(q){const f=cfam(q.fam);if(!f||(!f.m&&!f.f))return '<div class="mut">Keine Eltern bekannt. Gekaufte Tiere haben keinen Stammbaum.</div>';
- const box=(g,l)=>g?`<div class="mini" style="flex:1;min-width:0" data-k="${esc(g.k||'')}" data-n="${esc(g.n)}" data-t="${esc(l+' · '+bname(q.type,g.b))}" onclick="about(this)">${portrait(q.type,g.b,g.c,g.l,g.k)}<div>${esc(g.n)}${kreuz(g.k,g.n)}</div><div class="mut">${l}${BB[q.type]?' · '+esc(bname(q.type,g.b)):''}</div>${rarMini(g.l)}</div>`:`<div class="mini mut" style="flex:1;cursor:default">${l} unbekannt</div>`;
+ const box=(g,l)=>g?`<div class="mini" style="flex:1;min-width:0" data-k="${esc(g.k||'')}" data-n="${esc(g.n)}" data-t="${esc(l+' · '+bname(q.type,g.b))}" data-y="${q.type}" data-b="${esc(g.b||'')}" data-c="${esc(g.c||'')}" data-l="${esc(JSON.stringify(g.l||null))}" onclick="about(this)">${portrait(q.type,g.b,g.c,g.l,g.k)}<div>${esc(g.n)}${kreuz(g.k,g.n)}</div><div class="mut">${l}${BB[q.type]?' · '+esc(bname(q.type,g.b)):''}</div>${rarMini(g.l)}</div>`:`<div class="mini mut" style="flex:1;cursor:default">${l} unbekannt</div>`;
  const row=a=>`<div style="display:flex;gap:6px;margin-top:6px">${a.join('')}</div>`;
  const gp=[[f.m,'Oma','Opa'],[f.f,'Oma','Opa']].flatMap(([e,a,b])=>e&&(e.m||e.f)?[box(e.m,a),box(e.f,b)]:[]);
  return `<div style="text-align:left;margin-top:8px"><b>Eltern</b>${row([box(f.m,'Mutter'),box(f.f,'Vater')])}${gp.length?'<b>Großeltern</b>'+row(gp):''}</div>`}
@@ -363,7 +363,17 @@ function dies(){const d=S.pets.filter(p=>p.born&&ageM(p)>=lifeM(p));if(!d.length
 function deadInfo(key,name){if(key){const x=key.lastIndexOf('_'),u=key.slice(0,x),i=Number(key.slice(x+1));const l=(!u||u===UID)?S.dead:(PL[u]&&PL[u].dead);return (Array.isArray(l)&&l.find(d=>d&&d.i===i))||null}
  if(!name||String(name).startsWith('Baby ')||S.pets.some(q=>q.name===name))return null;return (S.dead||[]).find(d=>d.n===name)||null}
 const kreuz=(key,name)=>deadInfo(key,name)?' <span title="gestorben">✝</span>':'';
-function about(el){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:997;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';const d=deadInfo(el.dataset.k,el.dataset.n);o.innerHTML=`<div class="card" style="max-width:340px;width:100%;text-align:center"><h2>${esc(el.dataset.n)}${d?' ✝':''}</h2><p>${esc(el.dataset.t)}</p>${d?`<p class="mut">Gestorben · Alter: ${ageT(+d.a||0)}</p>`:''}<button class="b">OK</button></div>`;o.querySelector('button').onclick=()=>o.remove();document.body.appendChild(o)}
+function about(el){const o=document.createElement('div');o.className='tierkarte';o.style.cssText='position:fixed;inset:0;z-index:997;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+ const x=el.dataset,d=deadInfo(x.k,x.n),live=petBy(x.k),q=live&&(!x.y||live.type===x.y)?live:null;let l=null;try{l=lk(JSON.parse(x.l||'null'))}catch(e){}
+ const t=q?q.type:x.y,ow=x.k?x.k.slice(0,x.k.lastIndexOf('_')):'',g=q||l;let h='';
+ if(t&&g){h+=`<div style="width:200px;max-width:100%;margin:6px auto">${portrait(t,q?q.breed:x.b,q?q.color:x.c,l,q?x.k:'')}</div>`;
+  if(q&&!d)h+=`<p>${q.sex=='m'?'♂ Männchen':'♀ Weibchen'} · ${ageT(+q.age||0)}</p>`;
+  h+=rarRow(g)+genePanel(g).replace('<details ','<details open ')}
+ if(q)h+=tree(q,ow||UID);
+ const stall=q&&!d&&tab!='players'&&S.pets.includes(q);
+ o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:88vh;overflow:auto;text-align:center"><h2>${esc(q?q.name:x.n)}${d?' ✝':''}</h2><p>${esc(x.t)}</p>${d?`<p class="mut">Gestorben · Alter: ${ageT(+d.a||0)}</p>`:''}${h}<div class="row" style="margin-top:10px">${stall?'<button class="b o" data-s>Im Stall öffnen</button>':''}<button class="b" data-x>Schließen</button></div></div>`;
+ o.querySelector('[data-x]').onclick=()=>o.remove();const s=o.querySelector('[data-s]');if(s)s.onclick=()=>{document.querySelectorAll('.tierkarte').forEach(e=>e.remove());zeigTier(q.id)};
+ document.body.appendChild(o)}
 function gift3(){const C=['#4a4240','#a85a24','#ffffff'],B='mops+dog+dackel+chi',DB_='chi+neu',base={gain:0,miss:0,done:{},ren:0,cool:0};
  const mom={id:S.nid++,type:'dog',breed:B,name:'Bella',...fromG(C.slice()),mu:0,mc:null,...base,done:{},pts:999,care:10,mat:1,age:12,born:Date.now()-36*864e5,sex:'w'};S.pets.push(mom);
  mom.kids=[[B,[C[0],C[1],C[2]],'w'],[DB_,[C[2],C[0],C[1]],'m'],['chi+dackel+dog+mops+neu',[C[1],C[2],C[0]],'w']].map(([b,g,sex])=>{const k={id:S.nid++,type:'dog',breed:b,name:'Baby Hund',...fromG(g),mu:0,mc:null,...base,done:{},pts:0,care:0,mat:0,age:0,born:Date.now(),sex,fam:{m:node(mom.name,B,mom.color,null,(UID||'')+'_'+mom.id,snap(mom)),f:node('Bruno',DB_,C[0],null,null,{g:[C[2],C[0],C[1]]})}};S.pets.push(k);return {id:k.id,n:k.name,b:k.breed,c:k.color,d:'_0',l:snap(k)}});
