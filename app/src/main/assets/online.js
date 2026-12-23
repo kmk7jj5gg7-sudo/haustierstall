@@ -32,7 +32,8 @@
     var o = screen('<h3>Fellwerk</h3><input type="text" inputmode="email" autocapitalize="off" id="lm" placeholder="E-Mail" ' + field + '>' +
       '<input type="password" id="lp" placeholder="Passwort (mind. 6 Zeichen)" ' + field + '><div id="lx" class="mut" style="margin-bottom:8px"></div>' +
       '<button class="b" id="l1" style="width:100%">Anmelden</button><button class="b o" id="l2" style="width:100%;margin-top:8px">Neues Konto erstellen</button>' +
-      '<button class="b o" id="l3" style="width:100%;margin-top:8px">Passwort vergessen</button>');
+      '<button class="b o" id="l3" style="width:100%;margin-top:8px">Passwort vergessen</button>' +
+      '<div class="mut" style="margin-top:10px;text-align:center">Mit der Anmeldung gilt unsere <a href="datenschutz.html">Datenschutzerklärung</a>. <a href="impressum.html">Impressum</a></div>');
     var say = function (t) { o.querySelector('#lx').textContent = t; };
     var mail = function () { return o.querySelector('#lm').value.trim(); };
     var pass = function () { return o.querySelector('#lp').value; };
@@ -72,8 +73,9 @@
       var r = fs.doc(path);
       return {
         get: function () { return r.get().then(wrap); },
-        set: function (o) { return r.set(pack(o)); },
+        set: function (o) { return window.gesperrt ? Promise.resolve() : r.set(pack(o)); },
         update: function (patch) {
+          if (window.gesperrt) return Promise.resolve();
           return fs.runTransaction(function (t) {
             return t.get(r).then(function (s) {
               if (!s.exists) throw new Error('fehlt');

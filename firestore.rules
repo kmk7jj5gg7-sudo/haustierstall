@@ -21,6 +21,19 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 24
         && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
         && request.resource.data.t is number;
+      // beim Loeschen des Kontos duerfen die eigenen Nachrichten entfernt werden
+      allow delete: if an() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+    }
+    // Meldungen: nur anlegen, lesen kann sie nur der Betreiber in der Firebase-Konsole
+    match /reports/{id} {
+      allow create: if an()
+        && request.resource.data.keys().hasOnly(['from', 'about', 'name', 'grund', 'text', 't'])
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.about is string && request.resource.data.about.size() <= 128
+        && request.resource.data.name is string && request.resource.data.name.size() <= 24
+        && request.resource.data.grund is string && request.resource.data.grund.size() <= 60
+        && request.resource.data.text is string && request.resource.data.text.size() <= 500
+        && request.resource.data.t is number;
     }
     // oeffentlicher Schluessel fuer Benachrichtigungen (schreibt nur der Versand auf dem Server)
     match /config/{id} { allow read: if an(); }

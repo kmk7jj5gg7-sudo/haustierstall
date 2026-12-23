@@ -66,6 +66,7 @@ export function faellig(d, now) {
   }
 
   for (const [id, l] of Object.entries(d.market)) {
+    if (((l && d.users[l.to] && d.users[l.to].save && d.users[l.to].save.blocked) || []).includes(l.u)) continue;
     if (!l) continue;
     if (l.litter) {
       if (l.got) continue;

@@ -400,7 +400,7 @@ const resOk=r=>r&&typeof r=='object'&&r.u?{u:String(r.u).slice(0,80),n:String(r.
 function resRow(p){return p.res?`<div style="margin:6px 0"><span style="display:inline-block;padding:5px 12px;border-radius:99px;background:#fff;border:2px solid #e8862f;color:#17384d;font-weight:800">🔖 Reserviert für ${esc(p.res.n)}</span><br><button class="b o" style="margin-top:6px" onclick="unres(${p.id})">Reservierung aufheben</button></div>`
  :young(p)&&DB?`<div style="margin:6px 0"><button class="b o" onclick="list(${p.id},1)">🔖 Reservieren</button></div>`:''}
 function offer(id,to,tn){const p=S.pets.find(x=>x.id==id);if(!DB||!p||(S.mk&&S.mk[id]))return;S.mk[id]=1;DB.doc('market/'+UID+'_'+id).set({u:UID,owner:S.pname||'Spieler',to,toName:tn,price:plP(p),sold:false,buyer:null,pet:fullPet(p)}).then(()=>{save();render();toast(tn+' hat dein Angebot bekommen.')}).catch(()=>{delete S.mk[id];render();toast('Angebot fehlgeschlagen.')})}
-const offers=()=>Object.keys(MK).filter(k=>MK[k]&&MK[k].to===UID&&MK[k].u!==UID&&!MK[k].sold&&!MK[k].declined);
+const offers=()=>Object.keys(MK).filter(k=>MK[k]&&!(S.blocked||[]).includes(MK[k].u)&&MK[k].to===UID&&MK[k].u!==UID&&!MK[k].sold&&!MK[k].declined);
 async function decline(k){try{await DB.doc('market/'+k).update({declined:true});toast('Angebot abgelehnt.')}catch(e){toast('Ablehnen fehlgeschlagen.')}}
 function unlist(id){delete S.mk[id];DB.doc('market/'+UID+'_'+id).delete().catch(()=>{});save();render()}
 async function buyL(k){const l=MK[k];if(!l||l.sold||l.declined||l.u===UID||l.to!==UID)return;if(S.money<(Number(l.price)||0))return toast('Zu wenig Geld.');
@@ -466,7 +466,7 @@ function render(){chk();
  if(tab=='shop'){
   h+=`<div class="card"><h3>Futter</h3>${Object.keys(T).map(t=>`<div style="margin-top:10px"><div>${T[t].e} ${FN[t]} (${fd()[t]})</div><div class="row" style="flex-wrap:nowrap;margin-top:4px">${[1,5,10].map(n=>`<button class="b o" style="flex:1;padding-left:4px;padding-right:4px;white-space:nowrap" ${S.money<n*2?'disabled':''} onclick="buyFood('${t}',${n})">${n}× · ${n*2} 🪙</button>`).join('')}</div></div>`).join('')}<div class="mut" style="margin-top:6px">Kauf am Anfang nur kleine Mengen.</div></div>${S.pets.length?`<div class="card"><h3>Ausstattung für deine Tiere</h3><div class="mut">Jedes Tier braucht einen eigenen Futternapf (5 🪙) und ein eigenes Spielzeug (8 🪙): Spielmaus, Knochen, Weidenball oder Laufrad.</div>${S.pets.map(p=>`<div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><span>${T[p.type].e} ${p.name}</span><span class="row"><button class="b o" ${p.bowl?'disabled':''} onclick="gear(${p.id},'bowl',5)">${p.bowl?'Napf ✓':'Napf · 5 🪙'}</button><button class="b o" ${p.toy?'disabled':''} onclick="gear(${p.id},'toy',8)">${TOY[p.type][1]+(p.toy?' ✓':' · 8 🪙')}</button></span></div>`).join('')}</div>`:''}`;
   h+=`<div class="card"><h2>Tier aussuchen</h2><div class="grid">${Object.keys(T).map(k=>`<div class="shopc ${pick.t==k?'on':''}" onclick="pick.t='${k}';render()">${art(bk(BB[k]?pic(BB[k][0]):k))}${T[k].e} ${T[k].n}<div class="mut">${T[k].p} 🪙</div></div>`).join('')}</div></div>`;
-  if(pick.t){const sel=vb(pick.t,pick.br);h+=`<div class="card">${BB[pick.t]?`<div class="row">${SHOP[pick.t].map(k=>`<button class="b ${sel==k?'':'o'}" onclick="pick.br='${k}';render()">${bname(pick.t,k)}</button>`).join('')}</div>`:''}${wunschKarte(sel)}<button class="b big" onclick="buy()">Box öffnen · ${PREIS.tier} 🪙${extra(wunsch())?' + '+extra(wunsch())+' 🍪':''}</button></div>`}}
+  if(pick.t){const sel=vb(pick.t,pick.br);h+=`<div class="card">${BB[pick.t]?`<div class="row">${SHOP[pick.t].map(k=>`<button class="b ${sel==k?'':'o'}" onclick="pick.br='${k}';render()">${bname(pick.t,k)}</button>`).join('')}</div>`:''}${wunschKarte(sel)}<div class="mut" style="margin:10px 0;text-align:left"><b>Chancen ohne Wünsche:</b> Gewöhnlich ca. 53 %, Selten 33 %, Episch 13,5 %, Legendär 0,5 % (Herz, Stern oder Pfote). Weibchen oder Männchen je 50 %. Mit Wünschen ändern sich die Chancen, ein gewünschtes Zeichen macht das Tier sicher legendär.</div><button class="b big" onclick="buy()">Box öffnen · ${PREIS.tier} 🪙${extra(wunsch())?' + '+extra(wunsch())+' 🍪':''}</button></div>`}}
  if(tab=='shop')h+=zooCards();
  if(tab=='show')h+=showTab();
  if(tab=='quiz')h+=quizTab();
@@ -643,4 +643,5 @@ function gold(n){if(n.nodeType===3){const e=n.parentNode;if(!n.data.includes(M)|
  else if(n.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(n.nodeName))[...n.childNodes].forEach(gold)}
 new MutationObserver(l=>l.forEach(m=>{if(m.type==='characterData')gold(m.target);else m.addedNodes.forEach(gold)})).observe(document.body,{childList:true,subtree:true,characterData:true});
 gold(document.body)})();
-</script><script src="chat.js"></script></body></html>
+</script><script src="chat.js"></script>
+<script src="recht.js"></script></body></html>
