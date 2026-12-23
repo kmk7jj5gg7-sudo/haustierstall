@@ -184,7 +184,7 @@ function voteBox(t,r,end){const mv=((BAL[UID]&&BAL[UID].v)||[]).filter(b=>b.r===
  const hs=x=>[...(x+UID+r)].reduce((a,c)=>(a*31+c.charCodeAt(0))%100003,7);
  const e=all.filter(e=>!sk.includes(e.u)&&!mv.some(b=>b.f===e.u)).sort((a,b)=>hs(a.u)-hs(b.u))[0];if(!e)return thanks('Du hast alle Tiere gesehen. ');
  const q=clean(e.pet||{}),btn=(y,txt,l,c)=>`<button class="b" aria-label="${l}" style="flex:1;font-size:28px;background:${c}" data-u="${esc(e.u)}" onclick="vote(this.dataset.u,${y})">${txt}</button>`;
- return `<div class="card" style="text-align:center"><div class="mut">Noch ${2-mv.length} ${mv.length?'Stimme':'Stimmen'}</div><div class="stage">${art(ik(q),q)}</div><h2>${esc(q.name)}</h2><div class="mut">${bname(q.type,q.breed)} · von ${esc(String(e.owner||'Spieler').slice(0,24))}</div><div class="row" style="margin-top:12px">${btn(0,'✗','Keine Stimme','#8a8f98')}${btn(1,'✓','Stimme geben','#2f9e57')}</div></div>`}
+ return `<div class="card" style="text-align:center"><div class="mut">Noch ${3-mv.length} ${mv.length==2?'Stimme':'Stimmen'}</div><div class="stage">${art(ik(q),q)}</div><h2>${esc(q.name)}</h2><div class="mut">${bname(q.type,q.breed)} · von ${esc(String(e.owner||'Spieler').slice(0,24))}</div><div class="row" style="margin-top:12px">${btn(0,'✗','Keine Stimme','#8a8f98')}${btn(1,'✓','Stimme geben','#2f9e57')}</div></div>`}
 // laufende Uhr bis zum naechsten Quiz
 const uhr=ms=>{const s=Math.max(0,Math.ceil(ms/1e3));return Math.floor(s/3600)+' Std. '+String(Math.floor(s/60)%60).padStart(2,'0')+' Min. '+String(s%60).padStart(2,'0')+' Sek.'};
 setInterval(()=>{const e=document.getElementById('qc');if(!e)return;const w=(S.quizAt||0)+864e5-Date.now();if(w>0)e.textContent=uhr(w);else render()},1000);
