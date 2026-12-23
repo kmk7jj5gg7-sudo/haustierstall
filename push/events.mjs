@@ -32,6 +32,14 @@ export function faellig(d, now) {
       neu(uid, `quiz|${save.quizAt}`, '❓ Quiz', 'Das Quiz ist wieder da: 3 neue Fragen.');
   }
 
+  // Besuche: jemand hat ein Tier gestreichelt
+  if (!leise) for (const [uid, { save }] of Object.entries(d.users)) for (const [k, t] of Object.entries((save && save.vis) || {})) {
+    const [to, id] = k.split('|');
+    if (to === uid || !(now - t < TAG)) continue;
+    const tier = ((d.users[to] && d.users[to].save && d.users[to].save.pets) || []).find(p => p.id == id);
+    if (tier) neu(to, `streich|${uid}|${id}|${t}`, '🤚 Besuch', `${kurz(save.pname, 24)} hat ${kurz(tier.name)} gestreichelt.`);
+  }
+
   // Turniere: eine Runde ist entschieden, sobald ihr 5-Stunden-Fenster vorbei ist
   const ergebnis = (docs, art) => {
     for (const [uid, x] of Object.entries(docs)) for (const e of x.e || []) {

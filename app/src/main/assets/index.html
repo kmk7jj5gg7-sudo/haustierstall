@@ -143,7 +143,7 @@ S.dayAt=S.dayAt||Date.now();S.mk=S.mk||{};S.pets.forEach(p=>{if(!p.born)p.born=D
 let SYNC=false,DB=null,UID=null,PL={},view=null,pt,MK={},ENT={},BAL={},LD={},SD={},SH={},ZO={};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pubPet=p=>({res:p.res||null,cups:p.cups||null,id:p.id,name:p.name,type:p.type,breed:p.breed||null,mix:!!p.mix,color:p.color,spotc:p.spotc||null,spots:p.spots||[],sex:p.sex||'w',age:ageM(p),pts:p.pts,care:p.care,mok:p.mok!==false,fam:p.fam||null,kids:p.kids||[],g:genesOf(p),ps:p.ps||p.id,mu:p.mu||0,mc:p.mc||null,zm:p.zm||0,zc:p.zc||null,preg:p.preg?{t:p.preg.t,pn:p.preg.pn||'',pu:p.preg.pu||null,pp:p.preg.pp||0,po:p.preg.po||'',pb:p.preg.pb||'dog',pc:p.preg.pc||'#ffffff',sp:!!p.preg.sp}:null});
-const meDoc=()=>({name:S.pname||'Spieler',locked:!!S.plock,pets:S.pets.map(pubPet),dead:S.dead||[],seen:Date.now()});
+const meDoc=()=>({name:S.pname||'Spieler',locked:!!S.plock,pets:S.pets.map(pubPet),dead:S.dead||[],vis:S.vis||{},seen:Date.now()});
 // Lebenszeichen: nur das Profil, nie den Spielstand (sonst ueberschreibt ein altes Geraet den neuen)
 function beat(){if(!DB||!SYNC||!S.plock||document.hidden)return;DB.doc('players/'+UID).set(meDoc()).catch(()=>{})}
 setInterval(()=>{beat();const a=document.activeElement;if(tab=='players'&&(!a||a.tagName!='INPUT'))render()},60000);
@@ -505,6 +505,85 @@ render=function(){
   if(page=='offers'){const part=[];if(o>=0)for(let k=o+1;k<kids.length&&kids[k].classList.contains('pet');k++)part.push(kids[k]);m.innerHTML=back('Angebote');if(part.length)m.append(...part);else m.insertAdjacentHTML('beforeend','<div class="card mut">Gerade hat dir niemand etwas angeboten.</div>');return}
   if(o>=0){const weg=[kids[o]];for(let k=o+1;k<kids.length&&kids[k].classList.contains('pet');k++)weg.push(kids[k]);weg.forEach(e=>e.remove())}
   m.insertAdjacentHTML('afterbegin',`<button class="back" onclick="seite(null)">‹ Zurück</button>`)}
+};
+render();
+})();
+</script>
+<!-- Aufgaben, Album, Siegerehrung, Besuche, Anleitung -->
+<style>.thumb{display:inline-block;vertical-align:top;width:31%;margin:0 1% 8px;text-align:center;font-size:12px;font-weight:700}.thumb .art{width:100%}.fehlt{opacity:.25}
+.chip{display:inline-block;border-radius:99px;padding:4px 12px;margin:0 6px 6px 0;font-weight:800;font-size:13px;background:var(--sky);color:var(--ink)}.chip.x{opacity:.35}</style>
+<script>
+(function(){
+const vorher=render;
+const heute=()=>berlin(Date.now(),{year:'numeric',month:'2-digit',day:'2-digit'});
+const zurueck=t=>`<button class="back" onclick="seite(null)">‹ Zurück</button><div class="title">${t}</div>`;
+// ---- Tagesaufgaben ----
+function aufgaben(){
+ if(!S.auf||S.auf.d!==heute())S.auf={d:heute(),ok:{},bonus:0,besuch:0};
+ if(view&&view.u!==UID&&tab=='players'&&PL[view.u])S.auf.besuch=1;
+ const stimme=((BAL[UID]&&BAL[UID].v)||[]).some(b=>b.r===tagNr(Date.now()));
+ const kannStimmen=ausMin()>0&&Object.keys(T).some(t=>vplan(t).open.flat().some(e=>e.u!==UID));
+ const andere=Object.keys(PL).some(u=>u!==UID);
+ return [['futter','🍖','Füttere alle deine Tiere',S.pets.length>0&&S.pets.every(p=>p.done&&p.done.feed)],
+  stimme||kannStimmen||S.auf.ok.stimme?['stimme','🗳️','Gib eine Stimme bei der Abstimmung ab',stimme]:['spiel','🧶','Spiele mit einem Tier',S.pets.some(p=>p.done&&p.done.play)],
+  andere?['besuch','👋','Besuche einen anderen Spieler',!!S.auf.besuch]:['streichel','🤚','Streichle ein Tier',S.pets.some(p=>p.done&&Object.keys(p.done).some(k=>k!='feed'&&k!='play'))]];
+}
+const platz=id=>id=='spiel'?'stimme':id=='streichel'?'besuch':id;
+function aufgabenPruefen(){if(!S.plock)return;const l=aufgaben();let n=0;
+ l.forEach(([id,,,fertig])=>{const k=platz(id);if(fertig&&!S.auf.ok[k]){S.auf.ok[k]=1;n+=5}});
+ if(!S.auf.bonus&&['futter','stimme','besuch'].every(k=>S.auf.ok[k])){S.auf.bonus=1;n+=5}
+ if(n){S.money+=n;save();setTimeout(()=>toast('Aufgabe geschafft! +'+n+' 🪙'),900)}return n}
+const anzahl=()=>['futter','stimme','besuch'].filter(k=>S.auf&&S.auf.ok[k]).length;
+function aufgabenSeite(){const l=aufgaben();return zurueck('Tagesaufgaben')+l.map(([id,i,t])=>{const ok=S.auf.ok[platz(id)];return `<div class="card"><b>${ok?'✅':i} ${t}</b><div class="mut">${ok?'Geschafft, +5 🪙':'+5 🪙'}</div></div>`}).join('')+`<div class="card mut">Alle drei geschafft: nochmal <b>+5 🪙</b>. Morgen gibt es neue Aufgaben.</div>`}
+// ---- Sammelalbum ----
+function sammeln(){const a=S.album||(S.album={});let neu=0;const m=(k)=>{if(!a[k]){a[k]=1;neu++}};
+ S.pets.forEach(p=>{m('r:'+p.type+':'+(vb(p.type,p.breed)||''));colorsOf(genesOf(p)).forEach(c=>m('c:'+c[0]));m('m:'+((p.mu==1||p.mu==2)&&p.mc?p.mu:0));if(zok(p.zm))m('z:'+p.zm);m('s:'+stufe(p))});
+ if(neu)save()}
+function albumSeite(){const a=S.album||{},ALLE=[];
+ const bild=(t,b)=>{const k='r:'+t+':'+b;ALLE.push(k);return `<div class="thumb"><div class="${a[k]?'':'fehlt'}">${art(b?pic(b):t)}</div>${a[k]?'✅ ':''}${bname(t,b)}</div>`};
+ const chip=(k,n)=>{ALLE.push(k);return `<span class="chip ${a[k]?'':'x'}">${a[k]?'✅ ':''}${n}</span>`};
+ const rassen=Object.keys(SHOP).map(t=>`<div class="card"><h3>${T[t].e} ${T[t].n}-Rassen</h3>${SHOP[t].map(b=>bild(t,b)).join('')}</div>`).join('');
+ const mix=Object.keys(MIX).map(t=>`<div class="card"><h3>${T[t].e} ${T[t].n}-Mischlinge</h3>${[...new Set(MIX[t].map(b=>vb(t,b)))].filter(Boolean).map(b=>bild(t,b)).join('')}</div>`).join('');
+ const rest=`<div class="card"><h3>Farben</h3>${COL.map(c=>chip('c:'+c,CN[c])).join('')}<h3>Muster</h3>${['ohne','gefleckt','gestreift'].map((n,i)=>chip('m:'+i,n)).join('')}<h3>Zeichen</h3>${[1,2,3].map(z=>chip('z:'+z,ZI[z]+' '+ZN[z])).join('')}<h3>Seltenheit</h3>${SELTEN.map((s,i)=>chip('s:'+i,s[0])).join('')}</div>`;
+ const u=[...new Set(ALLE)];return zurueck('Sammelalbum')+`<div class="card"><b>${u.filter(k=>a[k]).length} von ${u.length} gesammelt</b><div class="mut">Alles, was einmal in deinem Stall war, bleibt abgehakt.</div></div>`+rest+rassen+mix}
+// ---- Siegerehrung ----
+const tagText=d=>new Date(typeof d=='number'?d*864e5:d+'T12:00:00Z').toLocaleDateString('de-DE',{day:'numeric',month:'long'});
+function podest(titel,d,liste){return `<div class="card"><h3>${titel}</h3><div class="mut">${tagText(d)}</div>${liste.map((x,i)=>`<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><div style="font-size:34px">${['🥇','🥈','🥉'][i]}</div><div style="width:84px;flex:none">${x.q?art(ik(x.q),x.q):''}</div><div style="min-width:0"><b>${esc(x.n)}</b><div class="mut">${esc(x.o)}${x.s}</div></div></div>`).join('')}</div>`}
+function siegSeite(){let h='';const spielerName=u=>u===UID?(S.pname||'Spieler'):(PL[u]&&PL[u].name)||'Spieler';
+ Object.keys(T).forEach(t=>{const a=splan(t).done.filter(x=>typeof x.d=='string').pop();
+  if(a)h+=podest(T[t].e+' '+T[t].n+'-Ausstellung',a.d,[...a.g].sort((x,y)=>y.s-x.s||(x.t*7919)%997-(y.t*7919)%997).slice(0,3).map(e=>{const p=(e.u===UID?S.pets:(PL[e.u]&&PL[e.u].pets)||[]).find(x=>x&&x.id===e.p);return {q:p?clean(p):null,n:e.n,o:spielerName(e.u),s:''}}));
+  const b=vplan(t).done.filter(x=>x.d>2e4&&x.d<1e5).pop();
+  const g=b?b.g.filter(e=>votes(e,b.d)>0):[];if(g.length)h+=podest(T[t].e+' '+T[t].n+'-Abstimmung',b.d,g.sort((x,y)=>votes(y,b.d)-votes(x,b.d)||x.t-y.t).slice(0,3).map(e=>{const q=clean(e.pet||{}),v=votes(e,b.d);return {q,n:q.name,o:e.owner||spielerName(e.u),s:' · '+v+(v==1?' Stimme':' Stimmen')}}))});
+ return zurueck('Siegerehrung')+(h||'<div class="card mut">Noch keine Siegerehrung. Nach 22 Uhr stehen hier die Plätze 1 bis 3.</div>')}
+// ---- Besuche ----
+window.streicheln=(u,id)=>{S.vis=S.vis||{};const k=u+'|'+id;if(S.vis[k]&&berlin(S.vis[k],{year:'numeric',month:'2-digit',day:'2-digit'})===heute())return toast('Heute schon gestreichelt.');
+ Object.keys(S.vis).forEach(x=>{if(Date.now()-S.vis[x]>3*864e5)delete S.vis[x]});S.vis[k]=Date.now();save();toast('Gestreichelt! '+((PL[u]&&PL[u].name)||'Der Besitzer')+' erfährt davon.');render()};
+function besucher(){if(!UID)return;S.gast=(S.gast||[]).filter(g=>Date.now()-g.t<864e5);let neu=null;
+ Object.keys(PL).forEach(u=>{if(u===UID)return;const v=PL[u]&&PL[u].vis;if(!v)return;Object.keys(v).forEach(k=>{const [to,id]=k.split('|'),t=+v[k];if(to!==UID||!(Date.now()-t<864e5)||S.gast.some(g=>g.k===u+'|'+id&&g.t===t))return;
+  const p=S.pets.find(x=>x.id==id);if(!p)return;neu={k:u+'|'+id,t,w:String(PL[u].name||'Jemand').slice(0,24),p:p.name};S.gast.push(neu)})});
+ if(neu){save();setTimeout(()=>toast('🤚 '+neu.w+' hat '+neu.p+' gestreichelt'),400)}}
+// ---- Anleitung ----
+const SEITEN=[['🏠','Dein Stall','Füttere, spiele und streichle jeden Tag. Das gibt Punkte und Fürsorge. Jedes Tier braucht Napf und Spielzeug. Unter „Mehr über …“ findest du Verkaufen, Paarung und Familie.'],
+ ['🛍️','Neue Tiere','Im Laden öffnest du eine Transportbox. Die Farbe ist Zufall, du kannst zweimal neu würfeln oder dir mit Leckerlies etwas wünschen. Babys bekommst du auch durch Paarung.'],
+ ['🏆','Mitmachen','Turniere laufen jeden Tag bis 22 Uhr, danach ist Siegerehrung. Mit den Tagesaufgaben und dem Quiz verdienst du Münzen. Besuche andere Spieler und streichle ihre Tiere.']];
+window.anleitung=(n=0)=>{let o=$('#anl');if(n>=SEITEN.length){if(o)o.remove();S.intro=1;save();return}
+ if(!o){o=document.createElement('div');o.id='anl';o.style.cssText='position:fixed;inset:0;z-index:993;background:rgba(10,30,45,.75);display:flex;align-items:center;justify-content:center;padding:16px';document.body.appendChild(o)}
+ const [i,t,x]=SEITEN[n];o.innerHTML=`<div class="card" style="max-width:340px;width:100%;text-align:center"><div style="font-size:70px">${i}</div><h2>${t}</h2><p style="line-height:1.5">${x}</p><div class="mut">${n+1} von ${SEITEN.length}</div><button class="b big" onclick="anleitung(${n+1})">${n<SEITEN.length-1?'Weiter':'Los geht\'s'}</button>${n<SEITEN.length-1?`<button class="b o big" onclick="anleitung(9)">Überspringen</button>`:''}</div>`};
+// ---- einhaengen ----
+render=function(){
+ vorher();
+ if(!S.plock)return;
+ sammeln();besucher();if(aufgabenPruefen())vorher();
+ const m=$('#m'),p=window.uiPage;
+ if(tab=='stall'){
+  if(p=='auf')m.innerHTML=aufgabenSeite();else if(p=='album')m.innerHTML=albumSeite();
+  else if(p=='mehr')m.insertAdjacentHTML('beforeend','<button class="b o big" onclick="anleitung()">Anleitung ansehen</button>');
+  else m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="b o" style="flex:1" onclick="seite('auf')">📋 Aufgaben ${anzahl()}/3</button><button class="b o" style="flex:1" onclick="seite('album')">📖 Album</button></div>`+(S.gast||[]).slice(-3).reverse().map(g=>`<div class="card mut">🤚 ${esc(g.w)} hat ${esc(g.p)} gestreichelt.</div>`).join(''))}
+ if(tab=='show'){
+  if(p=='sieg')m.innerHTML=siegSeite();else if(!p){const t=m.querySelector('.tiles');if(t)t.insertAdjacentHTML('beforeend',`<button class="tile" data-p="sieg" onclick="seite('sieg')"><i>🥇</i>Siegerehrung<small>Platz 1 bis 3</small></button>`)}}
+ if(tab=='players'&&view&&view.u!==UID&&PL[view.u]){const u=view.u;(PL[u].pets||[]).forEach(x=>{const c=clean(x),k=m.querySelector('#pp'+c.id);if(!k)return;const da=S.vis&&S.vis[u+'|'+c.id]&&berlin(S.vis[u+'|'+c.id],{year:'numeric',month:'2-digit',day:'2-digit'})===heute();
+  k.insertAdjacentHTML('beforeend',`<button class="b o" style="grid-column:1/-1;margin-top:8px" ${da?'disabled':''} onclick="streicheln('${esc(u).replace(/'/g,'')}',${c.id})">${da?'✅ Heute gestreichelt':'🤚 Streicheln'}</button>`)})}
+ if(!S.intro&&!$('#anl')&&!$('#box')&&!$('#news')&&!$('#nameask'))anleitung();
 };
 render();
 })();
