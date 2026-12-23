@@ -30,6 +30,14 @@ try {
     users[uid] = { subs, save };
   }
   if (!Object.keys(users).length) { console.log('Niemand hat Benachrichtigungen eingeschaltet.'); process.exit(0); }
+  if (process.env.TEST === 'true') { // von Hand gestartet: Probemeldung an alle, die eingeschaltet haben
+    let gut = 0, schlecht = 0;
+    for (const u of Object.values(users)) for (const sub of u.subs) {
+      try { await webpush.sendNotification(sub, JSON.stringify({ title: '🐾 Haustierstall', body: 'Test: Die Benachrichtigungen funktionieren.', tag: 'test' }), { TTL: 3600 }); gut++; } catch { schlecht++; }
+    }
+    console.log(`Test verschickt: ${gut}, fehlgeschlagen: ${schlecht}`);
+    process.exit(0);
+  }
   // t kommt von der Handyuhr, darum etwas ueberlappen (doppelte faengt "sent" ab)
   const messages = (await db.collection('messages').where('t', '>', stand.seit - 6e5).get()).docs.map(x => ({ id: x.id, ...x.data() }));
   const liste = faellig({ users, market: await alle('market'), entries: await alle('entries'), shows: await alle('shows'), messages }, now);
