@@ -24,7 +24,9 @@
 
   // ---- Anzeige im Reiter „Spieler“ ----
   function badge() {
-    var b = document.querySelectorAll('#nav button')[4];
+    [document.querySelector('#nav button[data-t=players]'), document.querySelector('.tile[data-p=msg]')].forEach(marke);
+  }
+  function marke(b) {
     if (!b) return;
     var alt = b.querySelector('.msgn'); if (alt) alt.remove();
     var n = neuGesamt(); if (!n) return;
@@ -34,7 +36,7 @@
   }
   function deco() {
     badge();
-    if (tab !== 'players' || !me) return;
+    if (tab !== 'players' || !me || (!view && window.uiPage !== 'msg')) return;
     var main = document.getElementById('m');
     var old = main.querySelector('#msgbox'); if (old) old.remove();
     var box = el('div', 'card'); box.id = 'msgbox';
@@ -46,11 +48,10 @@
       main.insertBefore(box, main.children[1] || null);
       return;
     }
-    box.appendChild(el('h3', '', 'Nachrichten'));
     if (fehler) box.appendChild(el('div', 'mut', 'Nachrichten sind noch nicht freigeschaltet.'));
     var last = {}; alle().forEach(function (m) { last[peer(m)] = m; });
     var us = Object.keys(last).filter(function (u) { return !blocked(u); }).sort(function (a, b) { return last[b].t - last[a].t; });
-    if (!us.length && !fehler) box.appendChild(el('div', 'mut', 'Noch keine Nachrichten. Tippe unten auf einen Spieler, um ihm zu schreiben.'));
+    if (!us.length && !fehler) box.appendChild(el('div', 'mut', 'Noch keine Nachrichten. Zum Schreiben bei „Alle Spieler“ jemanden antippen.'));
     us.forEach(function (u) {
       var b = el('button', 'b o'); b.style.cssText = 'width:100%;text-align:left;margin-top:6px';
       var n = neu(u);
@@ -66,7 +67,7 @@
       b.onclick = function () { S.blocked = S.blocked.filter(function (x) { return x !== u; }); save(); render(); };
       box.appendChild(b);
     });
-    main.insertBefore(box, main.children[1] || null);
+    main.appendChild(box);
   }
 
   // ---- Chatfenster ----
@@ -127,6 +128,7 @@
   }
 
   // Die Anzeige nach jedem Neuzeichnen ergaenzen
+  window.hatChat = true;
   var zeichnen = render;
   render = function () { zeichnen.apply(this, arguments); deco(); };
 

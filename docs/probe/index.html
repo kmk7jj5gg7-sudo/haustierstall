@@ -415,11 +415,11 @@ nav button.mid.on{background:none}nav button.mid.on i{background:var(--gd);borde
 (function(){
 const orig=render;let page=null,last='stall';
 const NAV=[['shop','🛍️','Laden'],['players','👥','Spieler'],['stall','🏠','Stall'],['show','🏆','Turniere'],['quiz','❓','Quiz']];
-window.go=p=>{page=p;if(tab=='show'&&p)sub=p;if(tab=='players'){view=null;if(p=='me')view={u:UID}}pick.t=null;render();scrollTo(0,0)};
+window.seite=p=>{page=p;if(tab=='show'&&p)sub=p;if(tab=='players'){view=null;if(p=='me')view={u:UID}}pick.t=null;render();scrollTo(0,0)};
 window.nav2=t=>{tab=t;page=null;view=null;render();scrollTo(0,0)};
 window.step=d=>{const i=S.pets.findIndex(x=>x.id==cur().id);S.sel=S.pets[(i+d+S.pets.length)%S.pets.length].id;render()};
-const tile=(p,i,t,s,n)=>`<button class="tile" onclick="go('${p}')"><i>${i}</i>${t}<small>${s}</small>${n?`<em>${n}</em>`:''}</button>`;
-const back=t=>`<button class="back" onclick="go(null)">‹ Zurück</button><div class="title">${t}</div>`;
+const tile=(p,i,t,s,n)=>`<button class="tile" onclick="seite('${p}')"><i>${i}</i>${t}<small>${s}</small>${n?`<em>${n}</em>`:''}</button>`;
+const back=t=>`<button class="back" onclick="seite(null)">‹ Zurück</button><div class="title">${t}</div>`;
 render=function(){
  if(tab!=last){page=null;last=tab}
  orig();
@@ -433,7 +433,7 @@ render=function(){
   if(S.pets.length>1)hero.insertAdjacentHTML('beforeend','<button class="arr" style="left:8px" onclick="step(-1)">‹</button><button class="arr" style="right:8px" onclick="step(1)">›</button>');
   const keep=kids.filter(e=>e!==info&&e!==hero&&!e.classList.contains('strip')&&!e.textContent.includes('Ein neuer Tag beginnt'));
   m.innerHTML='';m.append(...keep,hero);
-  m.insertAdjacentHTML('beforeend',`<div class="dots">${S.pets.map((x,n)=>`<b class="${n==i?'on':''}"></b>`).join('')}</div><button class="b big" onclick="go('mehr')">Mehr über ${esc(p.name)} ›</button>`);
+  m.insertAdjacentHTML('beforeend',`<div class="dots">${S.pets.map((x,n)=>`<b class="${n==i?'on':''}"></b>`).join('')}</div><button class="b big" onclick="seite('mehr')">Mehr über ${esc(p.name)} ›</button>`);
   let x0=null;hero.ontouchstart=e=>x0=e.touches[0].clientX;hero.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)step(d<0?1:-1)};return}
  if(tab=='shop'){
   if(!page){m.innerHTML=`<div class="title">Laden</div><div class="tiles">${tile('food','🍖','Futter','für alle Tierarten')}${tile('gear','🥣','Zubehör','Napf und Spielzeug')}${tile('new','🐶','Neues Tier','Zoohandlung')}${tile('zoo','🏠','Abgegeben','suchen ein Zuhause')}</div>`;return}
@@ -448,7 +448,7 @@ render=function(){
   const o=kids.findIndex(e=>has(e,'Angebote an dich'));
   if(page=='offers'){const part=[];if(o>=0)for(let k=o+1;k<kids.length&&kids[k].classList.contains('pet');k++)part.push(kids[k]);m.innerHTML=back('Angebote');if(part.length)m.append(...part);else m.insertAdjacentHTML('beforeend','<div class="card mut">Gerade hat dir niemand etwas angeboten.</div>');return}
   if(page=='all'&&o>=0){kids[o].remove();for(let k=o+1;k<kids.length&&kids[k].classList.contains('pet');k++)kids[k].remove()}
-  m.insertAdjacentHTML('afterbegin',`<button class="back" onclick="go(null)">‹ Zurück</button>`)}
+  m.insertAdjacentHTML('afterbegin',`<button class="back" onclick="seite(null)">‹ Zurück</button>`)}
 };
 // Probe: nur Beispieldaten, nichts wird mit dem echten Spiel verbunden
 const col=(s,o,i)=>s.onSnapshot;

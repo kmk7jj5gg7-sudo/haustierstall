@@ -34,7 +34,7 @@
   }
   function karte() {
     var m = document.getElementById('m');
-    if (!m || !bereit || (tab !== 'players' && (tab !== 'stall' || sub))) return;
+    if (!m || !bereit || window.uiPage || view || (tab !== 'players' && (tab !== 'stall' || sub))) return;
     var c = document.createElement('div'); c.className = 'card';
     c.innerHTML = '<h3>🔔 Benachrichtigungen</h3><div class="mut"></div>';
     var t = c.querySelector('.mut'), knopf = function (name, fn, o) {
