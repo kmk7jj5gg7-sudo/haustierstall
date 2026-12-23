@@ -33,7 +33,7 @@ try {
   if (process.env.TEST === 'true') { // von Hand gestartet: Probemeldung an alle, die eingeschaltet haben
     let gut = 0, schlecht = 0;
     for (const u of Object.values(users)) for (const sub of u.subs) {
-      try { await webpush.sendNotification(sub, JSON.stringify({ title: '🐾 Haustierstall', body: 'Test: Die Benachrichtigungen funktionieren.', tag: 'test' }), { TTL: 3600 }); gut++; } catch { schlecht++; }
+      try { await webpush.sendNotification(sub, JSON.stringify({ title: '🐾 Fellwerk', body: 'Test: Die Benachrichtigungen funktionieren.', tag: 'test' }), { TTL: 3600 }); gut++; } catch { schlecht++; }
     }
     console.log(`Test verschickt: ${gut}, fehlgeschlagen: ${schlecht}`);
     process.exit(0);

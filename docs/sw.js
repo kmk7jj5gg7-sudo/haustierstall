@@ -2,7 +2,7 @@
 self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data.json(); } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.title || 'Haustierstall', { body: d.body || '', icon: 'icon-192.png', tag: d.tag }));
+  e.waitUntil(self.registration.showNotification(d.title || 'Fellwerk', { body: d.body || '', icon: 'icon-192.png', tag: d.tag }));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
