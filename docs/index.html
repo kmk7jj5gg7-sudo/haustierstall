@@ -159,7 +159,7 @@ S.dayAt=S.dayAt||Date.now();S.mk=S.mk||{};S.pets.forEach(p=>{if(!p.born)p.born=D
 let SYNC=false,DB=null,UID=null,PL={},view=null,pt,MK={},ENT={},BAL={},LD={},SD={},SH={},ZO={};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pubPet=p=>({res:p.res||null,cups:p.cups||null,id:p.id,name:p.name,type:p.type,breed:p.breed||null,mix:!!p.mix,color:p.color,spotc:p.spotc||null,spots:p.spots||[],sex:p.sex||'w',age:ageM(p),pts:p.pts,care:p.care,mok:p.mok!==false,fam:p.fam||null,kids:p.kids||[],g:genesOf(p),ps:p.ps||p.id,mu:p.mu||0,mc:p.mc||null,zm:p.zm||0,zc:p.zc||null,rz:p.rz||0,rzc:p.rzc||null,re:p.re?1:0,preg:p.preg?{t:p.preg.t,pn:p.preg.pn||'',pu:p.preg.pu||null,pp:p.preg.pp||0,po:p.preg.po||'',pb:p.preg.pb||'dog',pc:p.preg.pc||'#ffffff',sp:!!p.preg.sp}:null});
-const meDoc=()=>({name:S.pname||'Spieler',locked:!!S.plock,pets:S.pets.map(pubPet),dead:S.dead||[],vis:S.vis||{},seen:Date.now()});
+const meDoc=()=>({name:S.pname||'Spieler',locked:!!S.plock,pets:S.pets.map(pubPet),dead:S.dead||[],vis:S.vis||{},seen:Date.now(),inv:S.erst&&S.erst.ok&&S.inv||null,gift:S.gift||null,wt:S.wt||null,wtl:S.wtl||null});
 // Lebenszeichen: nur das Profil, nie den Spielstand (sonst ueberschreibt ein altes Geraet den neuen)
 function beat(){if(!DB||!SYNC||!S.plock||document.hidden)return;DB.doc('players/'+UID).set(meDoc()).catch(()=>{})}
 setInterval(()=>{beat();const a=document.activeElement;if(tab=='players'&&(!a||a.tagName!='INPUT'))render()},60000);
@@ -741,6 +741,104 @@ function karte(){
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#erste [data-z]');if(!b)return;const z=b.dataset.z;
  if(z==='paket'){Object.keys(FN).forEach(t=>fd()[t]+=5);S.erst.ok=1;save();render();toast('🎁 Starterpaket: je 5× Futter für Katze, Hund, Kaninchen und Hamster')}else{nav2('shop');seite(z)}});
 new MutationObserver(karte).observe(m,{childList:true,subtree:true});setTimeout(karte,100);
+})();
+</script>
+<!-- Mehr erleben: Album-Preise, Kalender, Wochenthema, Freunde, Geburtstag, Einladen, Willkommen zurueck -->
+<style>
+#toast{z-index:1000!important}
+#mehrneu{padding:12px}#mehrneu .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#mehrneu .g button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 2px;font:700 11px/1.3 inherit;font-family:inherit;color:var(--ink)}#mehrneu .g i{display:block;font-style:normal;font-size:26px}
+#blatt{position:fixed;inset:0;z-index:998;background:#0009;display:flex;align-items:flex-end;justify-content:center}
+#blatt>div{background:#f3fafe;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+#blatt .z{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;margin-top:8px}#blatt .z span{flex:1}
+#blatt .kal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}#blatt .kal div{background:#fff;border-radius:14px;padding:10px 0;text-align:center;font-size:12px;font-weight:700;border:3px solid transparent}#blatt .kal .heute{border-color:var(--gd)}#blatt .kal .weg{opacity:.45}#blatt .kal i{display:block;font-style:normal;font-size:24px}
+#blatt .babys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#blatt .balken{height:10px;background:var(--sky);border-radius:9px;margin-top:6px;overflow:hidden}#blatt .balken b{display:block;height:100%;background:var(--gd)}
+#blatt .vorschau{position:sticky;top:-16px;z-index:3;background:#f3fafe;text-align:center;padding:6px 0}#blatt .vorschau .art{width:42%;margin:0 auto}
+#blatt .wk{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;margin:0 6px 6px 0;font:700 14px inherit;font-family:inherit;color:var(--ink)}#blatt .wk.an{background:var(--gd);border-color:var(--gd);color:#fff}
+#blatt .farbe{width:42px;height:42px;border-radius:99px;margin:0 8px 6px 0;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}#blatt .farbe.an{box-shadow:0 0 0 4px var(--gd)}
+#blatt h3{margin:12px 0 6px}
+#mehrneu button{position:relative}#mehrneu em{position:absolute;top:4px;right:6px;width:12px;height:12px;border-radius:9px;background:var(--warn)}#blatt input{width:100%;box-sizing:border-box;margin:8px 0}
+</style>
+<script>
+(function(){
+const m=document.getElementById('m');
+const LINK='https://kmk7jj5gg7-sudo.github.io/haustierstall/';
+try{const q=new URLSearchParams(location.search).get('einladung');if(q&&/^[\w-]{6,128}$/.test(q))localStorage.setItem('hs_einl',q)}catch(e){}
+const tagNr=()=>Date.parse(berlin(Date.now(),{year:'numeric',month:'2-digit',day:'2-digit'}))/864e5;
+const woche=()=>Math.floor((tagNr()+3)/7);
+const bereit=()=>SYNC&&S.plock;
+const fertig=()=>{save();render()};
+const futter=n=>Object.keys(FN).forEach(t=>fd()[t]+=n);
+const zeig=(titel,html)=>{let o=document.getElementById('blatt');if(!o){o=document.createElement('div');o.id='blatt';document.body.append(o)}o.innerHTML=`<div><h2>${titel}</h2>${html}<button class="b o big" data-i="zu">Schließen</button></div>`};
+const zu=()=>{const o=document.getElementById('blatt');if(o)o.remove()};
+const bild=p=>art(ik(p),p);
+const spieler=()=>Object.keys(PL).filter(u=>u!==UID&&PL[u]&&PL[u].name);
+const suche=name=>spieler().find(u=>nk(PL[u].name)===nk(name));
+// Album
+const gruppen=()=>[['Alle Farben',COL.map(c=>'c:'+c)],['Alle Muster',[0,1,2].map(i=>'m:'+i)],['Alle Zeichen',[1,2,3].map(i=>'z:'+i)],['Alle Seltenheiten',[0,1,2,3].map(i=>'s:'+i)],...Object.keys(SHOP).map(t=>['Alle '+({dog:'Hunde',cat:'Katzen'}[t]||T[t].n)+'-Rassen',SHOP[t].map(b=>'r:'+t+':'+b)])];
+const albumOffen=()=>gruppen().some(([n,k])=>!(S.albumP||{})[n]&&k.every(x=>(S.album||{})[x]));
+// Kalender
+const kal=()=>{if(!S.kal)S.kal={t:0,n:0};return S.kal};
+const heuteGeholt=()=>{const h=berlin(Date.now(),{year:'numeric',month:'2-digit',day:'2-digit'});return kal().t===tagNr()||(!kal().t&&S.daily&&S.daily.d===h)};
+window.daily=function(){}; // der Kalender ersetzt die automatische Tagesbelohnung
+// Wochenthema
+const THEMEN=[['gefleckte Tiere',p=>+p.mu===1],['gestreifte Tiere',p=>+p.mu===2],['Tiere mit weißem Fell',p=>(p.g||[]).includes('#ffffff')]];
+const hash=x=>[...x].reduce((a,c)=>(a*31+c.charCodeAt(0))%100003,7);
+function ergebnis(w){const l=[];const nimm=(u,o,a)=>{const e=a.find(x=>x&&x.w===w);if(e)l.push({u,o,n:String(e.n).slice(0,40),s:Math.min(1000,+e.s||0)+hash(u+w)%10})};
+ spieler().forEach(u=>nimm(u,PL[u].name,[PL[u].wt,PL[u].wtl]));nimm(UID,S.pname,[S.wt,S.wtl]);return l.sort((a,b)=>b.s-a.s||hash(a.u)-hash(b.u))}
+const wtPreis=()=>{const w=woche()-1;if(S.wtDone===w)return 0;const l=ergebnis(w),i=l.findIndex(x=>x.u===UID);return i<0?0:l.length<3?5:[50,25,15][i]||0};
+// Freunde
+const geschenke=()=>{const t=tagNr(),a=S.ann&&S.ann.t===t?S.ann.v:{};return (S.freunde||[]).filter(u=>PL[u]&&PL[u].gift&&PL[u].gift[UID]===t&&!a[u])};
+const annOk=()=>!(S.ann&&S.ann.t===tagNr()&&Object.keys(S.ann.v).length>=5);
+// Geburtstag
+const gebKinder=()=>S.pets.filter(p=>ageM(p)>0&&ageM(p)%12===0);
+const gebOffen=()=>gebKinder().some(p=>(S.geb||{})[p.id]!==ageM(p)/12);
+// Einladen
+const geworben=()=>spieler().filter(u=>PL[u].inv===UID);
+function werber(){if(!bereit()||S.inv||!S.erst)return;let q=null;try{q=localStorage.getItem('hs_einl')}catch(e){}if(q&&q!==UID){S.inv=q;save()}}
+const S2={
+album(){const a=S.album||{},p=S.albumP||{};zeig('📖 Album-Belohnungen','<div class="mut">Sammle eine ganze Gruppe und hol dir 50 🪙.</div>'+gruppen().map(([n,k],i)=>{const h=k.filter(x=>a[x]).length;return `<div class="z"><span><b>${n}</b><div class="mut">${h} von ${k.length}</div></span>${p[n]?'✅':h===k.length?`<button class="b" data-i="albumholen" data-n="${i}">50 🪙 holen</button>`:''}</div>`}).join(''))},
+kalender(){const g=heuteGeholt(),n=kal().n,tag=g?(n?(n-1)%7+1:1):n%7+1;zeig('📅 7-Tage-Kalender','<div class="mut">Jeden Tag ein Geschenk, am 7. Tag ein großes. Wenn du mal fehlst, geht nichts verloren.</div><div class="kal">'+[1,2,3,4,5,6,7].map(d=>`<div class="${d==tag?'heute':''} ${d<tag||(d==tag&&g)?'weg':''}"><i>${d==7?'🎁':d%2?'🪙':'🍖'}</i>Tag ${d}<br>${d==7?'50 🪙':d%2?'5 🪙':'2 Futter'}</div>`).join('')+'</div>'+(g?'<p>Heute schon abgeholt. Morgen geht es weiter.</p>':'<button class="b big" data-i="tagholen">Heutiges Geschenk holen</button>'))},
+thema(){const w=woche(),[name,passt]=THEMEN[w%3],e=S.wt&&S.wt.w===w?S.wt:null,l=S.pets.filter(passt),r=ergebnis(w-1),pr=wtPreis();
+ zeig('🏆 Wochenthema',`<div class="z"><span><b>Diese Woche: ${name}</b><div class="mut">Nächste Woche: ${THEMEN[(w+1)%3][0]}. Ab 3 Teilnehmern: 50, 25 und 15 🪙, sonst 5 🪙.</div></span></div>`+(e?`<div class="z"><span><b>${esc(e.n)}</b> ist angemeldet. Am Montag steht das Ergebnis hier.</span></div>`:l.map(p=>`<div class="z"><div style="width:64px">${bild(p)}</div><span><b>${esc(p.name)}</b></span><button class="b" data-i="anmelden" data-n="${p.id}">Anmelden</button></div>`).join('')||'<p>Dafür hast du gerade kein passendes Tier.</p>')+(r.length?'<h3>Letzte Woche</h3>'+r.slice(0,3).map((x,i)=>`<div class="z"><span>${['🥇','🥈','🥉'][i]} <b>${esc(x.n)}</b> (${x.u===UID?'du':esc(x.o)})</span></div>`).join('')+(pr?`<button class="b big" data-i="wtholen">${pr} 🪙 abholen</button>`:''):''))},
+freunde(){const t=tagNr(),g=S.gift||{},ge=geschenke(),l=(S.freunde||[]).filter(u=>PL[u]);
+ zeig('👭 Freunde','<div class="mut">Schenke jedem Freund einmal am Tag ein Futter. Es kostet dich nichts.</div>'+l.map(u=>`<div class="z"><span><b>${Date.now()-(PL[u].seen||0)<18e4?'🟢 ':''}${esc(PL[u].name)}</b>${ge.includes(u)?'<div class="mut">hat dir Futter geschenkt</div>':''}</span>${ge.includes(u)&&annOk()?`<button class="b" data-i="annehmen" data-n="${esc(u)}">Annehmen</button>`:''}${g[u]===t?'✅':`<button class="b o" data-i="schenken" data-n="${esc(u)}">🍖 Schenken</button>`}</div>`).join('')+'<input type="text" id="fname" maxlength="24" placeholder="Spielername deines Freundes"><button class="b o big" data-i="freundneu">＋ Freund hinzufügen</button><div class="mut">Dein Freund muss dich auch hinzufügen, damit er dein Geschenk sieht.</div>')},
+geburtstag(){const l=gebKinder();zeig('🎂 Geburtstag',l.map(p=>`<div style="text-align:center"><div style="font-size:44px">🎉🎂🎉</div><div style="width:60%;margin:0 auto">${bild(p)}</div><h3>${esc(p.name)} wird ${ageM(p)/12}!</h3>${(S.geb||{})[p.id]===ageM(p)/12?'<p>Geschenk abgeholt ✅</p>':`<button class="b big" data-i="gebholen" data-n="${p.id}">🎁 20 🪙 holen</button>`}</div>`).join('')||'<p>Heute hat kein Tier Geburtstag. Ein Tier feiert immer, wenn es ein volles Jahr alt wird.</p>')},
+einladen(){const n=Math.min(5,geworben().length);zeig('💌 Freunde einladen',`<div class="mut">Lade 5 Freunde ein und gestalte dir ein <b>legendäres Tier</b> ganz nach Wunsch. Ein Freund zählt, sobald er neu anfängt und die „Ersten Schritte“ schafft.</div><div class="z"><span><b>${n} von 5 Freunden</b><div class="balken"><b style="width:${n*20}%"></b></div></span></div>${S.einTier?'<div class="z"><span>✅ Dein Wunschtier hast du schon bekommen.</span></div>':n>=5?'<button class="b big" data-i="gestalten">✨ Wunschtier gestalten</button>':'<button class="b big" data-i="teilen">Einladungslink verschicken</button>'}${S.erst&&!S.inv?'<h3>Wer hat dich eingeladen?</h3><input type="text" id="wname" maxlength="24" placeholder="Spielername"><button class="b o big" data-i="werber">Speichern</button>':''}`)},
+gestalten(){const w=S.wunsch||(S.wunsch={type:'dog',breed:'dog',sex:'w',g:[COL[2],COL[2],COL[0]],mu:0,mc:COL[0],zm:1,zc:COL[0]});const k=(feld,wert,text,an)=>`<button class="wk ${an?'an':''}" data-i="w" data-f="${feld}" data-v="${wert}">${text}</button>`,farbe=(feld,akt)=>COL.map(c=>`<button class="farbe ${akt===c?'an':''}" style="background:${c}" aria-label="${CN[c]}" data-i="w" data-f="${feld}" data-v="${c}"></button>`).join('');
+ zeig('✨ Dein Wunschtier',`<div class="vorschau">${art(pic(w.breed),Object.assign({age:12},w))}<div><b>${bname(w.type,w.breed)}</b> ${w.sex=='w'?'♀':'♂'}</div></div><h3>Tierart</h3>${Object.keys(SHOP).map(t=>k('type',t,T[t].e+' '+T[t].n,w.type==t)).join('')}<h3>Rasse</h3>${SHOP[w.type].map(b=>k('breed',b,bname(w.type,b),w.breed==b)).join('')}<h3>Geschlecht</h3>${k('sex','w','♀ Weibchen',w.sex=='w')}${k('sex','m','♂ Männchen',w.sex=='m')}<h3>Fellfarbe 1</h3>${farbe('g0',w.g[0])}<h3>Fellfarbe 2</h3>${farbe('g1',w.g[1])}<h3>Fellfarbe 3</h3>${farbe('g2',w.g[2])}<h3>Muster</h3>${['ohne','gefleckt','gestreift'].map((t,x)=>k('mu',x,t,w.mu==x)).join('')}${w.mu?'<h3>Musterfarbe</h3>'+farbe('mc',w.mc):''}<h3>Zeichen (macht es legendär)</h3>${[1,2,3].map(z=>k('zm',z,ZI[z]+' '+ZN[z],w.zm==z)).join('')}<h3>Zeichenfarbe</h3>${farbe('zc',w.zc)}<button class="b big" data-i="nehmen">Dieses Tier nehmen</button>`)},
+zurueck(){zeig('👋 Schön, dass du wieder da bist!','<p>Deine Tiere haben dich vermisst. Hier ist ein kleines Willkommensgeschenk: <b>3× Futter für jede Tierart</b>.</p><button class="b big" data-i="backholen">🎁 Annehmen</button>')}};
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-i]');if(!b){if(ev.target.id==='blatt')zu();return}const a=b.dataset.i,n=b.dataset.n;
+ if(a==='zu')return zu();
+ if(!bereit())return toast('Spielstand lädt noch.');
+ if(S2[a])return S2[a]();
+ if(a==='albumholen'){const [name,k]=gruppen()[n];if((S.albumP||{})[name]||!k.every(x=>(S.album||{})[x]))return;(S.albumP||(S.albumP={}))[name]=1;S.money+=50;toast('+50 🪙');fertig();S2.album()}
+ if(a==='tagholen'){if(heuteGeholt())return;const k=kal();k.n++;k.t=tagNr();const d=(k.n-1)%7+1;if(d==7)S.money+=50;else if(d%2)S.money+=5;else futter(2);toast(d==7?'🎁 +50 🪙':d%2?'+5 🪙':'+2 Futter je Tierart');fertig();S2.kalender()}
+ if(a==='anmelden'){const w=woche(),p=S.pets.find(x=>x.id==n);if(!p||(S.wt&&S.wt.w===w)||!THEMEN[w%3][1](p))return;if(S.wt)S.wtl=S.wt;S.wt={w,n:p.name,s:(p.pts||0)+(p.care||0)};toast(p.name+' ist angemeldet');fertig();S2.thema()}
+ if(a==='wtholen'){const pr=wtPreis();if(!pr)return;S.wtDone=woche()-1;S.money+=pr;toast('🏆 +'+pr+' 🪙');fertig();S2.thema()}
+ if(a==='freundneu'){const v=document.getElementById('fname').value.trim(),u=v&&suche(v);if(!u)return toast('Diesen Spieler gibt es nicht.');S.freunde=S.freunde||[];if(!S.freunde.includes(u))S.freunde.push(u);fertig();S2.freunde()}
+ if(a==='schenken'){const t=tagNr();S.gift=Object.fromEntries(Object.entries(S.gift||{}).filter(x=>x[1]===t));S.gift[n]=t;toast('Futter an '+PL[n].name+' geschickt');fertig();S2.freunde()}
+ if(a==='annehmen'){if(!geschenke().includes(n)||!annOk())return;const t=tagNr();if(!S.ann||S.ann.t!==t)S.ann={t,v:{}};S.ann.v[n]=1;const arten=S.pets.length?[...new Set(S.pets.map(p=>p.type))]:Object.keys(FN),art1=arten.sort((x,y)=>fd()[x]-fd()[y])[0];fd()[art1]+=1;toast('+1 '+FN[art1]);fertig();S2.freunde()}
+ if(a==='gebholen'){const p=S.pets.find(x=>x.id==n);if(!p||(S.geb||{})[n]===ageM(p)/12)return;(S.geb||(S.geb={}))[n]=ageM(p)/12;S.money+=20;toast('🎂 +20 🪙');fertig();S2.geburtstag()}
+ if(a==='backholen'){if(!S.wieder)return zu();S.wieder=0;futter(3);toast('+3 Futter je Tierart');fertig();zu()}
+ if(a==='teilen'){const url=LINK+'?einladung='+encodeURIComponent(UID),text='Spiel mit mir Fellnest! Mein Spielername ist '+S.pname+'.';if(navigator.share)navigator.share({title:'Fellnest',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(()=>toast('Link kopiert'),()=>zeig('💌 Dein Link',`<p style="word-break:break-all;user-select:all">${esc(url)}</p>`));else zeig('💌 Dein Link',`<p style="word-break:break-all;user-select:all">${esc(url)}</p>`)}
+ if(a==='werber'){const v=document.getElementById('wname').value.trim(),u=v&&suche(v);if(!u)return toast('Diesen Spieler gibt es nicht.');S.inv=u;toast('Gespeichert');fertig();S2.einladen()}
+ if(a==='w'){const w=S.wunsch,f=b.dataset.f,v=b.dataset.v,oben=document.querySelector('#blatt>div').scrollTop;if(f[0]==='g')w.g[+f[1]]=v;else if(f==='mu'||f==='zm')w[f]=+v;else w[f]=v;if(f==='type')w.breed=SHOP[v][0];S2.gestalten();document.querySelector('#blatt>div').scrollTop=oben}
+ if(a==='nehmen'){if(S.einTier||geworben().length<5)return zu();const w=S.wunsch;S.einTier=1;S.pets.push({id:S.nid++,type:w.type,breed:w.breed,name:T[w.type].n+' '+S.nid,g:[...w.g],mu:w.mu,mc:w.mc,zm:w.zm,zc:w.zc,sex:w.sex,pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,mat:0,cool:0,bowl:0,toy:0,kids:[]});S.sel=S.pets[S.pets.length-1].id;zu();nav2('stall');fertig();toast('✨ Dein legendäres Tier ist da!')}
+});
+const frei=()=>!document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte');
+let gefragt=0;
+function karte(){
+ if(!bereit())return;werber();
+ const t=tagNr();if(S.zul!==t){if(S.zul&&t-S.zul>=3&&S.pets.length)S.wieder=1;S.zul=t;save()}
+ if(frei()&&(!S.erst||S.erst.ok)){if(S.wieder)S2.zurueck();else if(S.pets.length&&!heuteGeholt()&&gefragt!==t){gefragt=t;S2.kalender()}}
+ if(tab!=='stall'||window.uiPage)return;
+ let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
+ const h='<b>🌟 Mehr erleben</b><div class="g">'+[['album','📖','Album-Preise',albumOffen()],['kalender','📅','Kalender',!heuteGeholt()],['thema','🏆','Wochen&shy;thema',wtPreis()>0],['freunde','👭','Freunde',geschenke().length&&annOk()],['geburtstag','🎂','Geburts&shy;tag',gebOffen()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
+ if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
+}
+new MutationObserver(karte).observe(m,{childList:true,subtree:true});setTimeout(karte,800);setInterval(karte,5000);
 })();
 </script>
 </body></html>
