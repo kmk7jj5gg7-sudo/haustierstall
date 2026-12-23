@@ -23,10 +23,12 @@
     'auth/invalid-credential': 'E-Mail oder Passwort ist falsch.',
     'auth/wrong-password': 'E-Mail oder Passwort ist falsch.',
     'auth/user-not-found': 'E-Mail oder Passwort ist falsch.',
-    'auth/network-request-failed': 'Keine Internetverbindung.'
+    'auth/network-request-failed': 'Keine Internetverbindung.',
+    'auth/operation-not-allowed': 'In Firebase ist „E-Mail-Adresse/Passwort“ noch nicht aktiviert.',
+    'auth/configuration-not-found': 'In Firebase ist die Anmeldung (Authentication) noch nicht eingerichtet.'
   };
   function form() {
-    var field = 'style="width:100%;box-sizing:border-box;margin-bottom:8px"';
+    var field = 'style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;font-size:16px;padding:12px;border:1px solid #bfe3f7;border-radius:12px"';
     var o = screen('<h3>Haustierstall</h3><input type="text" inputmode="email" autocapitalize="off" id="lm" placeholder="E-Mail" ' + field + '>' +
       '<input type="password" id="lp" placeholder="Passwort (mind. 6 Zeichen)" ' + field + '><div id="lx" class="mut" style="margin-bottom:8px"></div>' +
       '<button class="b" id="l1" style="width:100%">Anmelden</button><button class="b o" id="l2" style="width:100%;margin-top:8px">Neues Konto erstellen</button>' +
@@ -34,7 +36,7 @@
     var say = function (t) { o.querySelector('#lx').textContent = t; };
     var mail = function () { return o.querySelector('#lm').value.trim(); };
     var pass = function () { return o.querySelector('#lp').value; };
-    var fail = function (e) { say(ERR[e.code] || 'Das hat nicht geklappt. Bitte nochmal versuchen.'); };
+    var fail = function (e) { say(ERR[e.code] || 'Das hat nicht geklappt (' + (e.code || e.message) + ').'); };
     o.querySelector('#l1').onclick = function () { say('…'); auth.signInWithEmailAndPassword(mail(), pass()).catch(fail); };
     o.querySelector('#l2').onclick = function () { say('…'); auth.createUserWithEmailAndPassword(mail(), pass()).catch(fail); };
     o.querySelector('#l3').onclick = function () {
