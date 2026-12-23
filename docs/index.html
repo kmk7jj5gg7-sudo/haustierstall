@@ -419,9 +419,10 @@ document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest
 function about(el){const o=document.createElement('div');o.className='tierkarte';o.style.cssText='position:fixed;inset:0;z-index:997;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
  const x=el.dataset,d=deadInfo(x.k,x.n),live=petBy(x.k),q=live&&(!x.y||live.type===x.y)?live:null;let l=null;try{l=lk(JSON.parse(x.l||'null'))}catch(e){}
  const t=q?q.type:x.y,ow=x.k?x.k.slice(0,x.k.lastIndexOf('_')):'',g=q||l;let h='';
- if(t&&g){h+=`<div style="width:200px;max-width:100%;margin:6px auto">${portrait(t,q?q.breed:x.b,q?q.color:x.c,l,q?x.k:'')}</div>`;
+ if(t){h+=`<div style="width:200px;max-width:100%;margin:6px auto">${portrait(t,q?q.breed:x.b,q?q.color:x.c,l,q?x.k:'')}</div>`;
   if(q&&!d)h+=`<p>${gz(q.sex)+(q.sex=='m'?' Männchen':' Weibchen')} · ${ageT(+q.age||0)}</p>`;
-  h+=rarRow(g)+(q?cupRow(q):'')+genePanel(g).replace('<details ','<details open ')}
+  if(g)h+=rarRow(g)+(q?cupRow(q):'')+genePanel(g).replace('<details ','<details open ');
+  if(!q&&!d)h+=`<p class="mut">Dieses Tier ist gerade in keinem Stall und nicht in der Zoohandlung.${g?'':' Seine Gene sind nicht gespeichert.'}</p>`}
  if(q)h+=tree(q,ow||UID);
  const stall=q&&!d&&tab!='players'&&S.pets.includes(q);
  o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:88vh;overflow:auto;text-align:center"><h2>${esc(q?q.name:x.n)}${d?' ✝':''}</h2><p>${esc(x.t)}</p>${q&&!d?besitzer(q,ow||UID):''}${d?`<p class="mut">Gestorben · Alter: ${ageT(+d.a||0)}</p>`:''}${h}<div class="row" style="margin-top:10px">${stall?'<button class="b o" data-s>Im Stall öffnen</button>':''}<button class="b" data-x>Schließen</button></div></div>`;
