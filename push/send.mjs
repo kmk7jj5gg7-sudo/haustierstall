@@ -31,7 +31,11 @@ try {
         + `\nAlle Meldungen: https://console.firebase.google.com/project/haustierstall-501a5/firestore/databases/-default-/data/~2Freports`;
       const res = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from: 'Fellwerk <onboarding@resend.dev>', to: ['Gossmann-Arthur@web.de'], subject: 'Fellwerk: neue Meldung', text }) });
-      if (res.ok) post[x.id] = now; else console.log('E-Mail nicht verschickt, Status', res.status);
+      if (res.ok) post[x.id] = now; else { // Protokolle sind oeffentlich: nur Fehlerart, nie die Antwort selbst ausgeben
+        const e = await res.json().catch(() => ({})), m = String(e.message || '');
+        console.log('E-Mail nicht verschickt, Status', res.status, String(e.name || '').replace(/[^a-z_]/gi, ''),
+          /own email/i.test(m) ? '(Empfaenger ist nicht die Konto-Adresse)' : /api key/i.test(m) ? '(Schluessel)' : /domain/i.test(m) ? '(Absender-Domain)' : '');
+      }
     }
     if (neu.length) await db.doc('server/mailstate').set(packen(post));
   }
