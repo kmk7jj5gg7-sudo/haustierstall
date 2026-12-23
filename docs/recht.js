@@ -88,7 +88,7 @@
   window.kontoRecht = function () {
     var f = fenster(), c = f.c;
     c.appendChild(el('h3', '', 'Konto & Rechtliches'));
-    [['Impressum', 'impressum.html'], ['Datenschutzerklärung', 'datenschutz.html']].forEach(function (x) {
+    [['Impressum', 'impressum.html'], ['Nutzungsbedingungen', 'nutzung.html'], ['Datenschutzerklärung', 'datenschutz.html']].forEach(function (x) {
       c.appendChild(knopf(x[0], function () { location.href = x[1]; }, true));
     });
     (S.blocked || []).forEach(function (u) { c.appendChild(knopf(spieler(u) + ' wieder freigeben', function () { window.blockieren(u); f.zu(); }, true)); });
@@ -96,9 +96,23 @@
     c.appendChild(knopf('Schließen', f.zu));
   };
 
+  // ---- Zustimmung zu den Nutzungsbedingungen (vor Namen, Nachrichten usw.) ----
+  function zustimmung() {
+    if (!UID || document.getElementById('agb')) return;
+    var merk = 'hs_agb_' + UID, ja = S.agb === 1;
+    try { ja = ja || localStorage.getItem(merk) === '1'; } catch (e) {}
+    if (ja) return;
+    var f = fenster(), c = f.c, o = c.parentNode; o.id = 'agb'; o.style.zIndex = 998; o.style.background = '#dff1fb';
+    c.appendChild(el('h3', '', 'Bevor es losgeht'));
+    c.appendChild(el('p', '', 'Sei freundlich: keine Beleidigungen, nichts Sexuelles oder Gewaltsames, keine privaten Daten, kein Schummeln.'));
+    [['Nutzungsbedingungen lesen', 'nutzung.html'], ['Datenschutzerklärung', 'datenschutz.html']].forEach(function (x) { c.appendChild(knopf(x[0], function () { location.href = x[1]; }, true)); });
+    c.appendChild(knopf('Ich stimme den Nutzungsbedingungen zu', function () { S.agb = 1; try { localStorage.setItem(merk, '1'); } catch (e) {} save(); f.zu(); }));
+  }
+
   var zeichnen = render;
   render = function () {
     zeichnen.apply(this, arguments);
+    zustimmung();
     var m = document.getElementById('m');
     if (tab === 'players' && view && view.u !== UID && PL[view.u]) {
       var u = view.u, c = el('div', 'card');
