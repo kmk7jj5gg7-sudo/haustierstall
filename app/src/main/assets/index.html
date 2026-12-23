@@ -319,7 +319,7 @@ let tr=null;
 const ck=a=>Array.isArray(a)?a.filter(k=>k&&typeof k=='object').slice(-60).map(k=>({id:+k.id||0,n:String(k.n||'?').slice(0,40),b:typeof k.b=='string'?k.b.slice(0,60):null,c:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'#ffffff',d:String(k.d||'').slice(0,100),l:lk(k.l),w:+k.w||0})):[];
 // Seltenheit als kleines Schild im Stammbaum
 document.head.insertAdjacentHTML('beforeend','<style>.mini .mut{font-size:11px;line-height:1.3;overflow-wrap:anywhere;hyphens:auto}.mini{padding-left:3px!important;padding-right:3px!important}</style>');
-const rarMini=l=>{if(!l||!l.g)return '';const i=stufe(l),[n,c]=SELTEN[i];return `<div style="display:inline-block;margin-top:3px;background:${c};color:#fff;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800">${i==3?'✨ ':''}${n}</div>`};
+const rarMini=l=>{if(!l||!l.g)return '';const i=stufe(l),[n,c]=SELTEN[i];return `<div style="display:inline-block;margin-top:3px;background:${c};color:#fff;border-radius:99px;padding:1px 6px;font-size:11px;font-weight:800;white-space:nowrap">${n}</div>`};
 function kidsHtml(q){const u=tab=='players'&&view?view.u:UID,mine=u===UID;
  const stall=o=>(o===u&&mine?S.pets:(PL[o]&&PL[o].pets)||[]).filter(Boolean);
  let a=ck(q.kids).map(k=>({...k,src:u,kid:k.id}));
