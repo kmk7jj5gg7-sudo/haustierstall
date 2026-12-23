@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function an() { return request.auth != null; }
+    function meins(id) { return an() && id.matches(request.auth.uid + '_.*'); }
+
+    match /data/users/{uid}/{doc} {
+      allow read, write: if an() && request.auth.uid == uid;
+    }
+    match /players/{uid} { allow read: if an(); allow write: if an() && request.auth.uid == uid; }
+    match /entries/{uid} { allow read: if an(); allow write: if an() && request.auth.uid == uid; }
+    match /ballots/{uid} { allow read: if an(); allow write: if an() && request.auth.uid == uid; }
+    match /shows/{uid}   { allow read: if an(); allow write: if an() && request.auth.uid == uid; }
+    match /market/{id} {
+      allow read: if an();
+      allow create: if meins(id);
+      allow update: if an();
+      allow delete: if meins(id);
+    }
+    match /zoo/{id} {
+      allow read: if an();
+      allow create: if meins(id);
+      allow delete: if an();
+    }
+  }
+}

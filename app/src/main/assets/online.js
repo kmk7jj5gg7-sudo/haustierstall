@@ -1,0 +1,104 @@
+// Verbindet das Spiel mit Firebase (gleiche Funktionen wie vorher bei Claude).
+// Daten werden als Text gespeichert, weil Firestore keine verschachtelten Listen erlaubt.
+(function () {
+  var cfg = window.FIREBASE_CONFIG || {};
+  function screen(html) {
+    var o = document.getElementById('login');
+    if (!o) {
+      o = document.createElement('div'); o.id = 'login';
+      o.style.cssText = 'position:fixed;inset:0;z-index:1000;background:#dff1fb;display:flex;align-items:center;justify-content:center;padding:16px';
+      document.body.appendChild(o);
+    }
+    o.innerHTML = '<div class="card" style="max-width:360px;width:100%">' + html + '</div>';
+    return o;
+  }
+  if (!cfg.projectId || cfg.projectId === 'HIER_EINSETZEN') { screen('<h3>Firebase fehlt</h3><p>Bitte die Werte in firebase-config.js eintragen.</p>'); return; }
+  if (!window.firebase) { screen('<h3>Kein Internet</h3><p>Bitte Internet einschalten.</p><button class="b" onclick="location.reload()">Nochmal versuchen</button>'); return; }
+  firebase.initializeApp(cfg);
+  var fs = firebase.firestore(), auth = firebase.auth();
+  var ERR = {
+    'auth/email-already-in-use': 'Diese E-Mail hat schon ein Konto. Tippe auf „Anmelden“.',
+    'auth/invalid-email': 'Die E-Mail-Adresse stimmt nicht.',
+    'auth/weak-password': 'Das Passwort braucht mindestens 6 Zeichen.',
+    'auth/invalid-credential': 'E-Mail oder Passwort ist falsch.',
+    'auth/wrong-password': 'E-Mail oder Passwort ist falsch.',
+    'auth/user-not-found': 'E-Mail oder Passwort ist falsch.',
+    'auth/network-request-failed': 'Keine Internetverbindung.'
+  };
+  function form() {
+    var field = 'style="width:100%;box-sizing:border-box;margin-bottom:8px"';
+    var o = screen('<h3>Haustierstall</h3><input type="text" inputmode="email" autocapitalize="off" id="lm" placeholder="E-Mail" ' + field + '>' +
+      '<input type="password" id="lp" placeholder="Passwort (mind. 6 Zeichen)" ' + field + '><div id="lx" class="mut" style="margin-bottom:8px"></div>' +
+      '<button class="b" id="l1" style="width:100%">Anmelden</button><button class="b o" id="l2" style="width:100%;margin-top:8px">Neues Konto erstellen</button>' +
+      '<button class="b o" id="l3" style="width:100%;margin-top:8px">Passwort vergessen</button>');
+    var say = function (t) { o.querySelector('#lx').textContent = t; };
+    var mail = function () { return o.querySelector('#lm').value.trim(); };
+    var pass = function () { return o.querySelector('#lp').value; };
+    var fail = function (e) { say(ERR[e.code] || 'Das hat nicht geklappt. Bitte nochmal versuchen.'); };
+    o.querySelector('#l1').onclick = function () { say('…'); auth.signInWithEmailAndPassword(mail(), pass()).catch(fail); };
+    o.querySelector('#l2').onclick = function () { say('…'); auth.createUserWithEmailAndPassword(mail(), pass()).catch(fail); };
+    o.querySelector('#l3').onclick = function () {
+      auth.sendPasswordResetEmail(mail()).then(function () { say('Wenn es ein Konto gibt, kommt jetzt eine E-Mail zum Zurücksetzen.'); }).catch(fail);
+    };
+  }
+  var login = new Promise(function (ok) {
+    auth.onAuthStateChanged(function (u) {
+      if (!u) { form(); return; }
+      var alt = localStorage.getItem('hs_uid');
+      localStorage.setItem('hs_uid', u.uid);
+      // Anderes Konto auf demselben Handy: fremden Spielstand nicht mitnehmen
+      if (alt && alt !== u.uid) { localStorage.removeItem('hs1'); location.reload(); return; }
+      var o = document.getElementById('login'); if (o) o.remove();
+      ok(u.uid);
+    });
+  });
+  window.logout = function (btn) {
+    if (btn.dataset.sure !== '1') { btn.dataset.sure = '1'; btn.textContent = 'Wirklich abmelden?'; return; }
+    var uid = auth.currentUser.uid;
+    fs.doc('data/users/' + uid + '/save').set({ j: JSON.stringify({ u: S.upd || 0, s: JSON.stringify(S) }) })
+      .then(function () { return auth.signOut(); })
+      .then(function () { localStorage.removeItem('hs1'); location.reload(); })
+      .catch(function () { btn.textContent = 'Kein Internet – nicht abgemeldet'; });
+  };
+  var wrap = function (s) {
+    return { id: s.id, exists: s.exists, data: function () { return s.exists ? JSON.parse(s.data().j) : undefined; } };
+  };
+  var pack = function (o) { return { j: JSON.stringify(o) }; };
+  var list = function (q) { return { docs: q.docs.map(wrap) }; };
+  var db = {
+    doc: function (path) {
+      var r = fs.doc(path);
+      return {
+        get: function () { return r.get().then(wrap); },
+        set: function (o) { return r.set(pack(o)); },
+        update: function (patch) {
+          return fs.runTransaction(function (t) {
+            return t.get(r).then(function (s) {
+              if (!s.exists) throw new Error('fehlt');
+              var o = JSON.parse(s.data().j);
+              if (patch.sold && o.sold) throw new Error('schon verkauft');
+              t.set(r, pack(Object.assign(o, patch)));
+            });
+          });
+        },
+        delete: function () { return r.delete(); }
+      };
+    },
+    collection: function (name) {
+      var c = fs.collection(name);
+      return {
+        get: function () { return c.get().then(list); },
+        onSnapshot: function (ok, fail) { return c.onSnapshot(function (q) { ok(list(q)); }, fail); }
+      };
+    }
+  };
+  window.claude = {
+    use: function (what) {
+      return login.then(function (uid) {
+        if (!uid) return null;
+        if (what === 'db') return db;
+        return { id: function () { return Promise.resolve(uid); }, isOwner: function () { return Promise.resolve(false); } };
+      });
+    }
+  };
+})();

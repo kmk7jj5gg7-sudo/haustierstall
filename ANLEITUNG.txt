@@ -1,0 +1,26 @@
+HAUSTIERSTALL als Android-App
+
+TEIL 1: Online-Datenbank anlegen (Firebase, kostenloser Spark-Tarif)
+1. https://console.firebase.google.com oeffnen, mit Google-Konto anmelden.
+2. "Projekt erstellen", Name: Haustierstall. Google Analytics kann aus bleiben.
+3. Links "Authentication" > "Jetzt starten" > "E-Mail-Adresse/Passwort" aktivieren.
+4. Links "Firestore Database" > "Datenbank erstellen" > Standort in Europa > Produktionsmodus.
+5. In Firestore den Reiter "Regeln" oeffnen, alles loeschen, den Inhalt der
+   Datei firestore.rules einfuegen, "Veroeffentlichen".
+6. Zahnrad > "Projekteinstellungen" > unten "Meine Apps" > Web-Symbol </> >
+   Name eingeben > die Werte apiKey, authDomain, projectId, appId kopieren.
+7. Diese vier Werte in app/src/main/assets/firebase-config.js einsetzen.
+
+TEIL 2: APK bauen
+1. Android Studio installieren: https://developer.android.com/studio
+2. Ordner Haustierstall-Android mit "Open" oeffnen und warten.
+3. Menue: Build > Build App Bundle(s) / APK(s) > Build APK(s).
+4. Die Datei: app/build/outputs/apk/debug/app-debug.apk
+
+GUT ZU WISSEN
+- Die App braucht Internet.
+- Jeder Spieler meldet sich mit E-Mail und Passwort an. Der Spielstand bleibt
+  auch nach Neuinstallation oder auf einem neuen Handy erhalten.
+- Die App startet mit leerem Stall. Dein Stand aus dem Claude-Link wird
+  nicht uebernommen.
+- Die Regeln verhindern kein Schummeln durch Leute, die sich technisch auskennen.
