@@ -21,8 +21,9 @@ try {
 
   const now = Date.now();
   const stand = lesen(await db.doc('server/pushstate').get()) || { sent: {}, seit: now - 6e5 };
-  const users = {};
-  for (const uid of Object.keys(await alle('players'))) {
+  const users = {}, spieler = await alle('players');
+  const admins = Object.keys(spieler).filter(u => spieler[u].name === 'Admin AG'); // bekommt Hinweise auf Meldungen
+  for (const uid of Object.keys(spieler)) {
     const subs = lesen(await db.doc(`data/users/${uid}/push`).get())?.subs || [];
     if (!subs.length) continue;
     const s = lesen(await db.doc(`data/users/${uid}/save`).get());
@@ -40,7 +41,8 @@ try {
   }
   // t kommt von der Handyuhr, darum etwas ueberlappen (doppelte faengt "sent" ab)
   const messages = (await db.collection('messages').where('t', '>', stand.seit - 6e5).get()).docs.map(x => ({ id: x.id, ...x.data() }));
-  const liste = faellig({ users, market: await alle('market'), entries: await alle('entries'), shows: await alle('shows'), messages }, now);
+  const reports = (await db.collection('reports').where('t', '>', stand.seit - 6e5).get()).docs.map(x => ({ id: x.id }));
+  const liste = faellig({ users, market: await alle('market'), entries: await alle('entries'), shows: await alle('shows'), messages, reports, admins }, now);
 
   let ok = 0, fehler = 0;
   for (const n of liste) {

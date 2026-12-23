@@ -8,7 +8,7 @@ export function ruhezeit(now) {
   return h < 8 || h >= 22;
 }
 
-// d = { users: {uid:{save}}, market: {id:doc}, entries: {uid:doc}, shows: {uid:doc}, messages: [..] }
+// d = { users: {uid:{save}}, market: {id:doc}, entries: {uid:doc}, shows: {uid:doc}, messages: [..], reports: [..], admins: [uid] }
 // Ergebnis: [{uid, key, title, body}] – key verhindert doppelte Meldungen
 export function faellig(d, now) {
   const out = [], leise = ruhezeit(now);
@@ -88,5 +88,8 @@ export function faellig(d, now) {
     const blockiert = d.users[m.to]?.save?.blocked || [];
     if (!blockiert.includes(m.from)) neu(m.to, `post|${m.id}`, `✉️ ${kurz(m.name, 24)}`, kurz(m.text, 120));
   }
+  // Meldungen: nur ein Hinweis an die Spielleitung, ohne Namen und Text
+  for (const r of d.reports || []) for (const uid of d.admins || [])
+    neu(uid, `report|${r.id}`, '🚩 Neue Meldung', 'Schau in der Firebase-Konsole unter „reports“ nach.');
   return out;
 }
