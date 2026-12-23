@@ -46,11 +46,15 @@ export function faellig(d, now) {
   for (const [uid, x] of Object.entries(d.shows)) for (const e of x.e || [])
     if (e.t >= AUSAB && tagVon(e.t) < tagVon(now) && now - e.t < 2 * TAG)
       neu(uid, `aus|${e.k}|${e.t}`, '🏆 Ausstellung entschieden', `Dein Ergebnis bei der ${TIER[e.k] || ''}-Ausstellung ist da.`);
-  ergebnis(d.entries, 'ab');
+  // Abstimmung: eine pro Tag, entschieden um 22 Uhr (aeltere Anmeldungen wie frueher)
+  const VAB = 1798002000000;
+  ergebnis(Object.fromEntries(Object.entries(d.entries).map(([u, x]) => [u, { e: (x.e || []).filter(e => e.t < VAB) }])), 'ab');
+  for (const [uid, x] of Object.entries(d.entries)) for (const e of x.e || [])
+    if (e.t >= VAB && tagVon(e.t) < tagVon(now) && now - e.t < 2 * TAG)
+      neu(uid, `ab|${e.k}|${e.t}`, '🏆 Abstimmung entschieden', `Dein Ergebnis bei der ${TIER[e.k] || ''}-Abstimmung ist da.`);
   if (!leise) {
-    const offen = Object.entries(d.entries).flatMap(([u, x]) => (x.e || []).filter(e => Math.floor(e.t / RUNDE) === runde).map(() => u));
-    const tag = Math.floor(now / TAG);
-    for (const uid of Object.keys(d.users)) if (offen.some(u => u !== uid)) neu(uid, `stimme|${tag}`, '🗳️ Abstimmung', 'Neue Tiere warten auf deine Stimme.');
+    const offen = Object.entries(d.entries).flatMap(([u, x]) => (x.e || []).filter(e => tagVon(e.t) === tagVon(now)).map(() => u));
+    for (const uid of Object.keys(d.users)) if (offen.some(u => u !== uid)) neu(uid, `stimme|${tagVon(now)}`, '🗳️ Abstimmung', 'Neue Tiere warten auf deine Stimme.');
   }
 
   for (const [id, l] of Object.entries(d.market)) {
