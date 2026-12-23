@@ -22,6 +22,8 @@ service cloud.firestore {
         && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
         && request.resource.data.t is number;
     }
+    // oeffentlicher Schluessel fuer Benachrichtigungen (schreibt nur der Versand auf dem Server)
+    match /config/{id} { allow read: if an(); }
     match /market/{id} {
       allow read: if an();
       allow create: if meins(id);

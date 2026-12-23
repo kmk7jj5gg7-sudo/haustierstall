@@ -1,0 +1,73 @@
+// Welche Benachrichtigungen sind gerade faellig? Reine Rechnung ohne Datenbank.
+const H = 36e5, TAG = 24 * H, RUNDE = 5 * H;
+const TIER = { cat: 'Katzen', dog: 'Hunde', rabbit: 'Kaninchen', hamster: 'Hamster' };
+const kurz = (s, n = 60) => String(s ?? '').slice(0, n);
+
+export function ruhezeit(now) {
+  const h = +new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', hourCycle: 'h23' }).format(now).slice(0, 2);
+  return h < 8 || h >= 22;
+}
+
+// d = { users: {uid:{save}}, market: {id:doc}, entries: {uid:doc}, shows: {uid:doc}, messages: [..] }
+// Ergebnis: [{uid, key, title, body}] – key verhindert doppelte Meldungen
+export function faellig(d, now) {
+  const out = [], leise = ruhezeit(now);
+  const neu = (uid, key, title, body) => { if (d.users[uid]) out.push({ uid, key: uid + '|' + key, title, body }); };
+  const runde = Math.floor(now / RUNDE);
+
+  for (const [uid, { save }] of Object.entries(d.users)) {
+    if (!save) continue;
+    const pets = save.pets || [];
+    for (const p of pets) {
+      if (p.preg && p.preg.t && p.preg.t <= now) {
+        neu(uid, `geburt|${p.id}|${p.preg.t}`, '🍼 Babys!', `${kurz(p.name)} hat Babys bekommen.`);
+        if (p.preg.pu && !p.preg.od && p.preg.pu !== uid)
+          neu(p.preg.pu, `vater|${uid}|${p.id}`, '🍼 Babys!', `${kurz(p.preg.pn)} ist Vater geworden. Der Besitzer der Mutter wählt zuerst.`);
+      }
+    }
+    if (leise) continue;
+    if (pets.length && save.dayAt && now - save.dayAt >= TAG)
+      neu(uid, `hunger|${save.dayAt}`, '🍖 Hunger!', 'Deine Tiere haben Hunger und warten auf dich.');
+    if (save.quizAt && now - save.quizAt >= TAG)
+      neu(uid, `quiz|${save.quizAt}`, '❓ Quiz', 'Das Quiz ist wieder da: 3 neue Fragen.');
+  }
+
+  // Turniere: eine Runde ist entschieden, sobald ihr 5-Stunden-Fenster vorbei ist
+  const ergebnis = (docs, art) => {
+    for (const [uid, x] of Object.entries(docs)) for (const e of x.e || []) {
+      const r = Math.floor(e.t / RUNDE);
+      if (r < runde && runde - r <= 2) neu(uid, `${art}|${e.k}|${e.t}`, '🏆 Turnier entschieden', `Dein Ergebnis bei der ${TIER[e.k] || ''}-${art === 'aus' ? 'Ausstellung' : 'Abstimmung'} ist da.`);
+    }
+  };
+  ergebnis(d.shows, 'aus');
+  ergebnis(d.entries, 'ab');
+  if (!leise) {
+    const offen = Object.entries(d.entries).flatMap(([u, x]) => (x.e || []).filter(e => Math.floor(e.t / RUNDE) === runde).map(() => u));
+    const tag = Math.floor(now / TAG);
+    for (const uid of Object.keys(d.users)) if (offen.some(u => u !== uid)) neu(uid, `stimme|${tag}`, '🗳️ Abstimmung', 'Neue Tiere warten auf deine Stimme.');
+  }
+
+  for (const [id, l] of Object.entries(d.market)) {
+    if (!l) continue;
+    if (l.litter) {
+      if (l.got) continue;
+      if (!l.first) {
+        if (now < l.until) {
+          neu(l.dad, `vater|${l.u}|${l.momId}`, '🍼 Babys!', `${kurz(l.dadPet)} ist Vater geworden. ${kurz(l.owner, 24)} wählt zuerst.`);
+          if (l.until - now < TAG && !leise) neu(l.u, `frist|${id}`, '⏰ Wähle dein Baby', `Sonst gehören alle Babys von ${kurz(l.mom)} dem Vater-Besitzer.`);
+        } else neu(l.dad, `alle|${id}`, '🍼 Alle Babys gehören dir', `${kurz(l.owner, 24)} hat nicht rechtzeitig gewählt. Öffne das Spiel.`);
+      } else if (now < l.until && (l.babies || []).length) neu(l.dad, `dran|${id}`, '🍼 Du bist dran', `Such dir ein Baby aus dem Wurf von ${kurz(l.mom)} aus.`);
+    } else if (l.to) {
+      const wer = `${kurz(l.pet && l.pet.name)}|${l.price}`;
+      if (l.sold) neu(l.u, `verkauft|${id}|${wer}`, '💶 Verkauft', `${kurz(l.pet && l.pet.name)} wurde gekauft: +${Number(l.price) || 0} €`);
+      else if (l.declined) neu(l.u, `nein|${id}|${wer}|${l.to}`, '💶 Abgelehnt', `${kurz(l.toName, 24)} hat dein Angebot abgelehnt.`);
+      else neu(l.to, `angebot|${id}|${wer}`, '💶 Kaufangebot', `${kurz(l.owner, 24)} bietet dir ${kurz(l.pet && l.pet.name)} für ${Number(l.price) || 0} € an.`);
+    }
+  }
+
+  for (const m of d.messages) {
+    const blockiert = d.users[m.to]?.save?.blocked || [];
+    if (!blockiert.includes(m.from)) neu(m.to, `post|${m.id}`, `✉️ ${kurz(m.name, 24)}`, kurz(m.text, 120));
+  }
+  return out;
+}

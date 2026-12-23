@@ -1,0 +1,59 @@
+// Laeuft alle paar Minuten bei GitHub. Die Protokolle sind oeffentlich: nie Namen, Texte oder Schluessel ausgeben.
+import admin from 'firebase-admin';
+import webpush from 'web-push';
+import { faellig } from './events.mjs';
+
+if (!process.env.FIREBASE_SERVICE_ACCOUNT) { console.log('Noch nicht eingerichtet (Secret fehlt).'); process.exit(0); }
+let konto;
+try { konto = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT); } catch { console.log('Das Secret ist kein vollstaendiges JSON.'); process.exit(1); }
+admin.initializeApp({ credential: admin.credential.cert(konto) });
+const db = admin.firestore();
+const lesen = s => { try { return s.exists ? JSON.parse(s.data().j) : null; } catch { return null; } };
+const packen = o => ({ j: JSON.stringify(o) });
+const alle = async name => Object.fromEntries((await db.collection(name).get()).docs.map(x => [x.id, lesen(x) || {}]));
+
+try {
+  // Schluessel einmalig erzeugen: der private Teil liegt nur fuer den Server lesbar in der Datenbank
+  let vapid = lesen(await db.doc('server/vapid').get());
+  if (!vapid) { vapid = webpush.generateVAPIDKeys(); await db.doc('server/vapid').set(packen(vapid)); }
+  await db.doc('config/push').set(packen({ pub: vapid.publicKey }));
+  webpush.setVapidDetails('https://github.com/' + (process.env.GITHUB_REPOSITORY || 'haustierstall'), vapid.publicKey, vapid.privateKey);
+
+  const now = Date.now();
+  const stand = lesen(await db.doc('server/pushstate').get()) || { sent: {}, seit: now - 6e5 };
+  const users = {};
+  for (const uid of Object.keys(await alle('players'))) {
+    const subs = lesen(await db.doc(`data/users/${uid}/push`).get())?.subs || [];
+    if (!subs.length) continue;
+    const s = lesen(await db.doc(`data/users/${uid}/save`).get());
+    let save = null; try { save = JSON.parse(s.s); } catch {}
+    users[uid] = { subs, save };
+  }
+  if (!Object.keys(users).length) { console.log('Niemand hat Benachrichtigungen eingeschaltet.'); process.exit(0); }
+  // t kommt von der Handyuhr, darum etwas ueberlappen (doppelte faengt "sent" ab)
+  const messages = (await db.collection('messages').where('t', '>', stand.seit - 6e5).get()).docs.map(x => ({ id: x.id, ...x.data() }));
+  const liste = faellig({ users, market: await alle('market'), entries: await alle('entries'), shows: await alle('shows'), messages }, now);
+
+  let ok = 0, fehler = 0;
+  for (const n of liste) {
+    if (stand.sent[n.key]) continue;
+    stand.sent[n.key] = now;
+    const u = users[n.uid];
+    for (const sub of [...u.subs]) {
+      try { await webpush.sendNotification(sub, JSON.stringify({ title: n.title, body: n.body, tag: n.key }), { TTL: 86400 }); ok++; }
+      catch (e) {
+        fehler++;
+        if (e.statusCode === 404 || e.statusCode === 410) { u.subs = u.subs.filter(x => x !== sub); await db.doc(`data/users/${n.uid}/push`).set(packen({ subs: u.subs })); }
+      }
+    }
+  }
+  // alte Merker vergessen (Vater-Meldung kuerzer, damit der naechste Wurf wieder meldet)
+  for (const [k, t] of Object.entries(stand.sent)) if (now - t > (k.includes('|vater|') ? 4 : 30) * 864e5) delete stand.sent[k];
+  stand.seit = now;
+  await db.doc('server/pushstate').set(packen(stand));
+  console.log(`Verschickt: ${ok}, fehlgeschlagen: ${fehler}`);
+  process.exit(0);
+} catch (e) {
+  console.log('Fehler:', e.code || e.name);
+  process.exit(1);
+}
