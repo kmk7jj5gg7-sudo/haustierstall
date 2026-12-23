@@ -206,7 +206,7 @@ async function pickDad(k,id){try{const r=DB.doc('market/'+k),s=await r.get(),d=s
   const n=addBaby(b,d);
   S.sel=n;tab='stall';save();render();toast('Das Baby ist jetzt in deinem Stall.')}catch(e){toast('Das hat nicht geklappt.')}}
 function addBaby(b,d){const c=clean(b),n=S.nid++,born=Number(b.born)||Date.now();S.pets.push({...c,id:n,born,age:0,pts:0,care:0,gain:0,miss:0,done:{},ren:0,mat:0,cool:0,mok:true,preg:null,kids:[]});
- const dad=S.pets.find(x=>x.id==d.dadId);if(dad)dad.kids=(dad.kids||[]).concat({id:n,n:c.name,b:c.breed,c:c.color,d:d.u+'_'+d.momId,l:snap(c)});return n}
+ const dad=S.pets.find(x=>x.id==d.dadId);if(dad)dad.kids=(dad.kids||[]).concat({id:n,n:c.name,b:c.breed,c:c.color,d:d.u+'_'+d.momId,l:snap(c),w:born});return n}
 const CL={};
 async function claimAll(k){if(CL[k])return;CL[k]=1;try{const r=DB.doc('market/'+k),s=await r.get(),d=s.exists&&s.data();if(d&&d.litter&&d.dad===UID&&!d.first&&!d.got&&d.until&&Date.now()>=d.until){await r.update({got:'all'});if(MK[k])MK[k].got='all';
    let n=0;(d.babies||[]).forEach(b=>{n=addBaby(b,d)});if(n)S.sel=n;news(String(d.owner||'Der Mutter-Besitzer').slice(0,24)+' hat nicht rechtzeitig gewählt. Alle '+(d.babies||[]).length+' Babys gehören jetzt dir.');save();render()}}catch(e){}delete CL[k]}
@@ -309,18 +309,27 @@ function mate(id){const p=S.pets.find(x=>x.id==id);
  toast(p.name+' paart sich mit '+pn+(c&&c.u!==UID?' von '+c.o:'')+' und ist jetzt schwanger.');save();render()}
 function birth(p){const g=p.preg;p.preg=null;p.cool=5;
  const st=S.pets.length;for(let i=0;i<g.n;i++)S.pets.push({id:S.nid++,type:p.type,breed:BB[p.type]?cross(p.type,g.mb,g.pb):null,name:'Baby '+T[p.type].n,fam:{m:node(p.name,p.breed,p.color,p.fam,(UID||'')+'_'+p.id,snap(p)),f:node(g.pn,g.pb,g.pc,g.ff,g.pp?(g.pu||'')+'_'+g.pp:null,g.fg?{g:g.fg,mu:g.fmu||0,mc:g.fmc||null,zm:g.fzm||0,zc:g.fzc||null}:null)},...kidLook(p,g),pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,sex:Math.random()<.5?'w':'m',mat:0,cool:0});
- const nk=S.pets.slice(st).map(k=>({id:k.id,n:k.name,b:k.breed,c:k.color,d:(g.pu||'')+'_'+(g.pp||0),l:snap(k)}));p.kids=(p.kids||[]).concat(nk);const dad=g.od&&S.pets.find(x=>x.id==g.od);if(dad)dad.kids=(dad.kids||[]).concat(nk);
+ const nk=S.pets.slice(st).map(k=>({id:k.id,n:k.name,b:k.breed,c:k.color,d:(g.pu||'')+'_'+(g.pp||0),l:snap(k),w:k.born}));p.kids=(p.kids||[]).concat(nk);const dad=g.od&&S.pets.find(x=>x.id==g.od);if(dad)dad.kids=(dad.kids||[]).concat(nk);
  if(g.pu&&!g.od&&g.pu!==UID)S.litters=(S.litters||[]).concat({k:(UID||'')+'_L'+p.id+'_'+Date.now(),dad:g.pu,dadId:g.pp,dadName:String(g.po||g.pn||'Der Vater-Besitzer'),mom:p.name,momId:p.id,dadName2:String(g.pn||'Dein Tier'),ids:nk.map(x=>x.id),first:0,until:Date.now()+PICKT});
  return g.n}
 const cut=g=>g?{n:g.n,b:g.b,c:g.c,k:g.k||null,l:g.l||null}:null;
 const node=(n,b,c,fam,k,l)=>({n,b,c,k:k||null,l:l||null,m:cut(fam&&fam.m),f:cut(fam&&fam.f)});
 function cfam(x,d=2){if(!x||typeof x!='object')return null;const one=(g,d)=>g?{n:String(g.n||'?').slice(0,40),b:typeof g.b=='string'?g.b.slice(0,60):null,c:/^#[0-9a-f]{6}$/i.test(g.c)?g.c:'#ffffff',k:typeof g.k=='string'?g.k.slice(0,80):null,l:lk(g.l),m:d>1?one(g.m,d-1):null,f:d>1?one(g.f,d-1):null}:null;return {m:one(x.m,d),f:one(x.f,d)}}
 let tr=null;
-const ck=a=>Array.isArray(a)?a.filter(k=>k&&typeof k=='object').slice(-60).map(k=>({id:+k.id||0,n:String(k.n||'?').slice(0,40),b:typeof k.b=='string'?k.b.slice(0,60):null,c:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'#ffffff',d:String(k.d||'').slice(0,100),l:lk(k.l)})):[];
-function kidsHtml(q){const u=tab=='players'&&view?view.u:UID,mine=u===UID;let a=ck(q.kids);
- if(u)Object.keys(PL).forEach(o=>{if(o===u)return;(PL[o].pets||[]).forEach(m=>{ck(m&&m.kids).forEach(k=>{if(k.d===u+'_'+q.id)a.push({...k,id:0,dk:o+'_'+k.id})})})});
+const ck=a=>Array.isArray(a)?a.filter(k=>k&&typeof k=='object').slice(-60).map(k=>({id:+k.id||0,n:String(k.n||'?').slice(0,40),b:typeof k.b=='string'?k.b.slice(0,60):null,c:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'#ffffff',d:String(k.d||'').slice(0,100),l:lk(k.l),w:+k.w||0})):[];
+function kidsHtml(q){const u=tab=='players'&&view?view.u:UID,mine=u===UID;
+ const stall=o=>(o===u&&mine?S.pets:(PL[o]&&PL[o].pets)||[]).filter(Boolean);
+ let a=ck(q.kids).map(k=>({...k,src:u,kid:k.id}));
+ if(u)Object.keys(PL).forEach(o=>{if(o===u)return;(PL[o].pets||[]).forEach(m=>{ck(m&&m.kids).forEach(k=>{if(k.d===u+'_'+q.id)a.push({...k,id:0,kid:k.id,src:o,mn:m.name,dk:o+'_'+k.id})})})});
  if(!a.length)return '';
- return `<div style="text-align:left;margin-top:8px"><b>Kinder (${a.length})</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${a.map(k=>{const l=mine&&k.id&&S.pets.find(x=>x.id==k.id),n=l?l.name:k.n,b=vb(q.type,k.b);const dk=k.dk||((u||'')+'_'+k.id);return `<div class="mini" style="flex:0 0 30%;min-width:0" data-k="${esc(dk)}" data-n="${esc(n)}" data-t="${esc('Kind · '+bname(q.type,k.b))}" onclick="about(this)">${portrait(q.type,k.b,k.c,k.l,dk)}<div>${esc(n)}${kreuz(dk)}</div>${BB[q.type]?`<div class="mut">${esc(bname(q.type,k.b))}</div>`:''}</div>`}).join('')}</div></div>`}
+ // je Paarung ein eigener Block: neue Babys tragen die Wurfzeit (w), alte werden an Partner, Nummer und Geburt erkannt
+ a.forEach(k=>{k.p=stall(k.src).find(x=>x.id===k.kid&&x.name!==undefined);k.t=k.w||+(k.p&&k.p.born)||0});
+ const nah=(x,y)=>Math.abs(x-y)<6e4,wuerfe=[];
+ a.forEach(k=>{const g=wuerfe.find(g=>g.some(x=>k.w&&x.w?nah(k.w,x.w):x.src===k.src&&x.d===k.d&&Math.abs(x.kid-k.kid)===1&&(!k.t||!x.t||nah(k.t,x.t))));if(g)g.push(k);else wuerfe.push([k])});
+ wuerfe.sort((x,y)=>x[0].t-y[0].t);
+ const partner=g=>{for(const k of g){const f=k.p&&k.p.fam,e=f&&(q.sex=='m'?f.m:f.f);if(e&&e.n)return e.n}const k=g[0];if(q.sex=='m'&&k.mn)return k.mn;const i=k.d.lastIndexOf('_'),v=stall(k.d.slice(0,i)||u).find(x=>x.id===+k.d.slice(i+1));return v&&v.id!==q.id?v.name:''};
+ const bild=k=>{const l=mine&&k.id&&S.pets.find(x=>x.id==k.id),n=l?l.name:k.n,dk=k.dk||((u||'')+'_'+k.id);return `<div class="mini" style="flex:0 0 30%;min-width:0" data-k="${esc(dk)}" data-n="${esc(n)}" data-t="${esc('Kind · '+bname(q.type,k.b))}" onclick="about(this)">${portrait(q.type,k.b,k.c,k.l,dk)}<div>${esc(n)}${kreuz(dk)}</div>${BB[q.type]?`<div class="mut">${esc(bname(q.type,k.b))}</div>`:''}</div>`};
+ return `<div style="text-align:left;margin-top:8px"><b>Kinder (${a.length})</b>${wuerfe.map((g,i)=>{const p=partner(g);return `<div style="margin-top:8px;font-weight:800;font-size:13px">${i+1}. Paarung${p?' · mit '+esc(p):''}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${g.map(bild).join('')}</div>`}).join('')}</div>`}
 function tree(q){return parents(q)+kidsHtml(q)}
 function parents(q){const f=cfam(q.fam);if(!f||(!f.m&&!f.f))return '<div class="mut">Keine Eltern bekannt. Gekaufte Tiere haben keinen Stammbaum.</div>';
  const box=(g,l)=>g?`<div class="mini" style="flex:1;min-width:0" data-k="${esc(g.k||'')}" data-n="${esc(g.n)}" data-t="${esc(l+' · '+bname(q.type,g.b))}" onclick="about(this)">${portrait(q.type,g.b,g.c,g.l,g.k)}<div>${esc(g.n)}${kreuz(g.k,g.n)}</div><div class="mut">${l}${BB[q.type]?' · '+esc(bname(q.type,g.b)):''}</div></div>`:`<div class="mini mut" style="flex:1;cursor:default">${l} unbekannt</div>`;
