@@ -30,7 +30,7 @@ try {
       const text = `Gemeldet: ${r.name}\nGrund: ${r.grund}\nText: ${r.text || '-'}\nKennung Gemeldeter: ${r.about}\nKennung Melder: ${r.from}\n`
         + `\nAlle Meldungen: https://console.firebase.google.com/project/haustierstall-501a5/firestore/databases/-default-/data/~2Freports`;
       const res = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: 'Fellwerk <onboarding@resend.dev>', to: ['Gossmann-Arthur@web.de'], subject: 'Fellwerk: neue Meldung', text }) });
+        body: JSON.stringify({ from: 'Fellwerk <onboarding@resend.dev>', to: ['gossmann-arthur@web.de'], subject: 'Fellwerk: neue Meldung', text }) });
       if (res.ok) post[x.id] = now; else { // Protokolle sind oeffentlich: nur Fehlerart, nie die Antwort selbst ausgeben
         const e = await res.json().catch(() => ({})), m = String(e.message || '');
         console.log('E-Mail nicht verschickt, Status', res.status, String(e.name || '').replace(/[^a-z_]/gi, ''),
