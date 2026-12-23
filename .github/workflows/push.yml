@@ -27,4 +27,5 @@ jobs:
         working-directory: push
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}
           TEST: ${{ inputs.test }}

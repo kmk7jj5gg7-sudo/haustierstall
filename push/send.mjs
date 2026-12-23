@@ -21,6 +21,20 @@ try {
 
   const now = Date.now();
   const stand = lesen(await db.doc('server/pushstate').get()) || { sent: {}, seit: now - 6e5 };
+  // Meldungen als E-Mail an die Spielleitung (nur wenn das Secret RESEND_KEY gesetzt ist)
+  if (process.env.RESEND_KEY) {
+    const post = lesen(await db.doc('server/mailstate').get()) || {};
+    const neu = (await db.collection('reports').where('t', '>', now - 7 * 864e5).get()).docs.filter(x => !post[x.id]).slice(0, 10);
+    for (const x of neu) {
+      const r = x.data();
+      const text = `Gemeldet: ${r.name}\nGrund: ${r.grund}\nText: ${r.text || '-'}\nKennung Gemeldeter: ${r.about}\nKennung Melder: ${r.from}\n`
+        + `\nAlle Meldungen: https://console.firebase.google.com/project/haustierstall-501a5/firestore/databases/-default-/data/~2Freports`;
+      const res = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: 'Fellwerk <onboarding@resend.dev>', to: ['Gossmann-Arthur@web.de'], subject: 'Fellwerk: neue Meldung', text }) });
+      if (res.ok) post[x.id] = now; else console.log('E-Mail nicht verschickt, Status', res.status);
+    }
+    if (neu.length) await db.doc('server/mailstate').set(packen(post));
+  }
   const users = {}, spieler = await alle('players');
   const admins = Object.keys(spieler).filter(u => spieler[u].name === 'Admin AG'); // bekommt Hinweise auf Meldungen
   for (const uid of Object.keys(spieler)) {
