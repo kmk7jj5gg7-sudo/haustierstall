@@ -602,6 +602,18 @@ const SEITEN=[['🏠','Dein Stall','Füttere, spiele und streichle jeden Tag. Da
 window.anleitung=(n=0)=>{let o=$('#anl');if(n>=SEITEN.length){if(o)o.remove();S.intro=1;save();return}
  if(!o){o=document.createElement('div');o.id='anl';o.style.cssText='position:fixed;inset:0;z-index:993;background:rgba(10,30,45,.75);display:flex;align-items:center;justify-content:center;padding:16px';document.body.appendChild(o)}
  const [i,t,x]=SEITEN[n];o.innerHTML=`<div class="card" style="max-width:340px;width:100%;text-align:center"><div style="font-size:70px">${i}</div><h2>${t}</h2><p style="line-height:1.5">${x}</p><div class="mut">${n+1} von ${SEITEN.length}</div><button class="b big" onclick="anleitung(${n+1})">${n<SEITEN.length-1?'Weiter':'Los geht\'s'}</button>${n<SEITEN.length-1?`<button class="b o big" onclick="anleitung(9)">Überspringen</button>`:''}</div>`};
+// ---- Tierliste: alle Tiere nach Art sortiert ----
+window.ansicht=l=>{S.liste=l;save();render()};
+window.klappen=t=>{S.zu=S.zu||{};S.zu[t]=S.zu[t]?0:1;save();render()};
+window.zeigTier=id=>{S.sel=id;S.liste=0;save();render();scrollTo(0,0)};
+function tierliste(m){const kn=(an,l,t)=>`<button class="b ${an?'':'o'}" style="flex:1" onclick="ansicht(${l})">${t}</button>`;
+ const um=`<div class="row umschalter" style="flex-wrap:nowrap;margin-bottom:10px">${kn(!S.liste,0,'Einzeln')}${kn(S.liste,1,'Liste')}</div>`;
+ const hero=m.querySelector('.hero');if(!hero)return;
+ if(!S.liste){hero.insertAdjacentHTML('beforebegin',um);return}
+ const gruppen=[['dog','🐶 Hunde'],['hamster','🐹 Hamster'],['cat','😺 Katzen'],['rabbit','🐰 Kaninchen']].map(([t,n])=>{const ps=S.pets.filter(x=>x.type==t);if(!ps.length)return '';const hungrig=ps.filter(x=>!(x.done&&x.done.feed)).length,zu=S.zu&&S.zu[t];
+  return `<div class="card gruppe" style="padding:10px 12px"><div onclick="klappen('${t}')" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer"><b style="font-size:17px">${n} (${ps.length})</b><span class="mut">${hungrig?'🍖 '+hungrig+' hungrig':'✅ alle satt'} ${zu?'▸':'▾'}</span></div>${zu?'':ps.map(x=>{const [r,c]=SELTEN[stufe(x)];return `<div class="zeile" onclick="zeigTier(${Number(x.id)})" style="display:flex;align-items:center;gap:10px;border-top:1px solid #e6f0f7;padding:6px 0;margin-top:4px;cursor:pointer"><div style="width:58px;flex:none">${art(ik(x),x)}</div><div style="flex:1;min-width:0;text-align:left"><b>${esc(x.name)}</b> ${x.sex=='w'?'♀':'♂'}<div class="mut" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(bname(x.type,x.breed))}</div><span style="background:${c};color:#fff;border-radius:99px;padding:0 7px;font-size:10px;font-weight:800">${r}</span></div><div style="font-size:20px">${x.done&&x.done.feed?'':'🍖'}</div><div class="mut" style="font-size:22px">›</div></div>`}).join('')}</div>`}).join('');
+ hero.insertAdjacentHTML('beforebegin',um+gruppen);
+ const d=m.querySelector('.dots');if(d){if(d.nextElementSibling)d.nextElementSibling.remove();d.remove()}hero.remove();m.className=''}
 // ---- einhaengen ----
 render=function(){
  vorher();
@@ -611,7 +623,7 @@ render=function(){
  if(tab=='stall'){
   if(p=='auf')m.innerHTML=aufgabenSeite();else if(p=='album')m.innerHTML=albumSeite();
   else if(p=='mehr')m.insertAdjacentHTML('beforeend','<button class="b o big" onclick="anleitung()">Anleitung ansehen</button>');
-  else m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="b o" style="flex:1" onclick="seite('auf')">📋 Aufgaben ${anzahl()}/3</button><button class="b o" style="flex:1" onclick="seite('album')">📖 Album</button></div>`+(S.gast||[]).slice(-3).reverse().map(g=>`<div class="card mut">🤚 ${esc(g.w)} hat ${esc(g.p)} gestreichelt.</div>`).join(''))}
+  else tierliste(m),m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="b o" style="flex:1" onclick="seite('auf')">📋 Aufgaben ${anzahl()}/3</button><button class="b o" style="flex:1" onclick="seite('album')">📖 Album</button></div>`+(S.gast||[]).slice(-3).reverse().map(g=>`<div class="card mut">🤚 ${esc(g.w)} hat ${esc(g.p)} gestreichelt.</div>`).join(''))}
  if(tab=='show'){
   if(p=='sieg')m.innerHTML=siegSeite();else if(!p){const t=m.querySelector('.tiles');if(t)t.insertAdjacentHTML('beforeend',`<button class="tile" data-p="sieg" onclick="seite('sieg')"><i>🥇</i>Siegerehrung<small>Platz 1 bis 3</small></button>`)}}
  if(tab=='players'&&view&&view.u!==UID&&PL[view.u]){const u=view.u;(PL[u].pets||[]).forEach(x=>{const c=clean(x),k=m.querySelector('#pp'+c.id);if(!k)return;const da=S.vis&&S.vis[u+'|'+c.id]&&berlin(S.vis[u+'|'+c.id],{year:'numeric',month:'2-digit',day:'2-digit'})===heute();
