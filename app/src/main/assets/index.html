@@ -5,7 +5,7 @@
 :root{--ink:#17384d;--mut:#6a8ba0;--g:#2f9be0;--gd:#1b78b8;--card:#fff;--line:#bfe3f7;--sky:#dff1fb;--warn:#c8552f;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:560px;color:var(--ink);background:#fff linear-gradient(180deg,#e9f6fd,#fff 500px) no-repeat;font:16px/1.4 "Avenir Next","Trebuchet MS",system-ui,sans-serif}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:#fffffff0}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:#fff}
 header h1{margin:0;font:800 22px Georgia,serif}header span{background:var(--sky);border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px}
 main{padding:8px 14px 120px}h2{font:800 20px Georgia,serif;margin:0 0 6px}h3{margin:0 0 6px}
 .card{background:var(--card);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 4px 16px #2f9be022}
@@ -262,7 +262,7 @@ function showTab(){const tabs=`<div class="row" style="margin-bottom:12px">${[['
  const r=tagNr(Date.now()),m=ausMin(),end=m>0?`Noch ${Math.floor(m/60)} Std. ${m%60} Min., dann wird entschieden.`:'Für heute geschlossen. Ab 0 Uhr wieder.';
  const head=`<div class="card"><h2>${T[ttype].n}-${sub=='aus'?'Ausstellung':'Abstimmung'}</h2><p class="mut">${sub=='aus'?'Jeden Tag eine Ausstellung je Tierart. Anmelden kannst du dich von 0 bis 22 Uhr, dann vergibt das System die Plätze nach Pflege, Punkten und Zufall. Du darfst nur ein Tier anmelden. Ab 3 Teilnehmern: Platz 1: 50 🪙 und eine blaue Schleife, Platz 2: 25 🪙, Platz 3: 15 🪙. Bei weniger Teilnehmern gibt es 5 🪙 Trostpreis.':'Jeden Tag eine Abstimmung je Tierart. Anmelden und abstimmen kannst du von 0 bis 22 Uhr, dann wird entschieden. Alle angemeldeten Tiere spielen mit, egal wie viele. Du darfst hier nur ein Tier anmelden. Du hast drei Stimmen. Ab 3 Teilnehmern: Pokale in Gold, Silber und Bronze. Platz 1: 50 🪙, Platz 2: 25 🪙, Platz 3: 15 🪙. Bei weniger Teilnehmern gibt es 5 🪙 Trostpreis.'}</p><b>${end}</b></div>`;
  const open=(sub=='aus'?splan(ttype):vplan(ttype)).open,me=open.flat().find(e=>e.u===UID),mine=S.pets.filter(p=>p.type==ttype);
- const signup=`<div class="card"><h3>Dein Tier anmelden</h3>${me?`<div><b>${esc(String(sub=='aus'?me.n:(me.pet||{}).name).slice(0,40))}</b> ist angemeldet für heute.</div>`:mine.map(p=>`<div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><span>${T[p.type].e} ${esc(p.name)}</span><button class="b o" onclick="${sub=='aus'?'show':'enter'}(${p.id})">Anmelden</button></div>`).join('')||`<div class="mut">Du hast kein Tier dieser Art.</div>`}</div>`;
+ const signup=`<div class="card"><h3>Dein Tier anmelden</h3>${m>0?'':`<div class="uhr">Anmelden geht wieder in<b class="bisauf">${bisMitternacht()}</b></div>`}${me?`<div><b>${esc(String(sub=='aus'?me.n:(me.pet||{}).name).slice(0,40))}</b> ist angemeldet für heute.</div>`:mine.map(p=>`<div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><span>${T[p.type].e} ${esc(p.name)}</span><button class="b o" ${m>0?'':'disabled'} onclick="${sub=='aus'?'show':'enter'}(${p.id})">Anmelden</button></div>`).join('')||`<div class="mut">Du hast kein Tier dieser Art.</div>`}</div>`;
  const count=`<div class="card mut">${sub=='aus'?'Heute angemeldet':'Angemeldet'}: ${open.flat().length}</div>`;
  let h=tabs+head+signup;
  if(sub=='aus'){h+=count;const res=Object.keys(S.won||{}).sort().reverse().slice(0,10).map(k=>S.won[k]);if(res.length)h+=`<div class="card"><h3>Deine Ergebnisse</h3>${res.map(x=>`<div>${x.k?T[x.k].e+' ':''}${esc(x.n)}: ${x.g?'Gruppe '+x.g+', ':''}Platz ${x.r}${x.pr?' · +'+x.pr+' 🪙':''}</div>`).join('')}</div>`}
@@ -867,5 +867,11 @@ function karte(){
 }
 new MutationObserver(karte).observe(m,{childList:true,subtree:true});setTimeout(karte,800);setInterval(karte,5000);
 })();
+</script>
+<!-- Uhr bis zur naechsten Anmeldung -->
+<style>.uhr{text-align:center;background:var(--sky);border-radius:16px;padding:10px;margin:6px 0 4px;font-weight:700}.uhr b{display:block;font-size:30px;font-variant-numeric:tabular-nums;color:var(--gd)}button:disabled{opacity:.45}</style>
+<script>
+function bisMitternacht(){const [h,m,s]=berlin(Date.now(),{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).split(':').map(Number);const r=86400-(h*3600+m*60+s),z=x=>String(x).padStart(2,'0');return z(Math.floor(r/3600))+':'+z(Math.floor(r/60)%60)+':'+z(r%60)}
+setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)return;if(ausMin()>0)return render();const t=bisMitternacht();l.forEach(e=>{if(e.textContent!==t)e.textContent=t})},1000);
 </script>
 </body></html>
