@@ -185,8 +185,11 @@ function voteBox(t,r,end){const mv=((BAL[UID]&&BAL[UID].v)||[]).filter(b=>b.r===
  const e=all.filter(e=>!sk.includes(e.u)&&!mv.some(b=>b.f===e.u)).sort((a,b)=>hs(a.u)-hs(b.u))[0];if(!e)return thanks('Du hast alle Tiere gesehen. ');
  const q=clean(e.pet||{}),btn=(y,txt,l,c)=>`<button class="b" aria-label="${l}" style="flex:1;font-size:28px;background:${c}" data-u="${esc(e.u)}" onclick="vote(this.dataset.u,${y})">${txt}</button>`;
  return `<div class="card" style="text-align:center"><div class="mut">Noch ${2-mv.length} ${mv.length?'Stimme':'Stimmen'}</div><div class="stage">${art(ik(q),q)}</div><h2>${esc(q.name)}</h2><div class="mut">${bname(q.type,q.breed)} · von ${esc(String(e.owner||'Spieler').slice(0,24))}</div><div class="row" style="margin-top:12px">${btn(0,'✗','Keine Stimme','#8a8f98')}${btn(1,'✓','Stimme geben','#2f9e57')}</div></div>`}
+// laufende Uhr bis zum naechsten Quiz
+const uhr=ms=>{const s=Math.max(0,Math.ceil(ms/1e3));return Math.floor(s/3600)+' Std. '+String(Math.floor(s/60)%60).padStart(2,'0')+' Min. '+String(s%60).padStart(2,'0')+' Sek.'};
+setInterval(()=>{const e=document.getElementById('qc');if(!e)return;const w=(S.quizAt||0)+864e5-Date.now();if(w>0)e.textContent=uhr(w);else render()},1000);
 function quizTab(){const w=(S.quizAt||0)+864e5-Date.now();
- if(w>0)return `<div class="card"><h2>Für heute geschafft</h2><p>Das Quiz gibt es einmal in 24 Stunden mit 3 Fragen. Wieder möglich in etwa ${Math.ceil(w/36e5)} Std.</p></div>`;
+ if(w>0)return `<div class="card"><h2>Für heute geschafft</h2><p>Das Quiz gibt es einmal in 24 Stunden mit 3 Fragen. </p><p>Nächstes Quiz in</p><h2 id="qc" style="font-variant-numeric:tabular-nums">${uhr(w)}</h2></div>`;
  const q=QZ[(S.qi*11)%QZ.length],r=(S.qi*5+S.qn)%3,pm=[r,(r+1)%3,(r+2)%3];
  return `<div class="card q"><div class="mut">Frage ${S.qn+1} von 3 · 5 € pro richtige Antwort</div><h2>${q[0]}</h2>`+pm.map((o,i)=>`<button class="b o" onclick="ans(${i})">${q[1][o]}</button>`).join('')+'</div>'}
 let sub='aus',ttype='dog';
