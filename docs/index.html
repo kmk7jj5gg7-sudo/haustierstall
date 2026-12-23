@@ -611,7 +611,7 @@ function podest(titel,d,liste){return `<div class="card"><h3>${titel}</h3><div c
 function siegSeite(){let h='';const spielerName=u=>u===UID?(S.pname||'Spieler'):(PL[u]&&PL[u].name)||'Spieler';
  Object.keys(T).forEach(t=>{const a=splan(t).done.filter(x=>typeof x.d=='string').pop();
   if(a)h+=podest(T[t].e+' '+T[t].n+'-Ausstellung',a.d,[...a.g].sort((x,y)=>y.s-x.s||(x.t*7919)%997-(y.t*7919)%997).slice(0,3).map(e=>{const p=(e.u===UID?S.pets:(PL[e.u]&&PL[e.u].pets)||[]).find(x=>x&&x.id===e.p);return {q:p?clean(p):null,n:e.n,o:spielerName(e.u),s:''}}));
-  const b=vplan(t).done.filter(x=>x.d>2e4&&x.d<1e5).pop();
+  const b=vplan(t).done.filter(x=>x.d>2e4&&x.d<1e5&&x.g.some(e=>votes(e,x.d)>0)).pop(); // Champions bleiben, bis es neue gibt
   const g=b?b.g.filter(e=>votes(e,b.d)>0):[];if(g.length)h+=podest(T[t].e+' '+T[t].n+'-Abstimmung',b.d,g.sort((x,y)=>votes(y,b.d)-votes(x,b.d)||x.t-y.t).slice(0,3).map(e=>{const q=clean(e.pet||{}),v=votes(e,b.d);return {q,n:q.name,o:e.owner||spielerName(e.u),s:' · '+v+(v==1?' Stimme':' Stimmen')}}))});
  return zurueck('Siegerehrung')+(h||'<div class="card mut">Noch keine Siegerehrung. Nach 22 Uhr stehen hier die Plätze 1 bis 3.</div>')}
 // ---- Besuche ----
