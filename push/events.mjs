@@ -69,9 +69,9 @@ export function faellig(d, now) {
       } else if (now < l.until && (l.babies || []).length) neu(l.dad, `dran|${id}`, '🍼 Du bist dran', `Such dir ein Baby aus dem Wurf von ${kurz(l.mom)} aus.`);
     } else if (l.to) {
       const wer = `${kurz(l.pet && l.pet.name)}|${l.price}`;
-      if (l.sold) neu(l.u, `verkauft|${id}|${wer}`, '💶 Verkauft', `${kurz(l.pet && l.pet.name)} wurde gekauft: +${Number(l.price) || 0} €`);
+      if (l.sold) neu(l.u, `verkauft|${id}|${wer}`, '💶 Verkauft', `${kurz(l.pet && l.pet.name)} wurde gekauft: +${Number(l.price) || 0} 🪙`);
       else if (l.declined) neu(l.u, `nein|${id}|${wer}|${l.to}`, '💶 Abgelehnt', `${kurz(l.toName, 24)} hat dein Angebot abgelehnt.`);
-      else neu(l.to, `angebot|${id}|${wer}`, '💶 Kaufangebot', `${kurz(l.owner, 24)} bietet dir ${kurz(l.pet && l.pet.name)} für ${Number(l.price) || 0} € an.`);
+      else neu(l.to, `angebot|${id}|${wer}`, '💶 Kaufangebot', `${kurz(l.owner, 24)} bietet dir ${kurz(l.pet && l.pet.name)} für ${Number(l.price) || 0} 🪙 an.`);
     }
   }
 
