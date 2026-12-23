@@ -348,9 +348,10 @@ const CN={'#ffffff':'weiß','#e0913f':'hellbraun','#a85a24':'braun','#6b3615':'d
 function pdesc(g,t){return [bname(t,g.pb),CN[fix(g.pc)],g.sp?'gefleckt':''].filter(Boolean).join(', ')}
 const DAYS={dog:7,cat:5,rabbit:3,hamster:3};
 function mate(id){const p=S.pets.find(x=>x.id==id);
+ if(!p||!(p.care>=10)){toast('Paarung erst bei Fürsorge 10/10.');return}
  const pool=[];
- S.pets.forEach(x=>{if(p.mat>=2&&x.sex=='m'&&x.type==p.type&&ageM(x)>=MAT[x.type]&&x.mok!==false)pool.push({u:UID,o:S.pname||'Du',x})});
- Object.keys(PL).forEach(u=>{if(u==UID)return;(PL[u].pets||[]).forEach(x=>{if(x&&x.sex=='m'&&x.type==p.type&&x.age>=MAT[x.type]&&x.mok!==false)pool.push({u,o:String(PL[u].name||'Spieler').slice(0,24),x:clean(x)})})});
+ S.pets.forEach(x=>{if(p.mat>=2&&x.sex=='m'&&x.type==p.type&&ageM(x)>=MAT[x.type]&&x.mok!==false&&x.care>=10)pool.push({u:UID,o:S.pname||'Du',x})});
+ Object.keys(PL).forEach(u=>{if(u==UID)return;(PL[u].pets||[]).forEach(x=>{if(x&&x.sex=='m'&&x.type==p.type&&x.age>=MAT[x.type]&&x.mok!==false&&+x.care>=10)pool.push({u,o:String(PL[u].name||'Spieler').slice(0,24),x:clean(x)})})});
  const c=pool.length?pk(pool):null,x=c&&c.x;
  const pc=x?x.color:pk(COL),mb=p.breed||'',pb=x?(x.breed||''):(BB[p.type]?pk(SHOP[p.type]):'');
  const LIT={cat:[3,4],dog:[2,3],hamster:[4,6],rabbit:[1,5]}[p.type],n=LIT[0]+Math.floor(Math.random()*(LIT[1]-LIT[0]+1));
@@ -517,7 +518,7 @@ function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  ${p.sex=='w'&&p.preg?`<div class="mut" style="margin-top:8px">🤰 Schwanger, ${left(p)}<br>Partner: ${partner(p.preg,p.type)}</div>`:''}
  ${sec('fam','🌳 Familie und Gene',tree(p)+genePanel(p))}
  ${sec('sell','💶 Verkaufen',`${young(p)?'<div class="mut" style="margin-top:8px">Verkauf erst ab dem 4. Tag</div>':''}<div class="row" style="margin-top:8px${young(p)?';display:none':''}">${p.preg?'<span class="mut">Schwangere Tiere nur an Spieler</span>':(S.mk&&S.mk[p.id]?'':`<button class="b o" onclick="sell(${p.id})">${sc==p.id?'Wirklich? Ja, '+zooP(p)+' 🪙':'Zoohandlung · '+zooP(p)+' 🪙'}</button>`)}${DB?(S.mk&&S.mk[p.id]?`<button class="b o" onclick="unlist(${p.id})">Angebot${MK[UID+'_'+p.id]&&MK[UID+'_'+p.id].toName?' an '+esc(MK[UID+'_'+p.id].toName):''} zurückziehen</button>`:`<button class="b o" onclick="list(${p.id})">An Spieler verkaufen · ${plP(p)} 🪙</button>`):''}</div>`)}
- ${!isBaby(p)&&!(p.sex=='w'&&p.preg)?sec('mate','❤️ Paarung',p.sex=='m'?`<button class="b o" style="margin-top:8px" onclick="tog(${p.id})">${p.mok===false?'Paarung gesperrt':'Paarung erlaubt'}</button>`:ageM(p)<MAT[p.type]?`<div class="mut" style="margin-top:8px">Paarungsreif ab ${MAT[p.type]} Monaten.</div>`:`<button class="b o" style="margin-top:8px" ${p.cool>0?'disabled':''} onclick="mate(${p.id})">${p.cool>0?'Erholt sich ('+p.cool+' Tage)':'Paaren erlauben'}</button>`):''}
+ ${!isBaby(p)&&!(p.sex=='w'&&p.preg)?sec('mate','❤️ Paarung',p.sex=='m'?`<button class="b o" style="margin-top:8px" onclick="tog(${p.id})">${p.mok===false?'Paarung gesperrt':'Paarung erlaubt'}</button>${p.care<10?'<div class="mut">Als Vater erst bei Fürsorge 10/10.</div>':''}`:ageM(p)<MAT[p.type]?`<div class="mut" style="margin-top:8px">Paarungsreif ab ${MAT[p.type]} Monaten.</div>`:p.care<10?`<div class="mut" style="margin-top:8px">Paarung erst bei Fürsorge 10/10 (jetzt ${p.care}/10).</div>`:`<button class="b o" style="margin-top:8px" ${p.cool>0?'disabled':''} onclick="mate(${p.id})">${p.cool>0?'Erholt sich ('+p.cool+' Tage)':'Paaren erlauben'}</button>`):''}
  ${p.pts<0?'<div class="neg mut">Kümmere dich bald. Bei -30 Punkten geht das Tier zurück in die Zoohandlung.</div>':''}</div>`}
 function render(){chk();
  $('#hd').textContent='Tag '+(S.day+1)+' · 🪙 '+S.money+' · 🍪 '+(S.treats||0);
@@ -938,7 +939,7 @@ setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)retur
 <script>
 // "Was ist neu" und "Dein Tier hat gewonnen"
 // WICHTIG: bei jeder neuen Funktion NEU.id aendern und die Punkte ersetzen. Ohne neue id erscheint nichts.
-const NEU={id:'2026-12-24b',punkte:['🕒 In der Spielerliste siehst du, wann jemand zuletzt online war','🎨 Tagesthema jetzt unter Turniere, mit euren Stimmen','👑 Champion-Liste unter Turniere','🧬 Bei jedem Tier: Legendär- und Episch-Gen','🔎 Tier antippen zeigt den Besitzer, Name antippen führt in seinen Stall','🧡 Neue Fellfarbe Orange bei Katzen','🏆 Meldung, wenn dein Tier gewonnen hat']};
+const NEU={id:'2026-12-24c',punkte:['❤️ Paarung erst bei Fürsorge 10/10 (Mutter und Vater)','🕒 In der Spielerliste siehst du, wann jemand zuletzt online war','🎨 Tagesthema jetzt unter Turniere, mit euren Stimmen','👑 Champion-Liste unter Turniere','🧬 Bei jedem Tier: Legendär- und Episch-Gen','🔎 Tier antippen zeigt den Besitzer, Name antippen führt in seinen Stall','🧡 Neue Fellfarbe Orange bei Katzen','🏆 Meldung, wenn dein Tier gewonnen hat']};
 (function(){const fenster=(html)=>{const o=document.createElement('div');o.className='tierkarte meldung';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:85vh;overflow:auto;text-align:center">${html}</div>`;document.body.appendChild(o);return o};
 setInterval(()=>{if(!SYNC||!S.plock||document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte'))return;
  if(S.neu!==NEU.id){const neuling=!S.pets.length;S.neu=NEU.id;save();if(neuling)return;
