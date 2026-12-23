@@ -141,26 +141,33 @@ function showNews(){if(!S.news||!S.news.length||$('#news')||!document.body)retur
  o.innerHTML=`<div class="card" style="max-width:340px;width:100%;text-align:center"><h2>🍼 Babys!</h2>${S.news.map(t=>`<p>${esc(t)}</p>`).join('')}<button class="b big">Ansehen</button></div>`;
  o.querySelector('button').onclick=()=>{S.news=[];o.remove();tab='stall';save();render()};document.body.appendChild(o)}
 // Nachricht an den Besitzer des Vaters: einmal zur Geburt, einmal wenn er dran ist
-function dadNews(){let ch=0;dadLitters().forEach(k=>{const l=MK[k],stage=l.first?((l.babies||[]).length?2:3):1;S.seenL=S.seenL||{};if(S.seenL[k]>=stage)return;S.seenL[k]=stage;ch=1;
+function dadNews(){let ch=0;dadLitters().forEach(k=>{const l=MK[k];if(!l.first&&l.until&&Date.now()>=l.until){claimAll(k);return}const stage=l.first?((l.babies||[]).length?2:3):1;S.seenL=S.seenL||{};if(S.seenL[k]>=stage)return;S.seenL[k]=stage;ch=1;
   news(stage==1?`${l.dadPet||'Dein Tier'} ist Vater geworden! ${mn(l)} von ${who(l)} hat Babys. Zuerst wählt ${who(l)}, dann du.`:stage==2?`Du bist dran: Such dir ein Baby aus dem Wurf von ${mn(l)} aus.`:`${l.dadPet||'Dein Tier'} ist Vater geworden! Es gab nur ein Baby, es bleibt bei ${who(l)}.`)});if(ch)save()}
 function litterCards(){let h='';(S.litters||[]).forEach(l=>{const bs=S.pets.filter(x=>l.ids.includes(x.id));if(!bs.length)return;
   h+=l.first?`<div class="card"><h3>Wurf von ${esc(l.mom)}</h3><div class="mut">${esc(l.dadName)} darf sich jetzt ein Baby aussuchen (bis ${new Date(l.until).toLocaleDateString('de-DE')}). Wählt niemand, bleiben alle bei dir.</div></div>`
-  :`<div class="card"><h3>${esc(l.mom)} hat Babys: Du wählst zuerst</h3><div class="mut">Such dir eins aus. Danach darf ${esc(l.dadName)} (Vater) eins nehmen, der Rest bleibt bei dir.</div><div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px">${bs.map(x=>babyBtn(x,'pickMom',l.k,x.id)).join('')}</div></div>`});
+  :`<div class="card"><h3>${esc(l.mom)} hat Babys: Du wählst zuerst</h3><div class="mut">Such dir eins aus. Danach darf ${esc(l.dadName)} (Vater) eins nehmen, der Rest bleibt bei dir. Wählst du nicht bis ${new Date(l.until).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} Uhr, gehören alle Babys ${esc(l.dadName)}.</div><div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px">${bs.map(x=>babyBtn(x,'pickMom',l.k,x.id)).join('')}</div></div>`});
  dadLitters().forEach(k=>{const l=MK[k],bs=(l.babies||[]).slice(0,8);if(l.first&&!bs.length)return;
-  h+=`<div class="card"><h3>${esc(String(l.dadPet||'Dein Tier').slice(0,40))} ist Vater geworden</h3><div class="mut">Wurf von ${esc(mn(l))} (${esc(who(l))}). ${l.first?'Such dir ein Baby aus.':esc(who(l))+' wählt zuerst, danach bist du dran.'}</div><div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px">${l.first?bs.map(b=>babyBtn(clean(b),'pickDad',k,b.id)).join(''):''}</div></div>`});return h}
+  h+=`<div class="card"><h3>${esc(String(l.dadPet||'Dein Tier').slice(0,40))} ist Vater geworden</h3><div class="mut">Wurf von ${esc(mn(l))} (${esc(who(l))}). ${l.first?'Such dir ein Baby aus.':esc(who(l))+' wählt zuerst, danach bist du dran. Wird nicht rechtzeitig gewählt, bekommst du alle Babys.'}</div><div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px">${l.first?bs.map(b=>babyBtn(clean(b),'pickDad',k,b.id)).join(''):''}</div></div>`});return h}
 const litterDoc=(l,babies)=>({u:UID,litter:true,dad:l.dad,dadPet:l.dadName2,dadId:l.dadId,mom:l.mom,momId:l.momId,owner:S.pname||'Spieler',first:l.first,until:l.until,got:0,babies:babies.map(fullPet)});
-async function pickMom(k,id){const l=(S.litters||[]).find(x=>x.k===k);if(!l||l.first||l.busy)return;if(!DB||!SYNC)return toast('Gerade keine Verbindung.');
+async function pickMom(k,id){const l=(S.litters||[]).find(x=>x.k===k);if(!l||l.first||l.busy)return;if(!DB||!SYNC)return toast('Gerade keine Verbindung.');if(Date.now()>=l.until)return toast('Die Zeit ist abgelaufen.');
  const rest=S.pets.filter(x=>l.ids.includes(x.id)&&x.id!==id),nl={...l,first:id,until:Date.now()+PICKT};l.busy=1;
  try{await DB.doc('market/'+k).set(litterDoc(nl,rest));Object.assign(l,{first:id,until:nl.until,ids:rest.map(x=>x.id),sent:1});delete l.busy;save();render();toast(rest.length?'Jetzt ist '+l.dadName+' an der Reihe.':'Es gab nur ein Baby, es bleibt bei dir.')}
  catch(e){delete l.busy;toast('Das hat nicht geklappt.')}}
 async function pickDad(k,id){try{const r=DB.doc('market/'+k),s=await r.get(),d=s.exists&&s.data();if(!d||!d.litter||d.dad!==UID||!d.first||d.got||Date.now()>=d.until)return toast('Nicht mehr möglich.');
   const b=(d.babies||[]).find(x=>+x.id===id);if(!b)return;await r.update({got:id});if(MK[k])MK[k].got=id;
-  const c=clean(b),n=S.nid++,born=Number(b.born)||Date.now();S.pets.push({...c,id:n,born,age:0,pts:0,care:0,gain:0,miss:0,done:{},ren:0,mat:0,cool:0,mok:true,preg:null,kids:[]});
-  const dad=S.pets.find(x=>x.id==d.dadId);if(dad)dad.kids=(dad.kids||[]).concat({id:n,n:c.name,b:c.breed,c:c.color,d:d.u+'_'+d.momId,l:snap(c)});
+  const n=addBaby(b,d);
   S.sel=n;tab='stall';save();render();toast('Das Baby ist jetzt in deinem Stall.')}catch(e){toast('Das hat nicht geklappt.')}}
-function litterSettle(){let ch=0;(S.litters||[]).slice().forEach(l=>{
+function addBaby(b,d){const c=clean(b),n=S.nid++,born=Number(b.born)||Date.now();S.pets.push({...c,id:n,born,age:0,pts:0,care:0,gain:0,miss:0,done:{},ren:0,mat:0,cool:0,mok:true,preg:null,kids:[]});
+ const dad=S.pets.find(x=>x.id==d.dadId);if(dad)dad.kids=(dad.kids||[]).concat({id:n,n:c.name,b:c.breed,c:c.color,d:d.u+'_'+d.momId,l:snap(c)});return n}
+const CL={};
+async function claimAll(k){if(CL[k])return;CL[k]=1;try{const r=DB.doc('market/'+k),s=await r.get(),d=s.exists&&s.data();if(d&&d.litter&&d.dad===UID&&!d.first&&!d.got&&d.until&&Date.now()>=d.until){await r.update({got:'all'});if(MK[k])MK[k].got='all';
+   let n=0;(d.babies||[]).forEach(b=>{n=addBaby(b,d)});if(n)S.sel=n;news(String(d.owner||'Der Mutter-Besitzer').slice(0,24)+' hat nicht rechtzeitig gewählt. Alle '+(d.babies||[]).length+' Babys gehören jetzt dir.');save();render()}}catch(e){}delete CL[k]}
+function litterSettle(){let ch=0;Object.keys(MK).forEach(k=>{const d=MK[k];if(d&&d.litter&&d.u===UID&&d.got==='all'&&!(S.litters||[]).some(l=>l.k===k)){delete MK[k];DB.doc('market/'+k).delete().catch(()=>{})}});(S.litters||[]).slice().forEach(l=>{
   if(!l.sent){l.sent=1;ch=1;DB.doc('market/'+l.k).set(litterDoc(l,S.pets.filter(x=>l.ids.includes(x.id)))).catch(()=>{l.sent=0});return}
-  if(!l.first)return;const d=MK[l.k],done=()=>{S.litters=S.litters.filter(x=>x!==l);delete MK[l.k];DB.doc('market/'+l.k).delete().catch(()=>{});ch=1};
+  const d=MK[l.k],done=()=>{S.litters=S.litters.filter(x=>x!==l);delete MK[l.k];DB.doc('market/'+l.k).delete().catch(()=>{});ch=1};
+  if(!l.first){if(!d||!l.until||Date.now()<l.until)return;
+   // Frist verpasst: die Babys gehoeren jetzt dem Vater-Besitzer (das Angebot bleibt liegen, bis er sie abholt)
+   const n=l.ids.length;S.pets=S.pets.filter(x=>!l.ids.includes(x.id));if(d.got)done();else{S.litters=S.litters.filter(x=>x!==l);ch=1}news('Du hast nicht rechtzeitig gewählt. Alle '+n+' Babys von '+l.mom+' gehören jetzt '+l.dadName+'.');return}
   if(d&&d.got){const g=Number(d.got);if(l.ids.includes(g))S.pets=S.pets.filter(x=>x.id!==g);done();toast(l.dadName+' hat sich ein Baby ausgesucht.')}
   else if(Date.now()>=l.until+36e5){const n=l.ids.length;done();if(n)toast('Niemand hat gewählt, alle Babys bleiben bei dir.')}});return ch}
 function settle(){let ch=DB&&SYNC?litterSettle():0;Object.keys(MK).forEach(k=>{const l=MK[k];if(l&&l.u===UID&&l.declined&&!l.sold&&!SD[k]){const pid=Number(k.split('_').pop());delete S.mk[pid];delete MK[k];DB.doc('market/'+k).delete().catch(()=>{});ch=1;toast(String(l.toName||'Der Spieler').slice(0,24)+' hat dein Angebot abgelehnt.');return}if(l&&l.u===UID&&l.sold===true&&!SD[k]){SD[k]=1;const pid=Number(k.split('_').pop());S.pets=S.pets.filter(x=>x.id!=pid);delete S.mk[pid];S.money+=Number(l.price)||0;DB.doc('market/'+k).delete().catch(()=>{});ch=1;toast('Dein Tier wurde verkauft: +'+(Number(l.price)||0)+' €')}});if(ch)save()}
@@ -250,7 +257,7 @@ function mate(id){const p=S.pets.find(x=>x.id==id);
 function birth(p){const g=p.preg;p.preg=null;p.cool=5;
  const st=S.pets.length;for(let i=0;i<g.n;i++)S.pets.push({id:S.nid++,type:p.type,breed:BB[p.type]?cross(p.type,g.mb,g.pb):null,name:'Baby '+T[p.type].n,fam:{m:node(p.name,p.breed,p.color,p.fam,(UID||'')+'_'+p.id,snap(p)),f:node(g.pn,g.pb,g.pc,g.ff,g.pp?(g.pu||'')+'_'+g.pp:null,g.fg?{g:g.fg,mu:g.fmu||0,mc:g.fmc||null}:null)},...kidLook(p,g),pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,sex:Math.random()<.5?'w':'m',mat:0,cool:0});
  const nk=S.pets.slice(st).map(k=>({id:k.id,n:k.name,b:k.breed,c:k.color,d:(g.pu||'')+'_'+(g.pp||0),l:snap(k)}));p.kids=(p.kids||[]).concat(nk);const dad=g.od&&S.pets.find(x=>x.id==g.od);if(dad)dad.kids=(dad.kids||[]).concat(nk);
- if(g.pu&&!g.od&&g.pu!==UID)S.litters=(S.litters||[]).concat({k:(UID||'')+'_L'+p.id+'_'+Date.now(),dad:g.pu,dadId:g.pp,dadName:String(g.po||g.pn||'Der Vater-Besitzer'),mom:p.name,momId:p.id,dadName2:String(g.pn||'Dein Tier'),ids:nk.map(x=>x.id),first:0,until:0});
+ if(g.pu&&!g.od&&g.pu!==UID)S.litters=(S.litters||[]).concat({k:(UID||'')+'_L'+p.id+'_'+Date.now(),dad:g.pu,dadId:g.pp,dadName:String(g.po||g.pn||'Der Vater-Besitzer'),mom:p.name,momId:p.id,dadName2:String(g.pn||'Dein Tier'),ids:nk.map(x=>x.id),first:0,until:Date.now()+PICKT});
  return g.n}
 const cut=g=>g?{n:g.n,b:g.b,c:g.c,k:g.k||null,l:g.l||null}:null;
 const node=(n,b,c,fam,k,l)=>({n,b,c,k:k||null,l:l||null,m:cut(fam&&fam.m),f:cut(fam&&fam.f)});
