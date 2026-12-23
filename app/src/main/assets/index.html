@@ -743,7 +743,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
 new MutationObserver(karte).observe(m,{childList:true,subtree:true});setTimeout(karte,100);
 })();
 </script>
-<!-- Mehr erleben: Album-Preise, Kalender, Wochenthema, Freunde, Geburtstag, Einladen, Willkommen zurueck -->
+<!-- Mehr erleben: Album-Preise, Kalender, Tagesthema, Freunde, Geburtstag, Einladen, Willkommen zurueck -->
 <style>
 #toast{z-index:1000!important}
 #mehrneu{padding:12px}#mehrneu .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
@@ -766,7 +766,7 @@ const m=document.getElementById('m');
 const LINK='https://kmk7jj5gg7-sudo.github.io/haustierstall/';
 try{const q=new URLSearchParams(location.search).get('einladung');if(q&&/^[\w-]{6,128}$/.test(q))localStorage.setItem('hs_einl',q)}catch(e){}
 const tagNr=()=>Date.parse(berlin(Date.now(),{year:'numeric',month:'2-digit',day:'2-digit'}))/864e5;
-const woche=()=>Math.floor((tagNr()+3)/7);
+const themaTag=()=>Date.parse(ausTag(Date.now()))/864e5; // neuer Tag ab 22 Uhr, wie bei den Turnieren
 const bereit=()=>SYNC&&S.plock;
 const fertig=()=>{save();render()};
 const futter=n=>Object.keys(FN).forEach(t=>fd()[t]+=n);
@@ -782,12 +782,12 @@ const albumOffen=()=>gruppen().some(([n,k])=>!(S.albumP||{})[n]&&k.every(x=>(S.a
 const kal=()=>{if(!S.kal)S.kal={t:0,n:0};return S.kal};
 const heuteGeholt=()=>{const h=berlin(Date.now(),{year:'numeric',month:'2-digit',day:'2-digit'});return kal().t===tagNr()||(!kal().t&&S.daily&&S.daily.d===h)};
 window.daily=function(){}; // der Kalender ersetzt die automatische Tagesbelohnung
-// Wochenthema
-const THEMEN=[['gefleckte Tiere',p=>+p.mu===1],['gestreifte Tiere',p=>+p.mu===2],['Tiere mit weißem Fell',p=>(p.g||[]).includes('#ffffff')]];
+// Tagesthema
+const THEMEN=[['gefleckte Tiere',p=>+p.mu===1],['epische Tiere',p=>stufe(p)===2],['gewöhnliche Tiere',p=>stufe(p)===0],['gestreifte Tiere',p=>+p.mu===2],['seltene Tiere',p=>stufe(p)===1],['Tiere mit weißem Fell',p=>(p.g||[]).includes('#ffffff')]];
 const hash=x=>[...x].reduce((a,c)=>(a*31+c.charCodeAt(0))%100003,7);
 function ergebnis(w){const l=[];const nimm=(u,o,a)=>{const e=a.find(x=>x&&x.w===w);if(e)l.push({u,o,n:String(e.n).slice(0,40),s:Math.min(1000,+e.s||0)+hash(u+w)%10})};
  spieler().forEach(u=>nimm(u,PL[u].name,[PL[u].wt,PL[u].wtl]));nimm(UID,S.pname,[S.wt,S.wtl]);return l.sort((a,b)=>b.s-a.s||hash(a.u)-hash(b.u))}
-const wtPreis=()=>{const w=woche()-1;if(S.wtDone===w)return 0;const l=ergebnis(w),i=l.findIndex(x=>x.u===UID);return i<0?0:l.length<3?5:[50,25,15][i]||0};
+const wtPreis=()=>{const w=themaTag()-1;if(S.wtDone===w)return 0;const l=ergebnis(w),i=l.findIndex(x=>x.u===UID);return i<0?0:l.length<3?5:[50,25,15][i]||0};
 // Freunde
 const blockiert=u=>(S.blocked||[]).includes(u);
 const meintMich=u=>((PL[u]||{}).fr||[]).includes(UID);
@@ -811,8 +811,8 @@ function werber(){if(!bereit())return;let g=null,q=null;try{g=localStorage.getIt
 const S2={
 album(){const a=S.album||{},p=S.albumP||{};zeig('📖 Album-Belohnungen','<div class="mut">Sammle eine ganze Gruppe und hol dir 50 🪙.</div>'+gruppen().map(([n,k],i)=>{const h=k.filter(x=>a[x]).length;return `<div class="z"><span><b>${n}</b><div class="mut">${h} von ${k.length}</div></span>${p[n]?'✅':h===k.length?`<button class="b" data-i="albumholen" data-n="${i}">50 🪙 holen</button>`:''}</div>`}).join(''))},
 kalender(){const g=heuteGeholt(),n=kal().n,tag=g?(n?(n-1)%7+1:1):n%7+1;zeig('📅 7-Tage-Kalender','<div class="mut">Jeden Tag ein Geschenk, am 7. Tag ein großes. Wenn du mal fehlst, geht nichts verloren.</div><div class="kal">'+[1,2,3,4,5,6,7].map(d=>`<div class="${d==tag?'heute':''} ${d<tag||(d==tag&&g)?'weg':''}"><i>${d==7?'🎁':d%2?'🪙':'🍖'}</i>Tag ${d}<br>${d==7?'50 🪙':d%2?'5 🪙':'2 Futter'}</div>`).join('')+'</div>'+(g?'<p>Heute schon abgeholt. Morgen geht es weiter.</p>':'<button class="b big" data-i="tagholen">Heutiges Geschenk holen</button>'))},
-thema(){const w=woche(),[name,passt]=THEMEN[w%3],e=S.wt&&S.wt.w===w?S.wt:null,l=S.pets.filter(passt),r=ergebnis(w-1),pr=wtPreis();
- zeig('🏆 Wochenthema',`<div class="z"><span><b>Diese Woche: ${name}</b><div class="mut">Nächste Woche: ${THEMEN[(w+1)%3][0]}. Ab 3 Teilnehmern: 50, 25 und 15 🪙, sonst 5 🪙.</div></span></div>`+(e?`<div class="z"><span><b>${esc(e.n)}</b> ist angemeldet. Am Montag steht das Ergebnis hier.</span></div>`:l.map(p=>`<div class="z"><div style="width:64px">${bild(p)}</div><span><b>${esc(p.name)}</b></span><button class="b" data-i="anmelden" data-n="${p.id}">Anmelden</button></div>`).join('')||'<p>Dafür hast du gerade kein passendes Tier.</p>')+(r.length?'<h3>Letzte Woche</h3>'+r.slice(0,3).map((x,i)=>`<div class="z"><span>${['🥇','🥈','🥉'][i]} <b>${esc(x.n)}</b> (${x.u===UID?'du':esc(x.o)})</span></div>`).join('')+(pr?`<button class="b big" data-i="wtholen">${pr} 🪙 abholen</button>`:''):''))},
+thema(){const w=themaTag(),[name,passt]=THEMEN[w%THEMEN.length],e=S.wt&&S.wt.w===w?S.wt:null,l=S.pets.filter(passt),r=ergebnis(w-1),pr=wtPreis();
+ zeig('🏆 Tagesthema',`<div class="z"><span><b>Heute: ${name}</b><div class="mut">Morgen: ${THEMEN[(w+1)%THEMEN.length][0]}. Anmelden bis 22 Uhr. Ab 3 Teilnehmern: 50, 25 und 15 🪙, sonst 5 🪙.</div></span></div>`+(e?`<div class="z"><span><b>${esc(e.n)}</b> ist angemeldet. Ab 22 Uhr steht das Ergebnis hier.</span></div>`:l.map(p=>`<div class="z"><div style="width:64px">${bild(p)}</div><span><b>${esc(p.name)}</b></span><button class="b" data-i="anmelden" data-n="${p.id}">Anmelden</button></div>`).join('')||'<p>Dafür hast du gerade kein passendes Tier.</p>')+(r.length?'<h3>Letztes Ergebnis</h3>'+r.slice(0,3).map((x,i)=>`<div class="z"><span>${['🥇','🥈','🥉'][i]} <b>${esc(x.n)}</b> (${x.u===UID?'du':esc(x.o)})</span></div>`).join('')+(pr?`<button class="b big" data-i="wtholen">${pr} 🪙 abholen</button>`:''):''))},
 freunde(){const t=tagNr(),g=S.gift||{},ge=geschenke(),an=anfragen(),l=freunde(),w=gesendet(),name=u=>esc(PL[u].name);
  zeig('👭 Freunde',(an.length?'<h3>Anfragen an dich</h3>'+an.map(u=>`<div class="z"><span><b>${name(u)}</b></span><button class="b" data-i="annfr" data-n="${esc(u)}">Annehmen</button><button class="b o" data-i="ablfr" data-n="${esc(u)}">Ablehnen</button></div>`).join(''):'')+'<h3>Deine Freunde</h3><div class="mut">Schenke jedem Freund einmal am Tag ein Futter. Es kostet dich nichts.</div>'+(l.map(u=>`<div class="z"><span><b>${Date.now()-(PL[u].seen||0)<18e4?'🟢 ':''}${name(u)}</b>${ge.includes(u)?'<div class="mut">hat dir Futter geschenkt</div>':''}</span>${ge.includes(u)&&annOk()?`<button class="b" data-i="annehmen" data-n="${esc(u)}">Annehmen</button>`:''}${g[u]===t?'✅':`<button class="b o" data-i="schenken" data-n="${esc(u)}">🍖 Schenken</button>`}<button class="b o" aria-label="Freund entfernen" data-i="weg" data-n="${esc(u)}">✕</button></div>`).join('')||'<p>Noch keine Freunde.</p>')+(w.length?'<h3>Wartet auf Antwort</h3>'+w.map(u=>`<div class="z"><span><b>${name(u)}</b></span><button class="b o" data-i="weg" data-n="${esc(u)}">Zurückziehen</button></div>`).join(''):'')+'<h3>Neue Anfrage</h3><input type="text" id="fname" maxlength="24" placeholder="Spielername"><button class="b big" data-i="freundneu">Freundschaftsanfrage senden</button>')},
 geburtstag(){const l=gebKinder();zeig('🎂 Geburtstag',l.map(p=>`<div style="text-align:center"><div style="font-size:44px">🎉🎂🎉</div><div style="width:60%;margin:0 auto">${bild(p)}</div><h3>${esc(p.name)} wird ${ageM(p)/12}!</h3>${(S.geb||{})[p.id]===ageM(p)/12?'<p>Geschenk abgeholt ✅</p>':`<button class="b big" data-i="gebholen" data-n="${p.id}">🎁 20 🪙 holen</button>`}</div>`).join('')||'<p>Heute hat kein Tier Geburtstag. Ein Tier feiert immer, wenn es ein volles Jahr alt wird.</p>')},
@@ -826,8 +826,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
  if(S2[a])return S2[a]();
  if(a==='albumholen'){const [name,k]=gruppen()[n];if((S.albumP||{})[name]||!k.every(x=>(S.album||{})[x]))return;(S.albumP||(S.albumP={}))[name]=1;S.money+=50;toast('+50 🪙');fertig();S2.album()}
  if(a==='tagholen'){if(heuteGeholt())return;const k=kal();k.n++;k.t=tagNr();const d=(k.n-1)%7+1;if(d==7)S.money+=50;else if(d%2)S.money+=5;else futter(2);toast(d==7?'🎁 +50 🪙':d%2?'+5 🪙':'+2 Futter je Tierart');fertig();S2.kalender()}
- if(a==='anmelden'){const w=woche(),p=S.pets.find(x=>x.id==n);if(!p||(S.wt&&S.wt.w===w)||!THEMEN[w%3][1](p))return;if(S.wt)S.wtl=S.wt;S.wt={w,n:p.name,s:(p.pts||0)+(p.care||0)};toast(p.name+' ist angemeldet');fertig();S2.thema()}
- if(a==='wtholen'){const pr=wtPreis();if(!pr)return;S.wtDone=woche()-1;S.money+=pr;toast('🏆 +'+pr+' 🪙');fertig();S2.thema()}
+ if(a==='anmelden'){const w=themaTag(),p=S.pets.find(x=>x.id==n);if(!p||(S.wt&&S.wt.w===w)||!THEMEN[w%THEMEN.length][1](p))return;if(S.wt)S.wtl=S.wt;S.wt={w,n:p.name,s:(p.pts||0)+(p.care||0)};toast(p.name+' ist angemeldet');fertig();S2.thema()}
+ if(a==='wtholen'){const pr=wtPreis();if(!pr)return;S.wtDone=themaTag()-1;S.money+=pr;toast('🏆 +'+pr+' 🪙');fertig();S2.thema()}
  if(a==='freundneu'){const v=document.getElementById('fname').value.trim(),u=v&&suche(v);if(!u)return toast('Diesen Spieler gibt es nicht.');anfrage(u);S2.freunde()}
  if(a==='anfrage'){anfrage(n);return}
  if(a==='annfr'){anfrage(n);S2.freunde()}
@@ -855,7 +855,7 @@ function karte(){
  }
  if(tab!=='stall'||window.uiPage)return;
  let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
- const h='<b>🌟 Mehr erleben</b><div class="g">'+[['album','📖','Album-Preise',albumOffen()],['kalender','📅','Kalender',!heuteGeholt()],['thema','🏆','Wochen&shy;thema',wtPreis()>0],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['geburtstag','🎂','Geburts&shy;tag',gebOffen()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
+ const h='<b>🌟 Mehr erleben</b><div class="g">'+[['album','📖','Album-Preise',albumOffen()],['kalender','📅','Kalender',!heuteGeholt()],['thema','🏆','Tages&shy;thema',wtPreis()>0],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['geburtstag','🎂','Geburts&shy;tag',gebOffen()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
 }
 new MutationObserver(karte).observe(m,{childList:true,subtree:true});setTimeout(karte,800);setInterval(karte,5000);
