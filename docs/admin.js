@@ -3,7 +3,8 @@
 (function () {
   if (!window.firebase || !firebase.apps.length) return;
   var ADMIN = '70UWGhoOOsefhZNwZ1leEXUgKly2';
-  var fs = firebase.firestore(), me = null, polls = [], votes = [], bans = {}, bereit = false, offen = null;
+  var fs = firebase.firestore(), me = null, polls = [], votes = [], bans = {}, bereit = false, offen = null, tester = {};
+  window.tz = function (u) { return tester[u] ? ' ⭐' : ''; };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var knopf = function (text, fn, hell) { var b = el('button', 'b' + (hell ? ' o' : ''), text); b.style.cssText = 'width:100%;margin-top:8px'; b.onclick = fn; return b; };
   var feld = function (tag, ph, max) { var e = el(tag); e.placeholder = ph; e.maxLength = max; e.style.cssText = 'width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:16px;padding:10px;border:1px solid #bfe3f7;border-radius:12px'; if (tag === 'textarea') e.style.minHeight = '80px'; return e; };
@@ -145,6 +146,10 @@
         n.value = '';
         fs.collection('gifts').add({ to: u, coins: z, t: Date.now() }).then(function () { toast(name + ' bekommt ' + z + ' Münzen.'); }).catch(fehlt);
       }));
+      c.appendChild(knopf(tester[u] ? '⭐ Tester-Abzeichen wegnehmen' : '⭐ Tester-Abzeichen geben', function () {
+        var hat = !!tester[u], r = fs.doc('tester/' + u);
+        (hat ? r.delete() : r.set({ t: Date.now() })).then(function () { toast(hat ? 'Abzeichen weggenommen.' : name + ' ist jetzt Tester ⭐'); einer(u); }).catch(fehlt);
+      }, true));
       c.appendChild(knopf('🚫 Spieler sperren', function () {
         if (!confirm(name + ' wirklich sperren?')) return;
         fs.doc('bans/' + u).set({ name: name, t: Date.now() }).then(function () {
@@ -253,6 +258,7 @@
     var neuZeichnen = function () { var a = document.activeElement; if (!a || a.tagName !== 'INPUT') render(); };
     fs.collection('polls').onSnapshot(function (q) { polls = liste(q).sort(function (a, b) { return b.t - a.t; }); var erst = !bereit; bereit = true; frisch(); if (erst || tab === 'stall') neuZeichnen(); }, nichts);
     fs.collection('votes').onSnapshot(function (q) { votes = liste(q); frisch(); if (tab === 'stall') neuZeichnen(); }, nichts);
+    fs.collection('tester').onSnapshot(function (q) { tester = {}; q.docs.forEach(function (d) { tester[d.id] = 1; }); if (tester[me] && !S.tabz) { S.tabz = 1; save(); toast('⭐ Du hast das Tester-Abzeichen bekommen!'); } neuZeichnen(); }, nichts);
     fs.doc('bans/' + me).onSnapshot(function (d) { sperre(d.exists); }, nichts);
     fs.collection('gifts').where('to', '==', me).onSnapshot(function (q) { q.docs.forEach(geschenk); }, nichts);
     if (me === ADMIN) { fs.collection('antrag').onSnapshot(function (q) { var mehr = q.docs.length > antraege.length; antraege = liste(q).sort(function (a, b) { return a.t - b.t; }); if (mehr) toast('🔑 Jemand möchte mitspielen. Schau in die Verwaltung.'); frisch(); neuZeichnen(); }, nichts); fs.collection('bans').onSnapshot(function (q) { bans = {}; q.docs.forEach(function (d) { bans[d.id] = d.data(); }); frisch(); }, nichts); neuZeichnen(); }

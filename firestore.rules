@@ -75,6 +75,12 @@ service cloud.firestore {
       allow get, delete: if (an() && request.auth.uid == uid) || chef();
       allow create, update, list: if chef();
     }
+    // Tester-Abzeichen: vergibt nur der Betreiber, alle Mitspieler sehen es
+    match /tester/{uid} {
+      allow read: if drin();
+      allow create, update: if chef();
+      allow delete: if chef() || (an() && request.auth.uid == uid);
+    }
     // Sperren: nur der Betreiber; jeder darf nachsehen, ob er selbst gesperrt ist
     match /bans/{uid} {
       allow get: if an() && (request.auth.uid == uid || chef());

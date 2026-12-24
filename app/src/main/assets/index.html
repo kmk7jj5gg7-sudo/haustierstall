@@ -203,10 +203,10 @@ function playersTab(){
  if(!DB)return `<div class="card"><h2>Spielerprofile</h2><p class="mut">Profile gibt es, sobald du in Claude angemeldet bist und die App \u00fcber den Link ge\u00f6ffnet hast. Dann sehen andere Spieler deinen Stall.</p></div>`;
  if(view){const P=PL[view.u];let h=`<div class="row" style="margin-bottom:8px"><button class="b o" onclick="view=null;render()">Alle Spieler</button></div>`;
   if(!P)return h+'<div class="card">Profil wird geladen\u2026</div>';
-  const ps=(P.pets||[]);h+=`<div class="card"><h2>${esc(P.name||'Spieler')}${view.u==UID?' (du)':''}</h2><div class="mut">${dot(view.u)} ${zuletzt(view.u)} \u00b7 ${ps.length} Tiere</div></div>`;
+  const ps=(P.pets||[]);h+=`<div class="card"><h2>${esc(P.name||'Spieler')}${view.u==UID?' (du)':''}</h2>${window.tz&&tz(view.u)?'<div style="font-weight:800;color:#8a5d00;margin-bottom:4px">⭐ Tester der ersten Stunde</div>':''}<div class="mut">${dot(view.u)} ${zuletzt(view.u)} \u00b7 ${ps.length} Tiere</div></div>`;
   ps.forEach(x=>{const c=clean(x);h+=pubCard(c,view.pid==c.id)});return h}
  let h=marketCards()+`<div class="card"><h3>Dein Spielername</h3><div><b>${esc(S.pname||'–')}</b></div><button class="b o" style="margin-top:8px" onclick="logout(this)">Abmelden</button></div>`;
- const ids=Object.keys(PL).sort((a,b)=>isOn(b)-isOn(a));h+=`<div class="card"><h3>Spieler</h3>`+(ids.length?ids.map(u=>`<div class="row" style="margin-top:6px"><button class="b o" style="width:100%;text-align:left" onclick="go(this.dataset.u,0)" data-u="${esc(u)}">${dot(u)} ${esc(PL[u].name||'Spieler')}${u==UID?' (du)':''} \u00b7 ${(PL[u].pets||[]).length} Tiere \u00b7 ${zuletzt(u)}</button></div>`).join(''):'<div class="mut">Noch niemand sichtbar.</div>')+`</div>`;return h}
+ const ids=Object.keys(PL).sort((a,b)=>isOn(b)-isOn(a));h+=`<div class="card"><h3>Spieler</h3>`+(ids.length?ids.map(u=>`<div class="row" style="margin-top:6px"><button class="b o" style="width:100%;text-align:left" onclick="go(this.dataset.u,0)" data-u="${esc(u)}">${dot(u)} ${esc(PL[u].name||'Spieler')}${window.tz?tz(u):''}${u==UID?' (du)':''} \u00b7 ${(PL[u].pets||[]).length} Tiere \u00b7 ${zuletzt(u)}</button></div>`).join(''):'<div class="mut">Noch niemand sichtbar.</div>')+`</div>`;return h}
 const ageM=p=>Math.floor((Date.now()-p.born)/(3*864e5));
 const zooP=p=>p.pts>=30?p.pts:15,plP=p=>Math.max(30,p.pts);
 const HR5=5*36e5,RND=()=>Math.floor(Date.now()/HR5),LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
