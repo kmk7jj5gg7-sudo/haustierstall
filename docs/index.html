@@ -1191,4 +1191,11 @@ const vorher=render;render=function(){vorher();
 render();
 })();
 </script>
+<script>
+// Einmalig auf seinen Wunsch (24.12.): Geschenk fuer die Spielerin / den Spieler Tati
+(function(){const t=setInterval(()=>{if(!SYNC||!S.plock)return;clearInterval(t);if(nk(S.pname)!=='tati'||S.gmTati)return;S.gmTati=1;
+ const O='#e86a10',id=S.nid++;
+ S.pets.push({id,type:'cat',breed:'mainecoon',name:'Katze '+id,...fromG([O,O,O]),mu:2,mc:'#c4521e',zm:0,zc:null,pts:0,care:5,gain:0,miss:0,age:0,born:Date.now()-36*864e5,done:{},ren:0,sex:'w',mat:0,cool:0,bowl:1,toy:1,kids:[]});
+ S.money+=5000;S.treats=(S.treats||0)+5000;save();render();toast('Geschenk: eine orange Katze, 5000 🪙 und 5000 🍪')},800)})();
+</script>
 </body></html>
