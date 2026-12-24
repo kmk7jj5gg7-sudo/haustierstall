@@ -123,7 +123,7 @@
 
   // ---- Zustimmung zu den Nutzungsbedingungen (vor Namen, Nachrichten usw.) ----
   function zustimmung() {
-    if (!UID || document.getElementById('agb')) return;
+    if (!UID || !SYNC || document.getElementById('agb')) return; // erst wenn der Spielstand geladen ist
     var merk = 'hs_agb_' + UID, ja = S.agb === 1;
     try { ja = ja || localStorage.getItem(merk) === '1'; } catch (e) {}
     if (ja) return;
