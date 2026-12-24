@@ -1113,4 +1113,16 @@ render=function(){vorher();kopf();if(!S.plock)return;const m=$('#m'),p=window.ui
 render();
 })();
 </script>
+<script>
+// Eigene Symbole fuer die Leiste unten (statt Emojis)
+(function(){const s=h=>`<svg viewBox="0 0 48 48" width="1.45em" height="1.45em" style="display:block;margin:0 auto" stroke="#17384d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${h}</svg>`;
+const I={shop:s('<path d="M10 17h28l3 25H7z" fill="#ffb3a1"/><path d="M17 21v-7a7 7 0 0 1 14 0v7" fill="none"/><g fill="#17384d" stroke="none"><ellipse cx="24" cy="34" rx="5" ry="4"/><circle cx="17" cy="29" r="2.3"/><circle cx="21.5" cy="26" r="2.3"/><circle cx="27" cy="26" r="2.3"/><circle cx="31.5" cy="29" r="2.3"/></g>'),
+players:s('<path d="M24 41c0-9 5-13 10-13s11 4 11 13z" fill="#9fd0ee"/><circle cx="34" cy="18" r="7" fill="#ffd9a8"/><path d="M3 42c0-10 6-14 13-14s13 4 13 14z" fill="#7bc47f"/><circle cx="16" cy="17" r="8" fill="#ffd9a8"/>'),
+stall:s('<path d="M9 22v20h30V22" fill="#fff3d6"/><path d="M4 25 24 7l20 18" fill="#e86a10"/><path d="M19 42V31a5 5 0 0 1 10 0v11z" fill="#a85a24"/>'),
+show:s('<path d="M14 9H6c0 9 4 13 10 13M34 9h8c0 9-4 13-10 13" fill="none"/><path d="M13 6h22v12c0 8-5 13-11 13s-11-5-11-13z" fill="#ffd54a"/><path d="M24 31v7" fill="none"/><path d="M15 43h18l-3-6H18z" fill="#a85a24"/>'),
+quiz:s('<circle cx="24" cy="24" r="19" fill="#c9a2ea"/><path d="M17.5 19a6.5 6.5 0 1 1 9.5 5.800c-2 1.2-3 2.3-3 4.700" fill="none" stroke="#fff" stroke-width="5"/><circle cx="24" cy="36" r="3" fill="#fff" stroke="none"/>')};
+const vorher=render;render=function(){vorher();document.querySelectorAll('#nav button').forEach(x=>{const i=x.querySelector('i');if(i&&I[x.dataset.t])i.innerHTML=I[x.dataset.t]})};
+render();
+})();
+</script>
 </body></html>
