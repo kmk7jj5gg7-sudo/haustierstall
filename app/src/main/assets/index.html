@@ -1319,4 +1319,24 @@ window.meilenOffen=()=>MEILEN.some(([k,,,z,f])=>!(S.mst||{})[k]&&f()>=z);
   Object.keys(MK).forEach(k=>{const l=MK[k];if(l&&l.u===UID&&!l.litter&&l.pet&&ids.has(Number(l.pet.id))&&DB)DB.doc('market/'+k).delete().catch(()=>{})});
   save();render();toast('Dein Stall ist jetzt leer.')},6000)},1000)})();
 </script>
+<style>body:not(.aufg) #tagbalken,body:not(.aufg) #zauf,body:not(.aufg) #gziel{display:none!important}</style>
+<script>
+// Aufgeraeumter Stall (24.12.): eine schmale Karte, Antippen zeigt Tagesaufgaben, Zufallsauftrag und Gemeinschaftsziel
+(function(){
+function kompakt(){
+ let c=document.getElementById('aufg');const t=document.getElementById('tagbalken');
+ if(!t){if(c)c.remove();return}
+ const tm=t.textContent.match(/(\d) von 3/),za=S.za&&S.za.d===new Date().toDateString()?S.za:null;
+ const n=(tm?+tm[1]:0)+(za&&za.fertig?1:0),alle=za?4:3;
+ const g=document.getElementById('gziel'),gm=g&&g.textContent.match(/(\d+) von (\d+)/),offen=document.body.classList.contains('aufg');
+ const h=`<div style="display:flex;justify-content:space-between;gap:8px;font-weight:800"><span>${n>=alle?'✅':'🎯'} Aufgaben</span><span style="color:#1b78b8">${n} von ${alle} ${offen?'▴':'▾'}</span></div>`+
+  (gm?`<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span>🤝</span><div style="flex:1;height:8px;border-radius:9px;background:#dfe8ee;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,Math.round(gm[1]/gm[2]*100))}%;background:#7bc47f"></i></div><span class="mut" style="font-size:13px">${gm[1]} von ${gm[2]}</span></div>`:'');
+ if(!c){c=document.createElement('div');c.id='aufg';c.className='card';c.style.cssText='padding:12px 14px;margin:0 0 12px;cursor:pointer';
+  c.onclick=()=>{document.body.classList.toggle('aufg');kompakt()}}
+ if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
+ if(c.nextElementSibling!==t)t.before(c)}
+const zeichnen=render;render=function(){zeichnen.apply(this,arguments);kompakt()};
+setInterval(kompakt,500);
+})();
+</script>
 </body></html>
