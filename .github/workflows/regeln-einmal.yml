@@ -1,0 +1,42 @@
+name: Regeln einmal veroeffentlichen
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/regeln-einmal.yml']
+permissions:
+  contents: read
+jobs:
+  regeln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+        working-directory: push
+      - name: Veroeffentlichen
+        working-directory: push
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          cat > regeln.mjs <<'EOF'
+          import admin from 'firebase-admin';
+          import { readFileSync } from 'fs';
+          import { execSync } from 'child_process';
+          try {
+            admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)) });
+            const neu = readFileSync('../firestore.rules', 'utf8');
+            const vorher = (await admin.securityRules().getFirestoreRuleset()).source[0].content;
+            const alt = execSync('git show 453e772~1:firestore.rules', { cwd: '..' }).toString();
+            console.log('Bisher im Projekt wie in der Ablage:', vorher.trim() === alt.trim());
+            if (vorher.trim() !== alt.trim() && vorher !== neu) { console.log('Abbruch: Im Projekt steht etwas anderes.'); process.exit(1); }
+            await admin.securityRules().releaseFirestoreRulesetFromSource(neu);
+            const jetzt = await admin.securityRules().getFirestoreRuleset();
+            console.log('Veroeffentlicht. Gleich wie im Projekt:', jetzt.source[0].content === neu);
+          } catch (e) { console.log('Fehler:', e.code || 'unbekannt'); process.exit(1); }
+          EOF
+          node regeln.mjs
