@@ -965,7 +965,7 @@ setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)retur
 <script>
 // "Was ist neu" und "Dein Tier hat gewonnen"
 // WICHTIG: bei jeder neuen Funktion NEU.id aendern und die Punkte ersetzen. Ohne neue id erscheint nichts.
-const NEU={id:'2026-12-24i',punkte:['🐶 Neue Zoohandlung: Jedes Tier gibt es nur einmal, wer zuerst kommt','✨ Jeden Samstag um 18 Uhr ein legendäres Tier, alle 2 Tage ein episches','🍪 Neu im Laden: der Leckerlie-Shop mit allen Preisen','🎨 Bei deinem Tier: Fell ändern, Tränke und Foto','🏷️ Spielername ändern (unter Spieler, Alle Spieler)','🎉 Konfetti-Fest, wenn ein neues Tier einzieht','📊 Oben im Stall siehst du, was heute noch offen ist','🖌️ Neue Symbole unten in der Leiste','🥣 Napf und Spielzeug kaufst du jetzt direkt über dem Tier','🗳️ Abstimmung nur noch für erwachsene Tiere, Ausstellung für alle']};
+const NEU={id:'2026-12-24j',punkte:['🐶 Neue Zoohandlung: Jedes Tier gibt es nur einmal, wer zuerst kommt','✨ Jeden Samstag um 18 Uhr ein legendäres Tier, alle 2 Tage ein episches','🍪 Neu im Laden: der Leckerlie-Shop mit allen Preisen','🎨 Bei deinem Tier: Fell ändern, Tränke und Foto','🏷️ Spielername ändern (unter Spieler, Alle Spieler)','🎉 Konfetti-Fest, wenn ein neues Tier einzieht','📊 Oben im Stall siehst du, was heute noch offen ist','🖌️ Neue Symbole unten in der Leiste','🥣 Napf und Spielzeug kaufst du jetzt direkt über dem Tier','🗳️ Abstimmung nur noch für erwachsene Tiere, Ausstellung für alle','💶 In der Stall-Liste kannst du jetzt direkt verkaufen']};
 (function(){const fenster=(html)=>{const o=document.createElement('div');o.className='tierkarte meldung';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:85vh;overflow:auto;text-align:center">${html}</div>`;document.body.appendChild(o);return o};
 setInterval(()=>{if(!SYNC||!S.plock||document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte'))return;
  if(S.neu!==NEU.id){const neuling=!S.pets.length;S.neu=NEU.id;save();if(neuling)return;
@@ -1166,6 +1166,28 @@ const vorher=render;render=function(){vorher();
  const b=$('#tagbalken');if(b)b.remove();
  const k=(text,art_,preis)=>`<button onclick="gear(${Number(p.id)},'${art_}',${preis})" style="flex:1;border:2px solid #e86a10;background:#fff;border-radius:999px;padding:9px 4px;font:800 15px inherit;color:#17384d;white-space:nowrap;cursor:pointer">${text} · ${preis} \u{1FA99}</button>`;
  h.insertAdjacentHTML('afterbegin',`<div id="kaufzeile" style="display:flex;gap:8px;margin:0 0 10px;position:relative;z-index:2">${p.bowl?'':k('🥣 Napf','bowl',5)}${p.toy?'':k(TOY[p.type][0]+' '+TOY[p.type][1],'toy',8)}</div>`)};
+render();
+})();
+</script>
+<script>
+// Verkaufen-Banner in der Stall-Liste (hellblau)
+(function(){
+let offen=null;
+window.vkAuf=id=>{offen=offen===id?null:id;sc=null;render()};
+const vorher=render;render=function(){vorher();
+ if(tab!='stall'||!S.liste)return;
+ $('#m').querySelectorAll('.zeile').forEach(z=>{
+  if(z.querySelector('.vk'))return;const x=/^zeigTier\((\d+)\)/.exec(z.getAttribute('onclick')||'');if(!x)return;
+  const id=+x[1],p=S.pets.find(q=>q.id===id);if(!p)return;const auf=offen===id;
+  const kn=(f,t)=>`<button class="b o" style="flex:1;margin:0;padding:9px 6px;font-size:14px" onclick="${f}(${id})">${t}</button>`;
+  let inhalt='';
+  if(auf){const an=S.mk&&S.mk[id];
+   if(young(p))inhalt='<div class="mut">Verkauf erst ab dem 4. Tag</div>';
+   else if(p.res)inhalt=`<div class="mut">Reserviert für ${esc(p.res.n)}. Erst die Reservierung aufheben.</div>`;
+   else if(an){const o=MK[UID+'_'+id];inhalt=kn('unlist',`Angebot${o&&o.toName?' an '+esc(o.toName):''} zurückziehen`)}
+   else inhalt=(DB?kn('list',`👥 An Spieler<br>${plP(p)} 🪙`):'')+(p.preg?'':kn('sell',`🏪 An Zoohandlung<br>${zooP(p)} 🪙`));
+   if(p.preg&&!an&&!young(p)&&!p.res)inhalt+='<div class="mut" style="flex:1">Schwangere Tiere nur an Spieler</div>'}
+  z.insertAdjacentHTML('beforeend',`<div class="vk" onclick="event.stopPropagation()" style="flex-basis:100%;cursor:default"><button onclick="vkAuf(${id})" aria-expanded="${auf}" style="display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:10px;background:#e0f1fc;color:#17638f;font-family:inherit;font-weight:800;font-size:14px;padding:7px 14px;cursor:pointer"><span>💶 Verkaufen</span><span>${auf?'▴':'▾'}</span></button>${auf?`<div style="display:flex;gap:8px;margin-top:8px;align-items:center">${inhalt}</div>`:''}</div>`)})};
 render();
 })();
 </script>
