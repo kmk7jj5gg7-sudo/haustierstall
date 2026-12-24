@@ -1250,7 +1250,7 @@ function karte(){
  const h=`<div style="display:flex;justify-content:space-between;gap:8px;font-weight:800"><span>🤝 Gemeinschaftsziel</span><span>${s.summe} von ${s.ziel}</span></div><div>${icon} Diese Woche zusammen ${wort}</div>
  <div style="height:14px;border-radius:9px;background:#dfe8ee;margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:${pz}%;background:#7bc47f"></i></div>
  <div class="mut">Dein Beitrag: <b>${s.mein}</b>${s.mein<10?' · ab 10 gibt es Belohnungen':' · du bist dabei'}</div>
- <div class="mut">${ok(50)}Hälfte: Futterpaket<br>${ok(100)}Ziel: 30 🪙 + 20 🍪<br>${ok(150)}150 %: Abzeichen 🏅${S.gzAbz?' (du hast '+Number(S.gzAbz)+')':''}</div>
+ <div class="mut">${ok(50)}Hälfte (${s.ziel/2}): Futterpaket<br>${ok(100)}Ziel (${s.ziel}): 30 🪙 + 20 🍪<br>${ok(150)}Extra-Ziel (${s.ziel*1.5}): Abzeichen 🏅${S.gzAbz?' (du hast '+Number(S.gzAbz)+')':''}</div>
  ${s.top.length?'<div style="margin-top:6px">Fleißigste: '+s.top.map((x,i)=>['🥇','🥈','🥉'][i]+' '+esc(x.n)+' ('+x.v+')').join(' · ')+'</div>':''}`;
  let c=da;if(!c){c=document.createElement('div');c.id='gziel';c.className='card';c.style.cssText='padding:12px 14px;margin:0 0 12px'}
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
