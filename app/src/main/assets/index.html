@@ -555,7 +555,7 @@ function render(){chk();
   if(pick.t){const sel=vb(pick.t,pick.br);h+=`<div class="card">${BB[pick.t]?`<div class="row">${SHOP[pick.t].map(k=>`<button class="b ${sel==k?'':'o'}" onclick="pick.br='${k}';render()">${bname(pick.t,k)}</button>`).join('')}</div>`:''}${wunschKarte(sel)}<div class="mut" style="margin:10px 0;text-align:left"><b>Chancen ohne Wünsche:</b> Gewöhnlich ca. 53 %, Selten 33 %, Episch 13,5 %, Legendär 0,5 % (Herz, Stern oder Pfote). Weibchen oder Männchen je 50 %. Mit Wünschen ändern sich die Chancen, ein gewünschtes Zeichen macht das Tier sicher legendär. Dazu kann ein Tier ruhende Gene tragen: Legendär ca. 3 %, Episch ca. 8 %.</div><button class="b big" onclick="buy()">Box öffnen · ${PREIS.tier} 🪙${extra(wunsch())?' + '+extra(wunsch())+' 🍪':''}</button></div>`}}
  if(tab=='shop')h+=zooCards();
  if(tab=='show')h+=showTab();
- if(tab=='quiz')h+=quizTab()+'<button class="b o big" data-i="tierinfo">📋 Tier-Infos zum Spiel</button>';
+ if(tab=='quiz')h+=quizTab()+'<div class="card" style="text-align:center">💡 <b>Kleiner Tipp:</b> Lies dir die Tier-Infos durch.<button class="b o big" data-i="tierinfo">📋 Tier-Infos zum Spiel</button></div>';
  if(tab=='players')h+=playersTab();
  if(DB&&SYNC){if(litterSettle())save();dadNews()}
  if(tab=='stall')h=litterCards()+h;
