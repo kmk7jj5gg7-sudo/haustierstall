@@ -965,7 +965,7 @@ setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)retur
 <script>
 // "Was ist neu" und "Dein Tier hat gewonnen"
 // WICHTIG: bei jeder neuen Funktion NEU.id aendern und die Punkte ersetzen. Ohne neue id erscheint nichts.
-const NEU={id:'2026-12-24f',punkte:['🐶 Neue Zoohandlung: Jedes Tier gibt es nur einmal, wer zuerst kommt','✨ Jeden Samstag um 18 Uhr ein legendäres Tier, alle 2 Tage ein episches','🍪 Neu im Laden: der Leckerlie-Shop mit allen Preisen','🎨 Bei deinem Tier: Fell ändern, Tränke und Foto','🏷️ Spielername ändern (unter Spieler, Alle Spieler)']};
+const NEU={id:'2026-12-24g',punkte:['🐶 Neue Zoohandlung: Jedes Tier gibt es nur einmal, wer zuerst kommt','✨ Jeden Samstag um 18 Uhr ein legendäres Tier, alle 2 Tage ein episches','🍪 Neu im Laden: der Leckerlie-Shop mit allen Preisen','🎨 Bei deinem Tier: Fell ändern, Tränke und Foto','🏷️ Spielername ändern (unter Spieler, Alle Spieler)','🎉 Konfetti-Fest, wenn ein neues Tier einzieht','📊 Oben im Stall siehst du, was heute noch offen ist','🖌️ Neue Symbole unten in der Leiste']};
 (function(){const fenster=(html)=>{const o=document.createElement('div');o.className='tierkarte meldung';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:85vh;overflow:auto;text-align:center">${html}</div>`;document.body.appendChild(o);return o};
 setInterval(()=>{if(!SYNC||!S.plock||document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte'))return;
  if(S.neu!==NEU.id){const neuling=!S.pets.length;S.neu=NEU.id;save();if(neuling)return;
