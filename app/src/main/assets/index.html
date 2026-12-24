@@ -893,7 +893,11 @@ album(){const a=S.album||{},p=S.albumP||{};zeig('📖 Album-Belohnungen','<div c
 kalender(){const g=heuteGeholt(),n=kal().n,tag=g?(n?(n-1)%7+1:1):n%7+1;zeig('📅 7-Tage-Kalender','<div class="mut">Jeden Tag ein Geschenk, am 7. Tag ein großes. Wenn du mal fehlst, geht nichts verloren.</div><div class="kal">'+[1,2,3,4,5,6,7].map(d=>`<div class="${d==tag?'heute':''} ${d<tag||(d==tag&&g)?'weg':''}"><i>${d==7?'🎁':d%2?'🪙':'🍖'}</i>Tag ${d}<br>${d==7?'50 🪙':d%2?'5 🪙':'2 Futter'}</div>`).join('')+'</div>'+(g?'<p>Heute schon abgeholt. Morgen geht es weiter.</p>':'<button class="b big" data-i="tagholen">Heutiges Geschenk holen</button>'))},
 freunde(){const t=tagNr(),g=S.gift||{},ge=geschenke(),an=anfragen(),l=freunde(),w=gesendet(),name=u=>esc(PL[u].name);
  zeig('👭 Freunde',(an.length?'<h3>Anfragen an dich</h3>'+an.map(u=>`<div class="z"><span><b>${name(u)}</b></span><button class="b" data-i="annfr" data-n="${esc(u)}">Annehmen</button><button class="b o" data-i="ablfr" data-n="${esc(u)}">Ablehnen</button></div>`).join(''):'')+'<h3>Deine Freunde</h3><div class="mut">Schenke jedem Freund einmal am Tag ein Futter. Es kostet dich nichts.</div>'+(l.map(u=>`<div class="z"><span><b>${Date.now()-(PL[u].seen||0)<18e4?'🟢 ':''}${name(u)}</b>${ge.includes(u)?'<div class="mut">hat dir Futter geschenkt</div>':''}</span>${ge.includes(u)&&annOk()?`<button class="b" data-i="annehmen" data-n="${esc(u)}">Annehmen</button>`:''}${g[u]===t?'✅':`<button class="b o" data-i="schenken" data-n="${esc(u)}">🍖 Schenken</button>`}<button class="b o" aria-label="Freund entfernen" data-i="weg" data-n="${esc(u)}">✕</button></div>`).join('')||'<p>Noch keine Freunde.</p>')+(w.length?'<h3>Wartet auf Antwort</h3>'+w.map(u=>`<div class="z"><span><b>${name(u)}</b></span><button class="b o" data-i="weg" data-n="${esc(u)}">Zurückziehen</button></div>`).join(''):'')+'<h3>Neue Anfrage</h3><input type="text" id="fname" maxlength="24" placeholder="Spielername"><button class="b big" data-i="freundneu">Freundschaftsanfrage senden</button>')},
-tierinfo(){const z=(a,b,c,d)=>`<tr><td style="padding:6px 4px;text-align:left"><b>${a}</b></td><td style="padding:6px 4px">${b}</td><td style="padding:6px 4px">${c}</td><td style="padding:6px 4px">${d}</td></tr>`,reihe=[['dog','2–3'],['cat','3–4'],['rabbit','1–5'],['hamster','4–6']];
+meilen(){const h=S.mst||(S.mst={});let m=0,t=0;const l=MEILEN.map(([k,i,n,z,f,muenzen,kekse])=>{const hat=f();let neu=false;if(!h[k]&&hat>=z){h[k]=1;m+=muenzen;t+=kekse;neu=true}
+  return `<div class="z"><span style="text-align:left"><b>${i} ${n}</b><div class="mut">${muenzen} 🪙${kekse?' + '+kekse+' 🍪':''}${h[k]||z===1?'':' · '+Math.min(hat,z)+' von '+z}</div></span><b>${neu?'🎉 neu':h[k]?'✅':'⬜'}</b></div>`});
+  if(m||t){S.money+=m;S.treats=(S.treats||0)+t;save();render()}
+  zeig('🏅 Meilensteine',(m?'<p><b>Du bekommst '+m+' 🪙'+(t?' und '+t+' 🍪':'')+'!</b></p>':'')+'<div class="mut">'+Object.keys(h).length+' von '+MEILEN.length+' geschafft</div>'+l.join(''))},
+ tierinfo(){const z=(a,b,c,d)=>`<tr><td style="padding:6px 4px;text-align:left"><b>${a}</b></td><td style="padding:6px 4px">${b}</td><td style="padding:6px 4px">${c}</td><td style="padding:6px 4px">${d}</td></tr>`,reihe=[['dog','2–3'],['cat','3–4'],['rabbit','1–5'],['hamster','4–6']];
   zeig('📋 Tier-Infos','<div class="mut">So ist es im Spiel, nicht im echten Leben.</div><table style="width:100%;border-collapse:collapse;text-align:center;font-size:14px;margin:8px 0"><tr class="mut"><th></th><th>Schwanger</th><th>Paaren ab</th><th>Babys</th></tr>'+reihe.map(([t,n])=>z(T[t].e+' '+T[t].n,DAYS[t]+' Tage',MAT[t]+' Mon.<br><small>('+MAT[t]*3+' Tage)</small>',n)).join('')+'</table><div style="text-align:left;line-height:1.5"><h3>Alter</h3><p>1 Tiermonat = 3 echte Tage. Baby ist ein Tier bis 3 Monate (9 Tage). Verkaufen geht ab dem 4. Tag.</p><h3>Paarung</h3><p>Mutter und Vater müssen alt genug sein und Fürsorge 10/10 haben. Beim Männchen muss „Paarung erlaubt“ stehen. Den Vater sucht das Spiel zufällig aus.</p><h3>Nach der Geburt</h3><p>Die Mutter macht 5 Spieltage Pause. Ein Spieltag zählt höchstens alle 24 Stunden und nur, wenn du das Spiel öffnest.</p><h3>Fürsorge</h3><p>Spielen und Streicheln geben je 1 Punkt, höchstens 10. Ohne Pflege sinkt sie nach ein paar Tagen.</p></div>')},
  einladen(){const n=Math.min(5,geworben().length);zeig('💌 Freunde einladen',`<div class="mut">Lade 5 Freunde ein und gestalte dir ein <b>legendäres Tier</b> ganz nach Wunsch. Ein Freund zählt, wenn er über deinen Link neu anfängt, die „Ersten Schritte“ schafft und an 3 Tagen spielt. Zweitkonten auf demselben Gerät zählen nicht.</div><div class="z"><span><b>${n} von 5 Freunden</b><div class="balken"><b style="width:${n*20}%"></b></div>${unterwegs().length?`<div class="mut">${unterwegs().length} noch unterwegs (noch keine 3 Tage gespielt)</div>`:''}</span></div>${S.einTier?'<div class="z"><span>✅ Dein Wunschtier hast du schon bekommen.</span></div>':n>=5?'<button class="b big" data-i="gestalten">✨ Wunschtier gestalten</button>':'<button class="b big" data-i="teilen">Einladungslink verschicken</button>'}`)},
 gestalten(){const w=S.wunsch||(S.wunsch={type:'dog',breed:'dog',sex:'w',g:[COL[2],COL[2],COL[0]],mu:0,mc:COL[0],zm:1,zc:COL[0]});const k=(feld,wert,text,an)=>`<button class="wk ${an?'an':''}" data-i="w" data-f="${feld}" data-v="${wert}">${text}</button>`,farbe=(feld,akt)=>farben(w.type).map(c=>`<button class="farbe ${akt===c?'an':''}" style="background:${c}" aria-label="${CN[c]}" data-i="w" data-f="${feld}" data-v="${c}"></button>`).join('');
@@ -936,7 +940,7 @@ function karte(){
  }
  if(tab!=='stall'||window.uiPage)return;
  let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
- const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',window.anfragenNeu&&anfragenNeu()]]:[],[['tierinfo','📋','Tier-Infos',0]]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
+ const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',window.anfragenNeu&&anfragenNeu()]]:[],[['meilen','🏅','Meilen&shy;steine',window.meilenOffen&&meilenOffen()],['tierinfo','📋','Tier-Infos',0]]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
  const kr=document.getElementById('krecht');if(kr&&m.lastElementChild!==kr)m.append(kr)
 }
@@ -964,7 +968,7 @@ setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)retur
 <script>
 // "Was ist neu" und "Dein Tier hat gewonnen"
 // WICHTIG: bei jeder neuen Funktion NEU.id aendern und die Punkte ersetzen. Ohne neue id erscheint nichts.
-const NEU={id:'2026-12-24k',punkte:['🤝 Neu: das Gemeinschaftsziel der Woche – alle helfen zusammen und bekommen Belohnungen (im Stall oben)','📋 Tier-Infos: Schwangerschaft, Paarung und Alter nachlesen (Mehr erleben oder Quiz)']};
+const NEU={id:'2026-12-24l',punkte:['🤝 Neu: das Gemeinschaftsziel der Woche – alle helfen zusammen und bekommen Belohnungen (im Stall oben)','🏅 Meilensteine mit Belohnungen (Mehr erleben)','📋 Tier-Infos: Schwangerschaft, Paarung und Alter nachlesen (Mehr erleben oder Quiz)']};
 (function(){const fenster=(html)=>{const o=document.createElement('div');o.className='tierkarte meldung';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:85vh;overflow:auto;text-align:center">${html}</div>`;document.body.appendChild(o);return o};
 setInterval(()=>{if(!SYNC||!S.plock||document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte'))return;
  if(S.neu!==NEU.id){const neuling=!S.pets.length;S.neu=NEU.id;save();if(neuling)return;
@@ -1250,5 +1254,19 @@ function karte(){
 const zeichnen=render;render=function(){zeichnen.apply(this,arguments);karte()};
 setInterval(karte,3000);
 })();
+</script>
+<script>
+// Meilensteine (24.12.): Belohnung wird beim Oeffnen der Seite gutgeschrieben
+window.MEILEN=[
+ ['tier1','🐾','Erstes Tier',1,()=>S.pets.length,10,0],
+ ['wurf','🍼','Erster Wurf',1,()=>S.pets.some(p=>p.kids&&p.kids.length)?1:0,30,0],
+ ['liebe','💚','Ein Tier mit Fürsorge 10/10',1,()=>S.pets.some(p=>p.care>=10)?1:0,20,0],
+ ['pokal','🏆','Erster Pokal oder Schleife',1,()=>S.pets.some(p=>p.cups&&[].concat(p.cups).some(x=>+x>0))?1:0,30,0],
+ ['tier5','🏠','5 Tiere im Stall',5,()=>S.pets.length,20,0],
+ ['tier10','🏡','10 Tiere im Stall',10,()=>S.pets.length,40,0],
+ ['tier25','🏰','25 Tiere im Stall',25,()=>S.pets.length,80,10],
+ ['tag7','📅','7 Spieltage dabei',7,()=>+S.day||0,30,0],
+ ['tag30','🎖️','30 Spieltage dabei',30,()=>+S.day||0,80,20]];
+window.meilenOffen=()=>MEILEN.some(([k,,,z,f])=>!(S.mst||{})[k]&&f()>=z);
 </script>
 </body></html>
