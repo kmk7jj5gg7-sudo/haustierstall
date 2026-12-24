@@ -853,6 +853,10 @@ const suche=name=>spieler().find(u=>nk(PL[u].name)===nk(name));
 const gruppen=()=>[['Alle Farben',COL.map(c=>'c:'+c)],['Alle Muster',[0,1,2].map(i=>'m:'+i)],['Alle Zeichen',[1,2,3].map(i=>'z:'+i)],['Alle Seltenheiten',[0,1,2,3].map(i=>'s:'+i)],...Object.keys(SHOP).map(t=>['Alle '+({dog:'Hunde',cat:'Katzen'}[t]||T[t].n)+'-Rassen',SHOP[t].map(b=>'r:'+t+':'+b)])];
 const albumOffen=()=>gruppen().some(([n,k])=>!(S.albumP||{})[n]&&k.every(x=>(S.album||{})[x]));
 window.albumOffen=albumOffen;
+// Wo gibt es gerade etwas abzuholen? (fuer die roten Punkte)
+window.abholbar=()=>{const gibt=f=>{try{return !!f()}catch(e){return false}},freunde_=gibt(()=>anfragen().length||geschenke().length&&annOk());
+ return {album:gibt(albumOffen),freunde:freunde_,thema:gibt(()=>window.themaPreis&&themaPreis()),
+  stall:gibt(albumOffen)||gibt(()=>!heuteGeholt())||gibt(()=>window.meilenOffen&&meilenOffen())||gibt(()=>!S.einTier&&geworben().length>=5)}};
 // Kalender
 const kal=()=>{if(!S.kal)S.kal={t:0,n:0};return S.kal};
 const heuteGeholt=()=>{return kal().t===tagNr()};
@@ -1322,6 +1326,20 @@ function kompakt(){
  if(c.nextElementSibling!==t)t.before(c)}
 const zeichnen=render;render=function(){zeichnen.apply(this,arguments);kompakt()};
 setInterval(kompakt,500);
+})();
+</script>
+<style>.rp{position:relative}.rp::after{content:'';position:absolute;top:-4px;right:-3px;width:13px;height:13px;border-radius:50%;background:#e0342b;border:2px solid #fff;z-index:4}.tile.rp::after,nav button.rp::after{top:4px;right:8px}</style>
+<script>
+// Rote Punkte: ueberall dort, wo noch etwas abzuholen ist, bis es abgeholt wurde
+(function(){
+function punkte(){
+ if(!window.abholbar||!S.plock)return;const a=abholbar();
+ const setz=(wahl,an)=>document.querySelectorAll(wahl).forEach(e=>e.classList.toggle('rp',!!an&&!e.disabled&&!e.querySelector('em')));
+ setz('[data-i="albumholen"],[data-i="tagholen"],[data-i="annehmen"],[data-i="annfr"],[data-i="backholen"],[data-i="wtholen"],[data-z="paket"]',true);
+ setz('[data-i="album"]',a.album);setz('button.tile[data-i="freunde"],#frk button[data-i="freunde"]',a.freunde);setz('.tile[data-p="thema"]',a.thema);
+ setz('#nav button[data-t="stall"]',a.stall&&tab!=='stall');setz('#nav button[data-t="players"]',a.freunde&&tab!=='players');setz('#nav button[data-t="show"]',a.thema&&tab!=='show')}
+const zeichnen=render;render=function(){zeichnen.apply(this,arguments);punkte()};
+setInterval(punkte,500);
 })();
 </script>
 </body></html>
