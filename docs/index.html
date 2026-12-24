@@ -993,6 +993,20 @@ const t0=setInterval(()=>{if(!DB||!SYNC)return;clearInterval(t0);
  const neu=()=>{const a=document.activeElement;if(!a||a.tagName!=='INPUT')render()};
  try{DB.collection('laden').onSnapshot(q=>{const o={};q.docs.forEach(d=>o[d.id]=1);LADEN=o;neu()},()=>{LADEN=false;neu()})}catch(e){LADEN=false}},500);
 
+// eigenes Kauf-Fenster statt der grauen Frage
+const frage=(html,ja)=>new Promise(ok=>{const o=document.createElement('div');o.className='tierkarte';o.id='kfrage';o.style.cssText='position:fixed;inset:0;z-index:998;background:rgba(10,30,45,.65);display:flex;align-items:center;justify-content:center;padding:18px';
+ o.innerHTML=`<div class="card" style="width:100%;max-width:340px;max-height:88vh;overflow:auto;text-align:center;margin:0">${html}<button class="b big" data-ja>${ja||'Kaufen'}</button><button class="b o big" data-nein>Abbrechen</button></div>`;
+ const zu=w=>{o.remove();ok(w)};o.querySelector('[data-ja]').onclick=()=>zu((o.querySelector('input')||{}).value??true);o.querySelector('[data-nein]').onclick=()=>zu(false);document.body.appendChild(o)});
+const preisZeile=(l,m)=>`<div style="font-size:26px;font-weight:800;margin-top:6px">${[l?l+' 🍪':'',m?m+' 🪙':''].filter(Boolean).join(' + ')}</div><div class="mut">Danach hast du noch ${[l?((S.treats||0)-l)+' 🍪':'',m?(S.money-m)+' 🪙':''].filter(Boolean).join(' und ')}</div>`;
+// oben antippen: Muenzen verdienen oder Leckerlie-Shop
+function muenzInfo(){const o=document.createElement('div');o.className='tierkarte';o.style.cssText='position:fixed;inset:0;z-index:998;background:rgba(10,30,45,.65);display:flex;align-items:center;justify-content:center;padding:18px';
+ o.innerHTML=`<div class="card" style="width:100%;max-width:340px;text-align:center;margin:0"><h2>🪙 So verdienst du Münzen</h2>${[['❓','Quiz','5 pro richtige Antwort'],['📋','Tagesaufgaben','bis zu 20 am Tag'],['🏆','Turniere','bis zu 50'],['📅','Wochengeld','bis zu 25']].map(([i,n,t])=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-top:10px;gap:8px"><b>${i} ${n}</b><span class="mut" style="text-align:right">${t}</span></div>`).join('')}<button class="b big" data-q>Zum Quiz</button><button class="b o big" data-z>Schließen</button></div>`;
+ o.querySelector('[data-q]').onclick=()=>{o.remove();nav2('quiz')};o.querySelector('[data-z]').onclick=()=>o.remove();document.body.appendChild(o)}
+function kopf(){const h=$('#hd');if(!h)return;const k=(was,t,name)=>`<button data-kopf="${was}" aria-label="${name}" style="border:0;background:var(--sky);border-radius:99px;padding:6px 8px;margin-left:5px;font:inherit;color:inherit;cursor:pointer;white-space:nowrap">${t} ＋</button>`;
+ h.style.cssText='background:none;padding:0;display:flex;align-items:center;white-space:nowrap;font-size:13px';
+ h.innerHTML='<span>Tag '+(S.day+1)+'</span>'+k('m','🪙 '+S.money,'Münzen verdienen')+k('l','🍪 '+(S.treats||0),'Leckerlie-Shop')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kopf]');if(!b||document.querySelector('.tierkarte'))return;if(b.dataset.kopf==='m')return muenzInfo();nav2('shop');seite('treats')});
+
 // ---- Tiere im Laden: fuer alle gleich, aus der Nummer berechnet ----
 function zufall(text,fn){let a=2166136261;for(const c of text)a=Math.imul(a^c.charCodeAt(0),16777619);const alt=Math.random;
  Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296};try{return fn()}finally{Math.random=alt}}
@@ -1014,7 +1028,8 @@ function insStall(q,name){const p={id:S.nid++,...q,name:name||T[q.type].n+' '+(S
 window.ladenKauf=async(id,a)=>{if(busy||!LADEN)return;const angebote=a==='normal'?stand():angebot(),x=angebote.find(y=>y.id===id);if(!x)return render();
  const m=a==='normal'?P.normal:0,l=a==='episch'?P.episch:a==='legende'?P.legende:0;
  if(S.money<m)return toast('Zu wenig Münzen.');if((S.treats||0)<l)return toast('Zu wenig Leckerlies.');
- if(!confirm(bname(x.q.type,x.q.breed)+' für '+(l?l+' Leckerlies':m+' Münzen')+' kaufen?'))return;
+ const bq={...x.q,born:Date.now()};busy=true;const ja=await frage(`<h2>${bname(bq.type,bq.breed)} ${gz(bq.sex)}</h2><div style="width:200px;max-width:100%;margin:0 auto">${art(ik(bq),bq)}</div>${rarRow(bq)}${preisZeile(l,m)}`);busy=false;
+ if(!ja||!LADEN)return;if(S.money<m||(S.treats||0)<l)return;
  busy=true;try{const r=DB.doc('laden/'+id),s=await r.get();if(s.exists){LADEN[id]=1;render();return toast('Schon verkauft. Jemand war schneller.')}
   await r.set({t:Date.now()});LADEN[id]=1;S.money-=m;S.treats=(S.treats||0)-l;insStall(x.q);tab='stall';save();nav2('stall');toast('Dein neues Tier ist da!')}
  catch(e){toast('Kauf nicht möglich. Vielleicht war jemand schneller.')}finally{busy=false}};
@@ -1038,17 +1053,17 @@ function shopSeite(){const pk_=[['Klein',50,'0,99 €'],['Mittel',200,'3,49 €'
 
 // ---- Am eigenen Tier: Name, Fell, Traenke, Foto ----
 window.nameRow=p=>`<div class="row" style="margin-top:8px"><input type="text" id="rn${p.id}" maxlength="24" placeholder="Neuer Name" style="flex:1;min-width:0"><button class="b o" onclick="rename(${p.id})">Umbenennen${p.ren?' · '+P.tiername+' 🍪':''}</button></div>`;
-window.rename=id=>{const p=S.pets.find(x=>x.id==id);if(!p)return;const v=($('#rn'+id).value||'').trim().slice(0,24);if(!v)return toast('Schreib erst den neuen Namen.');
- if(p.ren){if((S.treats||0)<P.tiername)return toast('Zu wenig Leckerlies.');if(!confirm('„'+v+'“ für '+P.tiername+' Leckerlies?'))return;S.treats-=P.tiername}p.name=v;p.ren=1;document.activeElement.blur();save();render()};
+window.rename=async id=>{const p=S.pets.find(x=>x.id==id);if(!p)return;const v=($('#rn'+id).value||'').trim().slice(0,24);if(!v)return toast('Schreib erst den neuen Namen.');
+ if(p.ren){if((S.treats||0)<P.tiername)return toast('Zu wenig Leckerlies.');if(!await frage(`<h2>Umbenennen in „${esc(v)}“?</h2>${preisZeile(P.tiername,0)}`,'Umbenennen'))return;S.treats-=P.tiername}p.name=v;p.ren=1;document.activeElement.blur();save();render()};
 const FELL={};
 const wahlFell=p=>FELL[p.id]||(FELL[p.id]={g:genesOf(p).slice(),mu:p.mu||0,mc:p.mc||null});
 window.fellWahl=(id,k,v)=>{const p=S.pets.find(x=>x.id===id);if(!p)return;const w=wahlFell(p);if(k==='mu'){w.mu=v;if(v&&!w.mc)w.mc=PC.find(c=>c!==colorsOf(w.g)[0][0])}else if(k==='mc')w.mc=v;else w.g[k]=v;render()};
 const zahl=(g,mu)=>colorsOf(g).length+(mu?1:0);
-window.fellKauf=(id,was)=>{const p=S.pets.find(x=>x.id===id);if(!p)return;const w=wahlFell(p),g=was==='farbe'?w.g:genesOf(p),mu=was==='muster'?w.mu:(p.mu||0),mc=was==='muster'?(w.mu?w.mc:null):p.mc,preis=was==='farbe'?P.farbe:P.muster;
+window.fellKauf=async(id,was)=>{const p=S.pets.find(x=>x.id===id);if(!p)return;const w=wahlFell(p),g=was==='farbe'?w.g:genesOf(p),mu=was==='muster'?w.mu:(p.mu||0),mc=was==='muster'?(w.mu?w.mc:null):p.mc,preis=was==='farbe'?P.farbe:P.muster;
  if(was==='farbe'&&g.join()===genesOf(p).join())return toast('Wähle erst eine andere Farbe.');if(was==='muster'&&mu===(p.mu||0)&&mc===(p.mc||null))return toast('Wähle erst ein anderes Muster.');
  if(zahl(g,mu)>3)return toast('Höchstens 3 sichtbare Farben. Muster zählt als Farbe.');
  if((S.treats||0)<preis)return toast('Zu wenig Leckerlies.');if(S.money<P.fellMuenzen)return toast('Zu wenig Münzen.');
- if(!confirm((epik(p)?'Achtung: Dein Tier verliert dabei sein Episch-Gen. ':'')+'Für '+preis+' Leckerlies und '+P.fellMuenzen+' Münzen ändern?'))return;
+ const nach={...p,g,mu,mc:mu?mc:null};if(!await frage(`<h2>Neues Fell</h2><div style="width:200px;max-width:100%;margin:0 auto">${art(ik(nach),nach)}</div>${epik(p)?'<p class="neg"><b>Achtung: Dein Tier verliert dabei sein Episch-Gen.</b></p>':''}${preisZeile(preis,P.fellMuenzen)}`,'Ändern'))return;
  S.treats-=preis;S.money-=P.fellMuenzen;const c=colorsOf(g);Object.assign(p,{g:g.slice(),color:c[0][0],spotc:c[1]?c[1][0]:null,spots:c[1]?[[0,0,0]]:[],mu,mc:mu?mc:null});delete FELL[id];save();render();toast('Das neue Fell steht ihm gut!')};
 function fellBox(p){const w=wahlFell(p),kn=(an,fn,t)=>`<button class="b ${an?'':'o'}" style="padding:8px 11px" onclick="${fn}">${t}</button>`;
  const punkte=(liste,akt,fn)=>`<div class="row" style="margin-top:6px;flex-wrap:wrap">${liste.map(c=>`<button aria-label="${CN[c]||PN[c]||''}" onclick="${fn(c)}" style="width:34px;height:34px;border-radius:50%;background:${c};border:${akt===c?'4px solid #2f9be0':'2px solid #bbb'};cursor:pointer"></button>`).join('')}</div>`;
@@ -1058,12 +1073,14 @@ function fellBox(p){const w=wahlFell(p),kn=(an,fn,t)=>`<button class="b ${an?'':
  <button class="b big" onclick="fellKauf(${p.id},'farbe')">Farbe ändern · ${P.farbe} 🍪 + ${P.fellMuenzen} 🪙</button>
  <div class="row" style="margin-top:12px">${[[0,'ohne'],[1,'gefleckt'],[2,'gestreift']].map(([v,n])=>kn(w.mu===v,`fellWahl(${p.id},'mu',${v})`,n)).join('')}</div>${w.mu?'<div class="mut" style="margin-top:6px">Musterfarbe</div>'+punkte(PC,w.mc,x=>`fellWahl(${p.id},'mc','${x}')`):''}
  <button class="b big" onclick="fellKauf(${p.id},'muster')">Muster ändern · ${P.muster} 🍪 + ${P.fellMuenzen} 🪙</button>`}
-window.trank=(id,was)=>{const p=S.pets.find(x=>x.id===id);if(!p)return;const preis=was==='geburt'?P.geburt:P.gross;
+window.trank=async(id,was)=>{const p=S.pets.find(x=>x.id===id);if(!p)return;const preis=was==='geburt'?P.geburt:P.gross;
  if(was==='geburt'?!p.preg:!isBaby(p))return;if((S.treats||0)<preis)return toast('Zu wenig Leckerlies.');
- if(!confirm(was==='geburt'?'Babys sofort bekommen für '+preis+' Leckerlies?':p.name+' sofort erwachsen machen für '+preis+' Leckerlies?'))return;
+ if(!await frage(`<div style="font-size:54px">${was==='geburt'?'🤰':'🧪'}</div><h2>${was==='geburt'?'Babys sofort bekommen?':esc(p.name)+' sofort erwachsen machen?'}</h2>${preisZeile(preis,0)}`))return;
+ if(was==='geburt'?!p.preg:!isBaby(p))return;
  S.treats-=preis;if(was==='geburt')p.preg.t=Date.now();else p.born=Date.now()-3*3*864e5;save();render();toast(was==='geburt'?'Die Babys sind da!':p.name+' ist jetzt erwachsen.')};
-window.fotoKauf=id=>{const p=S.pets.find(x=>x.id===id);if(!p||p.fo>0)return;if((S.treats||0)<P.foto)return toast('Zu wenig Leckerlies.');
- if(!confirm('Foto für '+p.name+' freischalten für '+P.foto+' Leckerlies? Du kannst es hochladen und 1× ändern, aber nicht löschen. Keine Menschen auf dem Foto. Alle Spieler sehen es. Beim Verkaufen geht es verloren.'))return;
+window.fotoKauf=async id=>{const p=S.pets.find(x=>x.id===id);if(!p||p.fo>0)return;if((S.treats||0)<P.foto)return toast('Zu wenig Leckerlies.');
+ if(!await frage(`<div style="font-size:54px">📷</div><h2>Foto für ${esc(p.name)}</h2><p>Du kannst es hochladen und 1× ändern, aber nicht löschen. <b>Keine Menschen</b> auf dem Foto. Alle Spieler sehen es. Beim Verkaufen geht es verloren.</p>${preisZeile(P.foto,0)}`))return;
+ if(p.fo>0)return;
  S.treats-=P.foto;p.fo=2;save();render();toast('Freigeschaltet. Tippe auf „Foto hochladen“.')};
 window.extraKarte=p=>{const kn=(t,fn)=>`<button class="b o" style="margin-top:8px;width:100%" onclick="${fn}">${t}</button>`;let h='';
  if(p.preg)h+=kn('🤰 Sofort-Geburt-Trank · '+P.geburt+' 🍪',`trank(${p.id},'geburt')`);
@@ -1074,13 +1091,13 @@ window.extraKarte=p=>{const kn=(t,fn)=>`<button class="b o" style="margin-top:8p
 
 // ---- Spielername ----
 window.neuerName=async()=>{const rest=Math.ceil((( S.nameAt||0)+30*864e5-Date.now())/864e5);if(rest>0)return toast('Erst wieder in '+rest+' Tagen.');
- if((S.treats||0)<P.spielername)return toast('Zu wenig Leckerlies.');const n=(prompt('Neuer Spielername:')||'').trim().slice(0,24);if(!n)return;
+ if((S.treats||0)<P.spielername)return toast('Zu wenig Leckerlies.');const ein=await frage(`<h2>🏷️ Neuer Spielername</h2><input type="text" maxlength="24" placeholder="Neuer Name" style="width:100%;box-sizing:border-box">${preisZeile(P.spielername,0)}`,'Name ändern'),n=String(ein||'').trim().slice(0,24);if(!n)return;
  if(n.length<2)return toast('Bitte mindestens 2 Zeichen.');if(nk(n)==='spieler'||(nk(n)==='adminag'&&!(window.verwalterDa&&verwalterDa()))||await taken(n))return toast('Diesen Namen gibt es schon.');
- if((S.treats||0)<P.spielername||!confirm('Ab jetzt „'+n+'“ für '+P.spielername+' Leckerlies?'))return;S.treats-=P.spielername;S.pname=n;S.nameAt=Date.now();save();render();toast('Du heißt jetzt '+n+'.')};
+ if((S.treats||0)<P.spielername)return;S.treats-=P.spielername;S.pname=n;S.nameAt=Date.now();save();render();toast('Du heißt jetzt '+n+'.')};
 
 // ---- einhaengen ----
 const vorher=render;
-render=function(){vorher();if(!S.plock)return;const m=$('#m'),p=window.uiPage;
+render=function(){vorher();kopf();if(!S.plock)return;const m=$('#m'),p=window.uiPage;
  if(tab==='shop'){
   if(!p){const t=m.querySelector('.tiles');if(t){const z=t.querySelector('[data-p="new"]');if(z&&LADEN&&!nurStart()){z.innerHTML='<i>🐶</i>Zoohandlung<small>alle Tiere</small>';const a=t.querySelector('[data-p="zoo"]');if(a)a.remove()}if(!t.querySelector('[data-p="treats"]'))t.insertAdjacentHTML('beforeend',`<button class="tile" data-p="treats" onclick="seite('treats')"><i>🍪</i>Leckerlie-Shop<small>Pakete und Preise</small></button>`)}}
   else if(p==='treats')m.innerHTML=shopSeite();
