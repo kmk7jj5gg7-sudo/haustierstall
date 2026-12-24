@@ -42,6 +42,27 @@
   };
 
   // ---- Konto loeschen ----
+  // Tiere ohne Foto warten danach ohne Spielernamen in der Zoohandlung, Tiere mit Foto werden ganz geloescht
+  function tiereInDenZoo(uid) {
+    var ohneSpur = function (n) { return n ? { n: n.n, b: n.b, c: n.c, k: null, l: n.l || null, m: ohneSpur(n.m), f: ohneSpur(n.f) } : null; };
+    var nr = 0, neu = function (pet) {
+      var fam = pet.fam ? { m: ohneSpur(pet.fam.m), f: ohneSpur(pet.fam.f) } : null;
+      var p = Object.assign({}, pet, { pts: 0, care: 0, preg: null, kids: null, mok: true, cool: 0, fam: fam });
+      delete p.foto; delete p.res;
+      return fs.doc('zoo/' + uid + '_w' + (nr++) + '_' + Date.now()).set({ j: JSON.stringify({ u: '', price: 30, pet: p }) }).catch(function () {});
+    };
+    return fs.collection('zoo').get().then(function (s) {
+      // schon frueher abgegebene Tiere ebenfalls ohne Verweis auf das Konto
+      var alt = s.docs.filter(function (d) { return d.id.indexOf(uid + '_') === 0; });
+      var alte = alt.map(function (d) {
+        var o = null; try { o = JSON.parse(d.data().j); } catch (e) {}
+        var weiter = o && o.pet && !o.pet.foto ? neu(o.pet) : Promise.resolve();
+        return weiter.then(function () { return d.ref.delete(); });
+      });
+      var eigene = (S.pets || []).filter(function (p) { return !p.foto; }).map(function (p) { var f = fullPet(p); f.ps = p.ps || p.id; return neu(f); });
+      return Promise.all(alte.concat(eigene));
+    });
+  }
   function allesLoeschen() {
     var uid = auth.currentUser.uid, weg = function (r) { return r.delete(); };
     var alle = function (q, filter) { return q.get().then(function (s) { return Promise.all(s.docs.filter(filter || function () { return true; }).map(function (d) { return weg(d.ref); })); }); };
@@ -50,7 +71,7 @@
     // Nachrichten zuerst: fehlt dafuer noch die Freigabe, bleibt alles andere unangetastet
     return alle(m.where('from', '==', uid)).then(function () { return alle(m.where('to', '==', uid)); })
       .then(function () { return alle(fs.collection('market'), meins); })
-      .then(function () { return alle(fs.collection('zoo'), meins); })
+      .then(function () { return tiereInDenZoo(uid); })
       .then(function () {
         return Promise.all(['players/', 'entries/', 'ballots/', 'shows/'].map(function (p) { return weg(fs.doc(p + uid)); })
           .concat(['save', 'push'].map(function (n) { return weg(fs.doc('data/users/' + uid + '/' + n)); })));
@@ -63,7 +84,7 @@
   function kontoWeg() {
     var f = fenster(), c = f.c;
     c.appendChild(el('h3', '', 'Konto löschen'));
-    c.appendChild(el('p', '', 'Dein Konto, deine Tiere, Münzen, Nachrichten und Angebote werden für immer gelöscht. Das lässt sich nicht rückgängig machen.'));
+    c.appendChild(el('p', '', 'Dein Konto, deine Münzen, Nachrichten und Angebote werden für immer gelöscht. Tiere mit Foto werden ganz gelöscht. Deine anderen Tiere kommen ohne deinen Namen in die Zoohandlung. Das lässt sich nicht rückgängig machen.'));
     var pw = el('input'); pw.type = 'password'; pw.placeholder = 'Dein Passwort zur Bestätigung';
     pw.style.cssText = 'width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #bfe3f7;border-radius:12px';
     var info = el('div', 'mut');
