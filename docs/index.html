@@ -1052,7 +1052,7 @@ const gold=x=>{const q={...x.q,born:Date.now()},weg=LADEN[x.id];return `<div cla
 const gitter=h=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">${h}</div>`;
 const zurueck=t=>`<button class="back" onclick="seite(null)">‹ Zurück</button><div class="title">${t}</div>`;
 function zooSeite(){const [e,l]=angebot(),mb=S.money<0;
- return zurueck('Zoohandlung')+`<div class="card mut">Jedes Tier gibt es nur einmal. Wer zuerst kommt, bekommt es.</div><h3>✨ Besonders</h3>`+
+ return zurueck('Zoohandlung')+`<div class="card mut">Jedes Tier gibt es nur einmal.</div><h3>✨ Besonders</h3>`+
  gold(l)+`<div style="max-width:72%;margin:0 auto 12px">${karte(e,P.episch+' 🍪','Episch · neu alle 2 Tage','border:2px solid #9a5bd0;background:#f6effd;')}</div>`+
  `<h3>Tierbabys</h3>`+gitter(stand().map(x=>karte(x,P.normal+' 🪙',SELTEN[stufe(x.q)][0])).join(''))}
 
