@@ -35,15 +35,21 @@
   }
 
   // ---- Abstimmungen ----
+  var laeuft = function (p) { return p.open && (!p.bis || Date.now() < p.bis); };
+  var rest = function (ms) {
+    var m = Math.max(1, Math.ceil(ms / 6e4)), x = m < 60 ? [m, 'Minute', 'Minuten'] : m < 1440 ? [Math.ceil(m / 60), 'Stunde', 'Stunden'] : [Math.ceil(m / 1440), 'Tag', 'Tagen'];
+    return 'Endet in ' + x[0] + ' ' + (x[0] === 1 ? x[1] : x[2]);
+  };
   var meine = function (p) { return votes.filter(function (v) { return v.poll === p.id && v.uid === me; })[0]; };
   function umfrage(c, p, verwalten) {
     var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid #bfe3f7;border-radius:14px;padding:10px';
     box.appendChild(el('b', '', p.q));
     var alle = votes.filter(function (v) { return v.poll === p.id; }), m = meine(p);
-    var ergebnis = verwalten || m || !p.open;
+    var ergebnis = verwalten || m || !laeuft(p);
     (p.opts || []).forEach(function (o, i) {
       if (!ergebnis) {
         box.appendChild(knopf(o, function () {
+          if (!laeuft(p)) { toast('Die Abstimmung ist schon vorbei.'); return malen(); }
           fs.doc('votes/' + p.id + '_' + me).set({ poll: p.id, uid: me, choice: i }).then(function () { toast('Stimme gezählt.'); }).catch(fehlt);
         }, true));
         return;
@@ -54,9 +60,10 @@
       var f = el('div'); f.style.cssText = 'height:100%;background:#1d7ab8;width:' + pr + '%';
       bar.appendChild(f); box.appendChild(z); box.appendChild(bar);
     });
-    if (!p.open) box.appendChild(el('div', 'mut', 'Beendet'));
+    if (!laeuft(p)) box.appendChild(el('div', 'mut', 'Beendet'));
+    else if (p.bis) box.appendChild(el('div', 'mut', '⏳ ' + rest(p.bis - Date.now())));
     if (verwalten) {
-      if (p.open) box.appendChild(knopf('Abstimmung beenden', function () { fs.doc('polls/' + p.id).update({ open: false }).catch(fehlt); }, true));
+      if (laeuft(p)) box.appendChild(knopf('Abstimmung beenden', function () { fs.doc('polls/' + p.id).update({ open: false }).catch(fehlt); }, true));
       box.appendChild(knopf('Löschen', function () {
         if (!confirm('Abstimmung wirklich löschen?')) return;
         alle.forEach(function (v) { fs.doc('votes/' + v.id).delete().catch(function () {}); });
@@ -90,7 +97,7 @@
     });
   };
   window.ideenDa = function () { return bereit; };
-  window.ideenNeu = function () { return polls.some(function (p) { return p.open && !meine(p); }); };
+  window.ideenNeu = function () { return polls.some(function (p) { return laeuft(p) && !meine(p); }); };
 
   // ---- Verwaltung (nur Betreiber) ----
   window.verwalterDa = function () { return me === ADMIN; };
@@ -165,17 +172,21 @@
     });
   }
   function abstimmungen() {
-    var neu = { q: '', o: ['', '', '', ''] };
+    var neu = { q: '', o: ['', '', '', ''], std: 24 };
     fenster('🗳️ Abstimmungen', function (c) {
       zurueck(c);
       var q = feld('input', 'Frage', 120); q.value = neu.q; q.oninput = function () { neu.q = q.value; }; c.appendChild(q);
       neu.o.forEach(function (v, i) {
         var f = feld('input', 'Antwort ' + (i + 1) + (i > 1 ? ' (freiwillig)' : ''), 40); f.value = v; f.oninput = function () { neu.o[i] = f.value; }; c.appendChild(f);
       });
+      c.appendChild(el('div', 'mut', 'Wie lange läuft sie?'));
+      var d = el('select'); d.style.cssText = 'width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border:1px solid #bfe3f7;border-radius:12px';
+      [[1, '1 Stunde'], [6, '6 Stunden'], [24, '1 Tag'], [72, '3 Tage'], [168, '1 Woche'], [0, 'Ohne Ende (ich beende sie selbst)']].forEach(function (x) { var o = el('option', '', x[1]); o.value = x[0]; d.appendChild(o); });
+      d.value = neu.std; d.onchange = function () { neu.std = Number(d.value); }; c.appendChild(d);
       c.appendChild(knopf('Abstimmung starten', function () {
         var opts = neu.o.map(function (x) { return x.trim(); }).filter(Boolean), frage = neu.q.trim();
         if (!frage || opts.length < 2) return toast('Frage und mindestens zwei Antworten fehlen.');
-        fs.collection('polls').add({ q: frage, opts: opts, t: Date.now(), open: true }).then(function () { neu.q = ''; neu.o = ['', '', '', '']; toast('Abstimmung läuft.'); document.activeElement.blur(); malen(); }).catch(fehlt);
+        fs.collection('polls').add({ q: frage, opts: opts, t: Date.now(), open: true, bis: neu.std ? Date.now() + neu.std * 36e5 : 0 }).then(function () { neu.q = ''; neu.o = ['', '', '', '']; toast('Abstimmung läuft.'); document.activeElement.blur(); malen(); }).catch(fehlt);
       }));
       polls.forEach(function (p) { umfrage(c, p, true); });
     });
@@ -209,6 +220,9 @@
     }
     d.ref.delete().catch(function () {});
   }
+
+  // Restzeit mitlaufen lassen
+  setInterval(function () { if (polls.some(function (p) { return p.bis; })) frisch(); }, 30000);
 
   firebase.auth().onAuthStateChanged(function (u) {
     if (!u || me) return;
