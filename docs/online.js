@@ -70,6 +70,7 @@
       var n = name.value.trim().slice(0, 24);
       if (n.length < 2) { info.textContent = 'Bitte mindestens 2 Zeichen.'; return; }
       if (window.boese && window.boese(n)) { info.textContent = 'Bitte ohne Schimpfwörter.'; return; }
+      if (/a\s*d\s*m\s*i\s*n/i.test(n)) { info.textContent = 'Namen mit „Admin“ sind nicht erlaubt.'; return; }
       info.textContent = '…';
       fs.doc('antrag/' + uid).set({ name: n, t: Date.now() }).then(function () { info.textContent = ''; stand(true); })
         .catch(function () { info.textContent = 'Nicht gesendet. Bitte versuch es nochmal.'; });

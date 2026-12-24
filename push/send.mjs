@@ -40,7 +40,7 @@ try {
     if (neu.length) await db.doc('server/mailstate').set(packen(post));
   }
   const users = {}, spieler = await alle('players');
-  const admins = Object.keys(spieler).filter(u => spieler[u].name === 'Admin AG'); // bekommt Hinweise auf Meldungen
+  const admins = ['70UWGhoOOsefhZNwZ1leEXUgKly2'].filter(u => spieler[u]); // bekommt Hinweise auf Meldungen
   for (const uid of Object.keys(spieler)) {
     const subs = lesen(await db.doc(`data/users/${uid}/push`).get())?.subs || [];
     if (!subs.length) continue;
