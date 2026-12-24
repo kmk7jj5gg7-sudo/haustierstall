@@ -537,7 +537,7 @@ const sec=(k,t,b)=>`<details style="margin-top:8px;border:1px solid var(--line);
 const gruppe=(i,n,u)=>`${i} ${n}<div class="mut" style="font-weight:400;font-size:13px;margin-left:22px">${u}</div>`;
 function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  p.sex=p.sex||(p.id%2?'w':'m');
- return `<div class="hero"><div class="stage">${art(ik(p),p)}</div><div class="name">${p.care>0?T[p.type].e:'😿'} ${p.name}</div>
+ return `<div class="hero"><div class="stage">${art(ik(p),p)}</div><div class="name">${p.care>0?T[p.type].e:'😿'} ${esc(p.name)}${!view&&S.pets.includes(p)?`<button aria-label="Name ändern" onclick="stift(${p.id})" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:8px;border-radius:50%;background:#fff;border:2px solid #bfe0f5;font-size:17px;vertical-align:middle;padding:0;cursor:pointer">✏️</button>`:''}</div>
  <div class="sub">${bname(p.type,p.breed)} ${gz(p.sex)}, ${ageT(ageM(p))} alt</div>
  ${rarRow(p).replace(ruhtRow(p),'')}${cupRow(p)}
  ${resRow(p)}
@@ -1091,7 +1091,17 @@ function shopSeite(){const pk_=[['Klein',50,'0,99 €'],['Mittel',200,'3,49 €'
 
 // ---- Am eigenen Tier: Name, Fell, Traenke, Foto ----
 window.nameRow=p=>`<div class="row" style="margin-top:8px"><input type="text" id="rn${p.id}" maxlength="24" placeholder="Neuer Name" style="flex:1;min-width:0"><button class="b o" onclick="rename(${p.id})">Umbenennen${p.ren?' · '+P.tiername+' 🍪':''}</button></div>`;
-window.rename=async id=>{const p=S.pets.find(x=>x.id==id);if(!p)return;const v=($('#rn'+id).value||'').trim().slice(0,24);if(!v)return toast('Schreib erst den neuen Namen.');if(window.boese&&boese(v))return toast('Bitte ohne Schimpfwörter.');
+// Stift neben dem Namen: eigenes Feld mit Wuerfel fuer Zufallsnamen
+const RUFNAMEN={w:['Luna','Mimi','Emma','Nala','Bella','Lilly','Frieda','Hazel','Nele','Lotte','Maja','Ronja','Susi','Trixi','Wilma','Zoe','Kira','Mia','Peppa','Fiona','Greta','Ivy','Leni','Mira','Polly','Rosi','Stella','Tilda','Yuki','Amy'],
+ m:['Bruno','Max','Rocky','Felix','Oskar','Balu','Milo','Anton','Carlo','Emil','Fritz','Gismo','Henry','Jupiter','Leo','Merlin','Nemo','Paul','Rudi','Sammy','Theo','Watson','Ole','Pablo','Karl','Lucky','Findus','Moritz','Kuno','Toni'],
+ x:['Flocke','Pepper','Keks','Krümel','Muffin','Fussel','Wolke','Nuss','Mocca','Pünktchen','Socke','Zimt','Peanut','Sunny','Flausch','Waffel','Kiwi','Mango','Pixel','Schnuffel']};
+window.stift=id=>{const p=S.pets.find(x=>x.id==id);if(!p)return;const o=document.createElement('div');o.className='tierkarte';o.style.cssText='position:fixed;inset:0;z-index:997;background:rgba(10,30,45,.65);display:flex;align-items:flex-start;justify-content:center;padding:90px 18px';
+ o.innerHTML=`<div class="card" style="width:100%;max-width:340px;text-align:center;margin:0"><h2 style="margin-top:0">✏️ Name ändern</h2><div class="row" style="flex-wrap:nowrap"><input type="text" maxlength="24" placeholder="Neuer Name" style="flex:1;min-width:0"><button class="b o" data-w aria-label="Zufälliger Name" style="font-size:24px;padding:4px 14px">🎲</button></div><button class="b big" data-ok>Speichern${p.ren?' · '+P.tiername+' 🍪':''}</button><button class="b o big" data-x>Abbrechen</button></div>`;
+ const i=o.querySelector('input');i.value=p.name;
+ o.querySelector('[data-w]').onclick=()=>{const da=new Set(S.pets.map(x=>x.name)),alle=[...(RUFNAMEN[p.sex]||[]),...RUFNAMEN.x],frei=alle.filter(n=>!da.has(n)&&n!==i.value);i.value=pk(frei.length?frei:alle)};
+ o.querySelector('[data-ok]').onclick=async()=>{const v=i.value.trim().slice(0,24);if(v===p.name)return o.remove();await rename(id,v);if(p.name===v)o.remove()};
+ o.querySelector('[data-x]').onclick=()=>o.remove();document.body.appendChild(o)};
+window.rename=async(id,wert)=>{const p=S.pets.find(x=>x.id==id);if(!p)return;const v=String((wert!=null?wert:$('#rn'+id).value)||'').trim().slice(0,24);if(!v)return toast('Schreib erst den neuen Namen.');if(window.boese&&boese(v))return toast('Bitte ohne Schimpfwörter.');
  if(p.ren){if((S.treats||0)<P.tiername)return toast('Zu wenig Leckerlies.');if(!await frage(`<h2>Umbenennen in „${esc(v)}“?</h2>${preisZeile(P.tiername,0)}`,'Umbenennen'))return;S.treats-=P.tiername}p.name=v;p.ren=1;document.activeElement.blur();save();render()};
 const FELL={};
 const wahlFell=p=>FELL[p.id]||(FELL[p.id]={g:genesOf(p).slice(),mu:p.mu||0,mc:p.mc||null});
