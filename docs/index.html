@@ -1125,4 +1125,31 @@ const vorher=render;render=function(){vorher();document.querySelectorAll('#nav b
 render();
 })();
 </script>
+<script>
+// Fest beim neuen Tier und "Alle satt" (Peak-End-Regel)
+(function(){
+const css=document.createElement('style');css.textContent='#fest{position:fixed;inset:0;z-index:998;background:rgba(10,30,45,.7);display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}#fest .card{position:relative;width:100%;max-width:400px;text-align:center;max-height:90vh;overflow:auto;margin:0}#fest .kf{position:absolute;top:-20px;width:9px;pointer-events:none;animation:kfall 3s linear forwards}@keyframes kfall{to{transform:translateY(110vh) rotate(540deg)}}@media(prefers-reduced-motion:reduce){#fest .kf{display:none}}';document.head.appendChild(css);
+const tag=()=>new Date().toLocaleDateString('de-DE',{timeZone:'Europe/Berlin'});
+const C=['#ffd54a','#e86a10','#9a5bd0','#7bc47f','#9fd0ee','#ffb3a1'];
+function zeig(html,stil){const o=document.createElement('div');o.id='fest';let k='';for(let i=0;i<80;i++)k+=`<i class="kf" style="left:${(i*37)%100}%;height:${i%3?14:9}px;border-radius:${i%3?2:9}px;background:${C[i%6]};animation-delay:${(i%16)/10}s"></i>`;
+o.innerHTML=`<div class="card" style="${stil}">${html}</div>`+k;o.querySelector('button').onclick=()=>o.remove();document.body.appendChild(o)}
+const raster=ps=>`<div style="display:grid;grid-template-columns:repeat(${Math.min(3,ps.length)},1fr);gap:4px;margin:8px 0">${ps.slice(0,9).map(p=>`<div>${art(ik(p),p)}<div>💙</div></div>`).join('')}</div>`;
+function neu(ps){
+  const p=ps.slice().sort((a,b)=>stufe(b)-stufe(a))[0],s=stufe(p);
+  const [wort,stil,knopf]=s==3?['✨ LEGENDÄR ✨','background:linear-gradient(160deg,#fff3c4,#ffd968);border:3px solid #d99a0b;box-shadow:0 0 40px #f4b81f','background:#8a5d00']:s==2?['💜 EPISCH 💜','background:linear-gradient(160deg,#f7efff,#e2ccf7);border:3px solid #9a5bd0;box-shadow:0 0 30px #9a5bd0','background:#6d3aa0']:['','',''];
+  const bild=ps.length>1?raster(ps):`<div style="width:240px;max-width:100%;margin:0 auto">${art(ik(p),p)}</div>`;
+  zeig(`${wort?`<div style="font-weight:800;letter-spacing:2px">${wort}</div>`:''}<h2 style="font-size:30px;margin:6px 0">Glückwunsch!</h2>${bild}<p style="font-weight:800">${ps.length>1?ps.length+' neue Tiere sind eingezogen.':esc(p.name)+' ist eingezogen.'}</p><button class="b big" style="${knopf}">Zum Stall</button>`,stil)}
+const frei=()=>!document.querySelector('#fest,#nameask,#news,#blatt,#kfrage,#agb,.tierkarte');
+setInterval(()=>{
+  if(!S||!Array.isArray(S.pets))return;
+  const ids=S.pets.map(p=>p.id);
+  if(!Array.isArray(S.fest)){S.fest=ids;return}
+  if(!frei())return;
+  const da=S.pets.filter(p=>!S.fest.includes(p.id));
+  if(da.length){S.fest=ids;save();neu(da);return}
+  if(S.pets.length&&tab=='stall'&&!view&&S.satt!==tag()&&S.pets.every(p=>p.done&&p.done.feed)){S.satt=tag();save();
+    zeig(`<h2 style="font-size:28px">Alle satt und glücklich!</h2>${raster(S.pets)}<p style="font-weight:800">Bis morgen 👋</p><button class="b big">Schön!</button>`,'')}
+},800);
+})();
+</script>
 </body></html>
