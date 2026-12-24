@@ -3,18 +3,22 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function an() { return request.auth != null; }
     function meins(id) { return an() && id.matches(request.auth.uid + '_.*'); }
+    // Betreiber des Spiels
+    function chef() { return an() && request.auth.uid == '70UWGhoOOsefhZNwZ1leEXUgKly2'; }
+    // nicht gesperrt
+    function frei() { return an() && !exists(/databases/$(database)/documents/bans/$(request.auth.uid)); }
 
     match /data/users/{uid}/{doc} {
       allow read, write: if an() && request.auth.uid == uid;
     }
-    match /players/{uid} { allow read: if an(); allow write: if an() && request.auth.uid == uid; }
-    match /entries/{uid} { allow read: if an(); allow write: if an() && request.auth.uid == uid; }
-    match /ballots/{uid} { allow read: if an(); allow write: if an() && request.auth.uid == uid; }
-    match /shows/{uid}   { allow read: if an(); allow write: if an() && request.auth.uid == uid; }
+    match /players/{uid} { allow read: if an(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /entries/{uid} { allow read: if an(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /ballots/{uid} { allow read: if an(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /shows/{uid}   { allow read: if an(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
     // Nachrichten: nur Absender und Empfaenger duerfen lesen, nichts nachtraeglich aendern
     match /messages/{id} {
       allow read: if an() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
-      allow create: if an()
+      allow create: if frei()
         && request.resource.data.keys().hasOnly(['from', 'to', 'name', 'text', 't'])
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to is string
@@ -39,14 +43,49 @@ service cloud.firestore {
     match /config/{id} { allow read: if an(); }
     match /market/{id} {
       allow read: if an();
-      allow create: if meins(id);
-      allow update: if an();
-      allow delete: if meins(id);
+      allow create: if meins(id) && frei();
+      allow update: if frei();
+      allow delete: if meins(id) || chef();
     }
     match /zoo/{id} {
       allow read: if an();
-      allow create: if meins(id);
-      allow delete: if an();
+      allow create: if meins(id) && frei();
+      allow delete: if frei() || meins(id) || chef();
+    }
+    // Sperren: nur der Betreiber; jeder darf nachsehen, ob er selbst gesperrt ist
+    match /bans/{uid} {
+      allow get: if an() && (request.auth.uid == uid || chef());
+      allow list, write: if chef();
+    }
+    // Muenzgeschenke: anlegen nur der Betreiber, abholen nur der Empfaenger
+    match /gifts/{id} {
+      allow create: if chef();
+      allow read, delete: if an() && (resource.data.to == request.auth.uid || chef());
+    }
+    // Vorschlaege: jeder darf schreiben, lesen nur der Betreiber (und man selbst)
+    match /ideas/{id} {
+      allow create: if frei()
+        && request.resource.data.keys().hasOnly(['from', 'name', 'text', 't'])
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 24
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+        && request.resource.data.t is number;
+      allow read, delete: if an() && (resource.data.from == request.auth.uid || chef());
+    }
+    // Abstimmungen: starten nur der Betreiber, jeder hat eine Stimme
+    match /polls/{id} {
+      allow read: if an();
+      allow write: if chef();
+    }
+    match /votes/{id} {
+      allow read: if an();
+      allow create: if frei()
+        && request.resource.data.keys().hasOnly(['poll', 'uid', 'choice'])
+        && request.resource.data.uid == request.auth.uid
+        && id == request.resource.data.poll + '_' + request.auth.uid
+        && request.resource.data.choice is int
+        && get(/databases/$(database)/documents/polls/$(request.resource.data.poll)).data.open == true;
+      allow delete: if an() && (resource.data.uid == request.auth.uid || chef());
     }
   }
 }

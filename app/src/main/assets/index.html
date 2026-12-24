@@ -728,7 +728,7 @@ function gold(n){if(n.nodeType===3){const e=n.parentNode;if(!n.data.includes(M)|
 new MutationObserver(l=>l.forEach(m=>{if(m.type==='characterData')gold(m.target);else m.addedNodes.forEach(gold)})).observe(document.body,{childList:true,subtree:true,characterData:true});
 gold(document.body)})();
 </script><script src="chat.js"></script>
-<script src="recht.js"></script><!-- Zoohandlung: Knopf gedrueckt halten statt zweimal tippen -->
+<script src="recht.js"></script><script src="admin.js"></script><!-- Zoohandlung: Knopf gedrueckt halten statt zweimal tippen -->
 <style>.halten{position:relative;overflow:hidden;isolation:isolate;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}.halten .fuell{position:absolute;z-index:-1;left:0;top:0;bottom:0;width:0;background:#f4a9a0;transition:width .2s ease-out}.halten.laedt .fuell{width:100%;transition:width 1.4s linear}</style>
 <script>
 (function(){
@@ -895,6 +895,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
  if(!bereit())return toast('Spielstand lädt noch.');
  if(S2[a])return S2[a]();
  if(a==='albumholen'){const [name,k]=gruppen()[n];if((S.albumP||{})[name]||!k.every(x=>(S.album||{})[x]))return;(S.albumP||(S.albumP={}))[name]=1;S.money+=50;toast('+50 🪙');fertig();S2.album()}
+ if(a==='ideen'){ideen();return}
+ if(a==='chef'){verwaltung();return}
  if(a==='tagholen'){if(heuteGeholt())return;const k=kal();k.n++;k.t=tagNr();const d=(k.n-1)%7+1;if(d==7)S.money+=50;else if(d%2)S.money+=5;else futter(2);toast(d==7?'🎁 +50 🪙':d%2?'+5 🪙':'+2 Futter je Tierart');fertig();S2.kalender()}
  if(a==='anmelden'){const w=themaTag(),p=S.pets.find(x=>x.id==n);if(!p||(S.wt&&S.wt.w===w)||!THEMEN[w%THEMEN.length][1](p))return;if(S.wt)S.wtl=S.wt;S.wt={w,n:p.name,s:(p.pts||0)+(p.care||0),c:p.care||0,pet:pubPet(p)};toast(p.name+' ist angemeldet');fertig()}
  if(a==='wtstimme'){const w=themaTag(),v=meineStimmen(w);if(n===UID||v.length>=3||v.includes(n)||!ergebnis(w).some(x=>x.u===n))return;if(S.wv&&S.wv.w!==w)S.wvl=S.wv;S.wv={w,v:v.concat(n)};toast('Stimme abgegeben');fertig()}
@@ -925,7 +927,7 @@ function karte(){
  }
  if(tab!=='stall'||window.uiPage)return;
  let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
- const h='<b>🌟 Mehr erleben</b><div class="g">'+[['album','📖','Album-Preise',albumOffen()],['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
+ const h='<b>🌟 Mehr erleben</b><div class="g">'+[['album','📖','Album-Preise',albumOffen()],['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',0]]:[]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
 }
 new MutationObserver(karte).observe(m,{childList:true,subtree:true});setTimeout(karte,800);setInterval(karte,5000);
@@ -952,7 +954,7 @@ setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)retur
 <script>
 // "Was ist neu" und "Dein Tier hat gewonnen"
 // WICHTIG: bei jeder neuen Funktion NEU.id aendern und die Punkte ersetzen. Ohne neue id erscheint nichts.
-const NEU={id:'2026-12-24d',punkte:['👶 Bei Kindern siehst du, wo sie sind. Antippen zum Ansehen, in der Zoohandlung auch zum Kaufen','❤️ Paarung erst bei Fürsorge 10/10 (Mutter und Vater)','🕒 In der Spielerliste siehst du, wann jemand zuletzt online war','🎨 Tagesthema jetzt unter Turniere, mit euren Stimmen','👑 Champion-Liste unter Turniere','🧬 Bei jedem Tier: Legendär- und Episch-Gen','🔎 Tier antippen zeigt den Besitzer, Name antippen führt in seinen Stall','🧡 Neue Fellfarbe Orange bei Katzen','🏆 Meldung, wenn dein Tier gewonnen hat']};
+const NEU={id:'2026-12-24e',punkte:['💡 Ideen: Schick uns deine Vorschläge und stimm mit ab (im Stall unter Mehr erleben)','👶 Bei Kindern siehst du, wo sie sind. Antippen zum Ansehen, in der Zoohandlung auch zum Kaufen','❤️ Paarung erst bei Fürsorge 10/10 (Mutter und Vater)','🕒 In der Spielerliste siehst du, wann jemand zuletzt online war','🎨 Tagesthema jetzt unter Turniere, mit euren Stimmen','👑 Champion-Liste unter Turniere','🧬 Bei jedem Tier: Legendär- und Episch-Gen','🔎 Tier antippen zeigt den Besitzer, Name antippen führt in seinen Stall','🧡 Neue Fellfarbe Orange bei Katzen','🏆 Meldung, wenn dein Tier gewonnen hat']};
 (function(){const fenster=(html)=>{const o=document.createElement('div');o.className='tierkarte meldung';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:85vh;overflow:auto;text-align:center">${html}</div>`;document.body.appendChild(o);return o};
 setInterval(()=>{if(!SYNC||!S.plock||document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte'))return;
  if(S.neu!==NEU.id){const neuling=!S.pets.length;S.neu=NEU.id;save();if(neuling)return;
