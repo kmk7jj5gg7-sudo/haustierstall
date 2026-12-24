@@ -52,6 +52,12 @@ service cloud.firestore {
       allow create: if meins(id) && frei();
       allow delete: if frei() || meins(id) || chef();
     }
+    // Zoohandlung: jedes Angebot kann nur einmal gekauft werden (kein Ueberschreiben)
+    match /laden/{id} {
+      allow read: if an();
+      allow create: if frei() && request.resource.data.keys().hasOnly(['j']);
+      allow delete: if chef();
+    }
     // Sperren: nur der Betreiber; jeder darf nachsehen, ob er selbst gesperrt ist
     match /bans/{uid} {
       allow get: if an() && (request.auth.uid == uid || chef());
