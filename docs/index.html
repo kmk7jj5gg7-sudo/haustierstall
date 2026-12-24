@@ -13,7 +13,7 @@ main{padding:8px 14px 120px}h2{font:800 20px Georgia,serif;margin:0 0 6px}h3{mar
 .stage{width:min(80%,300px);margin:6px auto}.name{font:800 24px Georgia,serif;margin-top:8px}.sub{color:var(--mut);font-size:14px}
 .meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;font-size:12px;font-weight:700}
 .bar{height:10px;border-radius:9px;background:#fff;overflow:hidden;border:1px solid var(--line)}.bar b{display:block;height:100%;background:var(--g)}
-.acts{display:flex;justify-content:center;gap:14px;margin-top:12px}.act{width:80px;border:0;border-radius:22px;background:#fff;padding:10px 0;font:800 13px inherit;color:var(--ink);cursor:pointer}.act i{display:block;font-style:normal;font-size:30px}.act.done{opacity:.45}
+.acts{display:flex;justify-content:center;gap:14px;margin-top:12px}.act{width:80px;border:0;border-radius:22px;background:#fff;padding:10px 0;font:800 13px inherit;color:var(--ink);cursor:pointer}.act i{display:block;font-style:normal;font-size:30px}.act.done{background:#e7f6ec!important;color:#1f6b3f;border:2px solid #9fd6b3!important}.act.done i{color:#2e9e5b}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}.mini{flex:0 0 84px;background:#fff;border:2px solid var(--sky);border-radius:20px;padding:6px;font-size:12px;font-weight:700;text-align:center;overflow:hidden;cursor:pointer}.mini.on{border-color:var(--g)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shopc{border:2px solid var(--sky);border-radius:22px;padding:8px;text-align:center;font-weight:800;cursor:pointer}.shopc.on{border-color:var(--g)}
 .pet{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start}
@@ -532,7 +532,7 @@ function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  ${resRow(p)}
  <div class="meters"><div>Fürsorge ${p.care}/10<div class="bar"><b style="width:${p.care*10}%"></b></div></div><div>Punkte <span class="${p.pts<0?'neg':''}">${p.pts}</span><div class="bar"><b style="width:${Math.max(0,Math.min(100,p.pts*3))}%"></b></div></div></div>
  <div class="sub">${p.bowl?'🥣 Napf':'<span class="neg">kein Napf</span>'} · ${p.toy?TOY[p.type].join(' '):'<span class="neg">'+TOY[p.type][1]+' fehlt</span>'} · ${FN[p.type]}: ${fd()[p.type]}</div>
- <div class="acts">${[['feed','🍖','Füttern'],['play',TOY[p.type][0],'Spielen'],['pet','💙','Streicheln']].map(x=>`<button class="act ${p.done[x[0]]?'done':''}" onclick="care(S.pets.find(q=>q.id==${p.id}),'${x[0]}')"><i>${x[1]}</i>${x[2]}</button>`).join('')}</div></div>
+ <div class="acts">${[['feed','🍖','Füttern','Gefüttert'],['play',TOY[p.type][0],'Spielen','Gespielt'],['pet','💙','Streicheln','Gestreichelt']].map(x=>`<button class="act ${p.done[x[0]]?'done':''}" onclick="care(S.pets.find(q=>q.id==${p.id}),'${x[0]}')"><i>${p.done[x[0]]?'✓':x[1]}</i>${p.done[x[0]]?x[3]:x[2]}</button>`).join('')}</div></div>
  <div class="card">${p.sex=='w'&&p.preg?`<div class="mut" style="margin-top:8px">🤰 Schwanger, ${left(p)}<br>Partner: ${partner(p.preg,p.type)}</div>`:''}
  ${window.trankKarte?trankKarte(p):''}
  ${window.aussehen?sec('look',gruppe('🎨','Aussehen','Name, Fell, Foto'),aussehen(p)):''}
@@ -662,7 +662,7 @@ function albumSeite(){const a=S.album||{},ALLE=[];
  const rassen=Object.keys(SHOP).map(t=>`<div class="card"><h3>${T[t].e} ${T[t].n}-Rassen</h3>${SHOP[t].map(b=>bild(t,b)).join('')}</div>`).join('');
  const mix=Object.keys(MIX).map(t=>`<div class="card"><h3>${T[t].e} ${T[t].n}-Mischlinge</h3>${[...new Set(MIX[t].map(b=>vb(t,b)))].filter(Boolean).map(b=>bild(t,b)).join('')}</div>`).join('');
  const rest=`<div class="card"><h3>Farben</h3>${COL.map(c=>chip('c:'+c,CN[c])).join('')}<h3>Muster</h3>${['ohne','gefleckt','gestreift'].map((n,i)=>chip('m:'+i,n)).join('')}<h3>Zeichen</h3>${[1,2,3].map(z=>chip('z:'+z,ZI[z]+' '+ZN[z])).join('')}<h3>Seltenheit</h3>${SELTEN.map((s,i)=>chip('s:'+i,s[0])).join('')}</div>`;
- const u=[...new Set(ALLE)];return zurueck('Sammelalbum')+`<div class="card"><b>${u.filter(k=>a[k]).length} von ${u.length} gesammelt</b><div class="mut">Alles, was einmal in deinem Stall war, bleibt abgehakt.</div></div>`+rest+rassen+mix}
+ const u=[...new Set(ALLE)];return zurueck('Sammelalbum')+`<div class="card"><b>${u.filter(k=>a[k]).length} von ${u.length} gesammelt</b><div class="mut">Alles, was einmal in deinem Stall war, bleibt abgehakt.</div><button class="b big" data-i="album">🎁 Album-Preise${window.albumOffen&&window.albumOffen()?' · abholbereit':''}</button></div>`+rest+rassen+mix}
 // ---- Siegerehrung ----
 const tagText=d=>new Date(typeof d=='number'?d*864e5:d+'T12:00:00Z').toLocaleDateString('de-DE',{day:'numeric',month:'long'});
 function podest(titel,d,liste){return `<div class="card"><h3>${titel}</h3><div class="mut">${tagText(d)}</div>${liste.map((x,i)=>`<div ${x.q?merke(x.q,x.u):''} style="display:flex;align-items:center;gap:10px;margin-top:8px;cursor:pointer"><div style="font-size:34px">${['🥇','🥈','🥉'][i]}</div><div style="width:84px;flex:none">${x.q?art(ik(x.q),x.q):''}</div><div style="min-width:0"><b>${esc(x.n)}</b><div class="mut">${esc(x.o)}${x.s}</div>${x.q?cupRow(x.q).replace('justify-content:center;margin:6px 0','margin:2px 0;zoom:.8')+'<div class="mut" style="font-size:12px">Antippen für Gene &amp; Stammbaum</div>':''}</div></div>`).join('')}</div>`}
@@ -680,6 +680,10 @@ function siegSeite(){let h='';const spielerName=u=>u===UID?(S.pname||'Spieler'):
 // ---- Besuche ----
 window.streicheln=(u,id)=>{S.vis=S.vis||{};const k=u+'|'+id;if(S.vis[k]&&berlin(S.vis[k],{year:'numeric',month:'2-digit',day:'2-digit'})===heute())return toast('Heute schon gestreichelt.');
  Object.keys(S.vis).forEach(x=>{if(Date.now()-S.vis[x]>3*864e5)delete S.vis[x]});S.vis[k]=Date.now();save();toast('Gestreichelt! '+((PL[u]&&PL[u].name)||'Der Besitzer')+' erfährt davon.');render()};
+function gastZeile(){const g=(S.gast||[]).slice().reverse();if(!g.length)return '';
+ const wer=[...new Set(g.map(x=>x.w))],tiere=[...new Set(g.map(x=>x.p))],auf=window.gastAuf&&g.length>1;
+ const t=g.length===1?`${esc(g[0].w)} hat ${esc(g[0].p)} gestreichelt.`:`${wer.length===1?esc(wer[0])+' hat':wer.length+' Spieler haben'} ${tiere.length===1?esc(tiere[0]):tiere.length+' Tiere'} gestreichelt ${auf?'⌄':'›'}`;
+ return `<div class="card mut" id="gastzeile" ${g.length>1?'onclick="window.gastAuf=!window.gastAuf;render()" style="cursor:pointer"':''}>🤚 ${t}${auf?g.map(x=>`<div style="margin-top:6px">${esc(x.w)}: ${esc(x.p)}</div>`).join(''):''}</div>`}
 function besucher(){if(!UID)return;S.gast=(S.gast||[]).filter(g=>Date.now()-g.t<864e5);let neu=null;
  Object.keys(PL).forEach(u=>{if(u===UID)return;const v=PL[u]&&PL[u].vis;if(!v)return;Object.keys(v).forEach(k=>{const [to,id]=k.split('|'),t=+v[k];if(to!==UID||!(Date.now()-t<864e5)||S.gast.some(g=>g.k===u+'|'+id&&g.t===t))return;
   const p=S.pets.find(x=>x.id==id);if(!p)return;neu={k:u+'|'+id,t,w:String(PL[u].name||'Jemand').slice(0,24),p:p.name};S.gast.push(neu)})});
@@ -719,7 +723,7 @@ render=function(){
  if(tab=='stall'){
   if(p=='auf')m.innerHTML=aufgabenSeite();else if(p=='album')m.innerHTML=albumSeite();
   else if(p=='mehr')m.insertAdjacentHTML('beforeend','<button class="b o big" onclick="anleitung()">Anleitung ansehen</button>');
-  else tierliste(m),m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="b o" style="flex:1" onclick="seite('auf')">📋 Aufgaben ${anzahl()}/3</button><button class="b o" style="flex:1" onclick="seite('album')">📖 Album</button></div>`+(S.gast||[]).slice(-3).reverse().map(g=>`<div class="card mut">🤚 ${esc(g.w)} hat ${esc(g.p)} gestreichelt.</div>`).join('')),m.insertAdjacentHTML('afterbegin',tagBalken())}
+  else tierliste(m),m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="b o" style="flex:1" onclick="seite('auf')">📋 Aufgaben ${anzahl()}/3</button><button class="b o" style="flex:1" onclick="seite('album')">📖 Album${window.albumOffen&&window.albumOffen()?' <span style="color:var(--warn)">●</span>':''}</button></div>`+gastZeile()),m.insertAdjacentHTML('afterbegin',tagBalken())}
  if(tab=='show'){
   if(p=='thema'&&window.themaSeite)m.innerHTML=window.themaSeite();else if(p=='champ')m.innerHTML=championSeite();else if(p=='sieg')m.innerHTML=siegSeite();else if(!p){const t=m.querySelector('.tiles');if(t)t.insertAdjacentHTML('beforeend',`<button class="tile" data-p="sieg" onclick="seite('sieg')"><i>🥇</i>Siegerehrung<small>Platz 1 bis 3</small></button><button class="tile" data-p="champ" onclick="seite('champ')"><i>👑</i>Champion-Liste<small>die meisten Pokale</small></button>`)}}
  if(tab=='players'&&view&&view.u!==UID&&PL[view.u]){const u=view.u;(PL[u].pets||[]).forEach(x=>{const c=clean(x),k=m.querySelector('#pp'+c.id);if(!k)return;const da=S.vis&&S.vis[u+'|'+c.id]&&berlin(S.vis[u+'|'+c.id],{year:'numeric',month:'2-digit',day:'2-digit'})===heute();
@@ -836,6 +840,7 @@ const suche=name=>spieler().find(u=>nk(PL[u].name)===nk(name));
 // Album
 const gruppen=()=>[['Alle Farben',COL.map(c=>'c:'+c)],['Alle Muster',[0,1,2].map(i=>'m:'+i)],['Alle Zeichen',[1,2,3].map(i=>'z:'+i)],['Alle Seltenheiten',[0,1,2,3].map(i=>'s:'+i)],...Object.keys(SHOP).map(t=>['Alle '+({dog:'Hunde',cat:'Katzen'}[t]||T[t].n)+'-Rassen',SHOP[t].map(b=>'r:'+t+':'+b)])];
 const albumOffen=()=>gruppen().some(([n,k])=>!(S.albumP||{})[n]&&k.every(x=>(S.album||{})[x]));
+window.albumOffen=albumOffen;
 // Kalender
 const kal=()=>{if(!S.kal)S.kal={t:0,n:0};return S.kal};
 const heuteGeholt=()=>{return kal().t===tagNr()};
@@ -927,8 +932,9 @@ function karte(){
  }
  if(tab!=='stall'||window.uiPage)return;
  let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
- const h='<b>🌟 Mehr erleben</b><div class="g">'+[['album','📖','Album-Preise',albumOffen()],['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',0]]:[]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
+ const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',0]]:[]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
+ const kr=document.getElementById('krecht');if(kr&&m.lastElementChild!==kr)m.append(kr)
 }
 new MutationObserver(karte).observe(m,{childList:true,subtree:true});setTimeout(karte,800);setInterval(karte,5000);
 })();
