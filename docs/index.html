@@ -762,8 +762,6 @@ nav button{z-index:1}nav button.on{background:transparent!important}
 .home .hero{overflow:hidden;padding:10px 14px}
 .home .stage{width:min(62%,250px,26vh)!important}
 .home .acts{margin-top:8px}.home .act{padding:8px 0;font-size:14px;border:2px solid var(--gd)}
-#leiste{position:fixed;left:12px;right:12px;z-index:5;display:flex;gap:8px;padding:8px;background:#fff;border-radius:20px;box-shadow:0 6px 24px #1b78b855}
-#leiste .act{flex:1;width:auto;border:2px solid var(--gd);box-shadow:none;padding:4px 0;font-size:12px}#leiste .act i{font-size:26px}
 </style>
 <script>
 (function(){
@@ -775,20 +773,11 @@ function pille(){const b=nav.querySelector('button.on');if(!b||p.parentNode===na
 new MutationObserver(pille).observe(nav,{childList:true});setTimeout(pille,100);
 // Tier gleitet, die drei Knoepfe bleiben stehen
 const teile=()=>{const h=m.querySelector('.hero');return h?[...h.children].filter(e=>!e.matches('.acts,.arr')):[]};
-const vorher=window.step;window.step=d=>{vorher(d);teile().forEach(e=>e.animate([{transform:`translateX(${d*110}%)`,opacity:.2},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.25,.9,.35,1)'}));leiste()};
+const vorher=window.step;window.step=d=>{vorher(d);teile().forEach(e=>e.animate([{transform:`translateX(${d*110}%)`,opacity:.2},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.25,.9,.35,1)'}))};
 let x0=null,y0=0;
 document.addEventListener('touchstart',e=>{x0=e.target.closest('.home .hero')?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchmove',e=>{if(x0===null)return;const dx=e.touches[0].clientX-x0;if(Math.abs(dx)<Math.abs(e.touches[0].clientY-y0))return;teile().forEach(t=>t.style.transform=`translateX(${dx*.7}px)`)},{passive:true});
 ['touchend','touchcancel'].forEach(n=>document.addEventListener(n,()=>{x0=null;teile().forEach(t=>t.style.transform='')}));
-// Sind die Knoepfe verdeckt, erscheinen sie als Leiste ueber dem Menue
-function leiste(){const a=m.querySelector('.home .hero .acts')||(m.className==='home'&&m.querySelector('.hero .acts'));let l=document.getElementById('leiste');
- const oben=nav.getBoundingClientRect().top-28,r=a&&a.getBoundingClientRect(),kopf=document.querySelector('header').offsetHeight;
- if(!r||m.className!=='home'||(r.bottom<=oben&&r.top>=kopf)){if(l)l.remove();return}
- if(!l){l=document.createElement('div');l.id='leiste';document.body.append(l)}
- if(l.dataset.h!==a.innerHTML){l.dataset.h=a.innerHTML;l.innerHTML=a.innerHTML}
- l.style.bottom=(innerHeight-oben)+'px'}
-addEventListener('scroll',leiste,{passive:true});addEventListener('resize',leiste);
-new MutationObserver(()=>requestAnimationFrame(leiste)).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});setTimeout(leiste,200);
 })();
 </script>
 <!-- Erste Schritte fuer neue Spieler mit Starterpaket -->
