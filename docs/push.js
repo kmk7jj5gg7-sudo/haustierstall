@@ -47,6 +47,24 @@
     else { t.textContent = 'Bei Geburt, Hunger, Turnieren, Quiz, Nachrichten und Angeboten Bescheid bekommen.'; knopf('Einschalten', ein); }
     m.appendChild(c);
   }
+  // Neue Spieler gleich fragen: einmal, sobald Nutzungsbedingungen und andere Fenster weg sind.
+  // Das Handy fragt nur nach einem Tipp auf einen Knopf, darum erst dieses eigene Fenster.
+  function zugestimmt() { try { return S.agb === 1 || localStorage.getItem('hs_agb_' + UID) === '1'; } catch (e) { return S.agb === 1; } }
+  function gefragt(setzen) { try { if (setzen) localStorage.setItem('hs_push_frage', '1'); return localStorage.getItem('hs_push_frage') === '1'; } catch (e) { return false; } }
+  function frageZuerst() {
+    var takt = setInterval(function () {
+      if (sub || selbstAus() || gefragt() || Notification.permission !== 'default') { clearInterval(takt); return; }
+      if (!zugestimmt() || window.gesperrt || document.querySelector('#agb,#news,#fest,#blatt,#erste,#login,.tierkarte')) return;
+      clearInterval(takt);
+      var o = document.createElement('div'); o.id = 'pushfrage';
+      o.style.cssText = 'position:fixed;inset:0;z-index:990;background:rgba(20,50,70,.55);display:flex;align-items:center;justify-content:center;padding:20px';
+      o.innerHTML = '<div class="card" style="max-width:340px;width:100%;margin:0"><h3>🔔 Benachrichtigungen erlauben?</h3><p>Dann erfährst du, wenn ein Baby geboren wird, ein Tier Hunger hat oder dir jemand schreibt.</p>' +
+        '<button class="b" id="pj" style="width:100%">Ja, erlauben</button><button class="b o" id="pn2" style="width:100%;margin-top:8px">Später</button></div>';
+      document.body.appendChild(o);
+      o.querySelector('#pj').onclick = function () { gefragt(true); o.remove(); ein(); };
+      o.querySelector('#pn2').onclick = function () { gefragt(true); o.remove(); };
+    }, 1000);
+  }
   var zeichnen = render;
   render = function () { zeichnen.apply(this, arguments); karte(); };
   var warte = setInterval(function () {
@@ -60,6 +78,6 @@
     ]).then(function () {
       // Schon einmal erlaubt, aber Verbindung verloren: still wieder anmelden
       if (geht && reg && key && !sub && Notification.permission === 'granted' && !selbstAus()) return abo().catch(function () {});
-    }).then(function () { bereit = true; render(); });
+    }).then(function () { bereit = true; render(); if (geht && reg && key) frageZuerst(); });
   }, 1000);
 })();
