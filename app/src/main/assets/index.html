@@ -1032,9 +1032,10 @@ const std=()=>Number(berlin(Date.now(),{hour:'2-digit',hourCycle:'h23'}).slice(0
 const epNr=()=>Math.floor(tagD()/2);
 // legendaer: neu jeden Samstag um 18 Uhr (Tag 2 = Samstag, 3.1.1970)
 const legNr=()=>Math.floor((tagD()-2-(std()<18?1:0))/7);
-const angebot=()=>[['e_'+epNr(),'episch'],['l_'+legNr(),'legende']].map(([id,a])=>({id,a,q:zufall(id,()=>tier(pk(Object.keys(T)),a))}));
-const nummer=i=>{let n=0;while(LADEN['n'+i+'_'+n])n++;return n};
-const stand=()=>PLAETZE.map(([t],i)=>{const id='n'+i+'_'+nummer(i);return {id,a:'normal',q:zufall(id,()=>tier(t,'normal'))}});
+const RUNDE='r2'; // hochzaehlen = alle Tiere der Zoohandlung neu
+const angebot=()=>[[RUNDE+'e_'+epNr(),'episch'],[RUNDE+'l_'+legNr(),'legende']].map(([id,a])=>({id,a,q:zufall(id,()=>tier(pk(Object.keys(T)),a))}));
+const nummer=i=>{let n=0;while(LADEN[RUNDE+'n'+i+'_'+n])n++;return n};
+const stand=()=>PLAETZE.map(([t],i)=>{const id=RUNDE+'n'+i+'_'+nummer(i);return {id,a:'normal',q:zufall(id,()=>tier(t,'normal'))}});
 function insStall(q,name){const p={id:S.nid++,...q,name:name||T[q.type].n+' '+(S.nid-1),pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,mat:0,cool:0,kids:[]};S.pets.push(p);S.sel=p.id;return p}
 window.ladenKauf=async(id,a)=>{if(busy||!LADEN)return;const angebote=a==='normal'?stand():angebot(),x=angebote.find(y=>y.id===id);if(!x)return render();
  const m=a==='normal'?P.normal:0,l=a==='episch'?P.episch:a==='legende'?P.legende:0;
