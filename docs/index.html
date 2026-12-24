@@ -528,7 +528,7 @@ function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  p.sex=p.sex||(p.id%2?'w':'m');
  return `<div class="hero"><div class="stage">${art(ik(p),p)}</div><div class="name">${p.care>0?T[p.type].e:'😿'} ${p.name}</div>
  <div class="sub">${bname(p.type,p.breed)} ${gz(p.sex)}, ${ageT(ageM(p))} alt</div>
- ${rarRow(p)}${cupRow(p)}
+ ${rarRow(p).replace(ruhtRow(p),'')}${cupRow(p)}
  ${resRow(p)}
  <div class="meters"><div>Fürsorge ${p.care}/10<div class="bar"><b style="width:${p.care*10}%"></b></div></div><div>Punkte <span class="${p.pts<0?'neg':''}">${p.pts}</span><div class="bar"><b style="width:${Math.max(0,Math.min(100,p.pts*3))}%"></b></div></div></div>
  <div class="sub">${p.bowl?'🥣 Napf':'<span class="neg">kein Napf</span>'} · ${p.toy?TOY[p.type].join(' '):'<span class="neg">'+TOY[p.type][1]+' fehlt</span>'} · ${FN[p.type]}: ${fd()[p.type]}</div>
@@ -710,9 +710,9 @@ function tierliste(m){altStreicheln();const kn=(an,l,t)=>`<button class="b ${an?
  hero.insertAdjacentHTML('beforebegin',um+gruppen);
  const d=m.querySelector('.dots');if(d){if(d.nextElementSibling)d.nextElementSibling.remove();d.remove()}hero.remove();m.className=''}
 // Fortschritt oben im Stall (Zeigarnik-Effekt)
-function tagBalken(){const l=aufgaben(),n=anzahl(),o=l.find(([id])=>!S.auf.ok[platz(id)]);if(n>=3||!o)return '';
+function tagBalken(){const l=aufgaben(),n=anzahl(),o=l.find(([id])=>!S.auf.ok[platz(id)]);if(n>=3||!o)return `<div class="card" id="tagbalken" onclick="seite('auf')" style="display:flex;justify-content:space-between;padding:12px 14px;margin:0 0 12px;cursor:pointer;font-weight:800"><span>✅ Heute alles geschafft</span><span style="color:#1b78b8">3 von 3 ›</span></div>`;
  const kurz={futter:'Füttere alle Tiere',stimme:'Gib eine Stimme ab',spiel:'Spiele mit einem Tier',besuch:'Besuche einen Spieler',streichel:'Streichle ein Tier'};
- return `<div class="card" id="tagbalken" onclick="tagHin('${o[0]}')" style="padding:12px 14px;margin:0 0 12px;cursor:pointer"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Heute geschafft</span><span>${n} von 3</span></div><div style="display:flex;gap:6px;margin:8px 0">${[0,1,2].map(i=>`<i style="flex:1;height:14px;border-radius:9px;background:${i<n?'#7bc47f':'#dfe8ee'}"></i>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center"><span>${o[1]} Noch offen: ${kurz[o[0]]}</span><b style="color:#1b78b8;font-size:22px">›</b></div><div class="mut">Alle drei: +5 🪙 extra</div></div>`}
+ return `<div class="card" id="tagbalken" onclick="tagHin('${o[0]}')" style="padding:12px 14px;margin:0 0 12px;cursor:pointer"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Heute geschafft</span><span onclick="event.stopPropagation();seite('auf')" style="color:#1b78b8;padding:8px 0 8px 24px;margin:-8px 0">${n} von 3 ›</span></div><div style="display:flex;gap:6px;margin:8px 0">${[0,1,2].map(i=>`<i style="flex:1;height:14px;border-radius:9px;background:${i<n?'#7bc47f':'#dfe8ee'}"></i>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center"><span>${o[1]} Noch offen: ${kurz[o[0]]}</span><b style="color:#1b78b8;font-size:22px">›</b></div><div class="mut">Alle drei: +5 🪙 extra</div></div>`}
 window.tagHin=id=>{if(id=='stimme'){nav2('show');seite('ab')}else if(id=='besuch'){nav2('players');seite('all')}else{S.liste=1;save();render()}};
 // ---- einhaengen ----
 render=function(){
@@ -723,7 +723,7 @@ render=function(){
  if(tab=='stall'){
   if(p=='auf')m.innerHTML=aufgabenSeite();else if(p=='album')m.innerHTML=albumSeite();
   else if(p=='mehr')m.insertAdjacentHTML('beforeend','<button class="b o big" onclick="anleitung()">Anleitung ansehen</button>');
-  else tierliste(m),m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="b o" style="flex:1" onclick="seite('auf')">📋 Aufgaben ${anzahl()}/3</button><button class="b o" style="flex:1" onclick="seite('album')">📖 Album${window.albumOffen&&window.albumOffen()?' <span style="color:var(--warn)">●</span>':''}</button></div>`+gastZeile()),m.insertAdjacentHTML('afterbegin',tagBalken())}
+  else tierliste(m),m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="b o" style="flex:1" onclick="seite('album')">📖 Album${window.albumOffen&&window.albumOffen()?' <span style="color:var(--warn)">●</span>':''}</button></div>`+gastZeile()),m.insertAdjacentHTML('afterbegin',tagBalken())}
  if(tab=='show'){
   if(p=='thema'&&window.themaSeite)m.innerHTML=window.themaSeite();else if(p=='champ')m.innerHTML=championSeite();else if(p=='sieg')m.innerHTML=siegSeite();else if(!p){const t=m.querySelector('.tiles');if(t)t.insertAdjacentHTML('beforeend',`<button class="tile" data-p="sieg" onclick="seite('sieg')"><i>🥇</i>Siegerehrung<small>Platz 1 bis 3</small></button><button class="tile" data-p="champ" onclick="seite('champ')"><i>👑</i>Champion-Liste<small>die meisten Pokale</small></button>`)}}
  if(tab=='players'&&view&&view.u!==UID&&PL[view.u]){const u=view.u;(PL[u].pets||[]).forEach(x=>{const c=clean(x),k=m.querySelector('#pp'+c.id);if(!k)return;const da=S.vis&&S.vis[u+'|'+c.id]&&berlin(S.vis[u+'|'+c.id],{year:'numeric',month:'2-digit',day:'2-digit'})===heute();
@@ -1158,7 +1158,7 @@ setInterval(()=>{
 const vorher=render;render=function(){vorher();
  if(tab!='stall'||window.uiPage||view)return;const h=$('#m .hero');if(!h)return;const p=cur();if(!p||(p.bowl&&p.toy))return;
  h.querySelectorAll(':scope>.sub').forEach(e=>{if(/Napf|fehlt/.test(e.textContent))e.remove()});
- const b=$('#tagbalken');if(b)b.remove();
+ const b=$('#tagbalken'),mehr=$('#m>.big');if(b&&mehr)mehr.before(b);
  const k=(text,art_,preis)=>`<button onclick="gear(${Number(p.id)},'${art_}',${preis})" style="flex:1;border:2px solid #e86a10;background:#fff;border-radius:999px;padding:9px 4px;font:800 15px inherit;color:#17384d;white-space:nowrap;cursor:pointer">${text} · ${preis} \u{1FA99}</button>`;
  h.insertAdjacentHTML('afterbegin',`<div id="kaufzeile" style="display:flex;gap:8px;margin:0 0 10px;position:relative;z-index:2">${p.bowl?'':k('🥣 Napf','bowl',5)}${p.toy?'':k(TOY[p.type][0]+' '+TOY[p.type][1],'toy',8)}</div>`)};
 render();
