@@ -965,7 +965,7 @@ setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)retur
 <script>
 // "Was ist neu" und "Dein Tier hat gewonnen"
 // WICHTIG: bei jeder neuen Funktion NEU.id aendern und die Punkte ersetzen. Ohne neue id erscheint nichts.
-const NEU={id:'2026-12-24g',punkte:['🐶 Neue Zoohandlung: Jedes Tier gibt es nur einmal, wer zuerst kommt','✨ Jeden Samstag um 18 Uhr ein legendäres Tier, alle 2 Tage ein episches','🍪 Neu im Laden: der Leckerlie-Shop mit allen Preisen','🎨 Bei deinem Tier: Fell ändern, Tränke und Foto','🏷️ Spielername ändern (unter Spieler, Alle Spieler)','🎉 Konfetti-Fest, wenn ein neues Tier einzieht','📊 Oben im Stall siehst du, was heute noch offen ist','🖌️ Neue Symbole unten in der Leiste']};
+const NEU={id:'2026-12-24h',punkte:['🐶 Neue Zoohandlung: Jedes Tier gibt es nur einmal, wer zuerst kommt','✨ Jeden Samstag um 18 Uhr ein legendäres Tier, alle 2 Tage ein episches','🍪 Neu im Laden: der Leckerlie-Shop mit allen Preisen','🎨 Bei deinem Tier: Fell ändern, Tränke und Foto','🏷️ Spielername ändern (unter Spieler, Alle Spieler)','🎉 Konfetti-Fest, wenn ein neues Tier einzieht','📊 Oben im Stall siehst du, was heute noch offen ist','🖌️ Neue Symbole unten in der Leiste','🥣 Napf und Spielzeug kaufst du jetzt direkt über dem Tier']};
 (function(){const fenster=(html)=>{const o=document.createElement('div');o.className='tierkarte meldung';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:85vh;overflow:auto;text-align:center">${html}</div>`;document.body.appendChild(o);return o};
 setInterval(()=>{if(!SYNC||!S.plock||document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte'))return;
  if(S.neu!==NEU.id){const neuling=!S.pets.length;S.neu=NEU.id;save();if(neuling)return;
@@ -1155,6 +1155,18 @@ setInterval(()=>{
   if(S.pets.length&&tab=='stall'&&!view&&S.satt!==tag()&&S.pets.every(p=>p.done&&p.done.feed)){S.satt=tag();save();
     zeig(`<h2 style="font-size:28px">Alle satt und glücklich!</h2>${raster(S.pets)}<p style="font-weight:800">Bis morgen 👋</p><button class="b big">Schön!</button>`,'')}
 },800);
+})();
+</script>
+<script>
+// Napf und Spielzeug direkt ueber dem Tier kaufen
+(function(){
+const vorher=render;render=function(){vorher();
+ if(tab!='stall'||window.uiPage||view)return;const h=$('#m .hero');if(!h)return;const p=cur();if(!p||(p.bowl&&p.toy))return;
+ h.querySelectorAll(':scope>.sub').forEach(e=>{if(/Napf|fehlt/.test(e.textContent))e.remove()});
+ const b=$('#tagbalken');if(b)b.remove();
+ const k=(text,art_,preis)=>`<button onclick="gear(${Number(p.id)},'${art_}',${preis})" style="flex:1;border:2px solid #e86a10;background:#fff;border-radius:999px;padding:9px 4px;font:800 15px inherit;color:#17384d;white-space:nowrap;cursor:pointer">${text} · ${preis} \u{1FA99}</button>`;
+ h.insertAdjacentHTML('afterbegin',`<div id="kaufzeile" style="display:flex;gap:8px;margin:0 0 10px;position:relative;z-index:2">${p.bowl?'':k('🥣 Napf','bowl',5)}${p.toy?'':k(TOY[p.type][0]+' '+TOY[p.type][1],'toy',8)}</div>`)};
+render();
 })();
 </script>
 </body></html>
