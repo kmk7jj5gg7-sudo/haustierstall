@@ -88,6 +88,7 @@
       c.appendChild(knopf('Vorschlag senden', function () {
         var text = t.value.trim();
         if (text.length < 3) return toast('Schreib erst deine Idee auf.');
+        if (window.boese && boese(text)) return toast('Bitte ohne Schimpfwörter.');
         if (Date.now() - (S.ideeT || 0) < 60000) return toast('Warte kurz bis zum nächsten Vorschlag.');
         S.ideeT = Date.now(); save(); entwurf = ''; t.value = '';
         fs.collection('ideas').add({ from: me, name: String(S.pname || 'Spieler').slice(0, 24), text: text.slice(0, 500), t: Date.now() })
@@ -103,6 +104,7 @@
   window.verwalterDa = function () { return me === ADMIN; };
   window.verwaltung = function () {
     fenster('🛠️ Verwaltung', function (c) {
+      c.appendChild(knopf('🔑 Neue Spieler freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
       c.appendChild(knopf('👥 Spieler: Münzen und Sperren', spieler));
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
@@ -133,7 +135,7 @@
       c.appendChild(knopf('‹ Zurück', spieler, true));
       if (bans[u]) {
         c.appendChild(el('p', '', 'Dieser Spieler ist gesperrt.'));
-        c.appendChild(knopf('Sperre aufheben', function () { fs.doc('bans/' + u).delete().then(function () { toast(name + ' ist wieder freigegeben.'); spieler(); }).catch(fehlt); }));
+        c.appendChild(knopf('Sperre aufheben', function () { fs.doc('ok/' + u).set({ t: Date.now() }).catch(function () {}); fs.doc('bans/' + u).delete().then(function () { toast(name + ' ist wieder freigegeben.'); spieler(); }).catch(fehlt); }));
         return;
       }
       var n = feld('input', 'Wie viele Münzen?', 6); n.inputMode = 'numeric'; c.appendChild(n);
@@ -192,6 +194,26 @@
     });
   }
 
+  // ---- Freischaltung neuer Spieler (nur Betreiber) ----
+  var antraege = [];
+  window.anfragenNeu = function () { return antraege.length; };
+  function freischalten() {
+    fenster('🔑 Neue Spieler', function (c) {
+      zurueck(c);
+      if (!antraege.length) c.appendChild(el('div', 'mut', 'Gerade wartet niemand.'));
+      antraege.forEach(function (a) {
+        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid #bfe3f7;border-radius:14px;padding:10px';
+        box.appendChild(el('b', '', String(a.name || 'Ohne Namen').slice(0, 24)));
+        box.appendChild(el('div', 'mut', new Date(a.t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })));
+        box.appendChild(knopf('✅ Freischalten', function () {
+          fs.doc('ok/' + a.id).set({ t: Date.now() }).then(function () { return fs.doc('antrag/' + a.id).delete(); }).then(function () { toast('Freigeschaltet.'); }).catch(fehlt);
+        }));
+        box.appendChild(knopf('Ablehnen', function () { fs.doc('antrag/' + a.id).delete().catch(fehlt); }, true));
+        c.appendChild(box);
+      });
+    });
+  }
+
   // ---- Sperre und Geschenke ----
   function sperre(da) {
     var o = document.getElementById('gesperrt');
@@ -233,6 +255,6 @@
     fs.collection('votes').onSnapshot(function (q) { votes = liste(q); frisch(); if (tab === 'stall') neuZeichnen(); }, nichts);
     fs.doc('bans/' + me).onSnapshot(function (d) { sperre(d.exists); }, nichts);
     fs.collection('gifts').where('to', '==', me).onSnapshot(function (q) { q.docs.forEach(geschenk); }, nichts);
-    if (me === ADMIN) { fs.collection('bans').onSnapshot(function (q) { bans = {}; q.docs.forEach(function (d) { bans[d.id] = d.data(); }); frisch(); }, nichts); neuZeichnen(); }
+    if (me === ADMIN) { fs.collection('antrag').onSnapshot(function (q) { var mehr = q.docs.length > antraege.length; antraege = liste(q).sort(function (a, b) { return a.t - b.t; }); if (mehr) toast('🔑 Jemand möchte mitspielen. Schau in die Verwaltung.'); frisch(); neuZeichnen(); }, nichts); fs.collection('bans').onSnapshot(function (q) { bans = {}; q.docs.forEach(function (d) { bans[d.id] = d.data(); }); frisch(); }, nichts); neuZeichnen(); }
   });
 })();

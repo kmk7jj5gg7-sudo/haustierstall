@@ -44,6 +44,39 @@
       auth.sendPasswordResetEmail(mail()).then(function () { say('Wenn es ein Konto gibt, kommt jetzt eine E-Mail zum Zurücksetzen.'); }).catch(fail);
     };
   }
+  // Testphase: Neue Spieler muessen vom Betreiber freigeschaltet werden. Wer schon mitspielt (players/uid), bleibt drin.
+  // Bei Fehlern (kein Netz, alte Regeln) geht es weiter; die eigentliche Sperre sitzt in firestore.rules.
+  function freigabe(uid, weiter) {
+    fs.doc('players/' + uid).get().then(function (p) {
+      if (p.exists) return weiter();
+      return fs.doc('ok/' + uid).get().then(function (f) {
+        if (f.exists) return weiter();
+        return fs.doc('antrag/' + uid).get().then(function (a) { warten(uid, a.exists); });
+      });
+    }).catch(weiter);
+  }
+  function warten(uid, gesendet) {
+    var o = screen('<h3>Fellnest ist in der Testphase</h3><p id="wt"></p>' +
+      '<input type="text" id="wn" maxlength="24" placeholder="Dein Name" style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;font-size:16px;padding:12px;border:1px solid #bfe3f7;border-radius:12px">' +
+      '<div id="wx" class="mut" style="margin-bottom:8px"></div><button class="b" id="w1" style="width:100%">Anfrage senden</button>' +
+      '<button class="b o" id="w2" style="width:100%;margin-top:8px">Abmelden</button>');
+    var name = o.querySelector('#wn'), knopf = o.querySelector('#w1'), text = o.querySelector('#wt'), info = o.querySelector('#wx');
+    var stand = function (da) {
+      text.textContent = da ? 'Deine Anfrage ist angekommen. Sobald du freigeschaltet bist, geht es hier von selbst weiter.' : 'Neue Spieler werden erst freigeschaltet. Schreib deinen Namen, damit man dich erkennt.';
+      name.style.display = knopf.style.display = da ? 'none' : '';
+    };
+    stand(gesendet);
+    knopf.onclick = function () {
+      var n = name.value.trim().slice(0, 24);
+      if (n.length < 2) { info.textContent = 'Bitte mindestens 2 Zeichen.'; return; }
+      if (window.boese && window.boese(n)) { info.textContent = 'Bitte ohne Schimpfwörter.'; return; }
+      info.textContent = '…';
+      fs.doc('antrag/' + uid).set({ name: n, t: Date.now() }).then(function () { info.textContent = ''; stand(true); })
+        .catch(function () { info.textContent = 'Nicht gesendet. Bitte versuch es nochmal.'; });
+    };
+    o.querySelector('#w2').onclick = function () { auth.signOut().then(function () { location.reload(); }); };
+    fs.doc('ok/' + uid).onSnapshot(function (f) { if (f.exists) location.reload(); }, function () {});
+  }
   var login = new Promise(function (ok) {
     auth.onAuthStateChanged(function (u) {
       if (!u) { form(); return; }
@@ -51,8 +84,7 @@
       localStorage.setItem('hs_uid', u.uid);
       // Anderes Konto auf demselben Handy: fremden Spielstand nicht mitnehmen
       if (alt && alt !== u.uid) { localStorage.removeItem('hs1'); location.reload(); return; }
-      var o = document.getElementById('login'); if (o) o.remove();
-      ok(u.uid);
+      freigabe(u.uid, function () { var o = document.getElementById('login'); if (o) o.remove(); ok(u.uid); });
     });
   });
   window.logout = function (btn) {

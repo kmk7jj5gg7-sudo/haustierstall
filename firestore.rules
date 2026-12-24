@@ -5,16 +5,20 @@ service cloud.firestore {
     function meins(id) { return an() && id.matches(request.auth.uid + '_.*'); }
     // Betreiber des Spiels
     function chef() { return an() && request.auth.uid == '70UWGhoOOsefhZNwZ1leEXUgKly2'; }
-    // nicht gesperrt
-    function frei() { return an() && !exists(/databases/$(database)/documents/bans/$(request.auth.uid)); }
+    // Testphase: dabei ist der Betreiber, wer freigeschaltet wurde oder schon vorher mitgespielt hat
+    function drin() { return an() && (chef()
+      || exists(/databases/$(database)/documents/players/$(request.auth.uid))
+      || exists(/databases/$(database)/documents/ok/$(request.auth.uid))); }
+    // dabei und nicht gesperrt
+    function frei() { return drin() && !exists(/databases/$(database)/documents/bans/$(request.auth.uid)); }
 
     match /data/users/{uid}/{doc} {
       allow read, write: if an() && request.auth.uid == uid;
     }
-    match /players/{uid} { allow read: if an(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
-    match /entries/{uid} { allow read: if an(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
-    match /ballots/{uid} { allow read: if an(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
-    match /shows/{uid}   { allow read: if an(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /players/{uid} { allow read: if (an() && request.auth.uid == uid) || drin(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /entries/{uid} { allow read: if drin(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /ballots/{uid} { allow read: if drin(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /shows/{uid}   { allow read: if drin(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
     // Nachrichten: nur Absender und Empfaenger duerfen lesen, nichts nachtraeglich aendern
     match /messages/{id} {
       allow read: if an() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
@@ -30,7 +34,7 @@ service cloud.firestore {
     }
     // Meldungen: nur anlegen, lesen kann sie nur der Betreiber in der Firebase-Konsole
     match /reports/{id} {
-      allow create: if an()
+      allow create: if drin()
         && request.resource.data.keys().hasOnly(['from', 'about', 'name', 'grund', 'text', 't'])
         && request.resource.data.from == request.auth.uid
         && request.resource.data.about is string && request.resource.data.about.size() <= 128
@@ -42,21 +46,34 @@ service cloud.firestore {
     // oeffentlicher Schluessel fuer Benachrichtigungen (schreibt nur der Versand auf dem Server)
     match /config/{id} { allow read: if an(); }
     match /market/{id} {
-      allow read: if an();
+      allow read: if drin();
       allow create: if meins(id) && frei();
       allow update: if frei();
       allow delete: if meins(id) || chef();
     }
     match /zoo/{id} {
-      allow read: if an();
+      allow read: if drin();
       allow create: if meins(id) && frei();
       allow delete: if frei() || meins(id) || chef();
     }
     // Zoohandlung: jedes Angebot kann nur einmal gekauft werden (kein Ueberschreiben)
     match /laden/{id} {
-      allow read: if an();
+      allow read: if drin();
       allow create: if frei() && request.resource.data.keys().hasOnly(['j']);
       allow delete: if chef();
+    }
+    // Freischaltung: Anfrage stellt jeder fuer sich, freischalten darf nur der Betreiber
+    match /antrag/{uid} {
+      allow create, update: if an() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 't'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 24
+        && request.resource.data.t is number;
+      allow get, delete: if (an() && request.auth.uid == uid) || chef();
+      allow list: if chef();
+    }
+    match /ok/{uid} {
+      allow get, delete: if (an() && request.auth.uid == uid) || chef();
+      allow create, update, list: if chef();
     }
     // Sperren: nur der Betreiber; jeder darf nachsehen, ob er selbst gesperrt ist
     match /bans/{uid} {
@@ -80,11 +97,11 @@ service cloud.firestore {
     }
     // Abstimmungen: starten nur der Betreiber, jeder hat eine Stimme
     match /polls/{id} {
-      allow read: if an();
+      allow read: if drin();
       allow write: if chef();
     }
     match /votes/{id} {
-      allow read: if an();
+      allow read: if drin();
       allow create: if frei()
         && request.resource.data.keys().hasOnly(['poll', 'uid', 'choice'])
         && request.resource.data.uid == request.auth.uid

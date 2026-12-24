@@ -116,6 +116,7 @@
     var go = function () {
       var text = inp.value.trim().slice(0, MAX);
       if (!text || send.disabled) return;
+      if (window.boese && boese(text)) { info.textContent = 'Bitte ohne Schimpfwörter.'; return; }
       send.disabled = true; info.textContent = '';
       var warte = setTimeout(function () { send.disabled = false; info.textContent = 'Keine Verbindung. Die Nachricht wird gesendet, sobald du wieder online bist.'; }, 8000);
       inp.value = '';

@@ -192,7 +192,7 @@ let nq='';
 function askName(){if(!DB||S.plock||$('#nameask'))return;const o=document.createElement('div');o.id='nameask';o.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:360px;width:100%"><h3>Wie heißt du?</h3><p class="mut">Such dir deinen Spielernamen aus. Ändern kannst du ihn später nur mit Leckerlies.</p><input type="text" id="pn" maxlength="24" placeholder="Spielername" value="${esc(S.pname&&S.pname!='Spieler'?S.pname:'')}" style="width:100%;box-sizing:border-box" oninput="nq='';$('#pnb').textContent='Weiter'"><div id="pnm" class="mut" style="margin:8px 0"></div><button class="b" id="pnb" onclick="setName()">Weiter</button></div>`;document.body.appendChild(o)}
 const nk=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
 async function taken(n){let all=PL;if(DB){try{const q=await DB.collection('players').get();all={};q.docs.forEach(x=>all[x.id]=x.data())}catch(e){}}return Object.entries(all).some(([u,d])=>u!==UID&&d&&d.locked&&nk(d.name)===nk(n))}
-async function setName(){const n=$('#pn').value.trim().slice(0,24);if(n.length<2){$('#pnm').textContent='Bitte mindestens 2 Zeichen.';return}if(nk(n)=='spieler'||await taken(n)){nq='';$('#pnm').textContent='Diesen Namen gibt es schon. Such dir einen anderen aus.';$('#pnb').textContent='Weiter';return}if(!$('#nameask')||$('#pn').value.trim().slice(0,24)!==n)return;if(nq!==n){nq=n;$('#pnm').textContent='„'+n+'“ – so heißen? Ändern kostet später Leckerlies.';$('#pnb').textContent='Ja, so heiße ich';return}S.pname=n;S.plock=1;$('#nameask').remove();save();toast('Willkommen, '+n+'!');render()}
+async function setName(){const n=$('#pn').value.trim().slice(0,24);if(n.length<2){$('#pnm').textContent='Bitte mindestens 2 Zeichen.';return}if(window.boese&&boese(n)){nq='';$('#pnm').textContent='Bitte ohne Schimpfwörter.';return}if(nk(n)=='spieler'||await taken(n)){nq='';$('#pnm').textContent='Diesen Namen gibt es schon. Such dir einen anderen aus.';$('#pnb').textContent='Weiter';return}if(!$('#nameask')||$('#pn').value.trim().slice(0,24)!==n)return;if(nq!==n){nq=n;$('#pnm').textContent='„'+n+'“ – so heißen? Ändern kostet später Leckerlies.';$('#pnb').textContent='Ja, so heiße ich';return}S.pname=n;S.plock=1;$('#nameask').remove();save();toast('Willkommen, '+n+'!');render()}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-u]');if(a){e.preventDefault();go(a.dataset.u,Number(a.dataset.p))}});
 function clean(x){const hx=/^#[0-9a-f]{6}$/i,g=x.preg;return {foto:fotoOk(x.foto)?x.foto:null,res:resOk(x.res),cups:cupz(x.cups),id:Number(x.id)||0,name:String(x.name||'').slice(0,40),type:T[x.type]?x.type:'cat',breed:vb(T[x.type]?x.type:'cat',x.breed),mix:!!x.mix,color:hx.test(x.color)?x.color:'#ffffff',spotc:hx.test(x.spotc)?x.spotc:'#6b4a2f',spots:(Array.isArray(x.spots)?x.spots:[]).slice(0,12).map(s=>[+s[0]||0,+s[1]||0,+s[2]||5]),sex:x.sex=='m'?'m':'w',fam:cfam(x.fam),g:okG(x.g)?x.g.slice():null,mu:x.mu==1||x.mu==2?+x.mu:0,mc:HX.test(x.mc)?x.mc:null,zm:x.zm==1||x.zm==2||x.zm==3?+x.zm:0,zc:HX.test(x.zc)?x.zc:null,rz:zok(x.rz),rzc:HX.test(x.rzc)?x.rzc:null,re:x.re?1:0,ps:+x.ps||+x.id||1,kids:ck(x.kids),age:x.age!=null?+x.age:Math.floor((Date.now()-(+x.born||Date.now()))/(3*864e5)),pts:+x.pts||0,care:+x.care||0,preg:g?{t:+g.t||0,pn:String(g.pn||'').slice(0,40),pu:typeof g.pu=='string'?g.pu.slice(0,80):null,pp:Number(g.pp)||0,po:String(g.po||'').slice(0,24),pb:String(g.pb||''),pc:hx.test(g.pc)?g.pc:'#ffffff',sp:!!g.sp}:null}}
 function partner(g,t){const d=' ('+esc(pdesc(g,t))+')';return g.pu?`<a href="#" style="color:var(--gd);font-weight:700" data-u="${esc(g.pu)}" data-p="${Number(g.pp)||0}">${esc(g.pn)}</a>${kreuz(g.pu+'_'+(Number(g.pp)||0))} <span class="mut">von ${esc(g.po||'Spieler')}</span>`+d:esc(g.pn||'unbekannt')+d}
@@ -934,7 +934,7 @@ function karte(){
  }
  if(tab!=='stall'||window.uiPage)return;
  let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
- const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',0]]:[]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
+ const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',window.anfragenNeu&&anfragenNeu()]]:[]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
  const kr=document.getElementById('krecht');if(kr&&m.lastElementChild!==kr)m.append(kr)
 }
@@ -1057,7 +1057,7 @@ function shopSeite(){const pk_=[['Klein',50,'0,99 €'],['Mittel',200,'3,49 €'
 
 // ---- Am eigenen Tier: Name, Fell, Traenke, Foto ----
 window.nameRow=p=>`<div class="row" style="margin-top:8px"><input type="text" id="rn${p.id}" maxlength="24" placeholder="Neuer Name" style="flex:1;min-width:0"><button class="b o" onclick="rename(${p.id})">Umbenennen${p.ren?' · '+P.tiername+' 🍪':''}</button></div>`;
-window.rename=async id=>{const p=S.pets.find(x=>x.id==id);if(!p)return;const v=($('#rn'+id).value||'').trim().slice(0,24);if(!v)return toast('Schreib erst den neuen Namen.');
+window.rename=async id=>{const p=S.pets.find(x=>x.id==id);if(!p)return;const v=($('#rn'+id).value||'').trim().slice(0,24);if(!v)return toast('Schreib erst den neuen Namen.');if(window.boese&&boese(v))return toast('Bitte ohne Schimpfwörter.');
  if(p.ren){if((S.treats||0)<P.tiername)return toast('Zu wenig Leckerlies.');if(!await frage(`<h2>Umbenennen in „${esc(v)}“?</h2>${preisZeile(P.tiername,0)}`,'Umbenennen'))return;S.treats-=P.tiername}p.name=v;p.ren=1;document.activeElement.blur();save();render()};
 const FELL={};
 const wahlFell=p=>FELL[p.id]||(FELL[p.id]={g:genesOf(p).slice(),mu:p.mu||0,mc:p.mc||null});
@@ -1098,7 +1098,7 @@ window.aussehen=p=>{const kn=gross;let h=nameRow(p);
 
 // ---- Spielername ----
 window.neuerName=async()=>{const rest=Math.ceil((( S.nameAt||0)+30*864e5-Date.now())/864e5);if(rest>0)return toast('Erst wieder in '+rest+' Tagen.');
- if((S.treats||0)<P.spielername)return toast('Zu wenig Leckerlies.');const ein=await frage(`<h2>🏷️ Neuer Spielername</h2><input type="text" maxlength="24" placeholder="Neuer Name" style="width:100%;box-sizing:border-box">${preisZeile(P.spielername,0)}`,'Name ändern'),n=String(ein||'').trim().slice(0,24);if(!n)return;
+ if((S.treats||0)<P.spielername)return toast('Zu wenig Leckerlies.');const ein=await frage(`<h2>🏷️ Neuer Spielername</h2><input type="text" maxlength="24" placeholder="Neuer Name" style="width:100%;box-sizing:border-box">${preisZeile(P.spielername,0)}`,'Name ändern'),n=String(ein||'').trim().slice(0,24);if(!n)return;if(window.boese&&boese(n))return toast('Bitte ohne Schimpfwörter.');
  if(n.length<2)return toast('Bitte mindestens 2 Zeichen.');if(nk(n)==='spieler'||(nk(n)==='adminag'&&!(window.verwalterDa&&verwalterDa()))||await taken(n))return toast('Diesen Namen gibt es schon.');
  if((S.treats||0)<P.spielername)return;S.treats-=P.spielername;S.pname=n;S.nameAt=Date.now();save();render();toast('Du heißt jetzt '+n+'.')};
 
@@ -1194,5 +1194,20 @@ render();
  const O='#e86a10',id=S.nid++;
  S.pets.push({id,type:'cat',breed:'mainecoon',name:'Katze '+id,...fromG([O,O,O]),mu:2,mc:'#c4521e',zm:0,zc:null,pts:0,care:5,gain:0,miss:0,age:0,born:Date.now()-36*864e5,done:{},ren:0,sex:'w',mat:0,cool:0,bowl:1,toy:1,kids:[]});
  S.money+=5000;S.treats=(S.treats||0)+5000;save();render();toast('Geschenk: eine orange Katze, 5000 🪙 und 5000 🍪')},800)})();
+</script>
+<script>
+// Schimpfwort-Filter fuer Namen, Nachrichten und Vorschlaege
+(function(){
+const TEIL=['arschloch','arschgeige','arschgesicht','wichs','wixx','hurensohn','hurensoehne','huren','fotze','schlampe','missgeburt','fick','fuck','bitch','nigger','nigga','kanake','schwuchtel','spast','scheiss','vollidiot','hitler','sieghei','porno','titten','penis','vagina','motherf','asshole'];
+const GANZ=['arsch','nutte','nutten','hure','sex','nazi','nazis','neger','idiot','idioten','depp','trottel','penner','kacke','wixer','shit','dick','cunt'];
+const re=w=>w.split('').map(c=>c+'+').join('');
+const A=new RegExp('('+TEIL.map(re).join('|')+')'),B=new RegExp('^('+GANZ.map(re).join('|')+')$');
+window.boese=function(t){
+ const s=String(t||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/(?<=[a-z])[013457@$](?=[a-z])/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a','$':'s'})[c]);
+ const w=[];let einzeln='';
+ for(const x of s.split(/[^a-z]+/)){if(x.length==1){einzeln+=x;continue}if(einzeln){w.push(einzeln);einzeln=''}if(x)w.push(x)}
+ if(einzeln)w.push(einzeln);
+ return w.some(x=>A.test(x)||B.test(x))};
+})();
 </script>
 </body></html>

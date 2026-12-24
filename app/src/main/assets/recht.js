@@ -76,6 +76,7 @@
         return Promise.all(['players/', 'entries/', 'ballots/', 'shows/'].map(function (p) { return weg(fs.doc(p + uid)); })
           .concat(['save', 'push'].map(function (n) { return weg(fs.doc('data/users/' + uid + '/' + n)); })));
       })
+      .then(function () { return Promise.all(['ok/', 'antrag/'].map(function (p) { return weg(fs.doc(p + uid)).catch(function () {}); })); })
       // Vorschlaege, Stimmen und offene Geschenke (ohne neue Regeln einfach ueberspringen)
       .then(function () {
         return Promise.all([['ideas', 'from'], ['votes', 'uid'], ['gifts', 'to']].map(function (x) { return alle(fs.collection(x[0]).where(x[1], '==', uid)).catch(function () {}); }));
