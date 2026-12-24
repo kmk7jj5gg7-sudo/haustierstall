@@ -1384,4 +1384,18 @@ const t=setInterval(()=>{if(!SYNC||!S.plock||S.gmLeo)return;
  S.gmLeo=1;tick();save();render()},1500);
 })();
 </script>
+<script>
+// Einmal: Tatis Katze 1 bekommt 10 Punkte, 10 Fuersorge und sofort Babys von Leo (Admin Arthur)
+(function(){
+const t=setInterval(()=>{if(!SYNC||!S.plock||S.gmLeoT||nk(S.pname)!=='tati')return;
+ const k=S.pets.find(q=>q.type==='cat'&&q.sex==='w'&&q.name==='Katze 1'),v=PL[CHEF],x=v&&(v.pets||[]).find(q=>q&&q.type==='cat'&&q.sex==='m'&&q.name==='Leo');
+ if(!k||!x)return;
+ if(k.preg){k.preg.t=Date.now();render();return} // ein laufender Wurf kommt zuerst
+ const l=clean(x),fg=genesOf(l);
+ k.born=Math.min(+k.born||Date.now(),Date.now()-36*864e5);k.pts=Math.max(10,k.pts||0);k.care=10;k.mat=(k.mat||0)+1;
+ k.preg={t:Date.now(),n:3+Math.floor(Math.random()*2),mb:k.breed||'',pb:l.breed||'',pn:'Leo',pu:CHEF,pp:l.id,po:String(v.name||'Admin Arthur').slice(0,24),od:0,ff:l.fam||null,
+  fg,fmu:l.mu||0,fmc:l.mc||null,fzm:zok(l.zm),fzc:l.zc||null,frz:zok(l.rz),frzc:l.rzc||null,fre:l.re?1:0,pc:colorsOf(fg)[0][0],sp:colorsOf(fg).length>1};
+ S.gmLeoT=1;save();render()},1500);
+})();
+</script>
 </body></html>
