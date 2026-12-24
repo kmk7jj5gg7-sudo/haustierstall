@@ -113,14 +113,56 @@
   // ---- Konto und Rechtliches ----
   window.kontoRecht = function () {
     var f = fenster(), c = f.c;
-    c.appendChild(el('h3', '', 'Konto & Rechtliches'));
+    c.appendChild(el('h3', '', 'Regeln und Datenschutz'));
     [['Impressum', 'impressum.html'], ['Nutzungsbedingungen', 'nutzung.html'], ['Datenschutzerklärung', 'datenschutz.html']].forEach(function (x) {
       c.appendChild(knopf(x[0], function () { location.href = x[1]; }, true));
     });
     (S.blocked || []).forEach(function (u) { c.appendChild(knopf(spieler(u) + ' wieder freigeben', function () { window.blockieren(u); f.zu(); }, true)); });
-    c.appendChild(knopf('Konto löschen', function () { f.zu(); kontoWeg(); }, true));
     c.appendChild(knopf('Schließen', f.zu));
   };
+
+  // ---- Zahnrad: alles Persoenliche an einem Ort ----
+  function einstellungen() {
+    if (!UID || !SYNC || document.getElementById('einst')) return;
+    var o = el('div'), c = el('div', 'card'); o.id = 'einst';
+    o.style.cssText = 'position:fixed;inset:0;z-index:985;background:rgba(10,30,45,.6);display:flex;align-items:flex-end;justify-content:center';
+    c.style.cssText = 'width:100%;max-width:480px;margin:0;border-radius:24px 24px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto';
+    var zu = function () { o.remove(); };
+    o.onclick = function (e) { if (e.target === o) zu(); };
+    var kopf = el('div'); kopf.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px';
+    var titel = el('b', '', '⚙️ Einstellungen'); titel.style.fontSize = '21px';
+    var x = el('button', '', '✕'); x.setAttribute('aria-label', 'Schließen'); x.style.cssText = 'border:0;background:none;font-size:24px;color:#6b8799;padding:4px 8px;cursor:pointer'; x.onclick = zu;
+    kopf.appendChild(titel); kopf.appendChild(x); c.appendChild(kopf);
+    var zeile = function (bild, name, unter, fn, rot) {
+      var z = el('button'); z.style.cssText = 'display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid #e6f0f7;background:none;padding:11px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer';
+      var i = el('span', '', bild); i.style.cssText = 'font-size:22px;width:30px;text-align:center';
+      var t = el('span'); t.style.flex = '1';
+      var n = el('b', '', name); n.style.cssText = 'display:block;font-size:16px' + (rot ? ';color:#b23b3b' : '');
+      t.appendChild(n); if (unter) { var u = el('span', 'mut', unter); u.style.cssText = 'display:block;font-size:12.5px'; t.appendChild(u); }
+      var p = el('span', 'mut', '›'); p.style.fontSize = '20px';
+      z.appendChild(i); z.appendChild(t); z.appendChild(p); z.onclick = function () { fn(n); }; c.appendChild(z); return z;
+    };
+    zeile('🙂', 'Mein Profil', 'so sehen dich andere', function () { zu(); nav2('players'); seite('me'); });
+    if (window.neuerName) zeile('✏️', 'Spielername ändern', (S.pname || '–') + ' · ' + (window.namensPreis || 150) + ' 🍪', function () { zu(); window.neuerName(); });
+    if (window.pushKarte) {
+      var platz = el('div'); platz.style.display = 'none';
+      var z = zeile('🔔', 'Benachrichtigungen', 'an oder aus', function () {
+        if (platz.style.display === 'none') { platz.style.display = ''; window.pushKarte(platz); } else platz.style.display = 'none';
+      });
+      z.insertAdjacentElement('afterend', platz);
+    }
+    zeile('📄', 'Regeln und Datenschutz', 'Nutzung, Datenschutz, Impressum', function () { zu(); window.kontoRecht(); });
+    if (window.logout) zeile('🚪', 'Abmelden', '', function (n) { window.logout(n); });
+    zeile('🗑️', 'Konto löschen', '', function () { zu(); kontoWeg(); }, true);
+    o.appendChild(c); document.body.appendChild(o);
+  }
+  window.einstellungen = einstellungen;
+  (function () {
+    var h = document.querySelector('header'); if (!h) return;
+    var s = document.createElement('style'); s.textContent = 'header h1{font-size:20px!important}header{gap:6px;padding-left:12px!important;padding-right:12px!important}#hd{margin-left:auto}#zahn{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid #1b6fb0;background:#fff;font-size:17px;line-height:1;padding:0;cursor:pointer}@media(max-width:350px){header h1{display:none}#zahn{width:30px;height:30px;font-size:14px}}';
+    document.head.appendChild(s);
+    var z = el('button', '', '⚙️'); z.id = 'zahn'; z.setAttribute('aria-label', 'Einstellungen'); z.onclick = einstellungen; h.appendChild(z);
+  })();
 
   // ---- Zustimmung zu den Nutzungsbedingungen (vor Namen, Nachrichten usw.) ----
   function zustimmung() {
@@ -145,8 +187,6 @@
       c.appendChild(knopf('🚩 Spieler melden', function () { window.melden(u); }, true));
       c.appendChild(knopf(blockiert(u) ? 'Blockierung aufheben' : '🚫 Spieler blockieren', function () { window.blockieren(u); }, true));
       m.appendChild(c);
-    } else if ((tab === 'stall' || tab === 'players') && !window.uiPage && !view) {
-      var k = knopf('⚙️ Konto & Rechtliches', window.kontoRecht, true); k.id = 'krecht'; m.appendChild(k);
     }
   };
   render();

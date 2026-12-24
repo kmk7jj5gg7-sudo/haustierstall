@@ -205,7 +205,7 @@ function playersTab(){
   if(!P)return h+'<div class="card">Profil wird geladen\u2026</div>';
   const ps=(P.pets||[]);h+=`<div class="card"><h2>${esc(P.name||'Spieler')}${view.u==UID?' (du)':''}</h2>${window.tz&&tz(view.u)?'<div style="font-weight:800;color:#8a5d00;margin-bottom:4px">⭐ Tester der ersten Stunde</div>':''}<div class="mut">${dot(view.u)} ${zuletzt(view.u)} \u00b7 ${ps.length} Tiere</div></div>`;
   ps.forEach(x=>{const c=clean(x);h+=pubCard(c,view.pid==c.id)});return h}
- let h=marketCards()+`<div class="card"><h3>Dein Spielername</h3><div><b>${esc(S.pname||'–')}</b></div><button class="b o" style="margin-top:8px" onclick="logout(this)">Abmelden</button></div>`;
+ let h=marketCards()+``;
  const ids=Object.keys(PL).sort((a,b)=>isOn(b)-isOn(a));h+=`<div class="card"><h3>Spieler</h3>`+(ids.length?ids.map(u=>`<div class="row" style="margin-top:6px"><button class="b o" style="width:100%;text-align:left" onclick="go(this.dataset.u,0)" data-u="${esc(u)}">${dot(u)} ${esc(PL[u].name||'Spieler')}${window.tz?tz(u):''}${u==UID?' (du)':''} \u00b7 ${(PL[u].pets||[]).length} Tiere \u00b7 ${zuletzt(u)}</button></div>`).join(''):'<div class="mut">Noch niemand sichtbar.</div>')+`</div>`;return h}
 const ageM=p=>Math.floor((Date.now()-p.born)/(3*864e5));
 const zooP=p=>p.pts>=30?p.pts:15,plP=p=>Math.max(30,p.pts);
@@ -620,7 +620,7 @@ render=function(){
   kids[0].remove();m.insertAdjacentHTML('afterbegin',back(page=='aus'?'Ausstellung':'Abstimmung'));return}
  if(tab=='players'){
   if(page=='me'&&!view)page=window.uiPage='all';
-  if(!page&&!view){const n=offers().length;m.innerHTML=`<div class="title">Spieler</div><div class="tiles">${tile('all','👥','Alle Spieler','Ställe ansehen')}${window.hatChat?tile('msg','✉️','Nachrichten','schreiben und lesen'):''}${tile('offers','🏷️','Angebote','an dich',n)}${tile('me','🙂','Mein Profil','so sehen dich andere')}</div>`;return}
+  if(!page&&!view){const n=offers().length;m.innerHTML=`<div class="title">Spieler</div><div class="tiles">${tile('all','👥','Alle Spieler','Ställe ansehen')}${window.hatChat?tile('msg','✉️','Nachrichten','schreiben und lesen'):''}${tile('offers','🏷️','Angebote','an dich',n)}</div>`;return}
   if(view)return;
   if(page=='msg'){m.innerHTML=back('Nachrichten');return}
   const o=kids.findIndex(e=>has(e,'Angebote an dich'));
@@ -943,7 +943,7 @@ function karte(){
   const u=view&&view.u;let k=document.getElementById('frk');
   if(u&&u!==UID&&PL[u]&&!blockiert(u)){const s=(S.freunde||[]).includes(u),ich=meintMich(u),h=s&&ich?'<button class="b o big" disabled>✅ Ihr seid Freunde</button>':s?'<button class="b o big" disabled>Anfrage gesendet</button>':`<button class="b big" data-i="anfrage" data-n="${esc(u)}">👭 ${ich?'Freundschaft annehmen':'Freundschaftsanfrage senden'}</button>`;
    if(!k){k=document.createElement('div');k.id='frk';m.prepend(k)}if(k.dataset.h!==h){k.dataset.h=h;k.innerHTML=h}}
-  else if(!u&&!window.uiPage){const n=anfragen().length,h=`<button class="b o big" data-i="freunde">👭 Freunde${n?' · '+n+' neue Anfrage'+(n>1?'n':''):''}</button>`;if(!k){k=document.createElement('div');k.id='frk';m.append(k)}if(k.dataset.h!==h){k.dataset.h=h;k.innerHTML=h}}
+  else if(!u&&!window.uiPage){const n=anfragen().length,t=m.querySelector('.tiles');if(t&&!t.querySelector('[data-i="freunde"]'))t.insertAdjacentHTML('beforeend',`<button class="tile" data-i="freunde"><i>👭</i>Freunde<small>${n?n+' neue Anfrage'+(n>1?'n':''):'Geschenke'}</small>${n?`<em>${n}</em>`:''}</button>`)}
  }
  if(tab!=='stall'||window.uiPage)return;
  let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
@@ -1112,6 +1112,7 @@ window.aussehen=p=>{const kn=gross;let h='';
  return h+sec('fell','🎨 Fell ändern',op.fell?fellBox(p):'').replace('ontoggle="op.fell=this.open"','ontoggle="if(!!op.fell!==this.open){op.fell=this.open;render()}"')};
 
 // ---- Spielername ----
+window.namensPreis=P.spielername;
 window.neuerName=async()=>{const rest=Math.ceil((( S.nameAt||0)+30*864e5-Date.now())/864e5);if(rest>0)return toast('Erst wieder in '+rest+' Tagen.');
  if((S.treats||0)<P.spielername)return toast('Zu wenig Leckerlies.');const ein=await frage(`<h2>🏷️ Neuer Spielername</h2><input type="text" maxlength="24" placeholder="Neuer Name" style="width:100%;box-sizing:border-box">${preisZeile(P.spielername,0)}`,'Name ändern'),n=String(ein||'').trim().slice(0,24);if(!n)return;if(window.boese&&boese(n))return toast('Bitte ohne Schimpfwörter.');
  if(n.length<2)return toast('Bitte mindestens 2 Zeichen.');if(nk(n)==='spieler'||(nk(n).includes('admin')&&!(window.verwalterDa&&verwalterDa()))||await taken(n))return toast('Diesen Namen gibt es schon.');
@@ -1125,7 +1126,6 @@ render=function(){vorher();kopf();if(!S.plock)return;const m=$('#m'),p=window.ui
   else if(p==='treats')m.innerHTML=shopSeite();
   else if(p==='new'&&LADEN&&!nurStart())m.innerHTML=zooSeite()+zooCards().replaceAll('<button class="b"','<button class="b s"').replace('<h2>Zurückgegebene Tiere</h2>','<h3>Abgegebene Tiere</h3><div class="mut">Sie suchen ein neues Zuhause, je 30 🪙.</div>');
   else if(p==='new'&&LADEN===null)m.innerHTML=zurueck('Zoohandlung')+'<div class="card mut">Lädt …</div>'}
- if(tab==='players'&&p==='all'&&!view){const b=m.querySelector('button[onclick="logout(this)"]');if(b&&!m.querySelector('#namew'))b.insertAdjacentHTML('beforebegin',`<button class="b o" id="namew" style="margin:8px 8px 0 0" onclick="neuerName()">Name ändern · ${P.spielername} 🍪</button>`)}
 };
 render();
 })();

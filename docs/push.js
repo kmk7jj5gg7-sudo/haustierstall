@@ -32,11 +32,14 @@
     merke(true); var alt = sub.endpoint; sub.unsubscribe().then(function () { sub = null; return speichern(null, alt); })
       .catch(function () {}).then(render);
   }
+  var ziel = null; // der Platz im Zahnrad-Menue
   function karte() {
-    var m = document.getElementById('m');
-    if (!m || !bereit || window.uiPage || view || (tab !== 'players' && (tab !== 'stall' || sub))) return;
-    var c = document.createElement('div'); c.className = 'card';
-    c.innerHTML = '<h3>🔔 Benachrichtigungen</h3><div class="mut"></div>';
+    var m = ziel;
+    if (!m || !document.body.contains(m)) return;
+    var c = document.createElement('div'); c.style.cssText = 'padding:0 2px 12px 44px';
+    m.textContent = '';
+    c.innerHTML = '<div class="mut"></div>';
+    if (!bereit) { c.firstChild.textContent = 'Lädt … bitte gleich nochmal tippen.'; m.appendChild(c); return; }
     var t = c.querySelector('.mut'), knopf = function (name, fn, o) {
       var b = document.createElement('button'); b.className = 'b' + (o ? ' o' : ''); b.style.marginTop = '8px'; b.textContent = name; b.onclick = fn; c.appendChild(b);
     };
@@ -65,6 +68,7 @@
       o.querySelector('#pn2').onclick = function () { gefragt(true); o.remove(); };
     }, 1000);
   }
+  window.pushKarte = function (el) { ziel = el; karte(); };
   var zeichnen = render;
   render = function () { zeichnen.apply(this, arguments); karte(); };
   var warte = setInterval(function () {
