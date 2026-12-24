@@ -1032,7 +1032,7 @@ const std=()=>Number(berlin(Date.now(),{hour:'2-digit',hourCycle:'h23'}).slice(0
 const epNr=()=>Math.floor(tagD()/2);
 // legendaer: neu jeden Samstag um 18 Uhr (Tag 2 = Samstag, 3.1.1970)
 const legNr=()=>Math.floor((tagD()-2-(std()<18?1:0))/7);
-const RUNDE='r2'; // hochzaehlen = alle Tiere der Zoohandlung neu
+const RUNDE='r13'; // hochzaehlen = alle Tiere der Zoohandlung neu
 const angebot=()=>[[RUNDE+'e_'+epNr(),'episch'],[RUNDE+'l_'+legNr(),'legende']].map(([id,a])=>({id,a,q:zufall(id,()=>tier(pk(Object.keys(T)),a))}));
 const nummer=i=>{let n=0;while(LADEN[RUNDE+'n'+i+'_'+n])n++;return n};
 const stand=()=>PLAETZE.map(([t],i)=>{const id=RUNDE+'n'+i+'_'+nummer(i);return {id,a:'normal',q:zufall(id,()=>tier(t,'normal'))}});
