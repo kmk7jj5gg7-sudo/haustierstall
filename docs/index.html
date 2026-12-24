@@ -1369,6 +1369,9 @@ setInterval(punkte,500);
 // Einmal: Leo (Admin Arthur) und Katze 6 (Jaschka 328) werden erwachsen, 10 Punkte, 10 Fuersorge, Katze 6 ist von Leo schwanger
 (function(){
 const reif=q=>{q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=12;q.pts=Math.max(10,q.pts||0);q.care=10};
+// War Katze 6 schon schwanger, kommen die Babys jetzt sofort
+const u=setInterval(()=>{if(!SYNC||!S.plock||S.gmLeo2)return;if(nk(S.pname).replace(/\s+/g,'')!=='jaschka328')return;
+ if(!S.gmLeo)return;const k=S.pets.find(q=>q.preg&&q.preg.pn==='Leo'&&q.preg.pu===CHEF);if(k){k.preg.t=Date.now();tick();save();render()}S.gmLeo2=1;save()},1500);
 const t=setInterval(()=>{if(!SYNC||!S.plock||S.gmLeo)return;
  if(UID===CHEF){const leo=S.pets.find(q=>q.type==='cat'&&q.sex==='m'&&q.name==='Leo');if(!leo)return;
   reif(leo);S.gmLeo=1;save();render();toast('Leo ist jetzt erwachsen (10 Punkte, Fürsorge 10)');return}
@@ -1376,9 +1379,9 @@ const t=setInterval(()=>{if(!SYNC||!S.plock||S.gmLeo)return;
  const k=S.pets.find(q=>q.type==='cat'&&q.sex==='w'&&q.name==='Katze 6'),v=PL[CHEF],x=v&&(v.pets||[]).find(q=>q&&q.type==='cat'&&q.sex==='m'&&q.name==='Leo');
  if(!k||!x||k.preg)return;const l=clean(x),fg=genesOf(l);
  reif(k);k.mat=(k.mat||0)+1;
- k.preg={t:Date.now()+DAYS.cat*864e5,n:3+Math.floor(Math.random()*2),mb:k.breed||'',pb:l.breed||'',pn:'Leo',pu:CHEF,pp:l.id,po:String(v.name||'Admin Arthur').slice(0,24),od:0,ff:l.fam||null,
+ k.preg={t:Date.now(),n:3+Math.floor(Math.random()*2),mb:k.breed||'',pb:l.breed||'',pn:'Leo',pu:CHEF,pp:l.id,po:String(v.name||'Admin Arthur').slice(0,24),od:0,ff:l.fam||null,
   fg,fmu:l.mu||0,fmc:l.mc||null,fzm:zok(l.zm),fzc:l.zc||null,frz:zok(l.rz),frzc:l.rzc||null,fre:l.re?1:0,pc:colorsOf(fg)[0][0],sp:colorsOf(fg).length>1};
- S.gmLeo=1;save();render();toast('Katze 6 ist erwachsen und schwanger von Leo!')},1500);
+ S.gmLeo=1;tick();save();render()},1500);
 })();
 </script>
 </body></html>
