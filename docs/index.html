@@ -1272,12 +1272,11 @@ window.MEILEN=[
 window.meilenOffen=()=>MEILEN.some(([k,,,z,f])=>!(S.mst||{})[k]&&f()>=z);
 </script>
 <script>
-// Einmalig auf seinen Wunsch (24.12.): beim Betreiber alle Hunde raus, dafuer ein Albino-Neufundlaender ohne Rute
-(function(){const t=setInterval(()=>{if(!SYNC||!S.plock||!window.verwalterDa)return;clearInterval(t);if(!verwalterDa()||S.alb1)return;
- setTimeout(()=>{if(S.alb1)return;S.alb1=1;const weg=S.pets.filter(p=>p.type==='dog'&&!heldL(p.id));S.hundeAlt2=weg; // Sicherung, falls er sie zurueckhaben will
-  const ids=new Set(weg.map(p=>p.id));S.pets=S.pets.filter(p=>!ids.has(p.id));
+// Einmalig auf seinen Wunsch (24.12.): beim Betreiber alle Tiere aus dem Stall (Sicherung in S.stallAlt)
+(function(){const t=setInterval(()=>{if(!SYNC||!S.plock||!window.verwalterDa)return;clearInterval(t);if(!verwalterDa()||S.leer1)return;
+ setTimeout(()=>{if(S.leer1)return;S.leer1=1;S.alb1=1;const weg=S.pets.filter(p=>!heldL(p.id));S.stallAlt=weg;
+  const ids=new Set(weg.map(p=>p.id));S.pets=S.pets.filter(p=>!ids.has(p.id));S.sel=S.pets.length?S.pets[0].id:null;
   Object.keys(MK).forEach(k=>{const l=MK[k];if(l&&l.u===UID&&!l.litter&&l.pet&&ids.has(Number(l.pet.id))&&DB)DB.doc('market/'+k).delete().catch(()=>{})});
-  const id=S.nid++,W='#ffffff';S.pets.push({id,type:'dog',breed:'neu',name:'Albino',g:[W,W,W],color:W,spotc:null,spots:[],ps:1,mu:0,mc:null,zm:0,zc:null,so:'albneu',pts:0,care:5,gain:0,miss:0,age:12,born:Date.now()-36*864e5,done:{},ren:0,sex:'w',mat:0,cool:0,bowl:1,toy:1,kids:[]});
-  S.sel=id;save();render();toast('Dein Albino-Neufundländer ist da!')},6000)},1000)})();
+  save();render();toast('Dein Stall ist jetzt leer.')},6000)},1000)})();
 </script>
 </body></html>
