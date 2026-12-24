@@ -971,7 +971,7 @@ setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)retur
 <script>
 // "Was ist neu" und "Dein Tier hat gewonnen"
 // WICHTIG: bei jeder neuen Funktion NEU.id aendern und die Punkte ersetzen. Ohne neue id erscheint nichts.
-const NEU={id:'2026-12-24l',punkte:['🤝 Neu: das Gemeinschaftsziel der Woche – alle helfen zusammen und bekommen Belohnungen (im Stall oben)','🏅 Meilensteine mit Belohnungen (Mehr erleben)','📋 Tier-Infos: Schwangerschaft, Paarung und Alter nachlesen (Mehr erleben oder Quiz)']};
+const NEU={id:'2026-12-24m',punkte:['🎲 Neu: der Zufallsauftrag – jeden Tag eine andere kleine Aufgabe (im Stall oben)','🤝 Neu: das Gemeinschaftsziel der Woche – alle helfen zusammen und bekommen Belohnungen (im Stall oben)','🏅 Meilensteine mit Belohnungen (Mehr erleben)','📋 Tier-Infos: Schwangerschaft, Paarung und Alter nachlesen (Mehr erleben oder Quiz)']};
 (function(){const fenster=(html)=>{const o=document.createElement('div');o.className='tierkarte meldung';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:85vh;overflow:auto;text-align:center">${html}</div>`;document.body.appendChild(o);return o};
 setInterval(()=>{if(!SYNC||!S.plock||document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte'))return;
  if(S.neu!==NEU.id){const neuling=!S.pets.length;S.neu=NEU.id;save();if(neuling)return;
@@ -1258,6 +1258,43 @@ function karte(){
  if(b){if(b.nextElementSibling!==c)b.after(c)}else if(m.firstElementChild!==c)m.prepend(c)}
 const zeichnen=render;render=function(){zeichnen.apply(this,arguments);karte()};
 setInterval(karte,3000);
+})();
+</script>
+<script>
+// Zufallsauftrag (24.12.): jeden Tag eine andere kleine Aufgabe, 10 Muenzen
+(function(){
+const tag=()=>new Date().toDateString();
+const andere=()=>Object.keys(PL).filter(u=>u!==UID&&PL[u]);
+const A={
+ besuch:['👀',n=>n>1?'Besuche heute '+n+' Ställe':'Besuche heute einen Stall',()=>Math.min(3,andere().length),()=>nav2('players')],
+ streichel:['🤚',()=>'Streichle ein Tier bei einem anderen Spieler',()=>andere().some(u=>(PL[u].pets||[]).length)?1:0,()=>nav2('players')],
+ quiz:['❓',()=>'Beantworte 3 Quizfragen',()=>3,()=>nav2('quiz')],
+ futter:['🍖',()=>'Kaufe Futter',()=>S.money>=2?1:0,()=>nav2('shop')],
+ zoo:['🐶',()=>'Schau dir heute die Zoohandlung an',()=>1,()=>{nav2('shop');seite('new')}]};
+const K=Object.keys(A);
+function neu(){if(S.za&&S.za.d===tag())return;const t=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+ for(let i=0;i<K.length;i++){const k=K[(t+i)%K.length],n=A[k][2]();if(n){S.za={d:tag(),k,n,ist:0,fertig:0,t:Date.now(),q:S.qi||0,seen:[]};save();return}}}
+function pruefen(){const z=S.za;if(!z||z.fertig||z.d!==tag())return;let ist=z.ist;
+ if(z.k==='besuch'&&tab==='players'&&view&&view.u!==UID&&PL[view.u]&&!z.seen.includes(view.u)){z.seen.push(view.u);ist=z.seen.length}
+ if(z.k==='streichel'&&Object.values(S.vis||{}).some(v=>v>=z.t))ist=1;
+ if(z.k==='quiz')ist=Math.max(0,(S.qi||0)-z.q);
+ if(z.k==='zoo'&&tab==='shop'&&window.uiPage==='new')ist=1;
+ ist=Math.min(z.n,ist);if(ist===z.ist)return;z.ist=ist;
+ if(ist>=z.n){z.fertig=1;S.money+=10;toast('🎲 Zufallsauftrag geschafft: +10 🪙')}
+ save()}
+const kauf=buyFood;buyFood=function(){const m=S.money;kauf.apply(this,arguments);if(S.money<m&&S.za&&S.za.k==='futter'&&!S.za.fertig&&S.za.d===tag()){S.za.ist=1;S.za.fertig=1;S.money+=10;save();render();toast('🎲 Zufallsauftrag geschafft: +10 🪙')}};
+window.zaLos=()=>{if(S.za&&A[S.za.k])A[S.za.k][3]()};
+function karte(){const m=document.getElementById('m'),da=document.getElementById('zauf');
+ if(!m||!SYNC||!S.plock){if(da)da.remove();return}
+ if(Object.keys(PL).length){neu();pruefen()}
+ const z=S.za;if(!z||z.d!==tag()||!A[z.k]||tab!=='stall'||window.uiPage){if(da)da.remove();return}
+ const h=`<div style="display:flex;justify-content:space-between;gap:8px;font-weight:800"><span>🎲 Zufallsauftrag</span><span>${z.fertig?'✅ geschafft':z.ist+' von '+z.n}</span></div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="flex:1">${A[z.k][0]} ${A[z.k][1](z.n)}</span>${z.fertig?'':'<button class="b o" onclick="zaLos()">Los ›</button>'}</div><div class="mut">${z.fertig?'Morgen kommt ein neuer Auftrag.':'Belohnung: 10 🪙'}</div>`;
+ let c=da;if(!c){c=document.createElement('div');c.id='zauf';c.className='card';c.style.cssText='padding:12px 14px;margin:0 0 12px'}
+ if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
+ const b=document.getElementById('tagbalken');
+ if(b){if(b.nextElementSibling!==c)b.after(c)}else if(!c.isConnected)m.prepend(c)}
+const zeichnen=render;render=function(){zeichnen.apply(this,arguments);karte()};
+setInterval(karte,1500);
 })();
 </script>
 <script>
