@@ -1261,7 +1261,7 @@ setInterval(karte,3000);
 })();
 </script>
 <script>
-// Zufallsauftrag (24.12.): jeden Tag eine andere kleine Aufgabe, 10 Muenzen
+// Zufallsauftrag (24.12.): jeden Tag eine andere kleine Aufgabe, 5 Muenzen
 (function(){
 const tag=()=>new Date().toDateString();
 const andere=()=>Object.keys(PL).filter(u=>u!==UID&&PL[u]);
@@ -1280,15 +1280,15 @@ function pruefen(){const z=S.za;if(!z||z.fertig||z.d!==tag())return;let ist=z.is
  if(z.k==='quiz')ist=Math.max(0,(S.qi||0)-z.q);
  if(z.k==='zoo'&&tab==='shop'&&window.uiPage==='new')ist=1;
  ist=Math.min(z.n,ist);if(ist===z.ist)return;z.ist=ist;
- if(ist>=z.n){z.fertig=1;S.money+=10;toast('🎲 Zufallsauftrag geschafft: +10 🪙')}
+ if(ist>=z.n){z.fertig=1;S.money+=5;toast('🎲 Zufallsauftrag geschafft: +5 🪙')}
  save()}
-const kauf=buyFood;buyFood=function(){const m=S.money;kauf.apply(this,arguments);if(S.money<m&&S.za&&S.za.k==='futter'&&!S.za.fertig&&S.za.d===tag()){S.za.ist=1;S.za.fertig=1;S.money+=10;save();render();toast('🎲 Zufallsauftrag geschafft: +10 🪙')}};
+const kauf=buyFood;buyFood=function(){const m=S.money;kauf.apply(this,arguments);if(S.money<m&&S.za&&S.za.k==='futter'&&!S.za.fertig&&S.za.d===tag()){S.za.ist=1;S.za.fertig=1;S.money+=5;save();render();toast('🎲 Zufallsauftrag geschafft: +5 🪙')}};
 window.zaLos=()=>{if(S.za&&A[S.za.k])A[S.za.k][3]()};
 function karte(){const m=document.getElementById('m'),da=document.getElementById('zauf');
  if(!m||!SYNC||!S.plock){if(da)da.remove();return}
  if(Object.keys(PL).length){neu();pruefen()}
  const z=S.za;if(!z||z.d!==tag()||!A[z.k]||tab!=='stall'||window.uiPage){if(da)da.remove();return}
- const h=`<div style="display:flex;justify-content:space-between;gap:8px;font-weight:800"><span>🎲 Zufallsauftrag</span><span>${z.fertig?'✅ geschafft':z.ist+' von '+z.n}</span></div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="flex:1">${A[z.k][0]} ${A[z.k][1](z.n)}</span>${z.fertig?'':'<button class="b o" onclick="zaLos()">Los ›</button>'}</div><div class="mut">${z.fertig?'Morgen kommt ein neuer Auftrag.':'Belohnung: 10 🪙'}</div>`;
+ const h=`<div style="display:flex;justify-content:space-between;gap:8px;font-weight:800"><span>🎲 Zufallsauftrag</span><span>${z.fertig?'✅ geschafft':z.ist+' von '+z.n}</span></div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="flex:1">${A[z.k][0]} ${A[z.k][1](z.n)}</span>${z.fertig?'':'<button class="b o" onclick="zaLos()">Los ›</button>'}</div><div class="mut">${z.fertig?'Morgen kommt ein neuer Auftrag.':'Belohnung: 5 🪙'}</div>`;
  let c=da;if(!c){c=document.createElement('div');c.id='zauf';c.className='card';c.style.cssText='padding:12px 14px;margin:0 0 12px'}
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
  const b=document.getElementById('tagbalken');
