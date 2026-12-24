@@ -1254,7 +1254,7 @@ function karte(){
  ${s.top.length?'<div style="margin-top:6px">Fleißigste: '+s.top.map((x,i)=>['🥇','🥈','🥉'][i]+' '+esc(x.n)+' ('+x.v+')').join(' · ')+'</div>':''}`;
  let c=da;if(!c){c=document.createElement('div');c.id='gziel';c.className='card';c.style.cssText='padding:12px 14px;margin:0 0 12px'}
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
- const b=document.getElementById('tagbalken');
+ const b=document.getElementById('zauf')||document.getElementById('tagbalken');
  if(b){if(b.nextElementSibling!==c)b.after(c)}else if(m.firstElementChild!==c)m.prepend(c)}
 const zeichnen=render;render=function(){zeichnen.apply(this,arguments);karte()};
 setInterval(karte,3000);
