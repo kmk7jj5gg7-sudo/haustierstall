@@ -1082,9 +1082,9 @@ window.neuerName=async()=>{const rest=Math.ceil((( S.nameAt||0)+30*864e5-Date.no
 const vorher=render;
 render=function(){vorher();if(!S.plock)return;const m=$('#m'),p=window.uiPage;
  if(tab==='shop'){
-  if(!p){const t=m.querySelector('.tiles');if(t){const z=t.querySelector('[data-p="new"]');if(z&&LADEN&&!nurStart())z.innerHTML='<i>🐶</i>Zoohandlung<small>wer zuerst kommt</small>';if(!t.querySelector('[data-p="treats"]'))t.insertAdjacentHTML('beforeend',`<button class="tile" data-p="treats" onclick="seite('treats')"><i>🍪</i>Leckerlie-Shop<small>Pakete und Preise</small></button>`)}}
+  if(!p){const t=m.querySelector('.tiles');if(t){const z=t.querySelector('[data-p="new"]');if(z&&LADEN&&!nurStart()){z.innerHTML='<i>🐶</i>Zoohandlung<small>alle Tiere</small>';const a=t.querySelector('[data-p="zoo"]');if(a)a.remove()}if(!t.querySelector('[data-p="treats"]'))t.insertAdjacentHTML('beforeend',`<button class="tile" data-p="treats" onclick="seite('treats')"><i>🍪</i>Leckerlie-Shop<small>Pakete und Preise</small></button>`)}}
   else if(p==='treats')m.innerHTML=shopSeite();
-  else if(p==='new'&&LADEN&&!nurStart())m.innerHTML=zooSeite();
+  else if(p==='new'&&LADEN&&!nurStart())m.innerHTML=zooSeite()+zooCards().replace('<h2>Zurückgegebene Tiere</h2>','<h3>Abgegebene Tiere</h3><div class="mut">Sie suchen ein neues Zuhause, je 30 🪙.</div>');
   else if(p==='new'&&LADEN===null)m.innerHTML=zurueck('Zoohandlung')+'<div class="card mut">Lädt …</div>'}
  if(tab==='players'&&p==='all'&&!view){const b=m.querySelector('button[onclick="logout(this)"]');if(b&&!m.querySelector('#namew'))b.insertAdjacentHTML('beforebegin',`<button class="b o" id="namew" style="margin:8px 8px 0 0" onclick="neuerName()">Name ändern · ${P.spielername} 🍪</button>`)}
 };
