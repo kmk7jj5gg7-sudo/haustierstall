@@ -106,6 +106,8 @@
   window.verwaltung = function () {
     fenster('🛠️ Verwaltung', function (c) {
       c.appendChild(knopf('🔑 Neue Züchter freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
+      var f = offeneFotos().length;
+      c.appendChild(knopf('📷 Fotos prüfen' + (f ? ' (' + f + ')' : ''), fotos));
       c.appendChild(knopf('👥 Züchter: Münzen, Leckerlis, Sperren', spieler));
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
@@ -168,6 +170,73 @@
       }, true));
     });
   }
+  // ---- Fotos pruefen ----
+  // Entscheidungen liegen als tester/foto_<Bild> in der Datenbank: schreiben darf nur der Betreiber, lesen alle Mitspieler
+  function alleFotos() {
+    var l = [], da = {};
+    Object.keys(PL).forEach(function (u) {
+      if (u === me || bans[u]) return;
+      (PL[u].pets || []).forEach(function (p) {
+        if (!p || !fotoOk(p.foto)) return;
+        var h = fotoH(p.foto);
+        if (da[u + h]) return;
+        da[u + h] = 1;
+        l.push({ u: u, h: h, foto: p.foto, tier: String(p.name || 'Tier').slice(0, 40) });
+      });
+    });
+    return l;
+  }
+  function offeneFotos() { return alleFotos().filter(function (x) { return FOTOS[x.h] === undefined; }); }
+  function entscheiden(h, ok) {
+    fs.doc('tester/foto_' + h).set({ ok: ok, t: Date.now() }).then(function () { toast(ok ? 'Foto freigegeben.' : 'Foto abgelehnt.'); }).catch(fehlt);
+  }
+  function fotos() {
+    fenster('📷 Fotos prüfen', function (c) {
+      zurueck(c);
+      var karte = function (x, frei) {
+        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid #bfe3f7;border-radius:14px;padding:10px;text-align:center';
+        var img = el('img'); img.src = x.foto; img.alt = ''; img.style.cssText = 'max-width:100%;max-height:260px;border-radius:12px';
+        box.appendChild(img);
+        box.appendChild(el('div', 'mut', x.tier + ' von ' + nameOf(x.u)));
+        if (!frei) box.appendChild(knopf('✅ Freigeben', function () { entscheiden(x.h, true); }));
+        box.appendChild(knopf(frei ? '❌ Doch wieder wegnehmen' : '❌ Ablehnen', function () {
+          if (confirm('Foto von ' + nameOf(x.u) + ' ablehnen?')) entscheiden(x.h, false);
+        }, true));
+        c.appendChild(box);
+      };
+      var alle = alleFotos();
+      var offen_ = alle.filter(function (x) { return FOTOS[x.h] === undefined; });
+      var frei = alle.filter(function (x) { return FOTOS[x.h] === true; });
+      if (!offen_.length) c.appendChild(el('p', 'mut', 'Gerade wartet kein Foto.'));
+      offen_.forEach(function (x) { karte(x, false); });
+      if (frei.length) c.appendChild(el('h3', '', 'Schon freigegeben'));
+      frei.forEach(function (x) { karte(x, true); });
+    });
+  }
+  // eigene Seite: abgelehnte Fotos entfernen (ein neues Hochladen ist dann frei); Fotos des Betreibers gelten sofort
+  var fotosDa = false, fotoGemeldet = 0;
+  function meineFotos() {
+    if (!fotosDa || !SYNC || !S.plock) return;
+    var weg = [];
+    S.pets.forEach(function (p) {
+      if (!p.foto || !fotoOk(p.foto)) return;
+      var h = fotoH(p.foto);
+      if (me === ADMIN) { if (FOTOS[h] !== true) { FOTOS[h] = true; entscheiden(h, true); } return; }
+      if (FOTOS[h] === false) { delete p.foto; p.fo = (p.fo || 0) + 1; weg.push(p.name); }
+    });
+    if (me === ADMIN) {
+      var n = offeneFotos().length;
+      if (n > fotoGemeldet) { toast('📷 Ein Foto wartet. Schau in die Verwaltung.'); render(); }
+      fotoGemeldet = n;
+    }
+    if (!weg.length) return;
+    save(); render();
+    fenster('📷 Foto nicht freigegeben', function (c) {
+      c.appendChild(el('p', '', 'Das Foto von ' + weg.join(', ') + ' wurde nicht freigegeben. Du kannst kostenlos ein anderes hochladen.'));
+    });
+  }
+  setInterval(meineFotos, 5000);
+
   function vorschlaege() {
     var daten = null;
     var stop = fs.collection('ideas').onSnapshot(function (q) { daten = liste(q).sort(function (a, b) { return b.t - a.t; }); frisch(); }, function () { daten = []; fehlt(); frisch(); });
@@ -208,7 +277,7 @@
 
   // ---- Freischaltung neuer Züchter (nur Betreiber) ----
   var antraege = [];
-  window.anfragenNeu = function () { return antraege.length; };
+  window.anfragenNeu = function () { return antraege.length + (me === ADMIN ? offeneFotos().length : 0); };
   function freischalten() {
     fenster('🔑 Neue Züchter', function (c) {
       zurueck(c);
@@ -265,7 +334,7 @@
     var neuZeichnen = function () { var a = document.activeElement; if (!a || a.tagName !== 'INPUT') render(); };
     fs.collection('polls').onSnapshot(function (q) { polls = liste(q).sort(function (a, b) { return b.t - a.t; }); var erst = !bereit; bereit = true; frisch(); if (erst || tab === 'stall') neuZeichnen(); }, nichts);
     fs.collection('votes').onSnapshot(function (q) { votes = liste(q); frisch(); if (tab === 'stall') neuZeichnen(); }, nichts);
-    fs.collection('tester').onSnapshot(function (q) { tester = {}; q.docs.forEach(function (d) { tester[d.id] = 1; }); if (tester[me] && !S.tabz) { S.tabz = 1; save(); toast('⭐ Du hast das Tester-Abzeichen bekommen!'); } neuZeichnen(); }, nichts);
+    fs.collection('tester').onSnapshot(function (q) { tester = {}; for (var k in FOTOS) delete FOTOS[k]; q.docs.forEach(function (d) { if (d.id.indexOf('foto_') === 0) FOTOS[d.id.slice(5)] = !!d.data().ok; else tester[d.id] = 1; }); fotosDa = true; meineFotos(); frisch(); if (tester[me] && !S.tabz) { S.tabz = 1; save(); toast('⭐ Du hast das Tester-Abzeichen bekommen!'); } neuZeichnen(); }, nichts);
     fs.doc('bans/' + me).onSnapshot(function (d) { sperre(d.exists); }, nichts);
     fs.collection('gifts').where('to', '==', me).onSnapshot(function (q) { q.docs.forEach(geschenk); }, nichts);
     if (me === ADMIN) { fs.collection('antrag').onSnapshot(function (q) { var mehr = q.docs.length > antraege.length; antraege = liste(q).sort(function (a, b) { return a.t - b.t; }); if (mehr) toast('🔑 Jemand möchte mitspielen. Schau in die Verwaltung.'); frisch(); neuZeichnen(); }, nichts); fs.collection('bans').onSnapshot(function (q) { bans = {}; q.docs.forEach(function (d) { bans[d.id] = d.data(); }); frisch(); }, nichts); neuZeichnen(); }
