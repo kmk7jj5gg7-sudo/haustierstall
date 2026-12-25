@@ -1413,10 +1413,10 @@ const t=setInterval(()=>{if(!SYNC||!S.plock||S.gmLeoT||nk(S.pname)!=='tati')retu
 // Einmal: Tatis Maine Coon Sammy verliert die Paarungs-Pause und paart sich mit Leo (normale Tragzeit)
 (function(){
 const p=setInterval(()=>{if(!SYNC||!S.plock||S.gmPause||nk(S.pname)!=='tati')return;
- const k=S.pets.find(q=>q.type==='cat'&&q.sex==='w'&&['sammy','semi'].includes(String(q.name).trim().toLowerCase()));if(!k)return;
+ const k=S.pets.find(q=>q.type==='cat'&&q.sex==='w'&&['samy','sammy','semi'].includes(String(q.name).trim().toLowerCase()));if(!k)return;
  k.cool=0;S.gmPause=1;save();render()},1000);
 const t=setInterval(()=>{if(!SYNC||!S.plock||S.gmSemi||nk(S.pname)!=='tati')return;
- const k=S.pets.find(q=>q.type==='cat'&&q.sex==='w'&&['sammy','semi'].includes(String(q.name).trim().toLowerCase())),v=PL[CHEF],x=v&&(v.pets||[]).find(q=>q&&q.type==='cat'&&q.sex==='m'&&q.name==='Leo');
+ const k=S.pets.find(q=>q.type==='cat'&&q.sex==='w'&&['samy','sammy','semi'].includes(String(q.name).trim().toLowerCase())),v=PL[CHEF],x=v&&(v.pets||[]).find(q=>q&&q.type==='cat'&&q.sex==='m'&&q.name==='Leo');
  if(!k||!x||k.preg||ageM(k)<MAT.cat||verpaart(CHEF,x.id).length)return;
  const l=clean(x),fg=genesOf(l);k.mat=(k.mat||0)+1;
  k.preg={t:Date.now()+DAYS.cat*864e5,n:3+Math.floor(Math.random()*2),mb:k.breed||'',pb:l.breed||'',pn:'Leo',pu:CHEF,pp:l.id,po:String(v.name||'Admin Arthur').slice(0,24),od:0,ff:l.fam||null,
