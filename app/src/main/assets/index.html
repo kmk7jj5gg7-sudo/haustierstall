@@ -287,6 +287,27 @@ function quizTab(){const w=quizWarten();
  const q=QZ[(S.qi*11)%QZ.length],r=(S.qi*5+S.qn)%3,pm=[r,(r+1)%3,(r+2)%3];
  return `<div class="card q"><div class="mut">Frage ${S.qn+1} von 3 · 5 🪙 pro richtige Antwort</div><h2>${q[0]}</h2>`+pm.map((o,i)=>`<button class="b o" onclick="ans(${i})">${q[1][o]}</button>`).join('')+'</div>'}
 let sub='aus',ttype='dog';
+// ---- Hunderennen: einmal am Tag, gegen Hunde anderer Spieler ----
+const RDAUER=9000,rTag=()=>berlin(Date.now(),{year:'numeric',month:'2-digit',day:'2-digit'});
+const rHund=(q,n)=>{const c=Object.assign({},q);delete c.foto;delete c.kids;delete c.done;delete c.preg;c.name=String(c.name||'Hund').slice(0,20);return {p:c,n:String(n).slice(0,20)}};
+function rZoo(i){const br=['dog','dackel','mops','chi','neu','jack'],z=a=>a[Math.floor(Math.random()*a.length)],g=[z(COL),z(COL),z(COL)];
+ return rHund({id:-i-1,type:'dog',breed:z(br),sex:z(['m','w']),name:['Bello','Luna','Rocky','Emma','Charlie','Nala'][i*2+Math.floor(Math.random()*2)],born:Date.now()-40*864e5,age:12,mu:0,mc:null,zm:0,zc:null,rz:0,re:0,care:5,...fromG(g,'dog')},'Zoohandlung')}
+function rennStart(id){const p=S.pets.find(q=>q.id==id);if(!p||p.type!='dog'||isBaby(p)||p.preg)return;if(S.rn&&S.rn.d===rTag())return toast('Morgen wieder. Ab 0 Uhr gibt es ein neues Rennen.');
+ const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const andere=mix(Object.keys(PL).filter(u=>u!==UID)).map(u=>{const d=mix((PL[u].pets||[]).filter(x=>x&&x.type=='dog'&&!x.preg).map(x=>clean(x)).filter(x=>!isBaby(x)))[0];return d?rHund(d,PL[u].name||'Spieler'):null}).filter(Boolean).slice(0,3);
+ for(let i=0;andere.length<3;i++)andere.push(rZoo(i));
+ const l=[Object.assign(rHund(p,'du'),{ich:1})].concat(andere).map(x=>Object.assign(x,{w:Math.random()+(+x.p.care||0)*.02}));
+ l.slice().sort((a,b)=>b.w-a.w).forEach((x,i)=>x.platz=i+1);
+ S.rn={d:rTag(),t:Date.now(),l:mix(l),geld:l[0].platz==1?30:5,paid:0};save();render()}
+const rennFertig=()=>!!S.rn&&Date.now()-S.rn.t>=RDAUER;
+setInterval(()=>{const r=S.rn;if(!r||r.paid||!rennFertig())return;r.paid=1;S.money+=r.geld;save();render();const ich=r.l.find(x=>x.ich);toast((ich.platz==1?'🥇 Gewonnen! ':'Platz '+ich.platz+'. ')+'+'+r.geld+' 🪙')},500);
+function anfeuern(){const e=document.createElement('div');e.textContent=['📣','👏','🎉','💙'][Math.floor(Math.random()*4)];e.style.cssText='position:fixed;z-index:998;font-size:40px;bottom:120px;pointer-events:none;transition:all 1.2s ease-out;left:'+(15+Math.random()*65)+'%';document.body.appendChild(e);requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.bottom='65%';e.style.opacity='0'}));setTimeout(()=>e.remove(),1300)}
+function rennHtml(){const r=S.rn&&S.rn.d===rTag()?S.rn:null;
+ if(!r){const h=S.pets.filter(p=>p.type=='dog');
+  return `<div class="card"><h2>🏃 Hunderennen</h2><p class="mut">Einmal am Tag läuft dein Hund gegen drei andere. Sieger bekommt 30 🪙, sonst gibt es 5 🪙. Gut versorgte Hunde haben etwas bessere Chancen.</p></div><div class="card"><h3>Wer soll laufen?</h3>${h.map(p=>`<div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><span>🐶 ${esc(p.name)}</span>${isBaby(p)?'<span class="mut">erst ab 3 Monaten</span>':p.preg?'<span class="mut">trächtig, läuft nicht</span>':`<button class="b o" onclick="rennStart(${p.id})">Los!</button>`}</div>`).join('')||'<div class="mut">Du hast noch keinen Hund. Im Laden gibt es welche.</div>'}</div>`}
+ const e=Date.now()-r.t,fertig=e>=RDAUER;
+ return `<style>@keyframes rlauf{0%{left:0}30%{left:calc(var(--z)*.42)}60%{left:calc(var(--z)*.55)}100%{left:var(--z)}}</style><div class="mut" style="margin-bottom:10px">${fertig?'Ziel! Neues Rennen ab 0:00 Uhr.':'Sie laufen! Feuer deinen Hund an.'}</div>`+r.l.map(x=>{const weg=[1,.76,.54,.34][x.platz-1],dauer=(RDAUER-[900,600,300,0][x.platz-1])/1000;
+  return `<div class="card" style="margin:0 0 10px;padding:8px 10px${x.ich?';outline:3px solid var(--gd)':''}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${fertig?['🥇','🥈','🥉','4.'][x.platz-1]+' ':''}${esc(x.p.name)}</b><span class="mut">${esc(x.n)}</span></div><div style="position:relative;height:74px;margin-top:4px;border-bottom:4px dashed #b9cfe3"><div style="position:absolute;bottom:0;width:90px;--z:calc((100% - 90px)*${weg});left:var(--z);animation:rlauf ${dauer}s linear -${Math.min(e,RDAUER)/1000}s both">${art(ik(x.p),x.p)}</div><div style="position:absolute;right:0;bottom:0;font-size:24px">🏁</div></div></div>`}).join('')+(fertig?'':'<button class="b big" onclick="anfeuern()">📣 Anfeuern</button>')}
 function showTab(){const tabs=`<div class="row" style="margin-bottom:12px">${[['aus','🏆 Ausstellung'],['ab','🗳️ Abstimmung']].map(x=>`<button class="b ${sub==x[0]?'':'o'}" style="flex:1" onclick="sub='${x[0]}';render()">${x[1]}</button>`).join('')}</div><div class="row" style="margin-bottom:12px">${Object.keys(T).map(k=>`<button class="b ${ttype==k?'':'o'}" style="flex:1;padding-left:4px;padding-right:4px" aria-label="${T[k].n}" onclick="ttype='${k}';render()">${T[k].e}<div style="font-size:11px">${T[k].n}</div></button>`).join('')}</div>`;
  if(!DB)return tabs+'<div class="card"><h2>Turniere</h2><p class="mut">Turniere brauchen eine Internetverbindung.</p></div>';
  const r=tagNr(Date.now()),m=ausMin(),end=m>0?`Noch ${Math.floor(m/60)} Std. ${m%60} Min., dann wird entschieden.`:'Für heute geschlossen. Ab 0 Uhr wieder.';
@@ -635,7 +656,7 @@ nav button{position:relative}nav .ang{position:absolute;top:0;left:6px;font-size
 (function(){
 const orig=render;let page=null,last='stall';
 const NAV=[['shop','🛍️','Laden'],['players','👥','Spieler'],['stall','🏠','Stall'],['show','🏆','Turniere'],['quiz','❓','Quiz']];
-window.seite=p=>{page=window.uiPage=p;if(tab=='show'&&p)sub=p;if(tab=='players'){view=null;if(p=='me')view={u:UID}}pick.t=null;render();scrollTo(0,0)};
+window.seite=p=>{page=window.uiPage=p;if(tab=='show'&&p&&p!='rennen')sub=p;if(tab=='players'){view=null;if(p=='me')view={u:UID}}pick.t=null;render();scrollTo(0,0)};
 window.nav2=t=>{tab=t;page=window.uiPage=null;view=null;render();scrollTo(0,0)};
 window.step=d=>{const i=S.pets.findIndex(x=>x.id==cur().id);S.sel=S.pets[(i+d+S.pets.length)%S.pets.length].id;render()};
 const tile=(p,i,t,s,n)=>`<button class="tile" data-p="${p}" onclick="seite('${p}')"><i>${i}</i>${t}<small>${s}</small>${n?`<em>${n}</em>`:''}</button>`;
@@ -661,7 +682,8 @@ render=function(){
   const part={food:[kids.find(e=>has(e,'Futter'))],gear:[kids.find(e=>has(e,'Ausstattung'))],new:kids.slice(kids.findIndex(e=>has(e,'Tier aussuchen')),i<0?undefined:i),zoo:i<0?[]:kids.slice(i)}[page]||[];
   m.innerHTML=back({food:'Futter',gear:'Zubehör',new:'Neues Tier',zoo:'Abgegebene Tiere'}[page]||'');m.append(...part.filter(Boolean));return}
  if(tab=='show'){
-  if(!page){m.innerHTML=`<div class="title">Turniere</div><div class="tiles">${tile('aus','🏆','Ausstellung','das System entscheidet')}${tile('ab','🗳️','Abstimmung','die Spieler wählen')}${tile('thema','🎨','Tagesthema',window.themaPreis&&window.themaPreis()?'🎁 Preis abholen!':'jeden Tag neu')}</div>`;return}
+  if(!page){m.innerHTML=`<div class="title">Turniere</div><div class="tiles">${tile('aus','🏆','Ausstellung','das System entscheidet')}${tile('ab','🗳️','Abstimmung','die Spieler wählen')}${tile('rennen','🏃','Hunderennen','einmal am Tag')}${tile('thema','🎨','Tagesthema',window.themaPreis&&window.themaPreis()?'🎁 Preis abholen!':'jeden Tag neu')}</div>`;return}
+  if(page=='rennen'){m.innerHTML=back('Hunderennen')+rennHtml();return}
   kids[0].remove();m.insertAdjacentHTML('afterbegin',back(page=='aus'?'Ausstellung':'Abstimmung'));return}
  if(tab=='players'){
   if(page=='me'&&!view)page=window.uiPage='all';
