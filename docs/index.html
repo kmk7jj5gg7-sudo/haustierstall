@@ -547,9 +547,17 @@ const sec=(k,t,b)=>`<details style="margin-top:8px;border:1px solid var(--line);
 const gruppe=(i,n,u)=>`${i} ${n}<div class="mut" style="font-weight:400;font-size:13px;margin-left:22px">${u}</div>`;
 // Ein Kater/Ruede ist vergeben, bis die Babys da sind
 function verpaart(u,id){const L=[[UID,S.pname||'Du',S.pets]].concat(Object.keys(PL).filter(k=>k!==UID).map(k=>[k,PL[k].name||'Spieler',PL[k].pets||[]])),r=[];
- L.forEach(([o,n,ps])=>ps.forEach(f=>{const g=f&&f.sex!='m'&&f.preg;if(g&&g.t>Date.now()&&((g.pu===u&&+g.pp===+id)||(o===UID&&u===UID&&+g.od===+id&&+id)))r.push({f,n:String(n).slice(0,24),g})}));return r}
-const verpaartZeile=(u,p)=>p.sex=='m'?verpaart(u,p.id).map(v=>`<div class="mut" style="margin-top:6px">💞 Verpaart mit <b>${esc(v.f.name)}</b> von ${esc(v.n)}, ${left({preg:v.g})}</div>`).join(''):'';
-const schwangerZeile=p=>p.sex!='m'&&p.preg&&p.preg.pn?`<div class="mut" style="margin-top:6px">🤰 Trächtig von <b>${esc(p.preg.pn)}</b>${p.preg.po?' von '+esc(p.preg.po):''}, ${left(p)}</div>`:'';
+ L.forEach(([o,n,ps])=>ps.forEach(f=>{const g=f&&f.sex!='m'&&f.preg;if(g&&g.t>Date.now()&&((g.pu===u&&+g.pp===+id)||(o===UID&&u===UID&&+g.od===+id&&+id)))r.push({f,o,n:String(n).slice(0,24),g})}));return r}
+const verpaartZeile=(u,p)=>p.sex=='m'?verpaart(u,p.id).map(v=>`<div class="mut" style="margin-top:6px">💞 Verpaart mit ${wer(v.o,v.f.name,v.f)} von ${wer(v.o,v.n)}, ${left({preg:v.g})}</div>`).join(''):'';
+const schwangerZeile=p=>p.sex!='m'&&p.preg&&p.preg.pn?`<div class="mut" style="margin-top:6px">🤰 Trächtig von ${wer(p.preg.pu,p.preg.pn,p.preg.pu?{id:p.preg.pp}:{id:0})}${p.preg.po?' von '+wer(p.preg.pu,p.preg.po):''}, ${left(p)}</div>`:'';
+// Antippen: Name des Besitzers oeffnet seinen Stall, Name des Tiers oeffnet das Tier
+const wer=(u,n,fett)=>u?`<a href="#" data-wer="${esc(u)}" data-tier="${fett?Number(fett.id)||0:0}" style="color:var(--gd);font-weight:${fett?800:700};text-decoration:underline">${esc(n)}</a>`:(fett?`<b>${esc(n)}</b>`:esc(n));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-wer]');if(!a)return;e.preventDefault();e.stopPropagation();const u=a.dataset.wer,id=+a.dataset.tier;
+ document.querySelectorAll('.tierkarte').forEach(x=>x.remove());
+ if(u===UID){view=null;nav2('stall');if(id&&S.pets.some(q=>q.id===id))zeigTier(id);return}
+ const P=PL[u];if(!P)return toast('Diesen Spieler gibt es nicht mehr.');
+ if(!id){go(u,0);scrollTo(0,0);return}
+ const q=(P.pets||[]).find(x=>x&&+x.id===id);if(!q)return toast('Dieses Tier gibt es nicht mehr.');tierFenster(clean(q),u)},true);
 function paarKnopf(p){const k=(i,t,f,an)=>`<button class="act ${an?'done':''}" onclick="${f}"><i>${i}</i>${t}</button>`;
  if(p.sex=='w'&&p.preg)return k('🤰','Trächtig',`toast('Trächtig, ${left(p)}')`,1);
  if(ageM(p)<MAT[p.type])return k('❤️','Paarung',`toast('Paarungsreif ab ${MAT[p.type]} Monaten.')`);
