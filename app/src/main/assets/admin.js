@@ -106,6 +106,7 @@
   window.verwaltung = function () {
     fenster('🛠️ Verwaltung', function (c) {
       c.appendChild(knopf('🔑 Neue Züchter freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
+      c.appendChild(knopf('🚩 Meldungen' + (meldungen.length ? ' (' + meldungen.length + ')' : ''), meldeSeite));
       var f = offeneFotos().length;
       c.appendChild(knopf('📷 Fotos prüfen' + (f ? ' (' + f + ')' : ''), fotos));
       c.appendChild(knopf('👥 Züchter: Münzen, Leckerlis, Sperren', spieler));
@@ -160,16 +161,53 @@
         (hat ? r.delete() : r.set({ t: Date.now() })).then(function () { toast(hat ? 'Abzeichen weggenommen.' : name + ' ist jetzt Tester ⭐'); einer(u); }).catch(fehlt);
       }, true));
       c.appendChild(knopf('🚫 Züchter sperren', function () {
-        if (!confirm(name + ' wirklich sperren?')) return;
-        fs.doc('bans/' + u).set({ name: name, t: Date.now() }).then(function () {
-          // aus den oeffentlichen Listen nehmen
-          ['players/', 'entries/', 'ballots/', 'shows/'].forEach(function (p) { fs.doc(p + u).delete().catch(function () {}); });
-          fs.collection('market').get().then(function (q) { q.docs.forEach(function (d) { if (d.id.indexOf(u + '_') === 0) d.ref.delete(); }); }).catch(function () {});
-          toast(name + ' ist gesperrt.'); spieler();
-        }).catch(fehlt);
+        if (confirm(name + ' wirklich sperren?')) sperren(u, name, spieler);
       }, true));
     });
   }
+  // ---- Meldungen ----
+  // Der Versand auf dem Server legt jede Meldung als ideas/meldung_<Kennung> ab; nur der Betreiber liest sie
+  var meldungen = [], meldHoert = false, meldZahl = 0;
+  function meldungenHoeren() {
+    if (meldHoert || me !== ADMIN) return;
+    meldHoert = true;
+    fs.collection('ideas').onSnapshot(function (q) {
+      meldungen = liste(q).filter(function (i) { return i.meldung; }).sort(function (a, b) { return b.t - a.t; });
+      if (meldungen.length > meldZahl) toast('🚩 Neue Meldung. Schau in die Verwaltung.');
+      meldZahl = meldungen.length; frisch(); render();
+    }, function () { meldHoert = false; });
+  }
+  setInterval(meldungenHoeren, 3000);
+  function meldeSeite() {
+    fenster('🚩 Meldungen', function (c) {
+      zurueck(c);
+      if (!meldungen.length) c.appendChild(el('div', 'mut', 'Keine offenen Meldungen.'));
+      meldungen.forEach(function (m) {
+        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid #bfe3f7;border-radius:14px;padding:10px';
+        box.appendChild(el('b', '', 'Gemeldet: ' + (m.name || 'Züchter')));
+        box.appendChild(el('div', 'mut', new Date(m.t).toLocaleDateString('de-DE') + ' · von ' + (m.melder || 'Züchter')));
+        var t = el('div', '', m.text); t.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0';
+        box.appendChild(t);
+        if (m.about && m.about !== ADMIN) {
+          if (bans[m.about]) box.appendChild(el('div', 'mut', '🚫 Schon gesperrt.'));
+          else box.appendChild(knopf('🚫 Züchter sperren', function () {
+            if (confirm((m.name || 'Züchter') + ' wirklich sperren?')) sperren(m.about, m.name || 'Züchter');
+          }, true));
+        }
+        box.appendChild(knopf('✅ Erledigt', function () { fs.doc('ideas/' + m.id).delete().catch(fehlt); }));
+        c.appendChild(box);
+      });
+    });
+  }
+  function sperren(u, name, danach) {
+    fs.doc('bans/' + u).set({ name: name, t: Date.now() }).then(function () {
+      // aus den oeffentlichen Listen nehmen
+      ['players/', 'entries/', 'ballots/', 'shows/'].forEach(function (p) { fs.doc(p + u).delete().catch(function () {}); });
+      fs.collection('market').get().then(function (q) { q.docs.forEach(function (d) { if (d.id.indexOf(u + '_') === 0) d.ref.delete(); }); }).catch(function () {});
+      toast(name + ' ist gesperrt.'); if (danach) danach(); else frisch();
+    }).catch(fehlt);
+  }
+
   // ---- Fotos pruefen ----
   // Entscheidungen liegen als tester/foto_<Bild> in der Datenbank: schreiben darf nur der Betreiber, lesen alle Mitspieler
   function alleFotos() {
@@ -239,7 +277,7 @@
 
   function vorschlaege() {
     var daten = null;
-    var stop = fs.collection('ideas').onSnapshot(function (q) { daten = liste(q).sort(function (a, b) { return b.t - a.t; }); frisch(); }, function () { daten = []; fehlt(); frisch(); });
+    var stop = fs.collection('ideas').onSnapshot(function (q) { daten = liste(q).filter(function (i) { return !i.meldung; }).sort(function (a, b) { return b.t - a.t; }); frisch(); }, function () { daten = []; fehlt(); frisch(); });
     fenster('💡 Vorschläge', function (c) {
       c.appendChild(knopf('‹ Zurück', function () { stop(); window.verwaltung(); }, true));
       if (!daten) return c.appendChild(el('div', 'mut', '…'));
@@ -277,7 +315,7 @@
 
   // ---- Freischaltung neuer Züchter (nur Betreiber) ----
   var antraege = [];
-  window.anfragenNeu = function () { return antraege.length + (me === ADMIN ? offeneFotos().length : 0); };
+  window.anfragenNeu = function () { return antraege.length + (me === ADMIN ? offeneFotos().length + meldungen.length : 0); };
   function freischalten() {
     fenster('🔑 Neue Züchter', function (c) {
       zurueck(c);

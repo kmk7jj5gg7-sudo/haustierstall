@@ -8,6 +8,10 @@ let konto;
 try { konto = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT); } catch { console.log('Das Secret ist kein vollstaendiges JSON.'); process.exit(1); }
 admin.initializeApp({ credential: admin.credential.cert(konto) });
 const db = admin.firestore();
+// dieselbe Kennung wie im Spiel (fotoH in index.html)
+const fotoH = d => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < d.length; i++) { const c = d.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36) + '-' + d.length; };
 const lesen = s => { try { return s.exists ? JSON.parse(s.data().j) : null; } catch { return null; } };
 const packen = o => ({ j: JSON.stringify(o) });
 const alle = async name => Object.fromEntries((await db.collection(name).get()).docs.map(x => [x.id, lesen(x) || {}]));
@@ -48,6 +52,29 @@ try {
     let save = null; try { save = JSON.parse(s.s); } catch {}
     users[uid] = { subs, save };
   }
+  // Meldungen fuer die Verwaltung im Spiel ablegen (nur der Betreiber kann ideas lesen); dort erledigt = auch das Original loeschen
+  const CHEF_ID = '70UWGhoOOsefhZNwZ1leEXUgKly2';
+  for (const x of (await db.collection('reports').get()).docs) {
+    const r = x.data(), kopie = db.doc('ideas/meldung_' + x.id);
+    if (!r.kopiert) {
+      await kopie.set({ meldung: true, from: CHEF_ID, about: String(r.about || ''), name: String(r.name || 'Züchter').slice(0, 24),
+        melder: String(spieler[r.from]?.name || 'Züchter').slice(0, 24), text: String(r.grund || '') + (r.text ? '\n' + r.text : ''), t: Number(r.t) || now });
+      await x.ref.update({ kopiert: true });
+    } else if (!(await kopie.get()).exists) await x.ref.delete();
+  }
+  // Fotos, die auf Freigabe warten: Hinweis an den Betreiber (einmal je Foto)
+  const fotoHinweise = [];
+  if (users[CHEF_ID]) {
+    const entschieden = new Set((await db.collection('tester').get()).docs.map(x => x.id));
+    for (const [uid, p] of Object.entries(spieler)) {
+      if (uid === CHEF_ID) continue;
+      for (const q of p.pets || []) {
+        if (!q || typeof q.foto !== 'string' || !/^data:image\/jpeg;base64,/.test(q.foto)) continue;
+        const h = fotoH(q.foto);
+        if (!entschieden.has('foto_' + h)) fotoHinweise.push({ key: 'foto|' + h, uid: CHEF_ID, title: '📷 Foto wartet', body: `Ein Foto von ${String(p.name || 'jemandem').slice(0, 24)} wartet auf deine Freigabe.` });
+      }
+    }
+  }
   if (!Object.keys(users).length) { console.log('Niemand hat Benachrichtigungen eingeschaltet.'); process.exit(0); }
   if (process.env.TEST === 'true') { // von Hand gestartet: Probemeldung an alle, die eingeschaltet haben
     let gut = 0, schlecht = 0;
@@ -68,6 +95,8 @@ try {
     const a = x.data();
     liste.push({ key: `antrag|${x.id}|${a.t}`, uid: CHEF, title: '🔑 Neuer Züchter wartet', body: `${String(a.name || 'Jemand').slice(0, 24)} möchte mitspielen. Schau in die Verwaltung.` });
   }
+
+  liste.push(...fotoHinweise);
 
   let ok = 0, fehler = 0;
   for (const n of liste) {

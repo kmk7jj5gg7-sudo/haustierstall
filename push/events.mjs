@@ -93,6 +93,6 @@ export function faellig(d, now) {
   }
   // Meldungen: nur ein Hinweis an die Spielleitung, ohne Namen und Text
   for (const r of d.reports || []) for (const uid of d.admins || [])
-    neu(uid, `report|${r.id}`, '🚩 Neue Meldung', 'Schau in der Firebase-Konsole unter „reports“ nach.');
+    neu(uid, `report|${r.id}`, '🚩 Neue Meldung', 'Schau in die Verwaltung unter „Meldungen“.');
   return out;
 }
