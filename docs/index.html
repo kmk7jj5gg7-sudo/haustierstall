@@ -674,7 +674,7 @@ nav button{position:relative}nav .ang{position:absolute;top:0;left:6px;font-size
 <script>
 (function(){
 const orig=render;let page=null,last='stall';
-const NAV=[['shop','🛍️','Laden'],['players','👥','Spieler'],['stall','🏠','Stall'],['show','🏆','Turniere'],['quiz','❓','Quiz']];
+const NAV=[['shop','🛍️','Laden'],['players','👥','Spieler'],['stall','🏠','Stall'],['show','🏆','Turniere'],['quiz','📅','Heute']];
 window.seite=p=>{page=window.uiPage=p;if(tab=='show'&&p&&p!='rennen')sub=p;if(tab=='players'){view=null;if(p=='me')view={u:UID}}pick.t=null;render();scrollTo(0,0)};
 window.nav2=t=>{tab=t;page=window.uiPage=null;view=null;render();scrollTo(0,0)};
 window.step=d=>{const i=S.pets.findIndex(x=>x.id==cur().id);S.sel=S.pets[(i+d+S.pets.length)%S.pets.length].id;render()};
@@ -700,6 +700,10 @@ render=function(){
   const i=kids.findIndex(e=>has(e,'Zurückgegebene'));
   const part={food:[kids.find(e=>has(e,'Futter'))],gear:[kids.find(e=>has(e,'Ausstattung'))],new:kids.slice(kids.findIndex(e=>has(e,'Tier aussuchen')),i<0?undefined:i),zoo:i<0?[]:kids.slice(i)}[page]||[];
   m.innerHTML=back({food:'Futter',gear:'Zubehör',new:'Neues Tier',zoo:'Abgegebene Tiere'}[page]||'');m.append(...part.filter(Boolean));return}
+ if(tab=='quiz'){
+  if(page=='frage'){m.insertAdjacentHTML('afterbegin',back('Quiz'));return}
+  if(!page){const w=quizWarten();m.innerHTML=`<div class="title">Heute</div><button class="card" id="quizzeile" onclick="seite('frage')" style="display:flex;width:100%;justify-content:space-between;align-items:center;border:0;padding:12px 14px;margin:0 0 12px;font:inherit;color:var(--ink);cursor:pointer;text-align:left"><b>❓ Quiz</b><span style="color:#1b78b8;font-weight:800">${w>0?'✅ geschafft':'noch '+(3-S.qn)+' Fragen'} ›</span></button>`}
+  return}
  if(tab=='show'){
   if(!page){m.innerHTML=`<div class="title">Turniere</div><div class="tiles">${tile('aus','🏆','Ausstellung','das System entscheidet')}${tile('ab','🗳️','Abstimmung','die Spieler wählen')}${tile('rennen','🐕','Hunderennen','einmal am Tag')}${tile('thema','🎨','Tagesthema',window.themaPreis&&window.themaPreis()?'🎁 Preis abholen!':'jeden Tag neu')}</div>`;return}
   if(page=='rennen'){m.innerHTML=back('Hunderennen')+rennHtml();return}
@@ -808,7 +812,7 @@ function tierliste(m){altStreicheln();S.liste=einzeln?0:1;
 function tagBalken(){const l=aufgaben(),n=anzahl(),o=l.find(([id])=>!S.auf.ok[platz(id)]);if(n>=3||!o)return `<div class="card" id="tagbalken" onclick="seite('auf')" style="display:flex;justify-content:space-between;padding:12px 14px;margin:0 0 12px;cursor:pointer;font-weight:800"><span>✅ Heute alles geschafft</span><span style="color:#1b78b8">3 von 3 ›</span></div>`;
  const kurz={futter:'Füttere alle Tiere',stimme:'Gib eine Stimme ab',spiel:'Spiele mit einem Tier',besuch:'Besuche einen Spieler',streichel:'Streichle ein Tier'};
  return `<div class="card" id="tagbalken" onclick="tagHin('${o[0]}')" style="padding:12px 14px;margin:0 0 12px;cursor:pointer"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Heute geschafft</span><span onclick="event.stopPropagation();seite('auf')" style="color:#1b78b8;padding:8px 0 8px 24px;margin:-8px 0">${n} von 3 ›</span></div><div style="display:flex;gap:6px;margin:8px 0">${[0,1,2].map(i=>`<i style="flex:1;height:14px;border-radius:9px;background:${i<n?'#7bc47f':'#dfe8ee'}"></i>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center"><span>${o[1]} Noch offen: ${kurz[o[0]]}</span><b style="color:#1b78b8;font-size:22px">›</b></div><div class="mut">Alle drei: +3 🪙 extra</div></div>`}
-window.tagHin=id=>{if(id=='stimme'){nav2('show');seite('ab')}else if(id=='besuch'){nav2('players');seite('all')}else{einzeln=false;save();render()}};
+window.tagHin=id=>{if(id=='stimme'){nav2('show');seite('ab')}else if(id=='besuch'){nav2('players');seite('all')}else{einzeln=false;save();nav2('stall')}};
 // ---- einhaengen ----
 render=function(){
  vorher();
@@ -818,7 +822,10 @@ render=function(){
  if(tab=='stall'){
   if(p=='auf')m.innerHTML=aufgabenSeite();else if(p=='album')m.innerHTML=albumSeite();
   else if(p=='mehr')m.insertAdjacentHTML('beforeend','<button class="b o big" onclick="anleitung()">Anleitung ansehen</button>');
-  else tierliste(m),m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="b o" style="flex:1" onclick="seite('album')">📖 Album${window.albumOffen&&window.albumOffen()?' <span style="color:var(--warn)">●</span>':''}</button></div>`+gastZeile()),m.insertAdjacentHTML('afterbegin',tagBalken())}
+  else tierliste(m),m.insertAdjacentHTML('beforeend',gastZeile())}
+ if(tab=='quiz'){
+  if(p=='auf')m.innerHTML=aufgabenSeite();else if(p=='album')m.innerHTML=albumSeite();
+  else if(!p){const t=m.querySelector('.title');t.insertAdjacentHTML('afterend',tagBalken());m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-bottom:12px"><button class="b o" style="flex:1" onclick="seite('album')">📖 Album${window.albumOffen&&window.albumOffen()?' <span style="color:var(--warn)">●</span>':''}</button></div>`)}}
  if(tab=='show'){
   if(p=='thema'&&window.themaSeite)m.innerHTML=window.themaSeite();else if(p=='champ')m.innerHTML=championSeite();else if(p=='sieg')m.innerHTML=siegSeite();else if(!p){const t=m.querySelector('.tiles');if(t)t.insertAdjacentHTML('beforeend',`<button class="tile" data-p="sieg" onclick="seite('sieg')"><i>🥇</i>Siegerehrung<small>Platz 1 bis 3</small></button><button class="tile" data-p="champ" onclick="seite('champ')"><i>👑</i>Champion-Liste<small>die meisten Pokale</small></button>`)}}
  if(tab=='players'&&view&&view.u!==UID&&PL[view.u]){const u=view.u;(PL[u].pets||[]).forEach(x=>{const c=clean(x),k=m.querySelector('#pp'+c.id);if(!k)return;const da=S.vis&&S.vis[u+'|'+c.id]&&berlin(S.vis[u+'|'+c.id],{year:'numeric',month:'2-digit',day:'2-digit'})===heute();
@@ -1035,7 +1042,7 @@ function karte(){
    if(!k){k=document.createElement('div');k.id='frk';m.prepend(k)}if(k.dataset.h!==h){k.dataset.h=h;k.innerHTML=h}}
   else if(!u&&!window.uiPage){const n=anfragen().length,t=m.querySelector('.tiles');if(t&&!t.querySelector('[data-i="freunde"]'))t.insertAdjacentHTML('beforeend',`<button class="tile" data-i="freunde"><i>👭</i>Freunde<small>${n?n+' neue Anfrage'+(n>1?'n':''):'Geschenke'}</small>${n?`<em>${n}</em>`:''}</button>`)}
  }
- if(tab!=='stall'||window.uiPage)return;
+ if(tab!=='quiz'||window.uiPage)return;
  let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
  const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5],['wasch','🛁','Wasch&shy;salon',S.pets.some(p=>!istSauber(p))]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',window.anfragenNeu&&anfragenNeu()]]:[],[['meilen','🏅','Meilen&shy;steine',window.meilenOffen&&meilenOffen()],['tierinfo','📋','Tier-Infos',0]]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
@@ -1065,7 +1072,7 @@ setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)retur
 <script>
 // "Was ist neu" und "Dein Tier hat gewonnen"
 // WICHTIG: bei jeder neuen Funktion NEU.id aendern und die Punkte ersetzen. Ohne neue id erscheint nichts.
-const NEU={id:'2026-12-24m',punkte:['🎲 Neu: der Zufallsauftrag – jeden Tag eine andere kleine Aufgabe (im Stall oben)','🤝 Neu: das Gemeinschaftsziel der Woche – alle helfen zusammen und bekommen Belohnungen (im Stall oben)','🏅 Meilensteine mit Belohnungen (Mehr erleben)','📋 Tier-Infos: Trächtigkeit, Paarung und Alter nachlesen (Mehr erleben oder Quiz)']};
+const NEU={id:'2026-12-24m',punkte:['🎲 Neu: der Zufallsauftrag – jeden Tag eine andere kleine Aufgabe (unter „Heute“)','🤝 Neu: das Gemeinschaftsziel der Woche – alle helfen zusammen und bekommen Belohnungen (unter „Heute“)','🏅 Meilensteine mit Belohnungen (Mehr erleben)','📋 Tier-Infos: Trächtigkeit, Paarung und Alter nachlesen (Mehr erleben oder Quiz)']};
 (function(){const fenster=(html)=>{const o=document.createElement('div');o.className='tierkarte meldung';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:85vh;overflow:auto;text-align:center">${html}</div>`;document.body.appendChild(o);return o};
 setInterval(()=>{if(!SYNC||!S.plock||document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte'))return;
  if(S.neu!==NEU.id){const neuling=!S.pets.length;S.neu=NEU.id;save();if(neuling)return;
@@ -1107,7 +1114,7 @@ const preisZeile=(l,m)=>`<div style="font-size:26px;font-weight:800;margin-top:6
 // oben antippen: Muenzen verdienen oder Leckerlie-Shop
 function muenzInfo(){const o=document.createElement('div');o.className='tierkarte';o.style.cssText='position:fixed;inset:0;z-index:998;background:rgba(10,30,45,.65);display:flex;align-items:center;justify-content:center;padding:18px';
  o.innerHTML=`<div class="card" style="width:100%;max-width:340px;text-align:center;margin:0"><h2>🪙 So verdienst du Münzen</h2>${[['❓','Quiz','5 pro richtige Antwort'],['📋','Tagesaufgaben','bis zu 15 am Tag'],['🐕','Hunderennen','bis zu 15'],['🎲','Zufallsauftrag','5 am Tag'],['🗓️','Kalender','5, Tag 7: 20'],['🏆','Turniere','bis zu 50'],['📅','Wochengeld','bis zu 25']].map(([i,n,t])=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-top:10px;gap:8px"><b>${i} ${n}</b><span class="mut" style="text-align:right">${t}</span></div>`).join('')}<button class="b big" data-q>Zum Quiz</button><button class="b o big" data-z>Schließen</button></div>`;
- o.querySelector('[data-q]').onclick=()=>{o.remove();nav2('quiz')};o.querySelector('[data-z]').onclick=()=>o.remove();document.body.appendChild(o)}
+ o.querySelector('[data-q]').onclick=()=>{o.remove();nav2('quiz');seite('frage')};o.querySelector('[data-z]').onclick=()=>o.remove();document.body.appendChild(o)}
 function kopf(){const h=$('#hd');if(!h)return;const k=(was,t,name)=>`<button data-kopf="${was}" aria-label="${name}" style="border:0;background:var(--sky);border-radius:99px;padding:6px 8px;margin-left:5px;font:inherit;color:inherit;cursor:pointer;white-space:nowrap">${t} ＋</button>`;
  h.style.cssText='background:none;padding:0;display:flex;align-items:center;white-space:nowrap;font-size:13px';
  h.innerHTML='<span>Tag '+(S.day+1)+'</span>'+k('m','🪙 '+S.money,'Münzen verdienen')+k('l','🍪 '+(S.treats||0),'Leckerlie-Shop')}
@@ -1233,7 +1240,7 @@ const I={shop:s('<path d="M10 17h28l3 25H7z" fill="#ffb3a1"/><path d="M17 21v-7a
 players:s('<path d="M24 41c0-9 5-13 10-13s11 4 11 13z" fill="#9fd0ee"/><circle cx="34" cy="18" r="7" fill="#ffd9a8"/><path d="M3 42c0-10 6-14 13-14s13 4 13 14z" fill="#7bc47f"/><circle cx="16" cy="17" r="8" fill="#ffd9a8"/>'),
 stall:s('<path d="M9 22v20h30V22" fill="#fff3d6"/><path d="M4 25 24 7l20 18" fill="#e86a10"/><path d="M19 42V31a5 5 0 0 1 10 0v11z" fill="#a85a24"/>'),
 show:s('<path d="M14 9H6c0 9 4 13 10 13M34 9h8c0 9-4 13-10 13" fill="none"/><path d="M13 6h22v12c0 8-5 13-11 13s-11-5-11-13z" fill="#ffd54a"/><path d="M24 31v7" fill="none"/><path d="M15 43h18l-3-6H18z" fill="#a85a24"/>'),
-quiz:s('<circle cx="24" cy="24" r="19" fill="#c9a2ea"/><path d="M17.5 19a6.5 6.5 0 1 1 9.5 5.800c-2 1.2-3 2.3-3 4.700" fill="none" stroke="#fff" stroke-width="5"/><circle cx="24" cy="36" r="3" fill="#fff" stroke="none"/>')};
+quiz:s('<rect x="7" y="10" width="34" height="32" rx="6" fill="#fff"/><path d="M7 16a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v5H7z" fill="#e8574a"/><path d="M15 6v8M33 6v8" fill="none"/><path d="M16 31l5 5 11-10" fill="none" stroke="#2f9e57" stroke-width="4.500"/>')};
 const vorher=render;render=function(){vorher();document.querySelectorAll('#nav button').forEach(x=>{const i=x.querySelector('i');if(i&&I[x.dataset.t])i.innerHTML=I[x.dataset.t]})};
 render();
 })();
@@ -1322,7 +1329,7 @@ function belohnen(w){const s=stand(w);if(s.mein<10)return;const h=S.gzh||(S.gzh=
  if(neu.length){for(const k in h)if(+k<w-1)delete h[k];save();toast('🤝 Gemeinschaftsziel: '+neu.join(', '))}}
 function karte(){
  const m=document.getElementById('m'),da=document.getElementById('gziel');
- if(!m||!SYNC||!S.plock||tab!=='stall'||window.uiPage){if(da)da.remove();return}
+ if(!m||!SYNC||!S.plock||tab!=='quiz'||window.uiPage){if(da)da.remove();return}
  const w=woche();if(Object.keys(PL).length){belohnen(w-1);belohnen(w)}
  const s=stand(w),[,wort,icon]=art_(w),pz=Math.min(100,Math.round(s.summe/s.ziel*100)),ok=st=>s.summe>=s.ziel*st/100?'✅ ':'';
  const h=`<div style="display:flex;justify-content:space-between;gap:8px;font-weight:800"><span>🤝 Gemeinschaftsziel</span><span>${s.summe} von ${s.ziel}</span></div><div>${icon} Diese Woche zusammen ${wort}</div>
@@ -1346,7 +1353,7 @@ const andere=()=>Object.keys(PL).filter(u=>u!==UID&&PL[u]);
 const A={
  besuch:['👀',n=>n>1?'Besuche heute '+n+' Ställe':'Besuche heute einen Stall',()=>Math.min(3,andere().length),()=>nav2('players')],
  streichel:['🤚',()=>'Streichle ein Tier bei einem anderen Spieler',()=>andere().some(u=>(PL[u].pets||[]).length)?1:0,()=>nav2('players')],
- quiz:['❓',()=>'Beantworte 3 Quizfragen',()=>3,()=>nav2('quiz')],
+ quiz:['❓',()=>'Beantworte 3 Quizfragen',()=>3,()=>{nav2('quiz');seite('frage')}],
  futter:['🍖',()=>'Kaufe Futter',()=>S.money>=2?1:0,()=>nav2('shop')],
  zoo:['🐶',()=>'Schau dir heute die Zoohandlung an',()=>1,()=>{nav2('shop');seite('new')}]};
 const K=Object.keys(A);
@@ -1365,7 +1372,7 @@ window.zaLos=()=>{if(S.za&&A[S.za.k])A[S.za.k][3]()};
 function karte(){const m=document.getElementById('m'),da=document.getElementById('zauf');
  if(!m||!SYNC||!S.plock){if(da)da.remove();return}
  if(Object.keys(PL).length){neu();pruefen()}
- const z=S.za;if(!z||z.d!==tag()||!A[z.k]||tab!=='stall'||window.uiPage){if(da)da.remove();return}
+ const z=S.za;if(!z||z.d!==tag()||!A[z.k]||tab!=='quiz'||window.uiPage){if(da)da.remove();return}
  const h=`<div style="display:flex;justify-content:space-between;gap:8px;font-weight:800"><span>🎲 Zufallsauftrag</span><span>${z.fertig?'✅ geschafft':z.ist+' von '+z.n}</span></div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="flex:1">${A[z.k][0]} ${A[z.k][1](z.n)}</span>${z.fertig?'':'<button class="b o" onclick="zaLos()">Los ›</button>'}</div><div class="mut">${z.fertig?'Morgen kommt ein neuer Auftrag.':'Belohnung: 5 🪙'}</div>`;
  let c=da;if(!c){c=document.createElement('div');c.id='zauf';c.className='card';c.style.cssText='padding:12px 14px;margin:0 0 12px'}
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
@@ -1426,7 +1433,7 @@ function punkte(){
  const setz=(wahl,an)=>document.querySelectorAll(wahl).forEach(e=>e.classList.toggle('rp',!!an&&!e.disabled&&!e.querySelector('em')));
  setz('[data-i="albumholen"],[data-i="tagholen"],[data-i="annehmen"],[data-i="annfr"],[data-i="backholen"],[data-i="wtholen"],[data-z="paket"]',true);
  setz('[data-i="album"]',a.album);setz('button.tile[data-i="freunde"],#frk button[data-i="freunde"]',a.freunde);setz('.tile[data-p="thema"]',a.thema);
- setz('#nav button[data-t="stall"]',a.stall&&tab!=='stall');setz('#nav button[data-t="players"]',a.freunde&&tab!=='players');setz('#nav button[data-t="show"]',a.thema&&tab!=='show')}
+ setz('#nav button[data-t="quiz"]',a.stall&&tab!=='quiz');setz('#nav button[data-t="players"]',a.freunde&&tab!=='players');setz('#nav button[data-t="show"]',a.thema&&tab!=='show')}
 const zeichnen=render;render=function(){zeichnen.apply(this,arguments);punkte()};
 setInterval(punkte,500);
 })();
