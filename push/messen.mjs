@@ -7,19 +7,6 @@ try {
   admin.initializeApp({ credential: cred });
   const db = admin.firestore();
   const kb = n => (n / 1024).toFixed(1);
-  for (const c of ['players', 'market', 'entries', 'ballots', 'shows', 'zoo', 'laden', 'tester', 'polls', 'votes']) {
-    const q = await db.collection(c).get(), g = q.docs.map(d => JSON.stringify(d.data()).length), summe = g.reduce((a, b) => a + b, 0);
-    sag(`${c}: Anzahl ${q.size}, zusammen ${kb(summe)} KB, groesstes ${kb(Math.max(0, ...g))} KB`);
-    if (c !== 'players') continue;
-    let heute = 0, woche = 0, fotos = 0, fotoByte = 0, tiere = 0;
-    for (const d of q.docs) {
-      let o = {}; try { o = JSON.parse(d.data().j); } catch (e) {}
-      const alt = Date.now() - (+o.seen || 0);
-      if (alt < 864e5) heute++; if (alt < 7 * 864e5) woche++;
-      for (const p of o.pets || []) { tiere++; if (p && p.foto) { fotos++; fotoByte += String(p.foto).length; } }
-    }
-    sag(`Zuechter: in 24 Std da ${heute}, in 7 Tagen da ${woche}, Tiere ${tiere}, Fotos ${fotos} mit ${kb(fotoByte)} KB`);
-  }
   try {
     const { access_token } = await cred.getAccessToken();
     for (const [art, name] of [['read_count', 'Abrufe'], ['write_count', 'Speichern']]) {
