@@ -584,6 +584,9 @@ const sperre=p=>!!p&&(!!p.preg||(p.sex=='m'&&verpaart(UID,p.id).length>0));
 const SPERRTEXT='Verkaufssperre: Trächtige und verpaarte Tiere können erst nach der Geburt verkauft werden.';
 // Ein schon laufendes Angebot wird zurueckgezogen (aber nie ein bereits bezahltes)
 setInterval(()=>{if(!SYNC||!DB||!S.mk)return;Object.keys(S.mk).forEach(k=>{const p=S.pets.find(q=>q.id==k),l=MK[UID+'_'+k];if(sperre(p)&&l&&!l.sold){unlist(p.id);toast(p.name+': Angebot zurückgezogen (Verkaufssperre).')}})},4000);
+// Sauber bleibt ein Tier 24 Stunden nach dem Waschen
+const istSauber=p=>Date.now()-(+p.sauber||0)<864e5,sauberStd=p=>Math.max(1,Math.ceil((864e5-(Date.now()-(+p.sauber||0)))/36e5));
+const sauberLeiste=p=>{const ok=istSauber(p),w=ok?Math.max(8,Math.round(100-(Date.now()-p.sauber)/864e3)):100;return `<button data-wasch="${p.id}" style="display:block;width:100%;background:none;border:0;padding:0;margin:8px 0 0;font:inherit;color:var(--ink);cursor:pointer"><b style="font-size:13px">${ok?'✨ Sauber · noch '+sauberStd(p)+' Std.':'🟤 Dreckig · antippen zum Waschen'}</b><div style="height:8px;border-radius:6px;background:#fff;margin-top:3px;overflow:hidden"><div style="height:100%;width:${w}%;background:${ok?'#3fb56b':'#9a6b43'}"></div></div></button>`};
 function paarKnopf(p){const k=(i,t,f,an)=>`<button class="act ${an?'done':''}" onclick="${f}"><i>${i}</i>${t}</button>`;
  if(p.sex=='w'&&p.preg)return k('🤰','Trächtig',`toast('Trächtig, ${left(p)}')`,1);
  if(ageM(p)<MAT[p.type])return k('❤️','Paarung',`toast('Paarungsreif ab ${MAT[p.type]} Monaten.')`);
@@ -599,6 +602,7 @@ function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  ${rarRow(p).replace(ruhtRow(p),'')}${cupRow(p)}
  ${resRow(p)}
  ${verpaartZeile(UID,p)}${schwangerZeile(p)}${+p.rp?`<div class="mut" style="margin-top:6px">${rStern(p)}</div>`:''}
+ ${sauberLeiste(p)}
  <div class="meters"><div>Fürsorge ${p.care}/10<div class="bar"><b style="width:${p.care*10}%"></b></div></div><div>Punkte <span class="${p.pts<0?'neg':''}">${p.pts}</span><div class="bar"><b style="width:${Math.max(0,Math.min(100,p.pts*3))}%"></b></div></div></div>
  <div class="sub">${p.bowl?'🥣 Napf':'<span class="neg">kein Napf</span>'} · ${p.toy?TOY[p.type].join(' '):'<span class="neg">'+TOY[p.type][1]+' fehlt</span>'} · ${FN[p.type]}: ${fd()[p.type]}</div>
  <div class="acts${!isBaby(p)&&S.pets.includes(p)?' vier':''}">${[['feed','🍖','Füttern','Gefüttert'],['play',TOY[p.type][0],'Spielen','Gespielt'],['pet','💙','Streicheln','Gestreichelt']].map(x=>`<button class="act ${p.done[x[0]]?'done':''}" onclick="care(S.pets.find(q=>q.id==${p.id}),'${x[0]}')"><i>${p.done[x[0]]?'✓':x[1]}</i>${p.done[x[0]]?x[3]:x[2]}</button>`).join('')}${!isBaby(p)&&S.pets.includes(p)?paarKnopf(p):''}</div></div>
@@ -1018,7 +1022,7 @@ function karte(){
  }
  if(tab!=='stall'||window.uiPage)return;
  let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
- const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5],['wasch','🛁','Wasch&shy;salon',S.wasch!==rTag()]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',window.anfragenNeu&&anfragenNeu()]]:[],[['meilen','🏅','Meilen&shy;steine',window.meilenOffen&&meilenOffen()],['tierinfo','📋','Tier-Infos',0]]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
+ const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5],['wasch','🛁','Wasch&shy;salon',S.pets.some(p=>!istSauber(p))]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',window.anfragenNeu&&anfragenNeu()]]:[],[['meilen','🏅','Meilen&shy;steine',window.meilenOffen&&meilenOffen()],['tierinfo','📋','Tier-Infos',0]]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
  const kr=document.getElementById('krecht');if(kr&&m.lastElementChild!==kr)m.append(kr)
 }
@@ -1087,7 +1091,7 @@ const frage=(html,ja)=>new Promise(ok=>{const o=document.createElement('div');o.
 const preisZeile=(l,m)=>`<div style="font-size:26px;font-weight:800;margin-top:6px">${[l?l+' 🍪':'',m?m+' 🪙':''].filter(Boolean).join(' + ')}</div><div class="mut">Danach hast du noch ${[l?((S.treats||0)-l)+' 🍪':'',m?(S.money-m)+' 🪙':''].filter(Boolean).join(' und ')}</div>`;
 // oben antippen: Muenzen verdienen oder Leckerlie-Shop
 function muenzInfo(){const o=document.createElement('div');o.className='tierkarte';o.style.cssText='position:fixed;inset:0;z-index:998;background:rgba(10,30,45,.65);display:flex;align-items:center;justify-content:center;padding:18px';
- o.innerHTML=`<div class="card" style="width:100%;max-width:340px;text-align:center;margin:0"><h2>🪙 So verdienst du Münzen</h2>${[['❓','Quiz','5 pro richtige Antwort'],['📋','Tagesaufgaben','bis zu 15 am Tag'],['🐕','Hunderennen','bis zu 15'],['🛁','Waschsalon','5 am Tag'],['🎲','Zufallsauftrag','5 am Tag'],['🗓️','Kalender','5, Tag 7: 20'],['🏆','Turniere','bis zu 50'],['📅','Wochengeld','bis zu 25']].map(([i,n,t])=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-top:10px;gap:8px"><b>${i} ${n}</b><span class="mut" style="text-align:right">${t}</span></div>`).join('')}<button class="b big" data-q>Zum Quiz</button><button class="b o big" data-z>Schließen</button></div>`;
+ o.innerHTML=`<div class="card" style="width:100%;max-width:340px;text-align:center;margin:0"><h2>🪙 So verdienst du Münzen</h2>${[['❓','Quiz','5 pro richtige Antwort'],['📋','Tagesaufgaben','bis zu 15 am Tag'],['🐕','Hunderennen','bis zu 15'],['🎲','Zufallsauftrag','5 am Tag'],['🗓️','Kalender','5, Tag 7: 20'],['🏆','Turniere','bis zu 50'],['📅','Wochengeld','bis zu 25']].map(([i,n,t])=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-top:10px;gap:8px"><b>${i} ${n}</b><span class="mut" style="text-align:right">${t}</span></div>`).join('')}<button class="b big" data-q>Zum Quiz</button><button class="b o big" data-z>Schließen</button></div>`;
  o.querySelector('[data-q]').onclick=()=>{o.remove();nav2('quiz')};o.querySelector('[data-z]').onclick=()=>o.remove();document.body.appendChild(o)}
 function kopf(){const h=$('#hd');if(!h)return;const k=(was,t,name)=>`<button data-kopf="${was}" aria-label="${name}" style="border:0;background:var(--sky);border-radius:99px;padding:6px 8px;margin-left:5px;font:inherit;color:inherit;cursor:pointer;white-space:nowrap">${t} ＋</button>`;
  h.style.cssText='background:none;padding:0;display:flex;align-items:center;white-space:nowrap;font-size:13px';
@@ -1463,11 +1467,11 @@ const t=setInterval(()=>{if(!SYNC||!S.plock||S.gmSemi||nk(S.pname)!=='tati')retu
 <script>
 // Waschsalon: Tier mit dem Finger sauber rubbeln, einmal am Tag gibt es Muenzen
 (function(){
-const PREIS=5,zu=()=>document.getElementById('wasch')?.remove();
+const zu=()=>document.getElementById('wasch')?.remove();
 function fenster(html){zu();const o=document.createElement('div');o.id='wasch';o.style.cssText='position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px';
  o.innerHTML=`<div class="card" style="width:100%;max-width:340px;max-height:94vh;overflow:auto;text-align:center;margin:0">${html}<button class="b o big" data-zu style="margin-top:10px">Schließen</button></div>`;document.body.appendChild(o);o.querySelector('[data-zu]').onclick=zu;return o}
-function wahl(){const da=S.wasch===rTag();
- const o=fenster(`<h2>🛁 Waschsalon</h2><p class="mut">${da?'Die Münzen für heute hast du schon. Waschen kannst du trotzdem.':'Wer soll gewaschen werden? Einmal am Tag gibt es '+PREIS+' 🪙.'}</p>`+(S.pets.map(p=>`<button class="b o" data-w="${p.id}" style="width:100%;margin-top:8px;text-align:left">${T[p.type].e} ${esc(p.name)}</button>`).join('')||'<p class="mut">Du hast noch kein Tier.</p>'));
+function wahl(){
+ const o=fenster(`<h2>🛁 Waschsalon</h2><p class="mut">Wer soll gewaschen werden? Danach bleibt das Tier 24 Stunden sauber.</p>`+(S.pets.map(p=>`<button class="b o" data-w="${p.id}" ${istSauber(p)?'disabled':''} style="width:100%;margin-top:8px;text-align:left">${T[p.type].e} ${esc(p.name)} · ${istSauber(p)?'✨ sauber, noch '+sauberStd(p)+' Std.':'🟤 dreckig'}</button>`).join('')||'<p class="mut">Du hast noch kein Tier.</p>'));
  o.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>waschen(S.pets.find(p=>p.id==b.dataset.w)))}
 function waschen(p){if(!p)return;const k=ik(p),wb=(p.so&&SONDER[p.so])||(p.sex=='w'&&WBILD[k]),mk=wb?wb[1]:MASK[k];
  const o=fenster(`<h2>🛁 ${esc(p.name)}</h2><p class="mut" id="wt">Rubble mit dem Finger, bis alles sauber ist.</p><div id="wb" style="position:relative;width:280px;height:280px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="width:264px">${art(k,p)}</div></div><div style="height:14px;background:var(--sky);border-radius:9px;margin-top:10px;overflow:hidden"><div id="wf" style="height:100%;width:0;background:#3fb56b"></div></div><b id="wp">0 % sauber</b>`);
@@ -1484,10 +1488,11 @@ function waschen(p){if(!p)return;const k=ik(p),wb=(p.so&&SONDER[p.so])||(p.sex==
  const rubbeln=ev=>{if(!an||!start||fertig)return;ev.preventDefault();const b=c.getBoundingClientRect(),px=ev.clientX-b.left,py=ev.clientY-b.top;
   x.globalCompositeOperation='destination-out';const g=x.createRadialGradient(px,py,6,px,py,28);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(px-30,py-30,60,60);x.globalCompositeOperation='source-over';
   schwamm.style.display='block';schwamm.style.left=px+'px';schwamm.style.top=py+'px';if(++z%4==0){blase(px,py);const q=Math.min(100,Math.round((1-zaehl()/start)*100/.94));o.querySelector('#wf').style.width=q+'%';o.querySelector('#wp').textContent=q+' % sauber';if(q>=100)ende()}};
- function ende(){fertig=true;x.clearRect(0,0,280,280);schwamm.textContent='✨';schwamm.style.left='50%';schwamm.style.top='22%';const neu=S.wasch!==rTag();if(neu){S.wasch=rTag();S.money+=PREIS;save();render()}
-  o.querySelector('#wt').innerHTML=`<b>Blitzsauber!</b> ${neu?'+'+PREIS+' 🪙':'Münzen gibt es morgen wieder.'}`}
+ function ende(){fertig=true;x.clearRect(0,0,280,280);schwamm.textContent='✨';schwamm.style.left='50%';schwamm.style.top='22%';p.sauber=Date.now();save();render();
+  o.querySelector('#wt').innerHTML=`<b>Blitzsauber!</b> ${esc(p.name)} bleibt 24 Stunden sauber.`}
  c.addEventListener('pointerdown',ev=>{an=true;try{c.setPointerCapture(ev.pointerId)}catch(e){}rubbeln(ev)});c.addEventListener('pointermove',rubbeln);['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>{an=false}))}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-i="wasch"]')){e.preventDefault();e.stopPropagation();wahl()}},true);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-i="wasch"],[data-wasch]');if(!t)return;e.preventDefault();e.stopPropagation();
+ const p=t.dataset.wasch&&S.pets.find(q=>q.id==t.dataset.wasch);if(!p)return wahl();if(istSauber(p))return toast(p.name+' ist noch sauber.');waschen(p)},true);
 })();
 </script>
 </body></html>
