@@ -630,7 +630,7 @@ function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  ${p.pts<0?'<div class="neg mut">Kümmere dich bald. Bei -30 Punkten geht das Tier zurück in die Zoohandlung.</div>':''}</div>`}
 function render(){chk();
  $('#hd').textContent='Tag '+(S.day+1)+' · 🪙 '+S.money+' · 🍪 '+(S.treats||0);
- $('#nav').innerHTML=[['stall','Stall'],['shop','Laden'],['show','Wettbewerb'],['quiz','Quiz'],['players','Züchter']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()"><i>${{stall:'🏠',shop:'🛍️',show:'🏆',quiz:'❓',players:'🐾'}[t[0]]}</i>${t[1]}${t[0]=='players'&&offers().length?' 🏷️':''}${t[0]=='stall'&&dadTurn().length?' 🍼':''}</button>`).join('');
+ $('#nav').innerHTML=[['stall','Stall'],['shop','Laden'],['show','Wettbewerb'],['quiz','Quiz'],['players','Züchter']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()"><i>${{stall:'🏠',shop:'🛍️',show:'🏆',quiz:'❓',players:'👥'}[t[0]]}</i>${t[1]}${t[0]=='players'&&offers().length?' 🏷️':''}${t[0]=='stall'&&dadTurn().length?' 🍼':''}</button>`).join('');
  let h='';
  if(tab=='stall'){
   h+=`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><span style="display:flex;flex-wrap:wrap;gap:6px">${Object.keys(T).filter(t=>S.pets.some(q=>q.type==t)).map(t=>`<span title="${FN[t]}" style="padding:4px 10px;border-radius:99px;background:var(--sky);font-weight:800">${T[t].e} ${fd()[t]}</span>`).join('')||'<span class="mut">Noch kein Tier</span>'}</span><span class="mut">Futter</span></div>
@@ -676,7 +676,7 @@ nav button{position:relative}nav .ang{position:absolute;top:0;left:6px;font-size
 <script>
 (function(){
 const orig=render;let page=null,last='stall';
-const NAV=[['shop','🛍️','Laden'],['players','🐾','Züchter'],['stall','🏠','Stall'],['show','🏆','Turniere'],['quiz','📅','Heute']];
+const NAV=[['shop','🛍️','Laden'],['players','👥','Züchter'],['stall','🏠','Stall'],['show','🏆','Turniere'],['quiz','📅','Heute']];
 window.seite=p=>{page=window.uiPage=p;if(tab=='show'&&p&&p!='rennen')sub=p;if(tab=='players'){view=null;if(p=='me')view={u:UID}}pick.t=null;render();scrollTo(0,0)};
 window.nav2=t=>{tab=t;page=window.uiPage=null;view=null;render();scrollTo(0,0)};
 window.step=d=>{const i=S.pets.findIndex(x=>x.id==cur().id);S.sel=S.pets[(i+d+S.pets.length)%S.pets.length].id;render()};
@@ -712,7 +712,7 @@ render=function(){
   kids[0].remove();m.insertAdjacentHTML('afterbegin',back(page=='aus'?'Ausstellung':'Abstimmung'));return}
  if(tab=='players'){
   if(page=='me'&&!view)page=window.uiPage='all';
-  if(!page&&!view){const n=offers().length;m.innerHTML=`<div class="title">Züchter</div><div class="tiles">${tile('all','🐾','Alle Züchter','Ställe ansehen')}${window.hatChat?tile('msg','✉️','Nachrichten','schreiben und lesen'):''}${tile('offers','🏷️','Angebote','an dich',n)}</div>`;return}
+  if(!page&&!view){const n=offers().length;m.innerHTML=`<div class="title">Züchter</div><div class="tiles">${tile('all','👥','Alle Züchter','Ställe ansehen')}${window.hatChat?tile('msg','✉️','Nachrichten','schreiben und lesen'):''}${tile('offers','🏷️','Angebote','an dich',n)}</div>`;return}
   if(view)return;
   if(page=='msg'){m.innerHTML=back('Nachrichten');return}
   const o=kids.findIndex(e=>has(e,'Angebote an dich'));
@@ -1239,7 +1239,7 @@ render();
 // Eigene Symbole fuer die Leiste unten (statt Emojis)
 (function(){const s=h=>`<svg viewBox="0 0 48 48" width="1.45em" height="1.45em" style="display:block;margin:0 auto" stroke="#17384d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${h}</svg>`;
 const I={shop:s('<path d="M10 17h28l3 25H7z" fill="#ffb3a1"/><path d="M17 21v-7a7 7 0 0 1 14 0v7" fill="none"/><g fill="#17384d" stroke="none"><ellipse cx="24" cy="34" rx="5" ry="4"/><circle cx="17" cy="29" r="2.3"/><circle cx="21.5" cy="26" r="2.3"/><circle cx="27" cy="26" r="2.3"/><circle cx="31.5" cy="29" r="2.3"/></g>'),
-players:s('<g fill="#9fd0ee"><ellipse cx="26" cy="20" rx="5" ry="9" transform="rotate(25 26 20)"/><circle cx="34" cy="22" r="10"/><ellipse cx="42" cy="20" rx="4" ry="9" transform="rotate(-25 42 20)"/></g><g fill="#17384d" stroke="none"><circle cx="37" cy="21" r="1.7"/><ellipse cx="34.500" cy="26" rx="2.6" ry="1.8"/></g><path d="M5 27 5 13l8 6h6l8-6v14c2 9-4 15-11 15S3 36 5 27z" fill="#7bc47f"/><g fill="#17384d" stroke="none"><circle cx="11.500" cy="29" r="1.9"/><circle cx="20.500" cy="29" r="1.9"/><path d="M13.500 33.500h5L16 36z"/></g>'),
+players:s('<path d="M24 41c0-9 5-13 10-13s11 4 11 13z" fill="#9fd0ee"/><circle cx="34" cy="18" r="7" fill="#ffd9a8"/><path d="M3 42c0-10 6-14 13-14s13 4 13 14z" fill="#7bc47f"/><circle cx="16" cy="17" r="8" fill="#ffd9a8"/>'),
 stall:s('<path d="M9 22v20h30V22" fill="#fff3d6"/><path d="M4 25 24 7l20 18" fill="#e86a10"/><path d="M19 42V31a5 5 0 0 1 10 0v11z" fill="#a85a24"/>'),
 show:s('<path d="M14 9H6c0 9 4 13 10 13M34 9h8c0 9-4 13-10 13" fill="none"/><path d="M13 6h22v12c0 8-5 13-11 13s-11-5-11-13z" fill="#ffd54a"/><path d="M24 31v7" fill="none"/><path d="M15 43h18l-3-6H18z" fill="#a85a24"/>'),
 quiz:s('<rect x="7" y="10" width="34" height="32" rx="6" fill="#fff"/><path d="M7 16a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v5H7z" fill="#e8574a"/><path d="M15 6v8M33 6v8" fill="none"/><path d="M16 31l5 5 11-10" fill="none" stroke="#2f9e57" stroke-width="4.500"/>')};
@@ -1522,7 +1522,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 <script>
 // Zucht-Rechner (wie wahrscheinlich ist welches Baby) und Tricks
 (function(){
-const TRICKS=[['🪑','Sitz'],['🐾','Pfötchen'],['🔄','Rolle'],['🐩','Tanzen']],JE=5;
+const TRICKS=[['🪑','Sitz'],['🐾','Pfötchen'],['🔄','Rolle'],['<svg viewBox="0 0 48 48" width="34" height="34" style="display:block" stroke="#17384d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 34q-9 1-10-8" fill="none" stroke-width="3.5"/><path d="M19 33l-4 11h5l4-8 5 4-1 4h5l2-7-7-6z" fill="#c98a4b"/><path d="M18 21q-2 12 4 16 9 2 9-7l-1-9z" fill="#c98a4b"/><path d="M20 23q-8 0-10-7l4-2q2 5 8 4zM29 22q8 0 9-8l4 1q-1 12-12 12z" fill="#c98a4b"/><circle cx="25" cy="13" r="9" fill="#e0a867"/><path d="M18 8q-8-1-7 9 5 2 8-4zM32 8q8-1 7 8-5 2-8-3z" fill="#8a5a2e"/><g fill="#17384d" stroke="none"><circle cx="22" cy="12" r="1.5"/><circle cx="28" cy="12" r="1.5"/><ellipse cx="25" cy="16" rx="2.2" ry="1.6"/></g><path d="M23 19q2 2 4 0" fill="none" stroke-width="1.6"/></svg>','Tanzen']],JE=5;
 const zu=()=>document.getElementById('zt')?.remove();
 function fenster(h){zu();const o=document.createElement('div');o.id='zt';o.style.cssText='position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px';
  o.innerHTML=`<div class="card" style="max-width:360px;width:100%;max-height:88vh;overflow:auto;text-align:center;margin:0">${h}<button class="b big" style="margin-top:12px" data-zu>Schließen</button></div>`;

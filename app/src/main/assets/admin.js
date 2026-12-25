@@ -106,7 +106,7 @@
   window.verwaltung = function () {
     fenster('🛠️ Verwaltung', function (c) {
       c.appendChild(knopf('🔑 Neue Züchter freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
-      c.appendChild(knopf('🐾 Züchter: Münzen, Leckerlis, Sperren', spieler));
+      c.appendChild(knopf('👥 Züchter: Münzen, Leckerlis, Sperren', spieler));
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
     });
@@ -115,7 +115,7 @@
 
   function spieler() {
     var suche = '';
-    fenster('🐾 Züchter', function (c) {
+    fenster('👥 Züchter', function (c) {
       zurueck(c);
       var s = feld('input', 'Züchter suchen', 24); s.value = suche; c.appendChild(s);
       var box = el('div'); c.appendChild(box);
