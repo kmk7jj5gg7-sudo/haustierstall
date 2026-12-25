@@ -171,7 +171,7 @@ function art(t,p){const bg=p?(zeichen(t,p)+coat(p)).replace(/4a4240/gi,'1c1c1e')
  // Fotos nicht bei Turnieren und Abstimmungen
  const ft=p&&tab!=='show'&&fotoOk(p.foto)&&fotoSicht(p.foto)?p.foto:'',fk=ft?String((p.ps||p.id)+'_'+ft.length):'';
  return `<div ${ft?`data-fk="${fk}"`:''} class="art${ft?' hatfoto'+(FOTO_AUS[fk]?' zeichnung':''):''}${p&&isBaby(p)&&!t.startsWith('b:')?' klein':''}${t=='chi'?' mittel':''}">${p?`<div class="f" style="background:${bg};-webkit-mask-image:url(${mk});mask-image:url(${mk})"></div>`:''}<img src="${wb?wb[0]:IMG[t]}" alt="">${ft?`<img class="ft" src="${ft}" alt="Foto"><span class="ftk"></span>`:''}</div>`}
-const QZ=[["Wie nennt man einen männlichen Hund?",["Rüde","Kater","Bock"],0],["Wie nennt man eine weibliche Katze?",["Kätzin","Rüde","Häsin"],0],["Wie nennt man ein weibliches Kaninchen?",["Häsin","Kater","Welpe"],0],["Was fressen Kaninchen am liebsten?",["Heu und Gemüse","Fleisch","Fisch"],0],["Wann sind Hamster am aktivsten?",["Nachts","Mittags","Nur im Winter"],0],["Welche Hunderasse hat einen langen Körper und kurze Beine?",["Dackel","Windhund","Mops"],0],["Welche Hunderasse ist besonders schnell?",["Windhund","Mops","Dackel"],0],["Was ist für Hunde giftig?",["Schokolade","Reis","Gekochtes Huhn"],0],["Wie lange schlafen Katzen etwa am Tag?",["12 bis 16 Stunden","2 Stunden","24 Stunden"],0],["Was brauchen Kaninchenzähne?",["Etwas zum Nagen","Zahnpasta","Nichts"],0],["Was zeigt eine Katze mit hochgestelltem Schwanz oft?",["Zufriedenheit","Wut","Müdigkeit"],0],["Welches Tier gehört zu den Nagetieren?",["Hamster","Katze","Hund"],0],["Was nutzen Hamster zum Laufen?",["Ein Laufrad","Eine Leine","Ein Seil aus Metall"],0],["Wie viele Beine hat ein Hamster?",["4","6","2"],0],["Wie nennt man ein junges Hundetier?",["Welpe","Fohlen","Küken"],0],["Wie viele Münzen bekommt der 1. Platz bei einer Ausstellung?",["50","100","25"],0],["Wie viele Münzen bekommt der 3. Platz?",["15","25","50"],0],["Wie viele Fürsorgepunkte sind höchstens möglich?",["10","11","20"],0],["Wie viele Punkte kann ein Hamster pro Tag bekommen?",["2","1","3"],0],["Ab wie vielen Monaten können sich Hamster im Spiel paaren?",["10","5","20"],0],["Ab wie vielen Monaten können sich Katzen und Hunde im Spiel paaren?",["10","5","20"],0],["Wie lange ist ein Hund im Spiel trächtig?",["7 Tage","3 Tage","10 Tage"],0],["Wie lange ist eine Katze im Spiel trächtig?",["5 Tage","7 Tage","1 Tag"],0],["Was bekommst du für ein Tier unter 30 Punkten von der Zoohandlung?",["15 🪙","30 🪙","100 🪙"],0],["Was bekommst du für ein Tier unter 30 Punkten von einem Züchter?",["30 🪙","15 🪙","5 🪙"],0],["Wie oft darf man ein gekauftes Tier umbenennen?",["Einmal","Dreimal","Nie"],0],["Wann geht ein Tier zurück an die Zoohandlung?",["Bei -30 Punkten","Bei 10 Punkten","Nie"],0],["Was bekommst du für eine richtige Quizantwort?",["5 🪙","1 🪙","50 🪙"],0]];
+const QZ=[["Wie nennt man einen männlichen Hund?",["Rüde","Kater","Bock"],0],["Wie nennt man eine weibliche Katze?",["Kätzin","Rüde","Häsin"],0],["Wie nennt man ein weibliches Kaninchen?",["Häsin","Kater","Welpe"],0],["Was fressen Kaninchen am liebsten?",["Heu und Gemüse","Fleisch","Fisch"],0],["Wann sind Hamster am aktivsten?",["Nachts","Mittags","Nur im Winter"],0],["Welche Hunderasse hat einen langen Körper und kurze Beine?",["Dackel","Windhund","Mops"],0],["Welche Hunderasse ist besonders schnell?",["Windhund","Mops","Dackel"],0],["Was ist für Hunde giftig?",["Schokolade","Reis","Gekochtes Huhn"],0],["Wie lange schlafen Katzen etwa am Tag?",["12 bis 16 Stunden","2 Stunden","24 Stunden"],0],["Was brauchen Kaninchenzähne?",["Etwas zum Nagen","Zahnpasta","Nichts"],0],["Was zeigt eine Katze mit hochgestelltem Schwanz oft?",["Zufriedenheit","Wut","Müdigkeit"],0],["Welches Tier gehört zu den Nagetieren?",["Hamster","Katze","Hund"],0],["Was nutzen Hamster zum Laufen?",["Ein Laufrad","Eine Leine","Ein Seil aus Metall"],0],["Wie viele Beine hat ein Hamster?",["4","6","2"],0],["Wie nennt man einen jungen Hund?",["Welpe","Fohlen","Küken"],0],["Wie viele Münzen bekommt der 1. Platz bei einer Ausstellung?",["50","100","25"],0],["Wie viele Münzen bekommt der 3. Platz?",["15","25","50"],0],["Wie viele Fürsorgepunkte sind höchstens möglich?",["10","11","20"],0],["Wie viele Punkte kann ein Hamster pro Tag bekommen?",["2","1","3"],0],["Ab wie vielen Monaten können sich Hamster im Spiel paaren?",["10","5","20"],0],["Ab wie vielen Monaten können sich Katzen und Hunde im Spiel paaren?",["10","5","20"],0],["Wie lange ist ein Hund im Spiel trächtig?",["7 Tage","3 Tage","10 Tage"],0],["Wie lange ist eine Katze im Spiel trächtig?",["5 Tage","7 Tage","1 Tag"],0],["Was bekommst du für ein Tier unter 30 Punkten von der Zoohandlung?",["15 🪙","30 🪙","100 🪙"],0],["Was bekommst du für ein Tier unter 30 Punkten von einem Züchter?",["30 🪙","15 🪙","5 🪙"],0],["Wie oft darf man ein gekauftes Tier umbenennen?",["Einmal","Dreimal","Nie"],0],["Wann geht ein Tier zurück an die Zoohandlung?",["Bei -30 Punkten","Bei 10 Punkten","Nie"],0],["Was bekommst du für eine richtige Quizantwort?",["5 🪙","1 🪙","50 🪙"],0]];
 let S;try{S=JSON.parse(localStorage.getItem('hs1'))}catch(e){}
 S=S||{money:50,day:0,food:3,toys:1,pets:[],nid:1,quizDay:-1,qi:0,qn:0};
 const L0=S.upd||0;
@@ -292,7 +292,7 @@ function quizTab(){const w=quizWarten();
  const q=QZ[(S.qi*11)%QZ.length],r=(S.qi*5+S.qn)%3,pm=[r,(r+1)%3,(r+2)%3];
  return `<div class="card q"><div class="mut">Frage ${S.qn+1} von 3 · 5 🪙 pro richtige Antwort</div><h2>${q[0]}</h2>`+pm.map((o,i)=>`<button class="b o" onclick="ans(${i})">${q[1][o]}</button>`).join('')+'</div>'}
 let sub='aus',ttype='dog',alter=false;
-const KB=p=>p.type+(isBaby(p)?'_baby':''),KT=k=>String(k).split('_')[0],KN=k=>T[KT(k)].n+(String(k).includes('_')?'-Baby':''),KLASSEN=()=>Object.keys(T).flatMap(t=>[t,t+'_baby']),aktKey=()=>ttype+(alter?'_baby':'');
+const KB=p=>p.type+(isBaby(p)?'_baby':''),KT=k=>String(k).split('_')[0],KN=k=>({cat:'Katzen',dog:'Hunde',rabbit:'Kaninchen',hamster:'Hamster'}[KT(k)]||T[KT(k)].n)+(String(k).includes('_')?'baby':''),KLASSEN=()=>Object.keys(T).flatMap(t=>[t,t+'_baby']),aktKey=()=>ttype+(alter?'_baby':'');
 const preise=b=>b?[20,10,5]:[50,25,15],trost=b=>b?2:5,istBabyK=k=>String(k).includes('_');
 const altWahl=()=>`<div class="row" style="margin-bottom:12px">${[[false,'Erwachsene'],[true,'🍼 Babys']].map(([v,n])=>`<button class="b ${alter===v?'':'o'}" style="flex:1" onclick="alter=${v};render()">${n}</button>`).join('')}</div>`;
 // ---- Hunderennen: einmal am Tag, gegen Hunde anderer Züchter ----
@@ -758,8 +758,8 @@ function sammeln(){const a=S.album||(S.album={});let neu=0;const m=(k)=>{if(!a[k
 function albumSeite(){const a=S.album||{},ALLE=[];
  const bild=(t,b)=>{const k='r:'+t+':'+b;ALLE.push(k);return `<div class="thumb"><div class="${a[k]?'':'fehlt'}">${art(b?pic(b):t)}</div>${a[k]?'✅ ':''}${bname(t,b)}</div>`};
  const chip=(k,n)=>{ALLE.push(k);return `<span class="chip ${a[k]?'':'x'}">${a[k]?'✅ ':''}${n}</span>`};
- const rassen=Object.keys(SHOP).map(t=>`<div class="card"><h3>${T[t].e} ${T[t].n}-Rassen</h3>${SHOP[t].map(b=>bild(t,b)).join('')}</div>`).join('');
- const mix=Object.keys(MIX).map(t=>`<div class="card"><h3>${T[t].e} ${T[t].n}-Mischlinge</h3>${[...new Set(MIX[t].map(b=>vb(t,b)))].filter(Boolean).map(b=>bild(t,b)).join('')}</div>`).join('');
+ const rassen=Object.keys(SHOP).map(t=>`<div class="card"><h3>${T[t].e} ${({cat:'Katzen',dog:'Hunde'}[t]||T[t].n)+'rassen'}</h3>${SHOP[t].map(b=>bild(t,b)).join('')}</div>`).join('');
+ const mix=Object.keys(MIX).map(t=>`<div class="card"><h3>${T[t].e} ${({cat:'Katzen',dog:'Hunde'}[t]||T[t].n)+'mischlinge'}</h3>${[...new Set(MIX[t].map(b=>vb(t,b)))].filter(Boolean).map(b=>bild(t,b)).join('')}</div>`).join('');
  const rest=`<div class="card"><h3>Farben</h3>${COL.map(c=>chip('c:'+c,CN[c])).join('')}<h3>Muster</h3>${['ohne','gefleckt','gestreift'].map((n,i)=>chip('m:'+i,n)).join('')}<h3>Zeichen</h3>${[1,2,3].map(z=>chip('z:'+z,ZI[z]+' '+ZN[z])).join('')}<h3>Seltenheit</h3>${SELTEN.map((s,i)=>chip('s:'+i,s[0])).join('')}</div>`;
  const u=[...new Set(ALLE)];return zurueck('Sammelalbum')+`<div class="card"><b>${u.filter(k=>a[k]).length} von ${u.length} gesammelt</b><div class="mut">Alles, was einmal in deinem Stall war, bleibt abgehakt.</div><button class="b big" data-i="album">🎁 Album-Preise${window.albumOffen&&window.albumOffen()?' · abholbereit':''}</button></div>`+rest+rassen+mix}
 // ---- Siegerehrung ----
@@ -944,7 +944,7 @@ const bild=p=>art(ik(p),p);
 const spieler=()=>Object.keys(PL).filter(u=>u!==UID&&PL[u]&&PL[u].name);
 const suche=name=>spieler().find(u=>nk(PL[u].name)===nk(name));
 // Album
-const gruppen=()=>[['Alle Farben',COL.map(c=>'c:'+c)],['Alle Muster',[0,1,2].map(i=>'m:'+i)],['Alle Zeichen',[1,2,3].map(i=>'z:'+i)],['Alle Seltenheiten',[0,1,2,3].map(i=>'s:'+i)],...Object.keys(SHOP).map(t=>['Alle '+({dog:'Hunde',cat:'Katzen'}[t]||T[t].n)+'-Rassen',SHOP[t].map(b=>'r:'+t+':'+b)])];
+const gruppen=()=>[['Alle Farben',COL.map(c=>'c:'+c)],['Alle Muster',[0,1,2].map(i=>'m:'+i)],['Alle Zeichen',[1,2,3].map(i=>'z:'+i)],['Alle Seltenheiten',[0,1,2,3].map(i=>'s:'+i)],...Object.keys(SHOP).map(t=>['Alle '+({dog:'Hunde',cat:'Katzen'}[t]||T[t].n)+'rassen',SHOP[t].map(b=>'r:'+t+':'+b)])];
 const albumOffen=()=>gruppen().some(([n,k])=>!(S.albumP||{})[n]&&k.every(x=>(S.album||{})[x]));
 window.albumOffen=albumOffen;
 // Wo gibt es gerade etwas abzuholen? (fuer die roten Punkte)
@@ -1178,7 +1178,7 @@ function zooSeite(){const [e,l]=angebot(),mb=S.money<0;
 // ---- Leckerli-Shop (Bezahlen noch nicht moeglich) ----
 window.setTest=()=>{if(!(window.verwalterDa&&verwalterDa())||S.setDa)return;S.setDa=1;const type=pk(Object.keys(T));insStall(tier(type,'beides'));S.money+=100;save();nav2('stall');toast('🎁 Set geholt: besonderes Tier und 100 Münzen')};
 function shopSeite(){const pk_=[['Klein',50,'0,99 €'],['Mittel',200,'3,49 €'],['Groß',400,'5,99 €'],['Riesig',800,'10,99 €']];
- const w=[['💜','Episches Tier',P.episch+' 🍪'],['✨','Legendäres Tier'+(mischAb()?' (diese Woche ein Mischling)':''),P.legende+' 🍪'],['🐣','Sofort-Geburt-Trank',P.geburt+' 🍪'],['🧪','Erwachsentrank',P.gross+' 🍪'],['📷','Foto von deinem Haustier',P.foto+' 🍪'],['✏️','Tier umbenennen (ab dem 2. Mal)',P.tiername+' 🍪'],['🏷️','Züchtername ändern',P.spielername+' 🍪']];
+ const w=[['💜','Episches Tier',P.episch+' 🍪'],['✨','Legendäres Tier'+(mischAb()?' (diese Woche ein Mischling)':''),P.legende+' 🍪'],['🐣','Sofortgeburt-Trank',P.geburt+' 🍪'],['🧪','Erwachsentrank',P.gross+' 🍪'],['📷','Foto von deinem Haustier',P.foto+' 🍪'],['✏️','Tier umbenennen (ab dem 2. Mal)',P.tiername+' 🍪'],['🏷️','Züchtername ändern',P.spielername+' 🍪']];
  return zurueck('Leckerli-Shop')+`<div class="card mut">Du hast <b>${S.treats||0} 🍪</b>. Bezahlen mit Geld geht noch nicht.</div>
  <div class="card" style="text-align:center;border:2px solid #e2a51c;background:#fff6d8"><div style="font-size:44px">🎁</div><h2>Set</h2><p><b>1 Tier mit Legendär- und Episch-Gen</b><br>und <b>100 🪙</b></p><div class="mut">immer legendär, Rasse und Farbe zufällig · nur 1× pro Konto</div><button class="b big" disabled>2,99 € · bald</button>${window.verwalterDa&&verwalterDa()&&!S.setDa?'<button class="b o big" onclick="setTest()">Set testen (nur du)</button>':''}</div>`+
  gitter(pk_.map(([n,k,e])=>`<div class="card" style="text-align:center;margin:0;padding:10px"><b>${n}</b><h2>${k} 🍪</h2><button class="b s" style="width:100%" disabled>${e} · bald</button></div>`).join(''))+
@@ -1207,12 +1207,12 @@ window.trank=async(id,was)=>{const p=S.pets.find(x=>x.id===id);if(!p)return;cons
  if(was==='geburt'?!p.preg:!isBaby(p))return;
  S.treats-=preis;if(was==='geburt')p.preg.t=Date.now();else p.born=Date.now()-10*3*864e5;save();render();toast(was==='geburt'?'Die Babys sind da!':p.name+' ist jetzt erwachsen.')};
 window.fotoKauf=async id=>{const p=S.pets.find(x=>x.id===id);if(!p||p.fo>0)return;if((S.treats||0)<P.foto)return toast('Zu wenig Leckerlis.');
- if(!await frage(`<div style="font-size:54px">📷</div><h2>Foto für ${esc(p.name)}</h2><p>Du kannst es hochladen und 1× ändern, aber nicht löschen. <b>Keine Menschen</b> auf dem Foto. Alle Züchter sehen es. Beim Verkaufen geht es verloren.</p>${preisZeile(P.foto,0)}`))return;
+ if(!await frage(`<div style="font-size:54px">📷</div><h2>Foto für ${esc(p.name)}</h2><p>Du kannst es hochladen und 1× ändern, aber nicht löschen. <b>Keine Menschen</b> auf dem Foto. Nach der Freigabe sehen es alle Züchter. Beim Verkaufen geht es verloren.</p>${preisZeile(P.foto,0)}`))return;
  if(p.fo>0)return;
  S.treats-=P.foto;p.fo=2;save();render();toast('Freigeschaltet. Tippe auf „Foto hochladen“.')};
 const gross=(t,fn)=>`<button class="b o" style="margin-top:8px;width:100%" onclick="${fn}">${t}</button>`;
 window.trankKarte=p=>{const kn=gross;let h='';
- if(p.preg)h+=kn('🐣 Sofort-Geburt-Trank · '+P.geburt+' 🍪',`trank(${p.id},'geburt')`);
+ if(p.preg)h+=kn('🐣 Sofortgeburt-Trank · '+P.geburt+' 🍪',`trank(${p.id},'geburt')`);
  if(isBaby(p))h+=kn('🧪 Erwachsentrank · '+P.gross+' 🍪',`trank(${p.id},'gross')`);
  return h};
 window.namensFeld=p=>nameRow(p);
@@ -1396,7 +1396,7 @@ window.MEILEN=[
  ['tier1','🐾','Erstes Tier',1,()=>S.pets.length,10,0],
  ['wurf','🍼','Erster Wurf',1,()=>S.pets.some(p=>p.kids&&p.kids.length)?1:0,30,0],
  ['liebe','💚','Ein Tier mit Fürsorge 10/10',1,()=>S.pets.some(p=>p.care>=10)?1:0,20,0],
- ['pokal','🏆','Erster Pokal oder Schleife',1,()=>S.pets.some(p=>p.cups&&[].concat(p.cups).some(x=>+x>0))?1:0,30,0],
+ ['pokal','🏆','Erster Pokal oder erste Schleife',1,()=>S.pets.some(p=>p.cups&&[].concat(p.cups).some(x=>+x>0))?1:0,30,0],
  ['tier5','🏠','5 Tiere im Stall',5,()=>S.pets.length,20,0],
  ['tier10','🏡','10 Tiere im Stall',10,()=>S.pets.length,40,0],
  ['tier25','🏰','25 Tiere im Stall',25,()=>S.pets.length,80,10],
