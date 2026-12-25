@@ -1,4 +1,4 @@
-// Betreiber-Funktionen (Sperren, Muenzen, Abstimmungen) und Ideen der Spieler. Nur Web und App.
+// Betreiber-Funktionen (Sperren, Muenzen, Abstimmungen) und Ideen der Züchter. Nur Web und App.
 // Wer Betreiber ist, entscheidet firestore.rules auf dem Server. ADMIN hier blendet nur den Knopf ein.
 (function () {
   if (!window.firebase || !firebase.apps.length) return;
@@ -9,7 +9,7 @@
   var knopf = function (text, fn, hell) { var b = el('button', 'b' + (hell ? ' o' : ''), text); b.style.cssText = 'width:100%;margin-top:8px'; b.onclick = fn; return b; };
   var feld = function (tag, ph, max) { var e = el(tag); e.placeholder = ph; e.maxLength = max; e.style.cssText = 'width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:16px;padding:10px;border:1px solid #bfe3f7;border-radius:12px'; if (tag === 'textarea') e.style.minHeight = '80px'; return e; };
   var liste = function (q) { return q.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); };
-  var nameOf = function (u) { return (PL[u] && PL[u].name) || (bans[u] && bans[u].name) || 'Spieler'; };
+  var nameOf = function (u) { return (PL[u] && PL[u].name) || (bans[u] && bans[u].name) || 'Züchter'; };
   var fehlt = function () { toast('Das hat nicht geklappt. Sind die neuen Regeln in Firebase veröffentlicht?'); };
 
   function fenster(titel, bauen) {
@@ -74,7 +74,7 @@
     c.appendChild(box);
   }
 
-  // ---- Ideen (fuer alle Spieler) ----
+  // ---- Ideen (fuer alle Züchter) ----
   var entwurf = '';
   window.ideen = function () {
     if (!S.plock) return;
@@ -92,7 +92,7 @@
         if (window.boese && boese(text)) return toast('Bitte ohne Schimpfwörter.');
         if (Date.now() - (S.ideeT || 0) < 60000) return toast('Warte kurz bis zum nächsten Vorschlag.');
         S.ideeT = Date.now(); save(); entwurf = ''; t.value = '';
-        fs.collection('ideas').add({ from: me, name: String(S.pname || 'Spieler').slice(0, 24), text: text.slice(0, 500), t: Date.now() })
+        fs.collection('ideas').add({ from: me, name: String(S.pname || 'Züchter').slice(0, 24), text: text.slice(0, 500), t: Date.now() })
           .then(function () { toast('Danke, dein Vorschlag ist angekommen.'); })
           .catch(function () { entwurf = text; t.value = text; fehlt(); });
       }));
@@ -105,8 +105,8 @@
   window.verwalterDa = function () { return me === ADMIN; };
   window.verwaltung = function () {
     fenster('🛠️ Verwaltung', function (c) {
-      c.appendChild(knopf('🔑 Neue Spieler freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
-      c.appendChild(knopf('🐾 Spieler: Münzen, Leckerlis, Sperren', spieler));
+      c.appendChild(knopf('🔑 Neue Züchter freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
+      c.appendChild(knopf('🐾 Züchter: Münzen, Leckerlis, Sperren', spieler));
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
     });
@@ -115,9 +115,9 @@
 
   function spieler() {
     var suche = '';
-    fenster('🐾 Spieler', function (c) {
+    fenster('🐾 Züchter', function (c) {
       zurueck(c);
-      var s = feld('input', 'Spieler suchen', 24); s.value = suche; c.appendChild(s);
+      var s = feld('input', 'Züchter suchen', 24); s.value = suche; c.appendChild(s);
       var box = el('div'); c.appendChild(box);
       var zeigen = function () {
         box.textContent = '';
@@ -135,7 +135,7 @@
     fenster(name, function (c) {
       c.appendChild(knopf('‹ Zurück', spieler, true));
       if (bans[u]) {
-        c.appendChild(el('p', '', 'Dieser Spieler ist gesperrt.'));
+        c.appendChild(el('p', '', 'Dieser Züchter ist gesperrt.'));
         c.appendChild(knopf('Sperre aufheben', function () { fs.doc('ok/' + u).set({ t: Date.now() }).catch(function () {}); fs.doc('bans/' + u).delete().then(function () { toast(name + ' ist wieder freigegeben.'); spieler(); }).catch(fehlt); }));
         return;
       }
@@ -157,7 +157,7 @@
         var hat = !!tester[u], r = fs.doc('tester/' + u);
         (hat ? r.delete() : r.set({ t: Date.now() })).then(function () { toast(hat ? 'Abzeichen weggenommen.' : name + ' ist jetzt Tester ⭐'); einer(u); }).catch(fehlt);
       }, true));
-      c.appendChild(knopf('🚫 Spieler sperren', function () {
+      c.appendChild(knopf('🚫 Züchter sperren', function () {
         if (!confirm(name + ' wirklich sperren?')) return;
         fs.doc('bans/' + u).set({ name: name, t: Date.now() }).then(function () {
           // aus den oeffentlichen Listen nehmen
@@ -206,11 +206,11 @@
     });
   }
 
-  // ---- Freischaltung neuer Spieler (nur Betreiber) ----
+  // ---- Freischaltung neuer Züchter (nur Betreiber) ----
   var antraege = [];
   window.anfragenNeu = function () { return antraege.length; };
   function freischalten() {
-    fenster('🔑 Neue Spieler', function (c) {
+    fenster('🔑 Neue Züchter', function (c) {
       zurueck(c);
       if (!antraege.length) c.appendChild(el('div', 'mut', 'Gerade wartet niemand.'));
       antraege.forEach(function (a) {

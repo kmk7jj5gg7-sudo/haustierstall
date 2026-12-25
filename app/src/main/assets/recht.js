@@ -5,7 +5,7 @@
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var knopf = function (text, fn, hell) { var b = el('button', 'b' + (hell ? ' o' : ''), text); b.style.cssText = 'width:100%;margin-top:8px'; b.onclick = fn; return b; };
   var blockiert = function (u) { return (S.blocked || []).indexOf(u) >= 0; };
-  var spieler = function (u) { return (PL[u] && PL[u].name) || 'Spieler'; };
+  var spieler = function (u) { return (PL[u] && PL[u].name) || 'Züchter'; };
 
   function fenster() {
     var o = el('div'), c = el('div', 'card'); o.className = 'recht';
@@ -42,7 +42,7 @@
   };
 
   // ---- Konto loeschen ----
-  // Tiere ohne Foto warten danach ohne Spielernamen in der Zoohandlung, Tiere mit Foto werden ganz geloescht
+  // Tiere ohne Foto warten danach ohne Züchternamen in der Zoohandlung, Tiere mit Foto werden ganz geloescht
   function tiereInDenZoo(uid) {
     var ohneSpur = function (n) { return n ? { n: n.n, b: n.b, c: n.c, k: null, l: n.l || null, m: ohneSpur(n.m), f: ohneSpur(n.f) } : null; };
     var nr = 0, neu = function (pet) {
@@ -143,7 +143,7 @@
       z.appendChild(i); z.appendChild(t); z.appendChild(p); z.onclick = function () { fn(n); }; c.appendChild(z); return z;
     };
     zeile('🐱', 'Mein Profil', 'so sehen dich andere', function () { zu(); nav2('players'); seite('me'); });
-    if (window.neuerName) zeile('✏️', 'Spielername ändern', (S.pname || '–') + ' · ' + (window.namensPreis || 150) + ' 🍪', function () { zu(); window.neuerName(); });
+    if (window.neuerName) zeile('✏️', 'Züchtername ändern', (S.pname || '–') + ' · ' + (window.namensPreis || 150) + ' 🍪', function () { zu(); window.neuerName(); });
     if (window.pushKarte) {
       var platz = el('div'); platz.style.display = 'none';
       var z = zeile('🔔', 'Benachrichtigungen', 'an oder aus', function () {
@@ -184,8 +184,8 @@
     var m = document.getElementById('m');
     if (tab === 'players' && view && view.u !== UID && PL[view.u]) {
       var u = view.u, c = el('div', 'card');
-      c.appendChild(knopf('🚩 Spieler melden', function () { window.melden(u); }, true));
-      c.appendChild(knopf(blockiert(u) ? 'Blockierung aufheben' : '🚫 Spieler blockieren', function () { window.blockieren(u); }, true));
+      c.appendChild(knopf('🚩 Züchter melden', function () { window.melden(u); }, true));
+      c.appendChild(knopf(blockiert(u) ? 'Blockierung aufheben' : '🚫 Züchter blockieren', function () { window.blockieren(u); }, true));
       m.appendChild(c);
     }
   };

@@ -50,7 +50,7 @@
     else { t.textContent = 'Bei Geburt, Hunger, Turnieren, Quiz, Nachrichten und Angeboten Bescheid bekommen.'; knopf('Einschalten', ein); }
     m.appendChild(c);
   }
-  // Neue Spieler gleich fragen: einmal, sobald Nutzungsbedingungen und andere Fenster weg sind.
+  // Neue Züchter gleich fragen: einmal, sobald Nutzungsbedingungen und andere Fenster weg sind.
   // Das Handy fragt nur nach einem Tipp auf einen Knopf, darum erst dieses eigene Fenster.
   function zugestimmt() { try { return S.agb === 1 || localStorage.getItem('hs_agb_' + UID) === '1'; } catch (e) { return S.agb === 1; } }
   function gefragt(setzen) { try { if (setzen) localStorage.setItem('hs_push_frage', '1'); return localStorage.getItem('hs_push_frage') === '1'; } catch (e) { return false; } }

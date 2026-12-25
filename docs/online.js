@@ -44,7 +44,7 @@
       auth.sendPasswordResetEmail(mail()).then(function () { say('Wenn es ein Konto gibt, kommt jetzt eine E-Mail zum Zurücksetzen.'); }).catch(fail);
     };
   }
-  // Testphase: Neue Spieler muessen vom Betreiber freigeschaltet werden. Wer schon mitspielt (players/uid), bleibt drin.
+  // Testphase: Neue Züchter muessen vom Betreiber freigeschaltet werden. Wer schon mitspielt (players/uid), bleibt drin.
   // Bei Fehlern (kein Netz, alte Regeln) geht es weiter; die eigentliche Sperre sitzt in firestore.rules.
   function freigabe(uid, weiter) {
     fs.doc('players/' + uid).get().then(function (p) {
@@ -62,7 +62,7 @@
       '<button class="b o" id="w2" style="width:100%;margin-top:8px">Abmelden</button>');
     var name = o.querySelector('#wn'), knopf = o.querySelector('#w1'), text = o.querySelector('#wt'), info = o.querySelector('#wx');
     var stand = function (da) {
-      text.textContent = da ? 'Deine Anfrage ist angekommen. Sobald du freigeschaltet bist, geht es hier von selbst weiter.' : 'Neue Spieler werden erst freigeschaltet. Schreib deinen Namen, damit man dich erkennt.';
+      text.textContent = da ? 'Deine Anfrage ist angekommen. Sobald du freigeschaltet bist, geht es hier von selbst weiter.' : 'Neue Züchter werden erst freigeschaltet. Schreib deinen Namen, damit man dich erkennt.';
       name.style.display = knopf.style.display = da ? 'none' : '';
     };
     stand(gesendet);

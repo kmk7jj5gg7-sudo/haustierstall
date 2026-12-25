@@ -62,11 +62,11 @@ try {
   const reports = (await db.collection('reports').where('t', '>', stand.seit - 6e5).get()).docs.map(x => ({ id: x.id }));
   const liste = faellig({ users, market: await alle('market'), entries: await alle('entries'), shows: await alle('shows'), messages, reports, admins }, now);
 
-  // Neue Spieler warten auf Freischaltung: Hinweis nur an den Betreiber (einmal je Anfrage)
+  // Neue Züchter warten auf Freischaltung: Hinweis nur an den Betreiber (einmal je Anfrage)
   const CHEF = '70UWGhoOOsefhZNwZ1leEXUgKly2';
   if (users[CHEF]) for (const x of (await db.collection('antrag').get()).docs) {
     const a = x.data();
-    liste.push({ key: `antrag|${x.id}|${a.t}`, uid: CHEF, title: '🔑 Neuer Spieler wartet', body: `${String(a.name || 'Jemand').slice(0, 24)} möchte mitspielen. Schau in die Verwaltung.` });
+    liste.push({ key: `antrag|${x.id}|${a.t}`, uid: CHEF, title: '🔑 Neuer Züchter wartet', body: `${String(a.name || 'Jemand').slice(0, 24)} möchte mitspielen. Schau in die Verwaltung.` });
   }
 
   let ok = 0, fehler = 0;

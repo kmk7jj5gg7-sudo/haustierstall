@@ -1,4 +1,4 @@
-// Nachrichten zwischen Spielern. Lesen duerfen sie nur Absender und Empfaenger (siehe firestore.rules).
+// Nachrichten zwischen Züchtern. Lesen duerfen sie nur Absender und Empfaenger (siehe firestore.rules).
 (function () {
   if (!window.firebase || !firebase.apps.length) return;
   var fs = firebase.firestore(), me = null, inbox = [], outbox = [], offen = null, fehler = false;
@@ -9,7 +9,7 @@
   var nameOf = function (u) {
     if (PL[u] && PL[u].name) return PL[u].name;
     var m = inbox.filter(function (x) { return x.from === u; }).pop();
-    return (m && m.name) || 'Spieler';
+    return (m && m.name) || 'Züchter';
   };
   var neu = function (u) {
     var seen = (S.seen && S.seen[u]) || 0;
@@ -22,7 +22,7 @@
   var zeit = function (t) { return new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-  // ---- Anzeige im Reiter „Spieler“ ----
+  // ---- Anzeige im Reiter „Züchter“ ----
   function badge() {
     [document.querySelector('#nav button[data-t=players]'), document.querySelector('.tile[data-p=msg]')].forEach(marke);
   }
@@ -51,7 +51,7 @@
     if (fehler) box.appendChild(el('div', 'mut', 'Nachrichten sind noch nicht freigeschaltet.'));
     var last = {}; alle().forEach(function (m) { last[peer(m)] = m; });
     var us = Object.keys(last).filter(function (u) { return !blocked(u); }).sort(function (a, b) { return last[b].t - last[a].t; });
-    if (!us.length && !fehler) box.appendChild(el('div', 'mut', 'Noch keine Nachrichten. Zum Schreiben bei „Alle Spieler“ jemanden antippen.'));
+    if (!us.length && !fehler) box.appendChild(el('div', 'mut', 'Noch keine Nachrichten. Zum Schreiben bei „Alle Züchter“ jemanden antippen.'));
     us.forEach(function (u) {
       var b = el('button', 'b o'); b.style.cssText = 'width:100%;text-align:left;margin-top:6px';
       var n = neu(u);
@@ -120,7 +120,7 @@
       send.disabled = true; info.textContent = '';
       var warte = setTimeout(function () { send.disabled = false; info.textContent = 'Keine Verbindung. Die Nachricht wird gesendet, sobald du wieder online bist.'; }, 8000);
       inp.value = '';
-      fs.collection('messages').add({ from: me, to: u, name: String(S.pname || 'Spieler').slice(0, 24), text: text, t: Date.now() })
+      fs.collection('messages').add({ from: me, to: u, name: String(S.pname || 'Züchter').slice(0, 24), text: text, t: Date.now() })
         .then(function () { clearTimeout(warte); send.disabled = false; info.textContent = ''; })
         .catch(function () { clearTimeout(warte); send.disabled = false; inp.value = text; info.textContent = 'Nicht gesendet. Sind die Nachrichten in Firebase schon freigeschaltet?'; });
     };
