@@ -1122,14 +1122,14 @@ window.fellWahl=(id,k,v)=>{const p=S.pets.find(x=>x.id===id);if(!p)return;const 
 const zahl=(g,mu)=>colorsOf(g).length+(mu?1:0);
 window.fellKauf=async(id,was)=>{const p=S.pets.find(x=>x.id===id);if(!p)return;const w=wahlFell(p),g=was==='farbe'?w.g:genesOf(p),mu=was==='muster'?w.mu:(p.mu||0),mc=was==='muster'?(w.mu?w.mc:null):p.mc,preis=was==='farbe'?P.farbe:P.muster;
  if(was==='farbe'&&g.join()===genesOf(p).join())return toast('Wähle erst eine andere Farbe.');if(was==='muster'&&mu===(p.mu||0)&&mc===(p.mc||null))return toast('Wähle erst ein anderes Muster.');
- if(zahl(g,mu)>4)return toast('Höchstens 4 sichtbare Farben. Muster zählt als Farbe.');
+ if(zahl(g,mu)>3)return toast('Höchstens 3 sichtbare Farben. Muster zählt als Farbe.');
  if((S.treats||0)<preis)return toast('Zu wenig Leckerlies.');if(S.money<P.fellMuenzen)return toast('Zu wenig Münzen.');
- const nach={...p,g,mu,mc:mu?mc:null};if(!await frage(`<h2>Neues Fell</h2><div style="width:200px;max-width:100%;margin:0 auto">${art(ik(nach),nach)}</div>${epik(p)&&!epik(nach)?'<p class="neg"><b>Achtung: Dein Tier verliert dabei sein Episch-Gen.</b></p>':''}${preisZeile(preis,P.fellMuenzen)}`,'Ändern'))return;
+ const nach={...p,g,mu,mc:mu?mc:null};if(!await frage(`<h2>Neues Fell</h2><div style="width:200px;max-width:100%;margin:0 auto">${art(ik(nach),nach)}</div>${epik(p)?'<p class="neg"><b>Achtung: Dein Tier verliert dabei sein Episch-Gen.</b></p>':''}${preisZeile(preis,P.fellMuenzen)}`,'Ändern'))return;
  S.treats-=preis;S.money-=P.fellMuenzen;const c=colorsOf(g);Object.assign(p,{g:g.slice(),color:c[0][0],spotc:c[1]?c[1][0]:null,spots:c[1]?[[0,0,0]]:[],mu,mc:mu?mc:null});delete FELL[id];save();render();toast('Das neue Fell steht ihm gut!')};
 function fellBox(p){const w=wahlFell(p),kn=(an,fn,t)=>`<button class="b ${an?'':'o'}" style="padding:8px 11px" onclick="${fn}">${t}</button>`;
  const punkte=(liste,akt,fn)=>`<div class="row" style="margin-top:6px;flex-wrap:wrap">${liste.map(c=>`<button aria-label="${CN[c]||PN[c]||''}" onclick="${fn(c)}" style="width:34px;height:34px;border-radius:50%;background:${sicht(c)};border:${akt===c?'4px solid #2f9be0':'2px solid #bbb'};cursor:pointer"></button>`).join('')}</div>`;
  const vor={...p,g:w.g,mu:w.mu,mc:w.mu?w.mc:null};
- return `<div style="width:170px;max-width:100%;margin:8px auto">${art(ik(vor),vor)}</div><div class="mut">Höchstens 4 sichtbare Farben. Ein Muster zählt als Farbe.</div>
+ return `<div style="width:170px;max-width:100%;margin:8px auto">${art(ik(vor),vor)}</div><div class="mut">Höchstens 3 sichtbare Farben. Ein Muster zählt als Farbe.</div>
  ${w.g.map((c,i)=>`<div class="mut" style="margin-top:6px">Farbe ${i+1}</div>`+punkte(farben(p.type),c,x=>`fellWahl(${p.id},${i},'${x}')`)).join('')}
  <button class="b s big" onclick="fellKauf(${p.id},'farbe')">Farbe ändern · ${P.farbe} 🍪 + ${P.fellMuenzen} 🪙</button>
  <div class="row" style="margin-top:12px">${[[0,'ohne'],[1,'gefleckt'],[2,'gestreift']].map(([v,n])=>kn(w.mu===v,`fellWahl(${p.id},'mu',${v})`,n)).join('')}</div>${w.mu?'<div class="mut" style="margin-top:6px">Musterfarbe</div>'+punkte(farben(p.type),w.mc,x=>`fellWahl(${p.id},'mc','${x}')`):''}
