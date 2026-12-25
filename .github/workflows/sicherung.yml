@@ -1,5 +1,7 @@
 name: Sicherung
 on:
+  schedule:
+    - cron: '17 1 * * *'   # jede Nacht
   workflow_dispatch:
   push:
     paths: ['push/sicherung-start']
