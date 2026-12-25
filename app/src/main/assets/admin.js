@@ -106,7 +106,7 @@
   window.verwaltung = function () {
     fenster('🛠️ Verwaltung', function (c) {
       c.appendChild(knopf('🔑 Neue Spieler freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
-      c.appendChild(knopf('👥 Spieler: Münzen, Leckerlies, Sperren', spieler));
+      c.appendChild(knopf('👥 Spieler: Münzen, Leckerlis, Sperren', spieler));
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
     });
@@ -146,12 +146,12 @@
         n.value = '';
         fs.collection('gifts').add({ to: u, coins: z, t: Date.now() }).then(function () { toast(name + ' bekommt ' + z + ' Münzen.'); }).catch(fehlt);
       }));
-      var l = feld('input', 'Wie viele Leckerlies?', 6); l.inputMode = 'numeric'; c.appendChild(l);
-      c.appendChild(knopf('🍪 Leckerlies geben', function () {
+      var l = feld('input', 'Wie viele Leckerlis?', 6); l.inputMode = 'numeric'; c.appendChild(l);
+      c.appendChild(knopf('🍪 Leckerlis geben', function () {
         var z = Math.floor(Number(l.value));
         if (!(z > 0 && z <= 100000)) return toast('Bitte eine Zahl von 1 bis 100000.');
         l.value = '';
-        fs.collection('gifts').add({ to: u, coins: 0, treats: z, t: Date.now() }).then(function () { toast(name + ' bekommt ' + z + ' Leckerlies.'); }).catch(fehlt);
+        fs.collection('gifts').add({ to: u, coins: 0, treats: z, t: Date.now() }).then(function () { toast(name + ' bekommt ' + z + ' Leckerlis.'); }).catch(fehlt);
       }));
       c.appendChild(knopf(tester[u] ? '⭐ Tester-Abzeichen wegnehmen' : '⭐ Tester-Abzeichen geben', function () {
         var hat = !!tester[u], r = fs.doc('tester/' + u);
