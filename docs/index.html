@@ -1132,7 +1132,9 @@ function tier(type,art_){let br=vb(type,pk(SHOP[type]));const sex=Math.random()<
  if(art_==='legende'&&mischAb()){const m=mischRassen(type);if(m.length)br=pk(m)}
  if(art_==='normal'){do l=look(null,false,type);while(stufe(l)>1);Object.assign(l,{zm:0,zc:null});boxGene(l)}
  else if(art_==='episch'){const g=drei(type);l=fromG(g);Object.assign(l,{mu:pk([1,2]),mc:pk(farben(type).filter(c=>!g.includes(c))),zm:0,zc:null,rz:0,rzc:null,re:0})}
- else{const z=pk([1,2,3]);if(art_==='beides'){const g=drei(type);l=fromG(g);Object.assign(l,{mu:pk([1,2]),mc:pk(farben(type).filter(c=>!g.includes(c)))})}else{do l=look(null,false,type);while(stufe(l)>1)}Object.assign(l,{zm:z,zc:zfarbe(colorsOf(l.g)[0][0]),rz:0,rzc:null,re:0})}
+ else{const z=pk([1,2,3]);if(art_==='beides'){const g=drei(type);l=fromG(g);Object.assign(l,{mu:pk([1,2]),mc:pk(farben(type).filter(c=>!g.includes(c)))})}else{do l=look(null,false,type);while(stufe(l)>1)}Object.assign(l,{zm:z,zc:zfarbe(colorsOf(l.g)[0][0]),rz:0,rzc:null,re:0});
+  // jedes zweite legendaere Tier hat keine Punkte oder Streifen, nur das legendaere Zeichen
+  if(art_==='legende'&&Math.random()<.5)Object.assign(l,{mu:0,mc:null})}
  return {type,breed:br,sex,...l}}
 // Zeiten in deutscher Zeit
 const std=()=>Number(berlin(Date.now(),{hour:'2-digit',hourCycle:'h23'}).slice(0,2)),tagD=()=>Date.parse(berlin(Date.now(),{year:'numeric',month:'2-digit',day:'2-digit'}))/864e5;
