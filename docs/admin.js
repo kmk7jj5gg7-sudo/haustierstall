@@ -106,7 +106,7 @@
   window.verwaltung = function () {
     fenster('🛠️ Verwaltung', function (c) {
       c.appendChild(knopf('🔑 Neue Spieler freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
-      c.appendChild(knopf('👥 Spieler: Münzen und Sperren', spieler));
+      c.appendChild(knopf('👥 Spieler: Münzen, Leckerlies, Sperren', spieler));
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
     });
@@ -145,6 +145,13 @@
         if (!(z > 0 && z <= 100000)) return toast('Bitte eine Zahl von 1 bis 100000.');
         n.value = '';
         fs.collection('gifts').add({ to: u, coins: z, t: Date.now() }).then(function () { toast(name + ' bekommt ' + z + ' Münzen.'); }).catch(fehlt);
+      }));
+      var l = feld('input', 'Wie viele Leckerlies?', 6); l.inputMode = 'numeric'; c.appendChild(l);
+      c.appendChild(knopf('🍪 Leckerlies geben', function () {
+        var z = Math.floor(Number(l.value));
+        if (!(z > 0 && z <= 100000)) return toast('Bitte eine Zahl von 1 bis 100000.');
+        l.value = '';
+        fs.collection('gifts').add({ to: u, coins: 0, treats: z, t: Date.now() }).then(function () { toast(name + ' bekommt ' + z + ' Leckerlies.'); }).catch(fehlt);
       }));
       c.appendChild(knopf(tester[u] ? '⭐ Tester-Abzeichen wegnehmen' : '⭐ Tester-Abzeichen geben', function () {
         var hat = !!tester[u], r = fs.doc('tester/' + u);
@@ -239,11 +246,11 @@
     if (!SYNC || !S.plock) return setTimeout(function () { geschenk(d); }, 1500);
     if (unterwegs[d.id]) return;
     unterwegs[d.id] = 1;
-    var g = d.data(), z = Math.floor(Number(g.coins));
+    var g = d.data(), z = Math.max(0, Math.floor(Number(g.coins)) || 0), lk = Math.max(0, Math.floor(Number(g.treats)) || 0);
     S.geschenke = S.geschenke || [];
-    if (S.geschenke.indexOf(d.id) < 0 && z > 0) {
-      S.money += z; S.geschenke = S.geschenke.concat(d.id).slice(-30); save(); render();
-      toast('🎁 Geschenk vom Betreiber: +' + z + ' 🪙');
+    if (S.geschenke.indexOf(d.id) < 0 && (z > 0 || lk > 0)) {
+      S.money += z; S.treats = (S.treats || 0) + lk; S.geschenke = S.geschenke.concat(d.id).slice(-30); save(); render();
+      toast('🎁 Geschenk vom Betreiber: ' + [z ? '+' + z + ' 🪙' : '', lk ? '+' + lk + ' 🍪' : ''].filter(Boolean).join(' und '));
     }
     d.ref.delete().catch(function () {});
   }
