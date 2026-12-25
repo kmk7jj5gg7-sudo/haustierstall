@@ -1,0 +1,29 @@
+name: Fellnest
+options:
+  bundleIdPrefix: de.gossmann
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  Fellnest:
+    type: application
+    platform: iOS
+    sources: [Fellnest]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.gossmann.fellnest
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Fellnest
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: de
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Damit du ein Foto deines Haustiers aufnehmen kannst.
+        NSPhotoLibraryUsageDescription: Damit du ein Foto deines Haustiers auswählen kannst.
