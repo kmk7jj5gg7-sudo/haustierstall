@@ -5,10 +5,12 @@ service cloud.firestore {
     function meins(id) { return an() && id.matches(request.auth.uid + '_.*'); }
     // Betreiber des Spiels
     function chef() { return an() && request.auth.uid == '70UWGhoOOsefhZNwZ1leEXUgKly2'; }
-    // Testphase: dabei ist der Betreiber, wer freigeschaltet wurde oder schon vorher mitgespielt hat
+    // Dabei ist jeder, solange die Anmeldung offen ist. Schliesst der Betreiber sie (config/zu), nur noch
+    // wer schon mitspielt oder freigeschaltet wurde.
     function drin() { return an() && (chef()
       || exists(/databases/$(database)/documents/players/$(request.auth.uid))
-      || exists(/databases/$(database)/documents/ok/$(request.auth.uid))); }
+      || exists(/databases/$(database)/documents/ok/$(request.auth.uid))
+      || !exists(/databases/$(database)/documents/config/zu)); }
     // dabei und nicht gesperrt
     function frei() { return drin() && !exists(/databases/$(database)/documents/bans/$(request.auth.uid)); }
 
@@ -44,7 +46,11 @@ service cloud.firestore {
         && request.resource.data.t is number;
     }
     // oeffentlicher Schluessel fuer Benachrichtigungen (schreibt nur der Versand auf dem Server)
-    match /config/{id} { allow read: if an(); }
+    // config/zu: gibt es dieses Dokument, ist die Anmeldung geschlossen. Nur der Betreiber legt es an oder loescht es.
+    match /config/{id} {
+      allow read: if an();
+      allow create, update, delete: if chef() && id == 'zu';
+    }
     match /market/{id} {
       allow read: if drin();
       allow create: if meins(id) && frei();
