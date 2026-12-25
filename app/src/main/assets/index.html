@@ -1018,7 +1018,7 @@ function karte(){
  }
  if(tab!=='stall'||window.uiPage)return;
  let c=document.getElementById('mehrneu');if(!c){c=document.createElement('div');c.id='mehrneu';c.className='card';m.append(c)}
- const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',window.anfragenNeu&&anfragenNeu()]]:[],[['meilen','🏅','Meilen&shy;steine',window.meilenOffen&&meilenOffen()],['tierinfo','📋','Tier-Infos',0]]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
+ const h='<b>🌟 Mehr erleben</b><div class="g">'+[['kalender','📅','Kalender',!heuteGeholt()],['freunde','👭','Freunde',anfragen().length||geschenke().length&&annOk()],['einladen','💌','Ein&shy;laden',!S.einTier&&geworben().length>=5],['wasch','🛁','Wasch&shy;salon',S.wasch!==rTag()]].concat(window.ideenDa&&ideenDa()?[['ideen','💡','Ideen',ideenNeu()]]:[],window.verwalterDa&&verwalterDa()?[['chef','🛠️','Verwal&shy;tung',window.anfragenNeu&&anfragenNeu()]]:[],[['meilen','🏅','Meilen&shy;steine',window.meilenOffen&&meilenOffen()],['tierinfo','📋','Tier-Infos',0]]).map(([k,i,n,p])=>`<button data-i="${k}"><i>${i}</i>${n}${p?'<em></em>':''}</button>`).join('')+'</div>';
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
  const kr=document.getElementById('krecht');if(kr&&m.lastElementChild!==kr)m.append(kr)
 }
@@ -1458,6 +1458,36 @@ const t=setInterval(()=>{if(!SYNC||!S.plock||S.gmSemi||nk(S.pname)!=='tati')retu
  k.preg={t:Date.now()+DAYS.cat*864e5,n:3+Math.floor(Math.random()*2),mb:k.breed||'',pb:l.breed||'',pn:'Leo',pu:CHEF,pp:l.id,po:String(v.name||'Admin Arthur').slice(0,24),od:0,ff:l.fam||null,
   fg,fmu:l.mu||0,fmc:l.mc||null,fzm:zok(l.zm),fzc:l.zc||null,frz:zok(l.rz),frzc:l.rzc||null,fre:l.re?1:0,pc:colorsOf(fg)[0][0],sp:colorsOf(fg).length>1};
  S.gmSemi=1;save();render();toast(k.name+' ist jetzt von Leo trächtig.')},1500);
+})();
+</script>
+<script>
+// Waschsalon: Tier mit dem Finger sauber rubbeln, einmal am Tag gibt es Muenzen
+(function(){
+const PREIS=10,zu=()=>document.getElementById('wasch')?.remove();
+function fenster(html){zu();const o=document.createElement('div');o.id='wasch';o.style.cssText='position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px';
+ o.innerHTML=`<div class="card" style="width:100%;max-width:340px;max-height:94vh;overflow:auto;text-align:center;margin:0">${html}<button class="b o big" data-zu style="margin-top:10px">Schließen</button></div>`;document.body.appendChild(o);o.querySelector('[data-zu]').onclick=zu;return o}
+function wahl(){const da=S.wasch===rTag();
+ const o=fenster(`<h2>🛁 Waschsalon</h2><p class="mut">${da?'Die Münzen für heute hast du schon. Waschen kannst du trotzdem.':'Wer soll gewaschen werden? Einmal am Tag gibt es '+PREIS+' 🪙.'}</p>`+(S.pets.map(p=>`<button class="b o" data-w="${p.id}" style="width:100%;margin-top:8px;text-align:left">${T[p.type].e} ${esc(p.name)}</button>`).join('')||'<p class="mut">Du hast noch kein Tier.</p>'));
+ o.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>waschen(S.pets.find(p=>p.id==b.dataset.w)))}
+function waschen(p){if(!p)return;const k=ik(p),wb=(p.so&&SONDER[p.so])||(p.sex=='w'&&WBILD[k]),mk=wb?wb[1]:MASK[k];
+ const o=fenster(`<h2>🛁 ${esc(p.name)}</h2><p class="mut" id="wt">Rubble mit dem Finger, bis alles sauber ist.</p><div id="wb" style="position:relative;width:280px;height:280px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="width:264px">${art(k,p)}</div></div><div style="height:14px;background:var(--sky);border-radius:9px;margin-top:10px;overflow:hidden"><div id="wf" style="height:100%;width:0;background:#3fb56b"></div></div><b id="wp">0 % sauber</b>`);
+ const box=o.querySelector('#wb'),c=document.createElement('canvas');c.width=c.height=280;c.style.cssText='position:absolute;left:0;top:0;width:280px;height:280px;touch-action:none;cursor:pointer';box.appendChild(c);
+ const x=c.getContext('2d',{willReadFrequently:true}),schwamm=document.createElement('div');schwamm.textContent='🧽';schwamm.style.cssText='position:absolute;font-size:46px;pointer-events:none;display:none;transform:translate(-50%,-50%)';box.appendChild(schwamm);
+ let start=0,fertig=false,an=false,z=0;
+ const zaehl=()=>{const d=x.getImageData(0,0,280,280).data;let n=0;for(let i=3;i<d.length;i+=16)if(d[i]>60)n++;return n};
+ const schmutz=(bild,r)=>{for(let i=0;i<26;i++){const cx=r[0]+r[2]*(.12+Math.random()*.76),cy=r[1]+r[3]*(.12+Math.random()*.76),g=x.createRadialGradient(cx,cy,2,cx,cy,14+Math.random()*20);g.addColorStop(0,'rgba(100,66,36,.95)');g.addColorStop(.7,'rgba(122,82,48,.8)');g.addColorStop(1,'rgba(122,82,48,0)');x.fillStyle=g;x.fillRect(0,0,280,280)}
+  if(bild){x.globalCompositeOperation='destination-in';x.drawImage(bild,...r);x.globalCompositeOperation='source-over';}start=zaehl()};
+ const bereit=()=>{if(!c.isConnected)return;const im=box.querySelector('img'),b=box.getBoundingClientRect();let r=[40,40,200,200];if(im){const a=im.getBoundingClientRect();if(a.width>20)r=[a.left-b.left,a.top-b.top,a.width,a.height]}
+  if(!mk)return schmutz(null,r);const m=new Image();m.onload=()=>{schmutz(m,r);if(start<50){x.clearRect(0,0,280,280);schmutz(null,r)}};m.onerror=()=>schmutz(null,r);m.src=mk};
+ setTimeout(bereit,250);
+ const blase=(px,py)=>{const e=document.createElement('div'),s=10+Math.random()*22;e.style.cssText=`position:absolute;left:${px-s/2+Math.random()*36-18}px;top:${py-s/2+Math.random()*36-18}px;width:${s}px;height:${s}px;border-radius:50%;background:rgba(255,255,255,.8);border:2px solid #9fd4ee;pointer-events:none;transition:all .9s`;box.appendChild(e);requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.opacity=0;e.style.transform='translateY(-26px)'}));setTimeout(()=>e.remove(),950)};
+ const rubbeln=ev=>{if(!an||!start||fertig)return;ev.preventDefault();const b=c.getBoundingClientRect(),px=ev.clientX-b.left,py=ev.clientY-b.top;
+  x.globalCompositeOperation='destination-out';const g=x.createRadialGradient(px,py,6,px,py,28);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(px-30,py-30,60,60);x.globalCompositeOperation='source-over';
+  schwamm.style.display='block';schwamm.style.left=px+'px';schwamm.style.top=py+'px';if(++z%4==0){blase(px,py);const q=Math.min(100,Math.round((1-zaehl()/start)*100/.94));o.querySelector('#wf').style.width=q+'%';o.querySelector('#wp').textContent=q+' % sauber';if(q>=100)ende()}};
+ function ende(){fertig=true;x.clearRect(0,0,280,280);schwamm.textContent='✨';schwamm.style.left='50%';schwamm.style.top='22%';const neu=S.wasch!==rTag();if(neu){S.wasch=rTag();S.money+=PREIS;save();render()}
+  o.querySelector('#wt').innerHTML=`<b>Blitzsauber!</b> ${neu?'+'+PREIS+' 🪙':'Münzen gibt es morgen wieder.'}`}
+ c.addEventListener('pointerdown',ev=>{an=true;try{c.setPointerCapture(ev.pointerId)}catch(e){}rubbeln(ev)});c.addEventListener('pointermove',rubbeln);['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>{an=false}))}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-i="wasch"]')){e.preventDefault();e.stopPropagation();wahl()}},true);
 })();
 </script>
 </body></html>
