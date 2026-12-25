@@ -589,6 +589,7 @@ const istSauber=p=>Date.now()-(+p.sauber||0)<864e5,sauberStd=p=>Math.max(1,Math.
 const sauberLeiste=p=>{const ok=istSauber(p),w=ok?Math.max(8,Math.round(100-(Date.now()-p.sauber)/864e3)):100;return `<button data-wasch="${p.id}" style="display:block;width:100%;background:none;border:0;padding:0;margin:8px 0 0;font:inherit;color:var(--ink);cursor:pointer"><b style="font-size:13px">${ok?'✨ Sauber · noch '+sauberStd(p)+' Std.':'🟤 Dreckig · antippen zum Waschen'}</b><div style="height:8px;border-radius:6px;background:#fff;margin-top:3px;overflow:hidden"><div style="height:100%;width:${w}%;background:${ok?'#3fb56b':'#9a6b43'}"></div></div></button>`};
 const DRECK='Dreckige Tiere dürfen nicht teilnehmen. Wasche dein Tier zuerst.';
 const erstWaschen=p=>`<button class="b o" data-wasch="${p.id}">🛁 Erst waschen</button>`;
+const waschKnopf=p=>{const ok=istSauber(p);return `<button class="act ${ok?'done':''}" data-wasch="${p.id}"><i>${ok?'✓':'🛁'}</i>${ok?'Sauber':'Waschen'}</button>`};
 function paarKnopf(p){const k=(i,t,f,an)=>`<button class="act ${an?'done':''}" onclick="${f}"><i>${i}</i>${t}</button>`;
  if(p.sex=='w'&&p.preg)return k('🤰','Trächtig',`toast('Trächtig, ${left(p)}')`,1);
  if(ageM(p)<MAT[p.type])return k('❤️','Paarung',`toast('Paarungsreif ab ${MAT[p.type]} Monaten.')`);
@@ -607,7 +608,7 @@ function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  ${sauberLeiste(p)}
  <div class="meters"><div>Fürsorge ${p.care}/10<div class="bar"><b style="width:${p.care*10}%"></b></div></div><div>Punkte <span class="${p.pts<0?'neg':''}">${p.pts}</span><div class="bar"><b style="width:${Math.max(0,Math.min(100,p.pts*3))}%"></b></div></div></div>
  <div class="sub">${p.bowl?'🥣 Napf':'<span class="neg">kein Napf</span>'} · ${p.toy?TOY[p.type].join(' '):'<span class="neg">'+TOY[p.type][1]+' fehlt</span>'} · ${FN[p.type]}: ${fd()[p.type]}</div>
- <div class="acts${!isBaby(p)&&S.pets.includes(p)?' vier':''}">${[['feed','🍖','Füttern','Gefüttert'],['play',TOY[p.type][0],'Spielen','Gespielt'],['pet','💙','Streicheln','Gestreichelt']].map(x=>`<button class="act ${p.done[x[0]]?'done':''}" onclick="care(S.pets.find(q=>q.id==${p.id}),'${x[0]}')"><i>${p.done[x[0]]?'✓':x[1]}</i>${p.done[x[0]]?x[3]:x[2]}</button>`).join('')}${!isBaby(p)&&S.pets.includes(p)?paarKnopf(p):''}</div></div>
+ <div class="acts${S.pets.includes(p)?(isBaby(p)?' vier':' vier fuenf'):''}">${[['feed','🍖','Füttern','Gefüttert'],['play',TOY[p.type][0],'Spielen','Gespielt'],['pet','💙','Streicheln','Gestreichelt']].map(x=>`<button class="act ${p.done[x[0]]?'done':''}" onclick="care(S.pets.find(q=>q.id==${p.id}),'${x[0]}')"><i>${p.done[x[0]]?'✓':x[1]}</i>${p.done[x[0]]?x[3]:x[2]}</button>`).join('')}${S.pets.includes(p)?waschKnopf(p):''}${!isBaby(p)&&S.pets.includes(p)?paarKnopf(p):''}</div></div>
  <div class="card">${p.sex=='w'&&p.preg?`<div class="mut" style="margin-top:8px">🤰 Trächtig, ${left(p)}<br>Partner: ${partner(p.preg,p.type)}</div>`:''}
  ${window.trankKarte?trankKarte(p):''}
  ${window.aussehen?sec('look',gruppe('🎨','Aussehen','Foto'),aussehen(p)):''}
@@ -654,6 +655,7 @@ nav button.mid.on{background:none}nav button.mid.on i{background:var(--gd);borde
 .home .hero{position:relative}.home .stage{width:min(62%,250px)}
 .home .acts{gap:10px}.home .act{width:31%;box-shadow:0 5px 0 #bfe3f7}.home .act i{font-size:36px}
 .home .acts.vier{gap:5px}.home .acts.vier .act{width:24%;font-size:12px;padding-left:0;padding-right:0}
+.home .acts.fuenf{gap:4px}.home .acts.vier.fuenf .act{width:19.4%;font-size:10px;border-radius:16px}.home .acts.fuenf .act i{font-size:28px;line-height:42px}
 .arr{position:absolute;top:28%;border:0;background:#fff;border-radius:99px;width:44px;height:44px;font-size:24px;font-weight:800;color:var(--gd);cursor:pointer;z-index:2}
 .dots{text-align:center;margin:-4px 0 10px}.dots b{display:inline-block;width:9px;height:9px;border-radius:9px;background:var(--line);margin:0 4px}.dots b.on{background:var(--gd)}
 nav button{position:relative}nav .ang{position:absolute;top:0;left:6px;font-size:15px}nav .msgn{position:absolute!important;top:2px;right:6px}
