@@ -549,6 +549,7 @@ const gruppe=(i,n,u)=>`${i} ${n}<div class="mut" style="font-weight:400;font-siz
 function verpaart(u,id){const L=[[UID,S.pname||'Du',S.pets]].concat(Object.keys(PL).filter(k=>k!==UID).map(k=>[k,PL[k].name||'Spieler',PL[k].pets||[]])),r=[];
  L.forEach(([o,n,ps])=>ps.forEach(f=>{const g=f&&f.sex!='m'&&f.preg;if(g&&g.t>Date.now()&&((g.pu===u&&+g.pp===+id)||(o===UID&&u===UID&&+g.od===+id&&+id)))r.push({f,n:String(n).slice(0,24),g})}));return r}
 const verpaartZeile=(u,p)=>p.sex=='m'?verpaart(u,p.id).map(v=>`<div class="mut" style="margin-top:6px">💞 Verpaart mit <b>${esc(v.f.name)}</b> von ${esc(v.n)}, ${left({preg:v.g})}</div>`).join(''):'';
+const schwangerZeile=p=>p.sex!='m'&&p.preg&&p.preg.pn?`<div class="mut" style="margin-top:6px">🤰 Schwanger von <b>${esc(p.preg.pn)}</b>${p.preg.po?' von '+esc(p.preg.po):''}, ${left(p)}</div>`:'';
 function paarKnopf(p){const k=(i,t,f,an)=>`<button class="act ${an?'done':''}" onclick="${f}"><i>${i}</i>${t}</button>`;
  if(p.sex=='w'&&p.preg)return k('🤰','Schwanger',`toast('Schwanger, ${left(p)}')`,1);
  if(ageM(p)<MAT[p.type])return k('❤️','Paarung',`toast('Paarungsreif ab ${MAT[p.type]} Monaten.')`);
@@ -563,7 +564,7 @@ function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  <div class="sub">${bname(p.type,p.breed)} ${gz(p.sex)}, ${ageT(ageM(p))} alt</div>
  ${rarRow(p).replace(ruhtRow(p),'')}${cupRow(p)}
  ${resRow(p)}
- ${verpaartZeile(UID,p)}
+ ${verpaartZeile(UID,p)}${schwangerZeile(p)}
  <div class="meters"><div>Fürsorge ${p.care}/10<div class="bar"><b style="width:${p.care*10}%"></b></div></div><div>Punkte <span class="${p.pts<0?'neg':''}">${p.pts}</span><div class="bar"><b style="width:${Math.max(0,Math.min(100,p.pts*3))}%"></b></div></div></div>
  <div class="sub">${p.bowl?'🥣 Napf':'<span class="neg">kein Napf</span>'} · ${p.toy?TOY[p.type].join(' '):'<span class="neg">'+TOY[p.type][1]+' fehlt</span>'} · ${FN[p.type]}: ${fd()[p.type]}</div>
  <div class="acts${!isBaby(p)&&S.pets.includes(p)?' vier':''}">${[['feed','🍖','Füttern','Gefüttert'],['play',TOY[p.type][0],'Spielen','Gespielt'],['pet','💙','Streicheln','Gestreichelt']].map(x=>`<button class="act ${p.done[x[0]]?'done':''}" onclick="care(S.pets.find(q=>q.id==${p.id}),'${x[0]}')"><i>${p.done[x[0]]?'✓':x[1]}</i>${p.done[x[0]]?x[3]:x[2]}</button>`).join('')}${!isBaby(p)&&S.pets.includes(p)?paarKnopf(p):''}</div></div>
