@@ -106,7 +106,7 @@
   window.verwaltung = function () {
     fenster('🛠️ Verwaltung', function (c) {
       c.appendChild(knopf('🔑 Neue Spieler freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
-      c.appendChild(knopf('👥 Spieler: Münzen, Leckerlis, Sperren', spieler));
+      c.appendChild(knopf('🐾 Spieler: Münzen, Leckerlis, Sperren', spieler));
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
     });
@@ -115,7 +115,7 @@
 
   function spieler() {
     var suche = '';
-    fenster('👥 Spieler', function (c) {
+    fenster('🐾 Spieler', function (c) {
       zurueck(c);
       var s = feld('input', 'Spieler suchen', 24); s.value = suche; c.appendChild(s);
       var box = el('div'); c.appendChild(box);

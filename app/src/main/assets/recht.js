@@ -142,7 +142,7 @@
       var p = el('span', 'mut', '›'); p.style.fontSize = '20px';
       z.appendChild(i); z.appendChild(t); z.appendChild(p); z.onclick = function () { fn(n); }; c.appendChild(z); return z;
     };
-    zeile('🙂', 'Mein Profil', 'so sehen dich andere', function () { zu(); nav2('players'); seite('me'); });
+    zeile('🐱', 'Mein Profil', 'so sehen dich andere', function () { zu(); nav2('players'); seite('me'); });
     if (window.neuerName) zeile('✏️', 'Spielername ändern', (S.pname || '–') + ' · ' + (window.namensPreis || 150) + ' 🍪', function () { zu(); window.neuerName(); });
     if (window.pushKarte) {
       var platz = el('div'); platz.style.display = 'none';
