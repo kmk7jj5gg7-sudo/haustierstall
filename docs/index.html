@@ -1076,7 +1076,7 @@ setInterval(()=>{const l=document.querySelectorAll('.bisauf');if(!l.length)retur
 <script>
 // "Was ist neu" und "Dein Tier hat gewonnen"
 // WICHTIG: bei jeder neuen Funktion NEU.id aendern und die Punkte ersetzen. Ohne neue id erscheint nichts.
-const NEU={id:'2026-12-26',punkte:['🛁 Ab jetzt werden alle Tiere um 0:00 Uhr wieder dreckig.','📷 Eigene Fotos werden jetzt erst geprüft, bevor andere sie sehen.','✨ Etwa alle zwei Monate ist das legendäre Tier im Laden ein Mischling.','🏡 Alle Spieler heißen jetzt Züchter.','🐶 Beim Trick „Tanzen“ steht ein Hund auf zwei Pfoten.','🐣 Viele Symbole sind jetzt Tiere.','📅 Unten gibt es jetzt „Heute“: Aufgaben, Quiz, Kalender und mehr.','🍼 Erwachsen sind Tiere jetzt ab 10 Monaten. Babys haben bei allen Wettbewerben eine eigene Klasse.','🛁 Um 0:00 Uhr werden alle Tiere wieder dreckig. Dreckige Tiere dürfen nirgends teilnehmen.','🧬 Zucht-Rechner und 🎓 Tricks findest du beim Tier.','🐕 Hunderennen unter „Turniere“.','🪙 Die Münz-Belohnungen wurden neu verteilt.']};
+const NEU={id:'2026-12-26b',punkte:['💰 Im Laden kostet ein episches Tier jetzt 80 🍪 und ein legendäres 150 🍪.','🎁 Neu im Leckerli-Shop: nach dem ersten Set folgen weitere Sets.','🛁 Ab jetzt werden alle Tiere um 0:00 Uhr wieder dreckig.','📷 Eigene Fotos werden jetzt erst geprüft, bevor andere sie sehen.','✨ Etwa alle zwei Monate ist das legendäre Tier im Laden ein Mischling.','🏡 Alle Spieler heißen jetzt Züchter.','🐶 Beim Trick „Tanzen“ steht ein Hund auf zwei Pfoten.','🐣 Viele Symbole sind jetzt Tiere.','📅 Unten gibt es jetzt „Heute“: Aufgaben, Quiz, Kalender und mehr.','🍼 Erwachsen sind Tiere jetzt ab 10 Monaten. Babys haben bei allen Wettbewerben eine eigene Klasse.','🛁 Um 0:00 Uhr werden alle Tiere wieder dreckig. Dreckige Tiere dürfen nirgends teilnehmen.','🧬 Zucht-Rechner und 🎓 Tricks findest du beim Tier.','🐕 Hunderennen unter „Turniere“.','🪙 Die Münz-Belohnungen wurden neu verteilt.']};
 (function(){const fenster=(html)=>{const o=document.createElement('div');o.className='tierkarte meldung';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML=`<div class="card" style="max-width:340px;width:100%;max-height:85vh;overflow:auto;text-align:center">${html}</div>`;document.body.appendChild(o);return o};
 setInterval(()=>{if(!SYNC||!S.plock||document.querySelector('#blatt,#nameask,#anl,#box,#news,#agb,.tierkarte'))return;
  if(S.neu!==NEU.id){const neuling=!S.pets.length;S.neu=NEU.id;save();if(neuling)return;
@@ -1100,7 +1100,7 @@ window.fotoWeg=id=>{const p=S.pets.find(x=>x.id==id);if(!p)return;delete p.foto;
 <script>
 // Zoohandlung (wer zuerst kommt), Leckerli-Shop, Fell, Traenke, Namen, Foto. Preise: 24.12.2026 mit ihm festgelegt.
 (function(){
-const P={normal:30,episch:50,legende:100,farbe:15,muster:15,fellMuenzen:30,geburt:60,gross:80,foto:200,tiername:25,spielername:150};
+const P={normal:30,episch:80,legende:150,farbe:15,muster:15,fellMuenzen:30,geburt:60,gross:80,foto:200,tiername:25,spielername:150};
 const PLAETZE=[['dog',0],['dog',1],['cat',0],['cat',1],['rabbit',0],['rabbit',1],['hamster',0],['hamster',1]];
 let LADEN=null,busy=false; // null: laedt, false: noch nicht eingerichtet (dann bleibt der alte Laden)
 window.ladenDa=()=>!!LADEN;
