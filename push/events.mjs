@@ -87,6 +87,17 @@ export function faellig(d, now) {
     }
   }
 
+  // Paarungsanfragen: stehen im Profil des Fragenden (da), Antworten im Profil des Gefragten (dw)
+  if (!leise) for (const [u, p] of Object.entries(d.players || {})) {
+    for (const r of (Array.isArray(p.da) ? p.da : []).slice(0, 60)) {
+      if (!r || typeof r.k !== 'string' || !r.k.startsWith(u + '_') || typeof r.to !== 'string' || r.to === u || !(now - r.t < 3 * TAG)) continue;
+      if ((d.users[r.to]?.save?.blocked || []).includes(u)) continue;
+      const a = (d.players[r.to]?.dw || {})[r.k];
+      if (!a) neu(r.to, `paar|${r.k}`, '❤️ Paarungsanfrage', `${kurz(p.name, 24)} möchte ${kurz(r.von === 'w' ? r.mn : r.wn)} mit ${kurz(r.von === 'w' ? r.wn : r.mn)} paaren.`);
+      else neu(u, `paarantwort|${r.k}`, a[0] ? '❤️ Ja zur Paarung' : '❤️ Anfrage abgelehnt', `${kurz(d.players[r.to].name, 24)} hat auf deine Paarungsanfrage geantwortet.`);
+    }
+  }
+
   for (const m of d.messages) {
     const blockiert = d.users[m.to]?.save?.blocked || [];
     if (!blockiert.includes(m.from)) neu(m.to, `post|${m.id}`, `✉️ ${kurz(m.name, 24)}`, kurz(m.text, 120));

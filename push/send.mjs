@@ -87,7 +87,7 @@ try {
   // t kommt von der Handyuhr, darum etwas ueberlappen (doppelte faengt "sent" ab)
   const messages = (await db.collection('messages').where('t', '>', stand.seit - 6e5).get()).docs.map(x => ({ id: x.id, ...x.data() }));
   const reports = (await db.collection('reports').where('t', '>', stand.seit - 6e5).get()).docs.map(x => ({ id: x.id }));
-  const liste = faellig({ users, market: await alle('market'), entries: await alle('entries'), shows: await alle('shows'), messages, reports, admins }, now);
+  const liste = faellig({ users, players: spieler, market: await alle('market'), entries: await alle('entries'), shows: await alle('shows'), messages, reports, admins }, now);
 
   // Neue Züchter warten auf Freischaltung: Hinweis nur an den Betreiber (einmal je Anfrage)
   const CHEF = '70UWGhoOOsefhZNwZ1leEXUgKly2';
