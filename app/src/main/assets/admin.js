@@ -10,7 +10,7 @@
   var feld = function (tag, ph, max) { var e = el(tag); e.placeholder = ph; e.maxLength = max; e.style.cssText = 'width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:12px'; if (tag === 'textarea') e.style.minHeight = '80px'; return e; };
   var liste = function (q) { return q.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); };
   var nameOf = function (u) { return (PL[u] && PL[u].name) || (bans[u] && bans[u].name) || 'Züchter'; };
-  var fehlt = function () { toast('Das hat nicht geklappt. Sind die neuen Regeln in Firebase veröffentlicht?'); };
+  var fehlt = function () { toast('Das hat nicht geklappt. Bitte versuch es gleich noch einmal.'); };
 
   function fenster(titel, bauen) {
     zu();

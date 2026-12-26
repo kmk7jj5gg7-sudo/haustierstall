@@ -125,7 +125,7 @@
       inp.value = '';
       fs.collection('messages').add({ from: me, to: u, name: String(S.pname || 'Züchter').slice(0, 24), text: text, t: Date.now() })
         .then(function () { clearTimeout(warte); send.disabled = false; info.textContent = ''; })
-        .catch(function () { clearTimeout(warte); send.disabled = false; inp.value = text; info.textContent = 'Nicht gesendet. Sind die Nachrichten in Firebase schon freigeschaltet?'; });
+        .catch(function () { clearTimeout(warte); send.disabled = false; inp.value = text; info.textContent = 'Nicht gesendet. Bitte versuch es gleich noch einmal.'; });
     };
     send.onclick = go;
     inp.onkeydown = function (e) { if (e.key === 'Enter') go(); };
