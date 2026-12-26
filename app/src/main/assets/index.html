@@ -1533,6 +1533,11 @@ const t=setInterval(()=>{if(!SYNC)return;clearInterval(t);let n=0;const geh=o=>{
  const l=S.pets.filter(q=>q.preg);l.forEach(q=>{q.preg.t=Date.now()});save();if(l.length)render()},1500)})();
 </script>
 <script>
+// Einmal auf seinen Wunsch (26.12.): beim Betreiber sind alle Babys alt genug zum Verkaufen (ab dem 4. Tag), bleiben aber Babys
+(function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;if(S.vk1){clearInterval(t);return}if(!S.gb1)return;clearInterval(t);S.vk1=1;
+ const l=S.pets.filter(q=>young(q));l.forEach(q=>{q.born=Date.now()-3*864e5-6e4;q.age=Math.max(1,+q.age||0)});save();if(l.length){render();toast('🍼 '+(l.length==1?'Dein Baby ist':'Deine '+l.length+' Babys sind')+' jetzt alt genug zum Verkaufen.')}},1700)})();
+</script>
+<script>
 // Einmal: Leo (Admin Arthur) und Katze 6 (Jaschka 328) werden erwachsen, 10 Punkte, 10 Fuersorge, Katze 6 ist von Leo trächtig
 (function(){
 const reif=q=>{q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=12;q.pts=Math.max(10,q.pts||0);q.care=10};
