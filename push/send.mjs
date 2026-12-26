@@ -1,7 +1,7 @@
 // Laeuft alle paar Minuten bei GitHub. Die Protokolle sind oeffentlich: nie Namen, Texte oder Schluessel ausgeben.
 import admin from 'firebase-admin';
 import webpush from 'web-push';
-import { faellig } from './events.mjs';
+import { faellig, buendeln } from './events.mjs';
 
 if (!process.env.FIREBASE_SERVICE_ACCOUNT) { console.log('Noch nicht eingerichtet (Secret fehlt).'); process.exit(0); }
 let konto;
@@ -105,9 +105,8 @@ try {
   liste.push(...fotoHinweise);
 
   let ok = 0, fehler = 0;
-  for (const n of liste) {
-    if (stand.sent[n.key]) continue;
-    stand.sent[n.key] = now;
+  for (const n of buendeln(liste, stand.sent)) {
+    for (const k of n.keys) stand.sent[k] = now;
     const u = users[n.uid];
     for (const sub of [...u.subs]) {
       try { await webpush.sendNotification(sub, JSON.stringify({ title: n.title, body: n.body, tag: n.key }), { TTL: 86400 }); ok++; }

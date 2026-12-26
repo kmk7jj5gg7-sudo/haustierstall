@@ -107,3 +107,18 @@ export function faellig(d, now) {
     neu(uid, `report|${r.id}`, '🚩 Neue Meldung', 'Schau in die Verwaltung unter „Meldungen“.');
   return out;
 }
+
+// Alle neuen Turnier-Ergebnisse eines Züchters in eine einzige Nachricht (Arthurs Wunsch 26.12.2026).
+// sent: schon verschickte Schluessel. "keys" enthaelt alle Schluessel, die mit der Nachricht erledigt sind.
+export function buendeln(liste, sent) {
+  const raus = [], turnier = {}, gesehen = new Set();
+  for (const n of liste) {
+    if (sent[n.key] || gesehen.has(n.key)) continue;
+    gesehen.add(n.key);
+    if (n.key.startsWith(n.uid + '|aus|') || n.key.startsWith(n.uid + '|ab|')) (turnier[n.uid] ||= []).push(n);
+    else raus.push({ ...n, keys: [n.key] });
+  }
+  for (const [uid, l] of Object.entries(turnier)) raus.push(l.length === 1 ? { ...l[0], keys: [l[0].key] }
+    : { uid, key: l[0].key, keys: l.map(n => n.key), title: '🏆 Turniere entschieden', body: `Schau dir deine ${l.length} Ergebnisse an.` });
+  return raus;
+}
