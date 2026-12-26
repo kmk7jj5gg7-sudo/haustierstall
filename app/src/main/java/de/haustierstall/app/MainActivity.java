@@ -4,8 +4,11 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Insets;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
@@ -16,7 +19,17 @@ import android.widget.FrameLayout;
 import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
+    private static final int FOTO = 72;
     private Meldungen meldungen;
+    private ValueCallback<Uri[]> fotoWahl;
+
+    @Override
+    protected void onActivityResult(int nr, int ergebnis, Intent daten) {
+        super.onActivityResult(nr, ergebnis, daten);
+        if (nr != FOTO || fotoWahl == null) return;
+        fotoWahl.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(ergebnis, daten));
+        fotoWahl = null;
+    }
 
     @Override
     public void onRequestPermissionsResult(int nr, String[] rechte, int[] ergebnis) {
@@ -46,6 +59,17 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 return loader.shouldInterceptRequest(r.getUrl());
+            }
+        });
+        // Fotos aussuchen und die Ja/Nein-Fenster des Spiels
+        w.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> zurueck, FileChooserParams was) {
+                if (fotoWahl != null) fotoWahl.onReceiveValue(null);
+                fotoWahl = zurueck;
+                try { startActivityForResult(was.createIntent(), FOTO); }
+                catch (ActivityNotFoundException e) { fotoWahl = null; return false; }
+                return true;
             }
         });
         // Ab Android 15 liegt die App unter Status- und Navigationsleiste: Rand freihalten

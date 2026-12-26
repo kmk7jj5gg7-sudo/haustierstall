@@ -10,9 +10,34 @@ struct FellnestApp: App {
     }
 }
 
-// Zeigt das Spiel. Es wird aus dem Netz geladen: Aenderungen kommen ohne neue App-Version an.
+// Liefert die Spieldateien aus der App selbst: pfotania://spiel/index.html -> assets/index.html
+final class Spieldateien: NSObject, WKURLSchemeHandler {
+    static let schema = "pfotania"
+    static let ordner = Bundle.main.resourceURL!.appendingPathComponent("assets").standardizedFileURL
+    private static let arten = ["html": "text/html", "js": "text/javascript", "png": "image/png", "webp": "image/webp",
+                                "jpg": "image/jpeg", "json": "application/json", "css": "text/css", "svg": "image/svg+xml"]
+
+    func webView(_ web: WKWebView, start auftrag: WKURLSchemeTask) {
+        let url = auftrag.request.url!
+        let pfad = url.path.isEmpty || url.path == "/" ? "/index.html" : url.path
+        let datei = Self.ordner.appendingPathComponent(String(pfad.dropFirst())).standardizedFileURL
+        let da = datei.path.hasPrefix(Self.ordner.path + "/") ? try? Data(contentsOf: datei) : nil
+        let art = Self.arten[datei.pathExtension.lowercased()] ?? "application/octet-stream"
+        let kopf = ["Content-Type": art.hasPrefix("text/") ? art + "; charset=utf-8" : art,
+                    "Content-Length": String(da?.count ?? 0), "Access-Control-Allow-Origin": "*"]
+        auftrag.didReceive(HTTPURLResponse(url: url, statusCode: da == nil ? 404 : 200, httpVersion: "HTTP/1.1", headerFields: kopf)!)
+        auftrag.didReceive(da ?? Data())
+        auftrag.didFinish()
+    }
+
+    func webView(_ web: WKWebView, stop auftrag: WKURLSchemeTask) {}
+}
+
+// Zeigt das Spiel. Es liegt fest in der App; nur Konten und Spielstaende kommen aus dem Netz.
 struct Spielfenster: UIViewRepresentable {
-    static let spiel = URL(string: "https://kmk7jj5gg7-sudo.github.io/pfotania/")!
+    static let spiel = URL(string: "pfotania://spiel/index.html")!
+    // Firebase sucht beim Start ein Google-Anmeldefenster, das wir nicht benutzen und das ausserhalb von https lange haengt
+    static let ohneGoogleFenster = #"[{"trigger":{"url-filter":"^https://apis\\.google\\.com/"},"action":{"type":"block"}}]"#
 
     // In der iPhone-App darf nichts mit Geld-Preisen stehen (Apple erlaubt nur eigene In-App-Kaeufe)
     static let ohneGeld = """
@@ -30,11 +55,19 @@ struct Spielfenster: UIViewRepresentable {
         let einstellungen = WKWebViewConfiguration()
         einstellungen.userContentController.addUserScript(
             WKUserScript(source: Self.ohneGeld, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        einstellungen.setURLSchemeHandler(Spieldateien(), forURLScheme: Spieldateien.schema)
         let web = WKWebView(frame: .zero, configuration: einstellungen)
         web.navigationDelegate = context.coordinator
         web.uiDelegate = context.coordinator
         web.scrollView.contentInsetAdjustmentBehavior = .never
-        web.load(URLRequest(url: Self.spiel))
+        WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "ohneGoogleFenster",
+                                                                encodedContentRuleList: Self.ohneGoogleFenster) { regel, _ in
+            if let regel { web.configuration.userContentController.add(regel) }
+            web.load(URLRequest(url: Self.spiel))
+        }
+        #if DEBUG
+        Probe.starte(web)
+        #endif
         return web
     }
 
@@ -58,7 +91,7 @@ final class Waechter: NSObject, WKNavigationDelegate, WKUIDelegate {
         let seite = """
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <body style="font:18px -apple-system;text-align:center;padding:40vh 24px;color:#17384d">
-        <p>Keine Verbindung. Pfotania braucht Internet.</p>
+        <p>Das Spiel konnte nicht starten.</p>
         <a href="\(Spielfenster.spiel.absoluteString)" style="font-size:20px">Nochmal versuchen</a></body>
         """
         web.loadHTMLString(seite, baseURL: nil)
@@ -98,3 +131,31 @@ final class Waechter: NSObject, WKNavigationDelegate, WKUIDelegate {
         if !zeige(a) { completionHandler(nil) }
     }
 }
+
+#if DEBUG
+// Nur fuer den Test im Simulator (PROBE=1): Startseite, Bilder und ein Gastkonto, das gleich wieder geloescht wird
+enum Probe {
+    static func starte(_ web: WKWebView) {
+        guard ProcessInfo.processInfo.environment["PROBE"] == "1" else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 12) {
+            web.callAsyncJavaScript("""
+            const o = { titel: document.title, ort: location.href, sicher: isSecureContext, version: window.FN_VERSION,
+              login: !!document.querySelector('#login'), firebase: typeof firebase, teilen: !!navigator.share };
+            const bild = await new Promise(r => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 4;
+              const x = c.getContext('2d'); x.drawImage(i, 0, 0, 4, 4); x.getImageData(0, 0, 1, 1); r('ok ' + i.width) } catch (e) { r('canvas ' + e.name) } }; i.onerror = () => r('fehlt'); i.src = IMG.falt });
+            o.bild = bild;
+            try { localStorage.setItem('probe', '1'); o.speicher = localStorage.getItem('probe'); localStorage.removeItem('probe') } catch (e) { o.speicher = e.name }
+            const zeit = (p, n) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('zu langsam ' + n)), 20000))]);
+            try { const t = performance.now(); const u = (await zeit(firebase.auth().signInAnonymously(), 'Anmeldung')).user; o.anmeldung = Math.round(performance.now() - t) + ' ms';
+              try { const s = await zeit(firebase.firestore().doc('data/users/' + u.uid + '/probe').get(), 'Datenbank'); o.datenbank = 'ok ' + s.exists } catch (e) { o.datenbank = e.code || e.message }
+              await zeit(u.delete(), 'Loeschen'); o.geloescht = true } catch (e) { o.fehler = e.code || e.message }
+            return JSON.stringify(o)
+            """, arguments: [:], in: nil, in: .page) { r in
+                let text: String
+                switch r { case .success(let v): text = v as? String ?? "leer"; case .failure(let e): text = "FEHLER " + String(describing: e) }
+                try? text.write(to: FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("probe.txt"), atomically: true, encoding: .utf8)
+            }
+        }
+    }
+}
+#endif

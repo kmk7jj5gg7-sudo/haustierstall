@@ -13,4 +13,4 @@
    aus dem Spiel angeben, Beta-Pruefung abwarten, dann oeffentlichen Link einschalten.
 
 Ein TestFlight-Build laeuft nach 90 Tagen ab, dann Schritt 5 wiederholen.
-Das Spiel selbst laedt aus dem Netz, Aenderungen brauchen keinen neuen Build.
+Das Spiel liegt fest in der App. Jede Aenderung am Spiel braucht deshalb einen neuen Build (Schritt 5) und spaeter ein Update im App Store.

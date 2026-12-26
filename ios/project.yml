@@ -7,7 +7,13 @@ targets:
   Fellnest:
     type: application
     platform: iOS
-    sources: [Fellnest]
+    sources:
+      - Fellnest
+      # Das ganze Spiel liegt fest in der App (dieselben Dateien wie bei Android)
+      - path: ../app/src/main/assets
+        name: spiel
+        type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.gossmann.pfotania
