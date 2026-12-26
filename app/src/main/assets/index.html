@@ -355,7 +355,7 @@ function zooInfo(k){const l=ZO[k];if(!l)return toast('Schon verkauft.');const c=
  const o=[...document.querySelectorAll('.tierkarte')].pop(),z=o&&o.querySelector('[data-x]');if(!z)return;const b=document.createElement('button');b.className='b';b.textContent='Kaufen · 30 🪙';b.onclick=()=>{if(S.money<30)return toast('Zu wenig Münzen.');document.querySelectorAll('.tierkarte').forEach(e=>e.remove());buyZ(k)};z.parentNode.insertBefore(b,z)}
 // wem gehoert das Tier gerade? Name antippen fuehrt in den Stall
 const spName=u=>u===UID?(S.pname||'du'):String((PL[u]&&PL[u].name)||'').slice(0,24);
-function besitzer(c,ow){const hat=u=>(u===UID?S.pets:(PL[u]&&PL[u].pets)||[]).some(x=>x&&x.name===c.name&&x.type===c.type&&String(x.ps||x.id)===String(c.ps||c.id));
+function besitzer(c,ow){if(istZoo(ow))return '<div style="margin:6px 0">Besitzer: Zoohandlung</div>';const hat=u=>(u===UID?S.pets:(PL[u]&&PL[u].pets)||[]).some(x=>x&&x.name===c.name&&x.type===c.type&&String(x.ps||x.id)===String(c.ps||c.id));
  const u=ow&&hat(ow)?ow:[UID,...Object.keys(PL).filter(k=>k!==UID)].find(k=>k&&hat(k));
  const link=k=>!spName(k)?'unbekannt':k!==UID&&!PL[k]?esc(spName(k)):`<button class="b o" style="padding:4px 12px" data-u="${esc(k)}" data-p="${Number(c.id)||0}" onclick="zumStall(this.dataset.u,+this.dataset.p)">${k===UID?'Du ('+esc(spName(k))+')':esc(spName(k))} ›</button>`;
  const zeile=(t,k)=>`<div style="margin:6px 0">${t}: ${link(k)}</div>`;
@@ -576,13 +576,28 @@ function plan(a,min=MIN,pack=PACK){a.sort((x,y)=>x.t-y.t||(x.u<y.u?-1:1));const 
 const AUSAB=1798002000000;
 const berlin=(t,o)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',hourCycle:'h23',...o}).format(t),ausTag=t=>berlin(t+72e5,{year:'numeric',month:'2-digit',day:'2-digit'});
 const ausMin=()=>{const [h,m]=berlin(Date.now(),{hour:'2-digit',minute:'2-digit'}).split(':').map(Number);return (22-h)*60-m};
+// ---- TEST (26.12.): Wettkaempfe mit Tieren aus der Zoohandlung auffuellen, spaeter wieder raus ----
+// Zum Beenden: bis = letzter Wettkampftag (Zahl wie tagNr) eintragen, damit alte Ergebnisse gleich bleiben. Jedes Handy berechnet dieselben Tiere.
+const ZOOTEST={ab:Date.parse('2026-12-26')/864e5,bis:Infinity,n:9},istZoo=u=>/^zoo\d+$/.test(u||''),ZOOMERK={};
+function zooTeil(k,d,passt){if(d<ZOOTEST.ab||d>ZOOTEST.bis||d>tagNr(Date.now()))return [];const key=k+'|'+d+(passt?'|th':'');if(ZOOMERK[key])return ZOOMERK[key];
+ let s=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483647,7)||1;for(let i=0;i<5;i++)s=s*48271%2147483647;const R=()=>(s=s*48271%2147483647)/2147483647,z=a=>a[Math.floor(R()*a.length)];
+ const alle=Object.keys(T),baby=String(k).includes('_'),l=[],M=['Bruno','Balu','Max','Milo','Rocky','Oskar','Emil','Felix','Sammy','Charly','Paul','Simba'],W=['Luna','Mimi','Emma','Nala','Lilly','Frieda','Kira','Molly','Amy','Lotte','Stella','Ronja'],da=new Set();
+ for(let i=0;i<ZOOTEST.n;i++){let p;for(let v=0;v<300;v++){const type=passt?alle[i%alle.length]:KT(k),F=farben(type),r=R(),a=z(F),b=z(F),c=z(F),g=passt?[a,b,c]:r<.4?[a,a,a]:r<.8?[a,a,b]:[a,b,c],mu=z([0,0,1,2]),c0=colorsOf(g);
+   p={g,color:c0[0][0],spotc:c0[1]?c0[1][0]:null,spots:c0[1]?[[0,0,0]]:[],mu,mc:mu?z(F.filter(x=>x!=c0[0][0])):null,zm:0,zc:null,rz:0,rzc:null,re:0,ps:(R()<.5?0:100000)+1+Math.floor(R()*9999),type,breed:z(SHOP[type]),sex:z(['m','w'])};if(!passt||passt(p))break}
+  if(passt&&!passt(p))continue;let n;do n=z(p.sex=='m'?M:W);while(da.has(n));da.add(n);
+  Object.assign(p,{id:-(d*100+i+1),name:n,age:baby?2+Math.floor(R()*7):12+Math.floor(R()*24),care:3+Math.floor(R()*7),pts:Math.floor(R()*7),mok:false,kids:[],fam:null});
+  l.push({u:'zoo'+(i+1),k,p:p.id,n,owner:'Zoohandlung',pet:p,s:p.pts+p.care+R()*14,t:d*864e5+20*36e5+i*1e3})}
+ return ZOOMERK[key]=l}
+const zooTage=()=>{const h=Math.min(tagNr(Date.now()),ZOOTEST.bis),l=[];for(let d=Math.max(ZOOTEST.ab,h-1);d<=h;d++)l.push(d);return l};
 const splan=t=>{const a=list_(SH,'e').map(e=>({...e,k:e.k||'dog',r:Math.floor(e.t/HR5)})).filter(e=>e.k===t),done=plan(a.filter(e=>e.t<AUSAB)).done,tage={},heute=ausTag(Date.now());
  a.filter(e=>e.t>=AUSAB).sort((x,y)=>x.t-y.t||(x.u<y.u?-1:1)).forEach(e=>{(tage[ausTag(e.t)]=tage[ausTag(e.t)]||[]).push(e)});
+ zooTage().forEach(d=>{const x=new Date(d*864e5).toISOString().slice(0,10);tage[x]=tage[x]||[]});Object.keys(tage).forEach(x=>tage[x].push(...zooTeil(t,Date.parse(x)/864e5)));
  Object.keys(tage).sort().filter(d=>d<heute).forEach(d=>done.push({d,g:tage[d]}));return {done,open:tage[heute]?[tage[heute]]:[]}};
 // Abstimmung: ebenfalls eine pro Tag, anmelden und abstimmen 0 bis 22 Uhr. VAB: aeltere Runden bleiben wie abgerechnet
 const VAB=1798002000000,tagNr=t=>Date.parse(ausTag(t))/864e5;
 const vplan=t=>{const a=list_(ENT,'e').map(e=>({...e,k:e.k||(e.pet&&e.pet.type)||'dog'})).filter(e=>e.k===t),done=plan(a.filter(e=>e.t<VAB),MIN,Infinity).done,tage={},heute=tagNr(Date.now());
  a.filter(e=>e.t>=VAB).sort((x,y)=>x.t-y.t||(x.u<y.u?-1:1)).forEach(e=>{const d=tagNr(e.t);(tage[d]=tage[d]||[]).push({...e,r:d})});
+ zooTage().forEach(d=>{tage[d]=tage[d]||[]});Object.keys(tage).forEach(d=>tage[d].push(...zooTeil(t,+d).map(e=>({...e,r:+d}))));
  Object.keys(tage).map(Number).sort((x,y)=>x-y).filter(d=>d<heute).forEach(d=>done.push({d,g:tage[d]}));return {done,open:tage[heute]?[tage[heute]]:[]}};
 const votes=(e,to)=>list_(BAL,'v').filter(b=>b.f===e.u&&b.k===e.k&&b.r>=e.r&&b.r<=to).length;
 function ssettle(){if(!DB||!LD.s)return;S.won=S.won||{};let ch=0;KLASSEN().flatMap(t=>splan(t).done).forEach(({g,i:gi})=>[...g].sort((x,y)=>y.s-x.s||(x.t*7919)%997-(y.t*7919)%997).forEach((e,i)=>{const k=e.t+'_'+e.p;if(e.u===UID&&!S.won[k]){const pr=g.length<3?trost(istBabyK(e.k)):preise(istBabyK(e.k))[i]||0;S.won[k]={r:i+1,k:e.k,n:String(e.n).slice(0,40),g:gi===undefined?'':LET[gi%26],pr};S.money+=pr;if(i<3&&pr){const t=S.pets.find(x=>x.id===e.p&&x.type===KT(e.k));S.siege=(S.siege||[]).concat({platz:i+1,n:String(e.n).slice(0,40),titel:KN(e.k)+'-Ausstellung',preis:pr,ehre:i===0&&g.length>=3&&t?'und eine blaue Schleife':'',pet:t?pubPet(t):e.pet||null}).slice(-6)}const w=i===0&&g.length>=3&&S.pets.find(x=>x.id===e.p&&x.type===KT(e.k));if(w){const c=cupz(w.cups)||[0,0,0,0];c[3]++;w.cups=c}ch=1}}));if(ch){save();toast('Eine Ausstellung ist entschieden!')}}
@@ -801,7 +816,7 @@ function championSeite(){const l=[],da=new Set(),nimm=(x,u,wo)=>{if(!x)return;co
  S.pets.forEach(x=>nimm(x,UID,S.pname||'Züchter'));Object.keys(PL).forEach(u=>{if(u!==UID&&PL[u]&&!(S.blocked||[]).includes(u))(PL[u].pets||[]).forEach(x=>nimm(x,u,PL[u].name||'Züchter'))});Object.values(ZO).forEach(z=>{if(z&&z.pet&&!zooTot(z))nimm({...z.pet,age:Math.floor((Date.now()-(+z.pet.born||Date.now()))/(3*864e5))},z.u,'Zoohandlung')});
  l.sort((a,b)=>b.n-a.n||b.c[0]-a.c[0]||b.c[1]-a.c[1]||b.c[3]-a.c[3]||a.q.name.localeCompare(b.q.name));
  return zurueck('Champion-Liste')+'<div class="card mut">Die Tiere mit den meisten Pokalen. Bei Gleichstand zählen Gold, dann Silber, dann Schleifen. Antippen zeigt alles über das Tier.</div>'+(l.slice(0,50).map((x,i)=>`<div class="card" ${merke(x.q,x.u)} style="display:flex;align-items:center;gap:10px;cursor:pointer"><b style="width:30px;flex:none;font-size:${i<3?26:16}px">${['🥇','🥈','🥉'][i]||(i+1)+'.'}</b><div style="width:76px;flex:none">${art(ik(x.q),x.q)}</div><div style="min-width:0;text-align:left"><b>${T[x.q.type].e} ${esc(x.q.name)}</b><div class="mut">${esc(String(x.wo).slice(0,24))}</div>${cupRow(x.q).replace('justify-content:center;margin:6px 0','margin:2px 0;zoom:.85')}</div></div>`).join('')||'<div class="card mut">Noch hat kein Tier einen Pokal oder eine Schleife.</div>')}
-function siegSeite(){let h='';const spielerName=u=>u===UID?(S.pname||'Züchter'):(PL[u]&&PL[u].name)||'Züchter';
+function siegSeite(){let h='';const spielerName=u=>istZoo(u)?'Zoohandlung':u===UID?(S.pname||'Züchter'):(PL[u]&&PL[u].name)||'Züchter';
  KLASSEN().forEach(t=>{const a=splan(t).done.filter(x=>typeof x.d=='string').pop();
   if(a)h+=podest(T[KT(t)].e+' '+KN(t)+'-Ausstellung',a.d,[...a.g].sort((x,y)=>y.s-x.s||(x.t*7919)%997-(y.t*7919)%997).slice(0,3).map(e=>{return {q:findTier(e,t),u:e.u,n:e.n,o:spielerName(e.u),s:''}}));
   const b=vplan(t).done.filter(x=>x.d>2e4&&x.d<1e5&&x.g.some(e=>votes(e,x.d)>0)).pop(); // Champions bleiben, bis es neue gibt
@@ -994,7 +1009,7 @@ const THEMEN=[['gefleckte Tiere',p=>+p.mu===1],['epische Tiere',p=>stufe(p)===2]
 const STIMMEN_AB=Date.parse('2026-12-24')/864e5;
 const hash=x=>[...x].reduce((a,c)=>(a*31+c.charCodeAt(0))%100003,7);
 function ergebnis(w,b){const [A,Al,V,Vl]=b?['wtb','wtbl','wvb','wvbl']:['wt','wtl','wv','wvl'];const l=[];const nimm=(u,o,a)=>{const e=a.find(x=>x&&x.w===w);if(e)l.push({u,o,n:String(e.n).slice(0,40),e})};
- spieler().forEach(u=>nimm(u,PL[u].name,[PL[u][A],PL[u][Al]]));nimm(UID,S.pname,[S[A],S[Al]]);
+ spieler().forEach(u=>nimm(u,PL[u].name,[PL[u][A],PL[u][Al]]));nimm(UID,S.pname,[S[A],S[Al]]);zooTeil(b?'thema_baby':'thema',w,THEMEN[w%THEMEN.length][1]).forEach(z=>l.push({u:z.u,o:'Zoohandlung',n:z.n,e:{w,n:z.n,c:z.pet.care,pet:z.pet}}));
  // ab 24.12.: Züchterstimmen (je 10) + Fuersorge (hoechstens 10) + Glueck 0-9
  const alle=[...spieler().map(u=>[u,[PL[u][V],PL[u][Vl]]]),[UID,[S[V],S[Vl]]]];
  l.forEach(x=>{x.st=alle.filter(([u,a])=>u!==x.u&&a.some(v=>v&&v.w===w&&Array.isArray(v.v)&&v.v.slice(0,3).includes(x.u))).length;
