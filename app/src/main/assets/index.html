@@ -1526,6 +1526,11 @@ const t=setInterval(()=>{if(!SYNC)return;clearInterval(t);let n=0;const geh=o=>{
  if(l.length){render();toast('🎁 Alle deine Tiere sind erwachsen und haben Fürsorge 10/10.')}},2000)})();
 </script>
 <script>
+// Einmal auf seinen Wunsch (26.12.): beim Betreiber kommen alle Babys sofort zur Welt (erst nach dem Erwachsenmachen, damit sie Babys bleiben)
+(function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;if(S.gb1){clearInterval(t);return}if(!S.gm27||!S.gm28)return;clearInterval(t);S.gb1=1;
+ const l=S.pets.filter(q=>q.preg);l.forEach(q=>{q.preg.t=Date.now()});save();if(l.length)render()},1500)})();
+</script>
+<script>
 // Einmal: Leo (Admin Arthur) und Katze 6 (Jaschka 328) werden erwachsen, 10 Punkte, 10 Fuersorge, Katze 6 ist von Leo trächtig
 (function(){
 const reif=q=>{q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=12;q.pts=Math.max(10,q.pts||0);q.care=10};
