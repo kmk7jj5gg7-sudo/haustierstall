@@ -109,7 +109,7 @@
       c.appendChild(knopf('🚩 Meldungen' + (meldungen.length ? ' (' + meldungen.length + ')' : ''), meldeSeite));
       var f = offeneFotos().length;
       c.appendChild(knopf('📷 Fotos prüfen' + (f ? ' (' + f + ')' : ''), fotos));
-      c.appendChild(knopf('👥 Züchter: Münzen, Leckerlis, Sperren', spieler));
+      c.appendChild(knopf('👥 Züchter: Münzen, Leckerlis, Tiere, Sperren', spieler));
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
     });
@@ -120,6 +120,7 @@
     var suche = '';
     fenster('👥 Züchter', function (c) {
       zurueck(c);
+      c.appendChild(knopf('⭐ Ich selbst (' + (S.pname || 'Admin') + ')', function () { einer(me); }));
       var s = feld('input', 'Züchter suchen', 24); s.value = suche; c.appendChild(s);
       var box = el('div'); c.appendChild(box);
       var zeigen = function () {
@@ -131,6 +132,50 @@
       };
       s.oninput = function () { suche = s.value; zeigen(); };
       zeigen();
+    });
+  }
+  // ---- Tiere löschen: eigene sofort, bei anderen beim naechsten Oeffnen ihres Spiels (ueber die Geschenke-Sammlung) ----
+  var loescht = {};
+  var tierName = function (p) { return ((T[p.type] || {}).e || '🐾') + ' ' + String(p.name || 'Tier').slice(0, 40); };
+  function tierWeg(id, ps, type) {
+    var p = S.pets.find(function (x) { return x.id === id && x.type === type && String(x.ps || x.id) === ps; });
+    if (!p) return null;
+    if (heldL(id)) return false; // Wurf wird gerade aufgeteilt
+    S.pets = S.pets.filter(function (x) { return x !== p; });
+    if (S.mk && S.mk[id]) delete S.mk[id];
+    if (MK[me + '_' + id]) fs.doc('market/' + me + '_' + id).delete().catch(function () {});
+    if (S.sel === id) S.sel = S.pets.length ? S.pets[0].id : null;
+    save(); render();
+    return p;
+  }
+  function tiereVon(u) {
+    var name = u === me ? 'Meine Tiere' : nameOf(u);
+    fenster('🗑️ ' + name, function (c) {
+      c.appendChild(knopf('‹ Zurück', function () { einer(u); }, true));
+      var l = u === me ? S.pets : ((PL[u] && PL[u].pets) || []);
+      c.appendChild(el('div', 'mut', l.length ? 'Tippe auf das Tier, das gelöscht werden soll.' : 'Keine Tiere.'));
+      l.forEach(function (p) {
+        var bald = loescht[u + '_' + p.id];
+        c.appendChild(knopf(tierName(p) + (bald ? ' · wird gelöscht' : ''), function () { if (!bald) tierFrage(u, p); }, true));
+      });
+    });
+  }
+  function tierFrage(u, p) {
+    var name = nameOf(u), q = u === me ? p : clean(p);
+    fenster('Tier löschen?', function (c) {
+      var b = el('div'); b.style.cssText = 'width:180px;max-width:100%;margin:0 auto'; b.innerHTML = art(ik(q), q); c.appendChild(b);
+      var t = el('div', '', tierName(p)); t.style.cssText = 'text-align:center;font-weight:800;font-size:18px'; c.appendChild(t);
+      c.appendChild(el('p', 'mut', (u === me ? 'Das Tier ist sofort weg.' : 'Das Tier von ' + name + ' verschwindet, sobald ' + name + ' das Spiel öffnet. ' + name + ' bekommt einen Hinweis.') + ' Das lässt sich nicht rückgängig machen.'));
+      c.appendChild(knopf('🗑️ Endgültig löschen', function () {
+        var ps = String(p.ps || p.id);
+        if (u === me) {
+          var r = tierWeg(p.id, ps, p.type);
+          toast(r ? p.name + ' ist gelöscht.' : r === false ? 'Geht gerade nicht: Erst muss der Wurf aufgeteilt werden.' : 'Das Tier ist nicht mehr da.');
+          return tiereVon(u);
+        }
+        fs.collection('gifts').add({ to: u, coins: 0, weg: p.id, ps: ps, art: p.type, t: Date.now() }).then(function () { loescht[u + '_' + p.id] = 1; toast(p.name + ' wird gelöscht.'); tiereVon(u); }).catch(fehlt);
+      }));
+      c.appendChild(knopf('Abbrechen', function () { tiereVon(u); }, true));
     });
   }
   function einer(u) {
@@ -156,6 +201,8 @@
         l.value = '';
         fs.collection('gifts').add({ to: u, coins: 0, treats: z, t: Date.now() }).then(function () { toast(name + ' bekommt ' + z + ' Leckerlis.'); }).catch(fehlt);
       }));
+      c.appendChild(knopf('🗑️ Tiere löschen', function () { tiereVon(u); }, true));
+      if (u === me) return;
       c.appendChild(knopf(tester[u] ? '⭐ Tester-Abzeichen wegnehmen' : '⭐ Tester-Abzeichen geben', function () {
         var hat = !!tester[u], r = fs.doc('tester/' + u);
         (hat ? r.delete() : r.set({ t: Date.now() })).then(function () { toast(hat ? 'Abzeichen weggenommen.' : name + ' ist jetzt Tester ⭐'); einer(u); }).catch(fehlt);
@@ -358,11 +405,19 @@
     if (!SYNC || !S.plock) return setTimeout(function () { geschenk(d); }, 1500);
     if (unterwegs[d.id]) return;
     unterwegs[d.id] = 1;
-    var g = d.data(), z = Math.max(0, Math.floor(Number(g.coins)) || 0), lk = Math.max(0, Math.floor(Number(g.treats)) || 0);
+    var g = d.data();
+    if (g.weg) {
+      var fort = tierWeg(Number(g.weg), String(g.ps), g.art);
+      if (fort === false) return setTimeout(function () { delete unterwegs[d.id]; geschenk(d); }, 60000);
+      if (fort) fenster('Tier entfernt', function (c) { c.appendChild(el('p', '', 'Der Betreiber hat dein Tier „' + fort.name + '“ gelöscht. Wenn du das für einen Fehler hältst, schreib an die Adresse im Impressum.')); });
+      d.ref.delete().catch(function () {});
+      return;
+    }
+    var z = Math.max(0, Math.floor(Number(g.coins)) || 0), lk = Math.max(0, Math.floor(Number(g.treats)) || 0);
     S.geschenke = S.geschenke || [];
     if (S.geschenke.indexOf(d.id) < 0 && (z > 0 || lk > 0)) {
       S.money += z; S.treats = (S.treats || 0) + lk; S.geschenke = S.geschenke.concat(d.id).slice(-30); save(); render();
-      toast('🎁 Geschenk vom Betreiber: ' + [z ? '+' + z + ' 🪙' : '', lk ? '+' + lk + ' 🍪' : ''].filter(Boolean).join(' und '));
+      toast((me === ADMIN ? '🎁 ' : '🎁 Geschenk vom Betreiber: ') + [z ? '+' + z + ' 🪙' : '', lk ? '+' + lk + ' 🍪' : ''].filter(Boolean).join(' und '));
     }
     d.ref.delete().catch(function () {});
   }
