@@ -1610,7 +1610,7 @@ function tricks(p){const n=+p.tr||0,fertig=n>=TRICKS.length*JE,heute=p.trd===rTa
 window.zuchtKnoepfe=p=>{const k=kann(p);
  if(!S.pets.includes(p))return k.length?`<div class="mut" style="margin-top:6px">🎓 Kann: ${k.join(', ')}</div>`:'';
  const da=(p.sex=='w'&&p.preg)||(p.sex=='m'&&verpaart(UID,p.id).length),z=da||reif(p);
- return `<div class="row" style="margin-top:8px"><button class="b o" style="flex:1" data-tricks="${p.id}">🎓 Tricks${k.length?' '+k.length+'/'+TRICKS.length:''}</button>${z?`<button class="b o" style="flex:1" data-zucht="${p.id}">🧬 ${da?'Wie werden die Babys?':'Zucht-Rechner'}</button>`:''}</div>`};
+ return `<div class="row" style="margin-top:8px"><button class="b o" style="flex:1" data-tricks="${p.id}">🎓 Tricks${k.length?' '+k.length+'/'+TRICKS.length:''}</button></div>`};
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tricks],[data-zucht]');if(!t)return;e.preventDefault();e.stopPropagation();
  const p=S.pets.find(q=>q.id==(t.dataset.tricks||t.dataset.zucht));if(!p)return;t.dataset.tricks?tricks(p):rechner(p)},true);
 if(tab=='stall')render();
