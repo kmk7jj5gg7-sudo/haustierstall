@@ -689,7 +689,7 @@ function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  <div class="card">${p.sex=='w'&&p.preg?`<div class="mut" style="margin-top:8px">🐣 Trächtig, ${left(p)}<br>Partner: ${partner(p.preg,p.type)}</div>`:''}
  ${window.trankKarte?trankKarte(p):''}
  ${window.aussehen?sec('look',gruppe('🎨','Aussehen','Foto'),aussehen(p)):''}
- ${sec('fam',gruppe('🌳','Familie','Stammbaum, Gene'),tree(p)+genePanel(p))}
+ ${sec('fam',gruppe('🐾','Familie','Stammbaum, Gene'),tree(p)+genePanel(p))}
  ${geschichte(p)?sec('gesch',gruppe('📜','Geschichte','Besitzer und Erfolge'),geschichte(p)):''}
  ${sec('sell',gruppe('💶','Verkaufen','an Züchter oder Zoohandlung'),`${young(p)?'<div class="mut" style="margin-top:8px">Verkauf erst ab dem 4. Tag</div>':''}<div class="row" style="margin-top:8px${young(p)?';display:none':''}">${sperre(p)?'<span class="mut">'+(sperreZucht(p)?'🔒 ':'')+sperrText(p)+'</span>':(S.mk&&S.mk[p.id]?'':`<button class="b o" onclick="sell(${p.id})">${sc==p.id?'Wirklich? Ja, '+zooP(p)+' 🪙':'Zoohandlung · '+zooP(p)+' 🪙'}</button>`)}${DB&&!sperre(p)?(S.mk&&S.mk[p.id]?`<button class="b o" onclick="unlist(${p.id})">Angebot${MK[UID+'_'+p.id]&&MK[UID+'_'+p.id].toName?' an '+esc(MK[UID+'_'+p.id].toName):''} zurückziehen</button>`:`<button class="b o" onclick="list(${p.id})">An Züchter verkaufen · ${plP(p)} 🪙</button>`):''}</div>`)}
  ${p.pts<0?'<div class="neg mut">Kümmere dich bald. Bei -30 Punkten geht das Tier zurück in die Zoohandlung.</div>':''}</div>`}
