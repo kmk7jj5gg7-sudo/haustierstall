@@ -791,6 +791,11 @@ render=function(){
 render();
 })();
 </script>
+<style>/* Untere Leiste flacher (26.12.), darunter weiss, damit kein Text durchscheint */
+nav{--nu:max(8px,calc(env(safe-area-inset-bottom,0px) - 8px));bottom:var(--nu);padding:4px 6px;border-radius:22px;box-shadow:0 4px 18px #1b78b833}
+nav button{padding:4px 0;line-height:1.2}nav button i{font-size:23px}
+nav button.mid{margin-top:-20px}nav button.mid i{font-size:28px;width:52px;height:52px;border-width:3px;margin:0 auto 1px;display:flex;align-items:center;justify-content:center;line-height:1}
+body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(78px + max(8px,calc(env(safe-area-inset-bottom,0px) - 8px)));background:linear-gradient(to top,#fff 55%,rgba(255,255,255,0));z-index:5;pointer-events:none}</style>
 <!-- Aufgaben, Album, Siegerehrung, Besuche, Anleitung -->
 <style>.thumb{display:inline-block;vertical-align:top;width:31%;margin:0 1% 8px;text-align:center;font-size:12px;font-weight:700}.thumb .art{width:100%}.fehlt{opacity:.25}
 .chip{display:inline-block;border-radius:99px;padding:4px 12px;margin:0 6px 6px 0;font-weight:800;font-size:13px;background:var(--sky);color:var(--ink)}.chip.x{opacity:.35}</style>
