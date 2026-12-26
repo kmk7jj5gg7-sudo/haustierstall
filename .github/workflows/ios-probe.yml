@@ -13,7 +13,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen && cd ios && xcodegen generate
+      - run: curl -fsSL -o /tmp/x.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip && unzip -q /tmp/x.zip -d /tmp/x && echo /tmp/x/xcodegen/bin >> "$GITHUB_PATH"
+      - run: cd ios && xcodegen generate
       - name: Bauen und starten
         run: |
           set -o pipefail
