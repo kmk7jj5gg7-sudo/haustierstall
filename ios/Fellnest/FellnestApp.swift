@@ -12,7 +12,7 @@ struct FellnestApp: App {
 
 // Zeigt das Spiel. Es wird aus dem Netz geladen: Aenderungen kommen ohne neue App-Version an.
 struct Spielfenster: UIViewRepresentable {
-    static let spiel = URL(string: "https://kmk7jj5gg7-sudo.github.io/haustierstall/")!
+    static let spiel = URL(string: "https://kmk7jj5gg7-sudo.github.io/pfotania/")!
 
     // In der iPhone-App darf nichts mit Geld-Preisen stehen (Apple erlaubt nur eigene In-App-Kaeufe)
     static let ohneGeld = """
