@@ -166,6 +166,7 @@
       };
       malen(); c.appendChild(fz);
     }
+    if (window.fehlerMelden) zeile('🛠️', 'Fehler melden', 'Etwas klappt nicht?', function () { zu(); window.fehlerMelden(); });
     zeile('📄', 'Regeln und Datenschutz', 'Nutzung, Datenschutz, Impressum', function () { zu(); window.kontoRecht(); });
     if (window.logout) zeile('🚪', 'Abmelden', '', function (n) { window.logout(n); });
     zeile('🗑️', 'Konto löschen', '', function () { zu(); kontoWeg(); }, true);

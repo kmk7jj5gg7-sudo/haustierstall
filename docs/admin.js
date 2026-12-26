@@ -98,6 +98,47 @@
       }));
     });
   };
+  // ---- Fehler melden (fuer alle, sein Auftrag 26.12.): liegt in derselben Sammlung wie die Vorschlaege, erkennbar am Anfang ----
+  var FEHLER = /^\[Fehler · ([^\]]{1,20})\] /, fehlerListe = [], fEntwurf = '', fWo = 'Stall';
+  var geraet = function () { var a = navigator.userAgent; return /iPhone|iPod/.test(a) ? 'iPhone' : /iPad/.test(a) ? 'iPad' : /Android/.test(a) ? 'Android' : 'Computer'; };
+  window.fehlerMelden = function () {
+    if (!S.plock || !me) return toast('Melde dich erst an.');
+    fenster('🛠️ Fehler melden', function (c) {
+      c.appendChild(el('div', 'mut', 'Was klappt nicht? Schreib es einfach kurz auf.'));
+      var w = el('b', '', 'Wo ist es passiert?'); w.style.cssText = 'display:block;margin-top:12px'; c.appendChild(w);
+      var r = el('div'); r.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px'; c.appendChild(r);
+      ['Stall', 'Laden', 'Turniere', 'Züchter', 'Heute', 'Sonstiges'].forEach(function (n) {
+        var b = el('button', 'b' + (fWo === n ? '' : ' o'), n); b.style.cssText = 'padding:8px 13px;font-size:14px;width:auto;margin:0'; b.setAttribute('aria-pressed', fWo === n);
+        b.onclick = function () { fWo = n; Array.prototype.forEach.call(r.children, function (x) { var an = x === b; x.className = 'b' + (an ? '' : ' o'); x.setAttribute('aria-pressed', an); }); }; r.appendChild(b);
+      });
+      var t = feld('textarea', 'Zum Beispiel: Ich tippe auf Füttern, aber es passiert nichts.', 400); t.value = fEntwurf; t.oninput = function () { fEntwurf = t.value; }; c.appendChild(t);
+      var h = el('div', 'mut', 'Mitgeschickt werden dein Züchtername, die Version vom Spiel und ob du iPhone, Android oder Computer benutzt.'); h.style.cssText = 'font-size:12.5px;margin-top:8px'; c.appendChild(h);
+      var los = knopf('Abschicken', function () {
+        var text = t.value.trim();
+        if (text.length < 5) return toast('Schreib kurz auf, was nicht klappt.');
+        if (Date.now() - (S.fehlT || 0) < 60000) return toast('Warte kurz bis zur nächsten Meldung.');
+        los.disabled = true;
+        fs.collection('ideas').add({ from: me, name: String(S.pname || 'Züchter').slice(0, 24), text: ('[Fehler · ' + fWo + '] ' + text.slice(0, 400) + '\n— ' + geraet() + ', Version ' + String(window.FN_VERSION || 'App').slice(0, 12)).slice(0, 500), t: Date.now() })
+          .then(function () { S.fehlT = Date.now(); save(); fEntwurf = ''; zu(); toast('Danke! Deine Meldung ist angekommen.'); })
+          .catch(function () { los.disabled = false; toast('Das hat nicht geklappt. Prüfe dein Internet.'); });
+      });
+      c.appendChild(los);
+    });
+  };
+  function fehlerSeite() {
+    fenster('🛠️ Fehlermeldungen', function (c) {
+      zurueck(c);
+      if (!fehlerListe.length) c.appendChild(el('div', 'mut', 'Keine Fehlermeldungen. Alles gut!'));
+      fehlerListe.forEach(function (i) {
+        var box = el('div'); box.style.cssText = 'margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:10px';
+        box.appendChild(el('b', '', i.name + ' · ' + (i.text.match(FEHLER) || [])[1]));
+        box.appendChild(el('div', 'mut', new Date(i.t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'));
+        var t = el('div', '', i.text.replace(FEHLER, '')); t.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px'; box.appendChild(t);
+        box.appendChild(knopf('Erledigt (löschen)', function () { fs.doc('ideas/' + i.id).delete().catch(fehlt); }, true));
+        c.appendChild(box);
+      });
+    });
+  }
   window.ideenDa = function () { return bereit; };
   window.ideenNeu = function () { return polls.some(function (p) { return laeuft(p) && !meine(p); }); };
 
@@ -108,6 +149,7 @@
       c.appendChild(knopf('🔑 Anmeldung: ' + (anmZu ? 'geschlossen' : 'offen') + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
       c.appendChild(knopf('🚩 Meldungen' + (meldungen.length ? ' (' + meldungen.length + ')' : ''), meldeSeite));
       var f = offeneFotos().length;
+      c.appendChild(knopf('🛠️ Fehlermeldungen' + (fehlerListe.length ? ' (' + fehlerListe.length + ')' : ''), fehlerSeite));
       c.appendChild(knopf('📷 Fotos prüfen' + (f ? ' (' + f + ')' : ''), fotos));
       c.appendChild(knopf('👥 Züchter: Münzen, Leckerlis, Tiere, Sperren', spieler));
       // nur die eigenen Tiere des Betreibers (sein Ja 26.12.)
@@ -333,7 +375,7 @@
 
   function vorschlaege() {
     var daten = null;
-    var stop = fs.collection('ideas').onSnapshot(function (q) { daten = liste(q).filter(function (i) { return !i.meldung; }).sort(function (a, b) { return b.t - a.t; }); frisch(); }, function () { daten = []; fehlt(); frisch(); });
+    var stop = fs.collection('ideas').onSnapshot(function (q) { daten = liste(q).filter(function (i) { return !i.meldung && !FEHLER.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; }); frisch(); }, function () { daten = []; fehlt(); frisch(); });
     fenster('💡 Vorschläge', function (c) {
       c.appendChild(knopf('‹ Zurück', function () { stop(); window.verwaltung(); }, true));
       if (!daten) return c.appendChild(el('div', 'mut', '…'));
@@ -444,6 +486,12 @@
     fs.collection('tester').onSnapshot(function (q) { tester = {}; for (var k in FOTOS) delete FOTOS[k]; q.docs.forEach(function (d) { if (d.id.indexOf('foto_') === 0) FOTOS[d.id.slice(5)] = !!d.data().ok; else tester[d.id] = 1; }); fotosDa = true; meineFotos(); frisch(); if (tester[me] && !S.tabz) { S.tabz = 1; save(); toast('⭐ Du hast das Tester-Abzeichen bekommen!'); } neuZeichnen(); }, nichts);
     fs.doc('bans/' + me).onSnapshot(function (d) { sperre(d.exists); }, nichts);
     fs.collection('gifts').where('to', '==', me).onSnapshot(function (q) { q.docs.forEach(geschenk); }, nichts);
+    if (me === ADMIN) fs.collection('ideas').onSnapshot(function (q) {
+      fehlerListe = liste(q).filter(function (i) { return !i.meldung && FEHLER.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; });
+      var neueste = fehlerListe.length ? +fehlerListe[0].t || 0 : 0;
+      (function sagen() { if (!SYNC || !S.plock) return setTimeout(sagen, 1500); if (neueste > (S.fehlS || 0)) { S.fehlS = neueste; save(); toast('🛠️ Neue Fehlermeldung. Schau in die Verwaltung.'); } })();
+      frisch();
+    }, nichts);
     if (me === ADMIN) { fs.doc('config/zu').onSnapshot(function (d) { var war = anmZu; anmZu = d.exists; if (war !== anmZu) { frisch(); neuZeichnen(); } }, nichts); fs.collection('antrag').onSnapshot(function (q) { var mehr = q.docs.length > antraege.length; antraege = liste(q).sort(function (a, b) { return a.t - b.t; }); if (mehr) toast('🔑 Jemand möchte mitspielen. Schau in die Verwaltung.'); frisch(); neuZeichnen(); }, nichts); fs.collection('bans').onSnapshot(function (q) { bans = {}; q.docs.forEach(function (d) { bans[d.id] = d.data(); }); frisch(); }, nichts); neuZeichnen(); }
   });
 })();
