@@ -947,7 +947,7 @@ function tierliste(m){altStreicheln();S.liste=einzeln?0:1;
   return `<div class="card gruppe" style="padding:10px 12px"><div onclick="klappen('${t}')" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer"><b style="font-size:17px">${n} (${ps.length})</b><span class="mut">${hungrig?'🍖 '+hungrig+' hungrig':'✅ alle satt'} ${zu?'▸':'▾'}</span></div>${zu?'':ps.map(x=>{const [r,c]=SELTEN[stufe(x)],care_=Math.max(0,Math.min(10,x.care||0)),fehlt=[x.bowl?'':'🥣 Napf',x.toy?'':TOY[x.type][0]+' '+TOY[x.type][1]].filter(Boolean);
    return `<div class="zeile" onclick="zeigTier(${Number(x.id)})" style="border-top:1px solid var(--l3);padding:8px 0;margin-top:6px;cursor:pointer"><div style="display:flex;align-items:center;gap:10px"><div style="width:68px;flex:none">${artD(x)}</div><div style="flex:1;min-width:0;text-align:left"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:17px">${x.lieb?'❤️ ':''}${esc(x.name)} ${gz(x.sex)}${x.preg||(x.sex=='m'&&verpaart(UID,x.id).length)?' 🐣':''}</b><span class="mut" style="font-size:22px">›</span></div><span style="background:${c};color:#fff;border-radius:99px;padding:1px 9px;font-size:11px;font-weight:800">${r}</span>${cupRow(x).replace('justify-content:center;margin:6px 0','margin:3px 0;zoom:.85')}<div style="display:flex;align-items:center;gap:6px;margin-top:4px"><div class="bar" style="flex:1"><b style="width:${care_*10}%"></b></div><span class="mut" style="font-size:12px">Fürsorge ${care_}/10</span></div>${fehlt.length?`<div class="neg" style="font-size:12px;font-weight:800;padding:4px 0;text-decoration:underline" onclick="event.stopPropagation();zumZubehoer(${Number(x.id)})">Fehlt: ${fehlt.join(', ')} – hier kaufen ›</div>`:''}</div></div>
    <div class="schnell" onclick="event.stopPropagation()" style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px;margin-top:8px;cursor:default">${[['feed','🍖','Füttern','Gefüttert'],['play',TOY[x.type][0],'Spielen','Gespielt'],['pet','💙','Streicheln','Gestreichelt']].map(([k,i,w,g])=>{const da=x.done&&x.done[k];return `<button class="b ${da?'':'o'}" aria-label="${esc(x.name)} ${w}" style="margin:0;padding:9px 1px;font-size:12.5px;white-space:nowrap;${da?'background:#1b8a4a':''}" onclick="pflege(${Number(x.id)},'${k}')">${da?'✓ '+g:i+' '+w}</button>`}).join('')}</div></div>`}).join('')}</div>`}).join('');
- hero.insertAdjacentHTML('beforebegin',stallLeiste()+`<div id="gruppen">${baue()||KEINS}</div>`);
+ hero.insertAdjacentHTML('beforebegin',stallLeiste()+(window.mehrVerkaufDa&&mehrVerkaufDa()?'<button class="b o big" style="margin:0 0 12px" onclick="mehrVerkauf()">💶 Mehrere verkaufen</button>':'')+`<div id="gruppen">${baue()||KEINS}</div>`);
  window.stallNeu=()=>{const g=$('#gruppen');if(g)g.innerHTML=baue()||KEINS};
  const d=m.querySelector('.dots');if(d){if(d.nextElementSibling)d.nextElementSibling.remove();d.remove()}hero.remove();m.className=''}
 // Fortschritt oben im Stall (Zeigarnik-Effekt)
@@ -1903,6 +1903,33 @@ function karte(){const m=document.getElementById('m'),altK=document.getElementBy
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}if(m.firstElementChild!==c)m.prepend(c)}
 let warte=0;const zeichnen=render;render=function(){zeichnen.apply(this,arguments);karte();if(!warte)warte=setTimeout(()=>{warte=0;abgleich()},400)};
 setInterval(()=>{abgleich();karte()},5000);
+})();
+</script>
+<script>
+// Mehrere Tiere auf einmal an die Zoohandlung verkaufen (sein Wunsch 26.12.), gleicher Preis und gleiche Sperren wie beim einzelnen Verkauf
+(function(){
+const geht=p=>!sperre(p)&&!p.res&&!heldL(p.id)&&!young(p)&&!(S.mk&&S.mk[p.id]);
+const warum=p=>p.lieb?'❤️ Lieblingstier':sperreZucht(p)?'🔒 trächtig oder verpaart':p.res?'🔖 reserviert':heldL(p.id)?'🍼 Wurf noch nicht aufgeteilt':young(p)?'🍼 erst ab dem 4. Tag':'🏷️ schon angeboten';
+window.mehrVerkaufDa=()=>S.pets.length>=5&&S.pets.filter(geht).length>=2;
+let wahl=new Set();
+window.mehrVerkauf=()=>{wahl=new Set();zeigen()};
+function blatt(html){const alt=document.getElementById('blatt'),y=alt?alt.firstElementChild.scrollTop:0;if(alt)alt.remove();const o=document.createElement('div');o.id='blatt';o.style.zIndex=960;o.innerHTML='<div style="padding-bottom:0">'+html+'</div>';document.body.append(o);o.firstElementChild.scrollTop=y;return o}
+const fuss=h=>`<div style="position:sticky;bottom:0;background:var(--p2);padding:10px 0 calc(16px + env(safe-area-inset-bottom,0px));margin-top:8px">${h}</div>`;
+const gewaehlt=()=>S.pets.filter(p=>wahl.has(p.id)&&geht(p)),summe=l=>l.reduce((a,p)=>a+zooP(p),0),anz=n=>n===1?'1 Tier':n+' Tiere';
+const schild=p=>{const [n,c]=SELTEN[stufe(p)];return `<span style="flex:none;display:inline-block;background:${c};color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:800">${n}</span>`};
+function zeigen(){const l=S.pets.filter(geht).sort((a,b)=>stufe(a)-stufe(b)||a.type.localeCompare(b.type)||a.name.localeCompare(b.name,'de',{numeric:true})),nein=S.pets.filter(p=>!geht(p)),g=gewaehlt();
+ const zeile=(p,an,sperr)=>`<div class="z" ${sperr?'':`role="checkbox" aria-checked="${an}" tabindex="0" data-w="${p.id}"`} style="${sperr?'opacity:.6':'cursor:pointer;outline:'+(an?'3px solid var(--gd)':'0')}"><div style="width:70px;flex:none">${art(ik(p),p)}</div><div style="flex:1;min-width:0;text-align:left"><b style="overflow-wrap:anywhere">${esc(p.name)} ${gz(p.sex)}</b><div class="mut" style="font-size:13px;margin-bottom:3px">${sperr?warum(p):bname(p.type,p.breed)}</div>${sperr?'':schild(p)}</div>${sperr?'':`<div style="flex:none;text-align:center"><div style="width:28px;height:28px;margin:0 auto 3px;border-radius:9px;border:2px solid var(--gd);background:${an?'var(--gd)':'transparent'};color:#fff;font-weight:800;line-height:25px">${an?'✓':''}</div><b style="font-size:13px;white-space:nowrap">${zooP(p)} 🪙</b></div>`}</div>`;
+ const o=blatt(`<h2>💶 Mehrere verkaufen</h2><div class="mut">Tippe die Tiere an, die an die Zoohandlung gehen sollen.</div>${l.map(p=>zeile(p,wahl.has(p.id))).join('')||'<p>Gerade kannst du kein Tier verkaufen.</p>'}${nein.length?`<h3 style="margin-top:14px">Gerade nicht möglich</h3>${nein.map(p=>zeile(p,false,1)).join('')}`:''}`
+  +fuss(`<button class="b big" data-weiter ${g.length?'':'disabled'} style="margin:0">${g.length?anz(g.length)+' verkaufen · '+summe(g)+' 🪙':'Noch nichts ausgewählt'}</button><button class="b o big" data-i="zu">Abbrechen</button>`));
+ o.querySelectorAll('[data-w]').forEach(z=>z.onclick=()=>{const i=+z.dataset.w;wahl.has(i)?wahl.delete(i):wahl.add(i);zeigen()});o.querySelector('[data-weiter]').onclick=fragen}
+function fragen(){const g=gewaehlt();if(!g.length)return zeigen();const gut=g.filter(p=>stufe(p)>=2);
+ const o=blatt(`<h2>Wirklich verkaufen?</h2><p style="margin:6px 0">${anz(g.length)} für zusammen <b>${summe(g)} 🪙</b>:</p><div style="overflow-wrap:anywhere;line-height:1.6">${g.map(p=>esc(p.name)).join(', ')}</div>${gut.length?`<p style="font-weight:800">⚠️ Dabei ${gut.length===1?'ist ein besonderes Tier':'sind '+gut.length+' besondere Tiere'}: ${gut.map(p=>esc(p.name)+' ('+SELTEN[stufe(p)][0]+')').join(', ')}</p>`:''}<p class="mut">Die Tiere kommen in die Zoohandlung. Dort kann sie jeder kaufen.</p>`
+  +fuss('<button class="b big" data-ja style="margin:0">Ja, verkaufen</button><button class="b o big" data-nein>Zurück</button>'));
+ o.firstElementChild.scrollTop=0;o.querySelector('[data-nein]').onclick=zeigen;
+ o.querySelector('[data-ja]').onclick=()=>{const l=gewaehlt();o.remove();if(!l.length)return toast('Diese Tiere kannst du gerade nicht verkaufen.');
+  const v=summe(l),weg=new Set(l.map(p=>p.id)),z=Date.now();S.pets=S.pets.filter(p=>!weg.has(p.id));S.money+=v;sc=null;
+  if(DB)l.forEach(p=>DB.doc('zoo/'+UID+'_'+p.id+'_'+z).set({u:UID,price:30,pet:{...fullPet(hisAdd(p,'a',UID)),pts:0,care:0}}).catch(()=>{}));
+  wahl=new Set();save();render();toast(anz(l.length)+' verkauft. +'+v+' 🪙')}}
 })();
 </script>
 </body></html>
