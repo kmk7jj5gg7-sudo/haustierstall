@@ -68,6 +68,16 @@
       o.querySelector('#pn2').onclick = function () { gefragt(true); o.remove(); };
     }, 1000);
   }
+  // Nach einem Umzug auf eine neue Adresse: Anmeldung der alten Adresse abmelden, sonst kommt jede Nachricht doppelt
+  function altWeg() {
+    var hier = location.origin + location.pathname.replace(/[^\/]*$/, '');
+    if (!/\/pfotania\/$/.test(hier)) return Promise.resolve();
+    return navigator.serviceWorker.getRegistrations().then(function (l) {
+      return Promise.all(l.filter(function (r) { return /\/haustierstall\/$/.test(r.scope); }).map(function (r) {
+        return r.pushManager.getSubscription().then(function (s) { return s ? speichern(null, s.endpoint).then(function () { return s.unsubscribe(); }) : null; }).then(function () { return r.unregister(); });
+      }));
+    }).catch(function () {});
+  }
   window.pushKarte = function (el) { ziel = el; karte(); };
   var zeichnen = render;
   render = function () { zeichnen.apply(this, arguments); karte(); };
@@ -76,7 +86,7 @@
     clearInterval(warte);
     Promise.all([
       DB.doc('config/push').get().then(function (s) { key = s.exists ? s.data().pub : null; }).catch(function () {}),
-      geht ? navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
+      geht ? altWeg().then(function () { return navigator.serviceWorker.register('sw.js'); }).then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
         reg = r; return r.pushManager.getSubscription().then(function (s) { sub = s; if (s) return speichern(s.toJSON()); });
       }).catch(function () {}) : null
     ]).then(function () {
