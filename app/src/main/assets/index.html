@@ -402,7 +402,9 @@ function marketCards(){const ls=offers();if(!ls.length)return '';
  let h=`<div class="card"><h2>Angebote an dich</h2></div>`;
  ls.forEach(k=>{const l=MK[k],c=clean(l.pet||{});h+=`<div class="card pet">${art(ik(c),c)}<div><h2>${esc(c.name)}${c.preg?' 🐣':''}</h2><div class="mut">${bname(c.type,c.breed)} ${gz(c.sex)}, ${ageT(c.age)} · ${c.pts} P</div>${rarRow(c)}${cupRow(c)}<div class="mut">von ${esc(String(l.owner||'Züchter').slice(0,24))}</div><button class="b o" style="margin-top:8px" ${merke(c,String(l.u||''))}>Stammbaum &amp; Gene</button> <button class="b" style="margin-top:8px" data-k="${esc(k)}" onclick="buyL(this.dataset.k)">Kaufen · ${Number(l.price)||0} 🪙</button> <button class="b o" style="margin-top:8px" data-k="${esc(k)}" onclick="decline(this.dataset.k)">Ablehnen</button></div></div>`});
  return h}
-function save(){hisFix();S.upd=Date.now();try{localStorage.setItem('hs1',JSON.stringify(S))}catch(e){}pub()}
+// Startgeschenk (26.12.): Napf und Spielzeug passend zum allerersten Tier
+function starter(){if(S.startG||!S.pets.length)return;S.startG=1;if(S.nid===2&&S.pets.length===1){const p=S.pets[0];p.bowl=1;p.toy=1;S.startNeu=p.id}}
+function save(){starter();hisFix();S.upd=Date.now();try{localStorage.setItem('hs1',JSON.stringify(S))}catch(e){}pub()}
 function toast(t){const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2200)}
 const lim=p=>p.type=='hamster'?2:1;
 const FN={cat:'Katzenfutter',dog:'Hundefutter',rabbit:'Kaninchenfutter',hamster:'Hamsterfutter'},TOY={cat:['🐭','Spielmaus'],dog:['🦴','Knochen'],rabbit:['🧶','Weidenball'],hamster:['🎡','Laufrad']};
@@ -858,7 +860,7 @@ window.anleitung=(n=0)=>{let o=$('#anl');if(n){if(o)o.remove();S.intro=1;save();
  if(!o){o=document.createElement('div');o.id='anl';o.style.cssText='position:fixed;inset:0;z-index:993;background:#e8f5fd;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px)';document.body.appendChild(o)}
  const e=x=>`<div style="font-size:40px;line-height:1.2">${x}</div>`,schritte=[
   [e('🛒'),'Kaufe dein erstes Haustier','Du suchst Art und Rasse aus'],
-  [art('cat',{id:1,color:'#e0913f',spots:[],sex:'m',born:Date.now()-40*864e5,age:12}),'Versorge dein Tier','Kauf einen Napf und füttere es. Spiele mit ihm und streichle es'],
+  [art('cat',{id:1,color:'#e0913f',spots:[],sex:'m',born:Date.now()-40*864e5,age:12}),'Versorge dein Tier','Napf und Spielzeug bekommst du beim ersten Tier geschenkt. Füttere es, spiele mit ihm und streichle es'],
   [e('🛁'),'Wasche es jeden Tag','Um 0 Uhr wird es wieder dreckig. Dreckig darf es nicht zum Turnier'],
   [e('🍼'),'Züchte eigene Tiere','Männchen und Weibchen ab 10 Monaten, mit Fürsorge 10/10'],
   [e('🪙'),'Verkaufe Tiere','Ab dem 4. Tag an andere Züchter, für Münzen'],
@@ -1366,7 +1368,7 @@ function neu(ps){
   const p=ps.slice().sort((a,b)=>stufe(b)-stufe(a))[0],s=stufe(p);
   const [wort,stil,knopf]=s==3?['✨ LEGENDÄR ✨','background:linear-gradient(160deg,#fff3c4,#ffd968);border:3px solid #d99a0b;box-shadow:0 0 40px #f4b81f','background:#8a5d00']:s==2?['💜 EPISCH 💜','background:linear-gradient(160deg,#f7efff,#e2ccf7);border:3px solid #9a5bd0;box-shadow:0 0 30px #9a5bd0','background:#6d3aa0']:['','',''];
   const bild=ps.length>1?raster(ps):`<div style="width:240px;max-width:100%;margin:0 auto">${art(ik(p),p)}</div>`;
-  zeig(`${wort?`<div style="font-weight:800;letter-spacing:2px">${wort}</div>`:''}<h2 style="font-size:30px;margin:6px 0">Glückwunsch!</h2>${bild}<p style="font-weight:800">${ps.length>1?ps.length+' neue Tiere sind eingezogen.':esc(p.name)+' ist eingezogen.'}</p><button class="b big" style="${knopf}">Zum Stall</button>`,stil)}
+  zeig(`${wort?`<div style="font-weight:800;letter-spacing:2px">${wort}</div>`:''}<h2 style="font-size:30px;margin:6px 0">Glückwunsch!</h2>${bild}<p style="font-weight:800">${ps.length>1?ps.length+' neue Tiere sind eingezogen.':esc(p.name)+' ist eingezogen.'}</p>${ps.length==1&&S.startNeu===p.id?`<div style="background:#e4f6e8;border-radius:14px;padding:10px;margin:0 0 10px;font-weight:700">🎁 Dein Startgeschenk:<br>🥣 Napf und ${TOY[p.type][0]} ${TOY[p.type][1]} sind schon dabei!</div>`:''}<button class="b big" style="${knopf}">Zum Stall</button>`,stil)}
 const frei=()=>!document.querySelector('#fest,#nameask,#news,#blatt,#kfrage,#agb,.tierkarte');
 setInterval(()=>{
   if(!S||!Array.isArray(S.pets))return;
