@@ -225,6 +225,7 @@
         toast(l.length === 1 ? l[0].name + ' ist jetzt erwachsen.' : l.length + ' Tiere sind jetzt erwachsen.');
       });
       c.appendChild(w);
+      c.appendChild(knopf('✉️ Kontaktanfragen' + (kontakte().length ? ' (' + kontakte().length + ')' : ''), kontaktSeite));
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
     });
@@ -436,9 +437,31 @@
   }
   setInterval(meineFotos, 5000);
 
+  // Kontaktformular aus dem Impressum: lange Nachrichten kommen in Teilen und werden hier zusammengesetzt
+  var KONT = /^\[Kontakt (\w{1,8}) (\d)\/(\d)\] ([^\n]{1,90})\n/, kontListe = [];
+  function kontakte() {
+    var m = {};
+    kontListe.forEach(function (i) { var x = KONT.exec(String(i.text)); if (!x) return; var k = i.from + x[1], e = m[k] || (m[k] = { name: i.name, mail: x[4], t: +i.t || 0, teile: [], ids: [] }); e.teile[+x[2]] = String(i.text).slice(x[0].length); e.ids.push(i.id); });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.t - a.t; });
+  }
+  function kontaktSeite() {
+    fenster('✉️ Kontaktanfragen', function (c) {
+      zurueck(c);
+      var l = kontakte();
+      if (!l.length) c.appendChild(el('div', 'mut', 'Keine offenen Anfragen.'));
+      l.forEach(function (i) {
+        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px';
+        box.appendChild(el('b', '', i.name)); box.appendChild(el('div', 'mut', i.mail + ' · ' + new Date(i.t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })));
+        var t = el('div', '', i.teile.join('')); t.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0'; box.appendChild(t);
+        var a = el('a', 'b', '✉️ Per E-Mail antworten'); a.href = 'mailto:' + encodeURIComponent(i.mail).replace('%40', '@') + '?subject=' + encodeURIComponent('Deine Nachricht an Pfotania'); a.style.cssText = 'display:block;text-align:center;text-decoration:none;margin-bottom:8px'; box.appendChild(a);
+        box.appendChild(knopf('✅ Erledigt (löschen)', function () { if (confirm('Anfrage wirklich löschen?')) i.ids.forEach(function (id) { fs.doc('ideas/' + id).delete().catch(fehlt); }); }, true));
+        c.appendChild(box);
+      });
+    });
+  }
   function vorschlaege() {
     var daten = null;
-    var stop = fs.collection('ideas').onSnapshot(function (q) { daten = liste(q).filter(function (i) { return !i.meldung && !FEHLER.test(String(i.text)) && !UMF.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; }); frisch(); }, function () { daten = []; fehlt(); frisch(); });
+    var stop = fs.collection('ideas').onSnapshot(function (q) { daten = liste(q).filter(function (i) { return !i.meldung && !FEHLER.test(String(i.text)) && !UMF.test(String(i.text)) && !KONT.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; }); frisch(); }, function () { daten = []; fehlt(); frisch(); });
     fenster('💡 Vorschläge', function (c) {
       c.appendChild(knopf('‹ Zurück', function () { stop(); window.verwaltung(); }, true));
       if (!daten) return c.appendChild(el('div', 'mut', '…'));
@@ -476,7 +499,7 @@
 
   // ---- Freischaltung neuer Züchter (nur Betreiber) ----
   var antraege = [], anmZu = false;
-  window.anfragenNeu = function () { return antraege.length + (me === ADMIN ? offeneFotos().length + meldungen.length : 0); };
+  window.anfragenNeu = function () { return antraege.length + (me === ADMIN ? offeneFotos().length + meldungen.length + kontakte().length : 0); };
   function freischalten() {
     fenster('🔑 Anmeldung', function (c) {
       zurueck(c);
@@ -551,6 +574,9 @@
     fs.collection('gifts').where('to', '==', me).onSnapshot(function (q) { q.docs.forEach(geschenk); }, nichts);
     if (me === ADMIN) fs.collection('ideas').onSnapshot(function (q) {
       fehlerListe = liste(q).filter(function (i) { return !i.meldung && FEHLER.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; });
+      kontListe = liste(q).filter(function (i) { return !i.meldung && KONT.test(String(i.text)); });
+      var kNeu = kontakte().reduce(function (a, k) { return Math.max(a, k.t); }, 0);
+      (function sagenK() { if (!SYNC || !S.plock) return setTimeout(sagenK, 1500); if (kNeu > (S.kontS || 0)) { S.kontS = kNeu; save(); toast('✉️ Neue Kontaktanfrage. Schau in die Verwaltung.'); } })();
       umfListe = liste(q).filter(function (i) { return !i.meldung && UMF.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; });
       var neueste = fehlerListe.length ? +fehlerListe[0].t || 0 : 0;
       (function sagen() { if (!SYNC || !S.plock) return setTimeout(sagen, 1500); if (neueste > (S.fehlS || 0)) { S.fehlS = neueste; save(); toast('🛠️ Neue Fehlermeldung. Schau in die Verwaltung.'); } })();

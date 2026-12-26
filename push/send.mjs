@@ -96,6 +96,12 @@ try {
     liste.push({ key: `antrag|${x.id}|${a.t}`, uid: CHEF, title: '🔑 Neuer Züchter wartet', body: `${String(a.name || 'Jemand').slice(0, 24)} möchte mitspielen. Schau in die Verwaltung.` });
   }
 
+  // Kontaktformular: nur der Hinweis an den Betreiber, ohne Absender und Inhalt
+  if (users[CHEF]) for (const x of (await db.collection('ideas').where('t', '>', now - 7 * 864e5).get()).docs) {
+    const k = /^\[Kontakt (\w{1,8}) 1\/\d\] /.exec(String(x.data().text || ''));
+    if (k) liste.push({ key: `kontakt|${x.id}`, uid: CHEF, title: '✉️ Neue Kontaktanfrage', body: 'Jemand hat über das Impressum geschrieben. Schau in die Verwaltung.' });
+  }
+
   liste.push(...fotoHinweise);
 
   let ok = 0, fehler = 0;
