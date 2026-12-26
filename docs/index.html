@@ -483,6 +483,8 @@ function mate(id,wahl){const p=S.pets.find(x=>x.id==id);
 const ohneWarten=()=>UID===CHEF;
 // gekaufte Tiere des Betreibers haben sofort Fuersorge 10
 const kaufPflege=n=>UID===CHEF?10:n;
+// ... und jedes neue Tier, egal woher (Geburt, Wurf, Geschenk, Kauf): einmal je Tier (sein Wunsch 26.12.)
+function neuePflege(){if(!SYNC||UID!==CHEF)return;let n=0;S.pets.forEach(q=>{if(!q.s10){q.s10=1;q.care=10;n++}});if(n)save()}
 function birth(p){const g=p.preg;p.preg=null;p.cool=ohneWarten()?0:5;
  if(ohneWarten()&&g.od){const v=S.pets.find(x=>x.id==g.od);if(v&&v.vn!=null&&!(v.vo||[]).includes(UID+'_'+p.id))v.vn++}
  const st=S.pets.length;for(let i=0;i<g.n;i++)S.pets.push({id:S.nid++,type:p.type,breed:BB[p.type]?cross(p.type,g.mb,g.pb):null,name:'Baby '+T[p.type].n,fam:{m:node(p.name,p.breed,p.color,p.fam,(UID||'')+'_'+p.id,snap(p)),f:node(g.pn,g.pb,g.pc,g.ff,g.pp?(g.pu||'')+'_'+g.pp:null,g.fg?{g:g.fg,mu:g.fmu||0,mc:g.fmc||null,zm:g.fzm||0,zc:g.fzc||null,ps:g.fps||0}:null)},...kidLook(p,g),pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,sex:Math.random()<.5?'w':'m',mat:0,cool:0,his:[[Date.now(),'b',UID||'']]});
@@ -726,7 +728,7 @@ function petCard(p){if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}
  ${geschichte(p)?sec('gesch',gruppe('📜','Geschichte','Besitzer und Erfolge'),geschichte(p)):''}
  ${sec('sell',gruppe('💶','Verkaufen','an Züchter oder Zoohandlung'),`${young(p)?'<div class="mut" style="margin-top:8px">Verkauf erst ab dem 4. Tag</div>':''}<div class="row" style="margin-top:8px${young(p)?';display:none':''}">${sperre(p)?'<span class="mut">'+(sperreZucht(p)?'🔒 ':'')+sperrText(p)+'</span>':(S.mk&&S.mk[p.id]?'':`<button class="b o" onclick="sell(${p.id})">${sc==p.id?'Wirklich? Ja, '+zooP(p)+' 🪙':'Zoohandlung · '+zooP(p)+' 🪙'}</button>`)}${DB&&!sperre(p)?(S.mk&&S.mk[p.id]?`<button class="b o" onclick="unlist(${p.id})">Angebot${MK[UID+'_'+p.id]&&MK[UID+'_'+p.id].toName?' an '+esc(MK[UID+'_'+p.id].toName):''} zurückziehen</button>`:`<button class="b o" onclick="list(${p.id})">An Züchter verkaufen · ${plP(p)} 🪙</button>`):''}</div>`)}
  ${p.pts<0?'<div class="neg mut">Kümmere dich bald. Bei -30 Punkten geht das Tier zurück in die Zoohandlung.</div>':''}</div>`}
-function render(){chk();
+function render(){chk();neuePflege();
  $('#hd').textContent='Tag '+(S.day+1)+' · 🪙 '+S.money+' · 🍪 '+(S.treats||0);
  $('#nav').innerHTML=[['stall','Stall'],['shop','Laden'],['show','Wettbewerb'],['quiz','Quiz'],['players','Züchter']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()"><i>${{stall:'🏠',shop:'🛍️',show:'🏆',quiz:'❓',players:'👥'}[t[0]]}</i>${t[1]}${t[0]=='players'&&offers().length?' 🏷️':''}${t[0]=='stall'&&dadTurn().length?' 🍼':''}</button>`).join('');
  let h='';
