@@ -58,8 +58,8 @@
     'auth/operation-not-allowed': 'In Firebase ist „E-Mail-Adresse/Passwort“ noch nicht aktiviert.',
     'auth/configuration-not-found': 'In Firebase ist die Anmeldung (Authentication) noch nicht eingerichtet.'
   };
-  // Gast-Start: erst true setzen, wenn in Firebase unter Authentication „Anonym“ eingeschaltet ist
-  var GAST_AN = false;
+  // Gast-Start: „Anonym“ ist in Firebase seit 26.12. eingeschaltet. Auf false setzen, um ihn wieder auszuschalten
+  var GAST_AN = true;
   function start() {
     var o = screen('<div style="text-align:center"><img src="icon-192.png" alt="" style="width:92px;height:92px;border-radius:22px"><h3 style="margin:10px 0 4px;font-size:26px">Fellnest</h3>' +
       '<p style="margin:0 0 14px">Hol dir dein erstes Tier und kümmere dich darum. Kostenlos und ohne Anmeldung.</p></div><div id="lx" class="mut" role="status"></div>' +
