@@ -1,3 +1,34 @@
+// Neueste Version sicherstellen (26.12.): Handys zeigten manchmal eine alte Startseite aus dem Zwischenspeicher.
+// Vergleicht FN_VERSION (in index.html) mit version.json auf dem Server. Alte Kopien ohne FN_VERSION laden ebenfalls neu.
+(function () {
+  if (!/(^|\.)github\.io$|^fellnest\.test$/.test(location.hostname) || !window.fetch) return;
+  var zuletzt = 0, start = Date.now();
+  function merk(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; }
+  function beschaeftigt() {
+    if (Date.now() - start < 15000) return false;
+    var a = document.activeElement;
+    return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || !!document.querySelector('#blatt,#fest,#box,#chat,#wasch,.tierkarte,.recht,[data-lauf]');
+  }
+  function pruefen() {
+    if (document.hidden || Date.now() - zuletzt < 60000) return;
+    zuletzt = Date.now();
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var v = j && j.v;
+      if (typeof v !== 'string' || !/^[0-9a-f]{12}$/.test(v) || v === window.FN_VERSION) return;
+      if (beschaeftigt()) { zuletzt = 0; return; }
+      var m = String(merk('fn_neu') || '').split('|');
+      if (m[0] === v && Date.now() - (+m[1] || 0) < 120000) return; // nicht im Kreis laden
+      merk('fn_neu', v + '|' + Date.now());
+      var q = new URLSearchParams(location.search); q.set('v', v);
+      var los = function () { location.replace(location.pathname + '?' + q.toString()); };
+      fetch(location.pathname, { cache: 'reload' }).then(los, los);
+    }).catch(function () {});
+  }
+  pruefen();
+  document.addEventListener('visibilitychange', pruefen);
+  window.addEventListener('pageshow', pruefen);
+  setInterval(pruefen, 120000);
+})();
 // Verbindet das Spiel mit Firebase (gleiche Funktionen wie vorher bei Claude).
 // Daten werden als Text gespeichert, weil Firestore keine verschachtelten Listen erlaubt.
 (function () {
