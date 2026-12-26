@@ -1643,6 +1643,9 @@ const t=setInterval(()=>{if(!SYNC)return;clearInterval(t);let n=0;const geh=o=>{
 // einmalig auf seinen Wunsch (26.12., 04:50): alle eigenen Tiere erwachsen, Fuersorge 10
 (function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;clearInterval(t);if(S.ew3||!S.pets.length)return;S.ew3=1;
  S.pets.forEach(q=>{if(isBaby(q)){q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=12}q.care=10});save();render();toast('🐾 Alle deine Tiere sind erwachsen und haben Fürsorge 10/10')},2300)})();
+// einmalig auf seinen Wunsch (26.12., 05:11, zweites Mal): alle eigenen Tiere erwachsen
+(function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;clearInterval(t);if(S.ew4||!S.pets.length)return;S.ew4=1;
+ S.pets.forEach(q=>{if(isBaby(q)){q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=12}});save();render();toast('🐾 Alle deine Tiere sind erwachsen')},4200)})();
 (function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;clearInterval(t);if(S.pw2)return;const l=S.pets.filter(p=>p.sex!='m'&&String(p.name).trim().toLowerCase()==='nala');if(!l.length)return;S.pw2=1;l.forEach(p=>p.cool=0);save();render();toast('💙 Nala hat keine Pause mehr')},1500)})(); // einmalig auf seinen Wunsch (26.12.): Pause nach der Geburt weg
 (function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;if(S.vk1){clearInterval(t);return}if(!S.gb1)return;clearInterval(t);S.vk1=1;
  const l=S.pets.filter(q=>young(q));l.forEach(q=>{q.born=Date.now()-3*864e5-6e4;q.age=Math.max(1,+q.age||0)});save();if(l.length){render();toast('🍼 '+(l.length==1?'Dein Baby ist':'Deine '+l.length+' Babys sind')+' jetzt alt genug zum Verkaufen.')}},1700)})();
