@@ -58,7 +58,7 @@ final class Waechter: NSObject, WKNavigationDelegate, WKUIDelegate {
         let seite = """
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <body style="font:18px -apple-system;text-align:center;padding:40vh 24px;color:#17384d">
-        <p>Keine Verbindung. Fellnest braucht Internet.</p>
+        <p>Keine Verbindung. Pfotania braucht Internet.</p>
         <a href="\(Spielfenster.spiel.absoluteString)" style="font-size:20px">Nochmal versuchen</a></body>
         """
         web.loadHTMLString(seite, baseURL: nil)

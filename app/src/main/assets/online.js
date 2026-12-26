@@ -61,7 +61,7 @@
   // Gast-Start: „Anonym“ ist in Firebase seit 26.12. eingeschaltet. Auf false setzen, um ihn wieder auszuschalten
   var GAST_AN = true;
   function start() {
-    var o = screen('<div style="text-align:center"><img src="icon-192.png" alt="" style="width:92px;height:92px;border-radius:22px"><h3 style="margin:10px 0 4px;font-size:26px">Fellnest</h3>' +
+    var o = screen('<div style="text-align:center"><img src="icon-192.png" alt="" style="width:92px;height:92px;border-radius:22px"><h3 style="margin:10px 0 4px;font-size:26px">Pfotania</h3>' +
       '<p style="margin:0 0 14px">Hol dir dein erstes Tier und kümmere dich darum. Kostenlos und ohne Anmeldung.</p></div><div id="lx" class="mut" role="status"></div>' +
       '<button class="b big" id="g1" style="width:100%">Sofort losspielen</button>' +
       '<button class="b o big" id="g2" style="width:100%;margin-top:8px">Ich habe schon ein Konto</button>' +
@@ -110,7 +110,7 @@
   }
   function form() {
     var field = 'style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px"';
-    var o = screen('<h3>Fellnest</h3><input type="text" inputmode="email" autocapitalize="off" id="lm" placeholder="E-Mail" ' + field + '>' +
+    var o = screen('<h3>Pfotania</h3><input type="text" inputmode="email" autocapitalize="off" id="lm" placeholder="E-Mail" ' + field + '>' +
       '<input type="password" id="lp" placeholder="Passwort (mind. 6 Zeichen)" ' + field + '><div id="lx" class="mut" style="margin-bottom:8px"></div>' +
       '<button class="b" id="l1" style="width:100%">Anmelden</button><button class="b o" id="l2" style="width:100%;margin-top:8px">Neues Konto erstellen</button>' +
       '<button class="b o" id="l3" style="width:100%;margin-top:8px">Passwort vergessen</button>' +

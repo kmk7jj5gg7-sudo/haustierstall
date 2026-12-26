@@ -1,7 +1,7 @@
-# Fellnest auf TestFlight
+# Pfotania auf TestFlight
 
 1. Apple Developer Program beitreten (App "Apple Developer" auf dem iPhone -> Account -> Enroll). 99 pro Jahr, ab 18.
-2. appstoreconnect.apple.com -> Apps -> + -> Neue App: iOS, Name Fellnest, Sprache Deutsch,
+2. appstoreconnect.apple.com -> Apps -> + -> Neue App: iOS, Name Pfotania, Sprache Deutsch,
    Bundle-ID de.gossmann.fellnest (vorher unter developer.apple.com -> Identifiers anlegen), SKU fellnest.
 3. App Store Connect -> Benutzer und Zugriff -> Integrationen -> App Store Connect API -> Schluessel mit Rolle Admin erstellen,
    die .p8-Datei einmal herunterladen.

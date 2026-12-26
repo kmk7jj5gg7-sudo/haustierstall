@@ -2,7 +2,7 @@
 self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data.json(); } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.title || 'Fellnest', { body: d.body || '', icon: 'icon-192.png', tag: d.tag }));
+  e.waitUntil(self.registration.showNotification(d.title || 'Pfotania', { body: d.body || '', icon: 'icon-192.png', tag: d.tag }));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();

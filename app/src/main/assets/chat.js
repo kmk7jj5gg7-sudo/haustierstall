@@ -5,7 +5,7 @@
   var MAX = 300;
   var alle = function () { return post().concat(outbox).sort(function (a, b) { return a.t - b.t; }); };
   // Begruessung vom Betreiber (sein Wunsch 26.12.): steht nur auf dem Geraet neuer Zuechter, wird nicht verschickt
-  var gruss = function () { return S.wk && me && me !== CHEF ? [{ from: CHEF, to: me, name: 'Admin Arthur', t: S.wk, text: 'Willkommen in Fellnest! 🐾 Schön, dass du da bist. Bei Fragen schreib mir einfach hier. Viel Spaß!' }] : []; };
+  var gruss = function () { return S.wk && me && me !== CHEF ? [{ from: CHEF, to: me, name: 'Admin Arthur', t: S.wk, text: 'Willkommen in Pfotania! 🐾 Schön, dass du da bist. Bei Fragen schreib mir einfach hier. Viel Spaß!' }] : []; };
   var post = function () { return inbox.concat(gruss()); };
   var peer = function (m) { return m.from === me ? m.to : m.from; };
   var blocked = function (u) { return (S.blocked || []).indexOf(u) >= 0; };
