@@ -1,0 +1,25 @@
+name: App anmelden
+on:
+  push:
+    paths: ['push/app-start']
+permissions:
+  contents: write
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+        working-directory: push
+      - run: node app-anmelden.mjs
+        working-directory: push
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - run: |
+          git config user.name "Pfotania"; git config user.email "noreply@github.com"
+          git add app/src/main/res/values/firebase.xml
+          git diff --cached --quiet || (git commit -qm "Android-App in Firebase angemeldet" && git pull -q --rebase origin main && git push -q origin HEAD:main)

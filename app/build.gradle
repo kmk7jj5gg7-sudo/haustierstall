@@ -2,7 +2,15 @@ plugins { id 'com.android.application' }
 android {
     namespace 'de.haustierstall.app'
     compileSdk 36
-    defaultConfig { applicationId 'de.pfotania.app'; minSdk 24; targetSdk 36; versionCode 1; versionName '1.0' }
+    defaultConfig { applicationId 'de.pfotania.app'; minSdk 24; targetSdk 36; versionCode Integer.parseInt(System.getenv('NUMMER') ?: '1'); versionName '1.0' }
+    // Schluessel liegt nie im oeffentlichen Projekt, nur in den GitHub-Secrets und bei Arthur
+    signingConfigs { google {
+        if (System.getenv('SCHLUESSEL_DATEI')) { storeFile file(System.getenv('SCHLUESSEL_DATEI')); storePassword System.getenv('SCHLUESSEL_PASSWORT'); keyAlias 'pfotania'; keyPassword System.getenv('SCHLUESSEL_PASSWORT') }
+    } }
+    buildTypes { release { minifyEnabled false; if (System.getenv('SCHLUESSEL_DATEI')) signingConfig signingConfigs.google } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
-dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'com.google.firebase:firebase-messaging:25.0.1'
+}

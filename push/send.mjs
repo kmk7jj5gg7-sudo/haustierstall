@@ -12,6 +12,11 @@ const db = admin.firestore();
 const fotoH = d => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < d.length; i++) { const c = d.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
   a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909);
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36) + '-' + d.length; };
+// Browser bekommen Web-Push, die Android-App (sub.fcm) bekommt es ueber Firebase
+const schicken = (sub, n, ttl) => sub.fcm
+  ? admin.messaging().send({ token: sub.fcm, notification: { title: n.title, body: n.body }, android: { priority: 'high', ttl: ttl * 1000, notification: { tag: String(n.tag).slice(0, 200), channelId: 'pfotania' } } })
+  : webpush.sendNotification(sub, JSON.stringify(n), { TTL: ttl });
+const verfallen = e => e.statusCode === 404 || e.statusCode === 410 || e.code === 'messaging/registration-token-not-registered';
 const lesen = s => { try { return s.exists ? JSON.parse(s.data().j) : null; } catch { return null; } };
 const packen = o => ({ j: JSON.stringify(o) });
 const alle = async name => Object.fromEntries((await db.collection(name).get()).docs.map(x => [x.id, lesen(x) || {}]));
@@ -79,7 +84,7 @@ try {
   if (process.env.TEST === 'true') { // von Hand gestartet: Probemeldung an alle, die eingeschaltet haben
     let gut = 0, schlecht = 0;
     for (const u of Object.values(users)) for (const sub of u.subs) {
-      try { await webpush.sendNotification(sub, JSON.stringify({ title: '🐾 Pfotania', body: 'Test: Die Benachrichtigungen funktionieren.', tag: 'test' }), { TTL: 3600 }); gut++; } catch { schlecht++; }
+      try { await schicken(sub, { title: '🐾 Pfotania', body: 'Test: Die Benachrichtigungen funktionieren.', tag: 'test' }, 3600); gut++; } catch { schlecht++; }
     }
     console.log(`Test verschickt: ${gut}, fehlgeschlagen: ${schlecht}`);
     process.exit(0);
@@ -109,10 +114,10 @@ try {
     for (const k of n.keys) stand.sent[k] = now;
     const u = users[n.uid];
     for (const sub of [...u.subs]) {
-      try { await webpush.sendNotification(sub, JSON.stringify({ title: n.title, body: n.body, tag: n.key }), { TTL: 86400 }); ok++; }
+      try { await schicken(sub, { title: n.title, body: n.body, tag: n.key }, 86400); ok++; }
       catch (e) {
         fehler++;
-        if (e.statusCode === 404 || e.statusCode === 410) { u.subs = u.subs.filter(x => x !== sub); await db.doc(`data/users/${n.uid}/push`).set(packen({ subs: u.subs })); }
+        if (verfallen(e)) { u.subs = u.subs.filter(x => x !== sub); await db.doc(`data/users/${n.uid}/push`).set(packen({ subs: u.subs })); }
       }
     }
   }
