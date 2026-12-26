@@ -44,25 +44,28 @@
       auth.sendPasswordResetEmail(mail()).then(function () { say('Wenn es ein Konto gibt, kommt jetzt eine E-Mail zum Zurücksetzen.'); }).catch(fail);
     };
   }
-  // Testphase: Neue Züchter muessen vom Betreiber freigeschaltet werden. Wer schon mitspielt (players/uid), bleibt drin.
+  // Jeder kann mitspielen. Nur wenn der Betreiber die Anmeldung schliesst (config/zu), muessen Neue freigeschaltet werden.
   // Bei Fehlern (kein Netz, alte Regeln) geht es weiter; die eigentliche Sperre sitzt in firestore.rules.
   function freigabe(uid, weiter) {
     fs.doc('players/' + uid).get().then(function (p) {
       if (p.exists) return weiter();
       return fs.doc('ok/' + uid).get().then(function (f) {
         if (f.exists) return weiter();
-        return fs.doc('antrag/' + uid).get().then(function (a) { warten(uid, a.exists); });
+        return fs.doc('config/zu').get().then(function (z) {
+          if (!z.exists) return weiter();
+          return fs.doc('antrag/' + uid).get().then(function (a) { warten(uid, a.exists); });
+        });
       });
     }).catch(weiter);
   }
   function warten(uid, gesendet) {
-    var o = screen('<h3>Fellnest ist in der Testphase</h3><p id="wt"></p>' +
+    var o = screen('<h3>Die Anmeldung ist gerade geschlossen</h3><p id="wt"></p>' +
       '<input type="text" id="wn" maxlength="24" placeholder="Dein Name" style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;font-size:16px;padding:12px;border:1px solid #bfe3f7;border-radius:12px">' +
       '<div id="wx" class="mut" style="margin-bottom:8px"></div><button class="b" id="w1" style="width:100%">Anfrage senden</button>' +
       '<button class="b o" id="w2" style="width:100%;margin-top:8px">Abmelden</button>');
     var name = o.querySelector('#wn'), knopf = o.querySelector('#w1'), text = o.querySelector('#wt'), info = o.querySelector('#wx');
     var stand = function (da) {
-      text.textContent = da ? 'Deine Anfrage ist angekommen. Sobald du freigeschaltet bist, geht es hier von selbst weiter.' : 'Neue Züchter werden erst freigeschaltet. Schreib deinen Namen, damit man dich erkennt.';
+      text.textContent = da ? 'Deine Anfrage ist angekommen. Sobald du freigeschaltet bist, geht es hier von selbst weiter.' : 'Neue Züchter werden gerade einzeln freigeschaltet. Schreib deinen Namen, damit man dich erkennt.';
       name.style.display = knopf.style.display = da ? 'none' : '';
     };
     stand(gesendet);
@@ -77,6 +80,7 @@
     };
     o.querySelector('#w2').onclick = function () { auth.signOut().then(function () { location.reload(); }); };
     fs.doc('ok/' + uid).onSnapshot(function (f) { if (f.exists) location.reload(); }, function () {});
+    fs.doc('config/zu').onSnapshot(function (z) { if (!z.exists && !z.metadata.fromCache) location.reload(); }, function () {});
   }
   var login = new Promise(function (ok) {
     auth.onAuthStateChanged(function (u) {

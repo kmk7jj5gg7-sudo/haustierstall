@@ -105,7 +105,7 @@
   window.verwalterDa = function () { return me === ADMIN; };
   window.verwaltung = function () {
     fenster('🛠️ Verwaltung', function (c) {
-      c.appendChild(knopf('🔑 Neue Züchter freischalten' + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
+      c.appendChild(knopf('🔑 Anmeldung: ' + (anmZu ? 'geschlossen' : 'offen') + (antraege.length ? ' (' + antraege.length + ')' : ''), freischalten));
       c.appendChild(knopf('🚩 Meldungen' + (meldungen.length ? ' (' + meldungen.length + ')' : ''), meldeSeite));
       var f = offeneFotos().length;
       c.appendChild(knopf('📷 Fotos prüfen' + (f ? ' (' + f + ')' : ''), fotos));
@@ -314,12 +314,17 @@
   }
 
   // ---- Freischaltung neuer Züchter (nur Betreiber) ----
-  var antraege = [];
+  var antraege = [], anmZu = false;
   window.anfragenNeu = function () { return antraege.length + (me === ADMIN ? offeneFotos().length + meldungen.length : 0); };
   function freischalten() {
-    fenster('🔑 Neue Züchter', function (c) {
+    fenster('🔑 Anmeldung', function (c) {
       zurueck(c);
-      if (!antraege.length) c.appendChild(el('div', 'mut', 'Gerade wartet niemand.'));
+      c.appendChild(el('div', 'mut', anmZu ? 'Die Anmeldung ist geschlossen. Neue Züchter kommen nur mit deiner Freischaltung rein.' : 'Die Anmeldung ist offen. Jeder kann sofort mitspielen.'));
+      c.appendChild(knopf(anmZu ? '🔓 Anmeldung öffnen' : '🔒 Anmeldung schließen', function () {
+        var r = fs.doc('config/zu'), neu = !anmZu;
+        (neu ? r.set({ t: Date.now() }) : r.delete()).then(function () { toast(neu ? 'Anmeldung geschlossen.' : 'Anmeldung offen.'); }).catch(fehlt);
+      }));
+      if (!antraege.length) { if (anmZu) c.appendChild(el('div', 'mut', 'Gerade wartet niemand.')); }
       antraege.forEach(function (a) {
         var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid #bfe3f7;border-radius:14px;padding:10px';
         box.appendChild(el('b', '', String(a.name || 'Ohne Namen').slice(0, 24)));
@@ -375,6 +380,6 @@
     fs.collection('tester').onSnapshot(function (q) { tester = {}; for (var k in FOTOS) delete FOTOS[k]; q.docs.forEach(function (d) { if (d.id.indexOf('foto_') === 0) FOTOS[d.id.slice(5)] = !!d.data().ok; else tester[d.id] = 1; }); fotosDa = true; meineFotos(); frisch(); if (tester[me] && !S.tabz) { S.tabz = 1; save(); toast('⭐ Du hast das Tester-Abzeichen bekommen!'); } neuZeichnen(); }, nichts);
     fs.doc('bans/' + me).onSnapshot(function (d) { sperre(d.exists); }, nichts);
     fs.collection('gifts').where('to', '==', me).onSnapshot(function (q) { q.docs.forEach(geschenk); }, nichts);
-    if (me === ADMIN) { fs.collection('antrag').onSnapshot(function (q) { var mehr = q.docs.length > antraege.length; antraege = liste(q).sort(function (a, b) { return a.t - b.t; }); if (mehr) toast('🔑 Jemand möchte mitspielen. Schau in die Verwaltung.'); frisch(); neuZeichnen(); }, nichts); fs.collection('bans').onSnapshot(function (q) { bans = {}; q.docs.forEach(function (d) { bans[d.id] = d.data(); }); frisch(); }, nichts); neuZeichnen(); }
+    if (me === ADMIN) { fs.doc('config/zu').onSnapshot(function (d) { var war = anmZu; anmZu = d.exists; if (war !== anmZu) { frisch(); neuZeichnen(); } }, nichts); fs.collection('antrag').onSnapshot(function (q) { var mehr = q.docs.length > antraege.length; antraege = liste(q).sort(function (a, b) { return a.t - b.t; }); if (mehr) toast('🔑 Jemand möchte mitspielen. Schau in die Verwaltung.'); frisch(); neuZeichnen(); }, nichts); fs.collection('bans').onSnapshot(function (q) { bans = {}; q.docs.forEach(function (d) { bans[d.id] = d.data(); }); frisch(); }, nichts); neuZeichnen(); }
   });
 })();
