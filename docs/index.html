@@ -45,8 +45,8 @@ const T={cat:{n:'Katze',p:30,e:'😺'},dog:{n:'Hund',p:30,e:'🐶'},rabbit:{n:'K
 const COL=['#ffffff','#e0913f','#a85a24','#6b3615','#4a4240','#333333','#d8d8d8','#f7e9d7','#c7b4a6','#c4521e','#f3ddae','#9a948e','#e8c9b0']; // #4a4240 = schwarz; danach dunkelgrau, hellgrau, elfenbein, taupe
 // Schwarz wird tiefschwarz gezeigt; gespeichert bleibt der alte Wert, damit alle Tiere und Staemme passen
 const sicht=c=>c==='#4a4240'?'#1c1c1e':c==='#e86a10'?'#f29a2e':c; // Orange wird als Mandarine gezeigt
-// Orange gibt es nur bei Katzen
-const ORANGE='#e86a10',farben=t=>t=='cat'?[...COL,ORANGE]:COL;
+// Orange gibt es nur bei Katzen, Fuchsrot bei Katzen nicht mehr (26.12.)
+const ORANGE='#e86a10',farben=t=>t=='cat'?[...COL.filter(c=>c!='#c4521e'),ORANGE]:COL;
 const OLDC={'#f1c98e':'#e0913f','#d9a066':'#e0913f','#e8b4a0':'#e0913f','#f6d7a7':'#e0913f','#8a7258':'#a85a24','#e9b6a0':'#a85a24','#b9b0a5':'#4a4240','#3a3a3a':'#4a4240','#6b4a2f':'#6b3615','#c77b3b':'#a85a24','#c9d6e8':'#ffffff','#cfd8e8':'#ffffff','#c9e2b3':'#ffffff','#e8c9ee':'#ffffff'};
 const fix=c=>OLDC[c]||c;
 const NM={dog:'Windhund',dackel:'Dackel',mops:'Mops',cat:'Hauskatze',siam:'Siamkatze',perser:'Perserkatze',hamster:'Goldhamster',zwerg:'Zwerghamster',teddy:'Teddyhamster'};
@@ -127,7 +127,7 @@ const boxGene=l=>Object.assign(l,{rz:!l.zm&&Math.random()<.03?pk([1,2,3]):0,rzc:
 const PREIS={tier:30,neu:[20,40],farbe:10,muster:5,zeichen:25};
 const wunsch=()=>pick.w||(pick.w={g:null,mu:null,zm:null,zc:'#ffffff'});
 const extra=w=>(w.g?PREIS.farbe:0)+(w.mu!=null?PREIS.muster:0)+(w.zm?PREIS.zeichen:0);
-function wurf(w,t){let l=look(null,false,t);if(w.g)l=fromG(w.g.map(c=>farben(t).includes(c)?c:COL[1]));if(w.mu!=null)Object.assign(l,{mu:w.mu,mc:w.mu?pk(farben(t).filter(c=>c!=colorsOf(l.g)[0][0])):null});
+function wurf(w,t){let l=look(null,false,t);if(w.g)l=fromG(w.g.map(c=>farben(t).includes(c)?c:COL[1]),t);if(w.mu!=null)Object.assign(l,{mu:w.mu,mc:w.mu?pk(farben(t).filter(c=>c!=colorsOf(l.g)[0][0])):null});
  if(w.zm)Object.assign(l,{zm:w.zm,zc:w.zc});else Object.assign(l,Math.random()<.005?{zm:pk([1,2,3]),zc:zfarbe(colorsOf(l.g)[0][0])}:{zm:0,zc:null});return boxGene(l)}
 function wahl(k,v){const w=wunsch();if(k=='g')w.g=v?['#ffffff','#e0913f','#4a4240']:null;else if(k.startsWith('g'))w.g[+k[1]]=v;else w[k]=v;render()}
 function wunschKarte(sel){const w=wunsch(),t=sel?bk(pic(sel)):pick.t;
