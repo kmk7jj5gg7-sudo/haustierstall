@@ -1635,6 +1635,9 @@ const t=setInterval(()=>{if(!SYNC)return;clearInterval(t);let n=0;const geh=o=>{
  S.pw3=1;p.preg=null;p.cool=0;p.care=10;p.mat=Math.max(2,(+p.mat||0)-1);save();render();toast('❤️ Nala ist wieder frei. Tippe bei ihr auf „Paaren“ und such den Vater aus.')},1900)})();
 // beim Betreiber: laufende Traechtigkeiten und Pausen beim Start beenden
 (function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;clearInterval(t);let n=0;S.pets.forEach(q=>{if(q.cool>0){q.cool=0;n++}if(q.preg&&q.preg.t>Date.now()){q.preg.t=Date.now();n++}});if(n){save();render()}},3500)})();
+// einmalig auf seinen Wunsch (26.12., 05:06): Nora bekommt 10 Punkte
+(function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;clearInterval(t);if(S.no10)return;const p=S.pets.find(q=>String(q.name).trim().toLowerCase()==='nora');if(!p)return;
+ S.no10=1;p.pts=(+p.pts||0)+10;save();render();toast('⭐ Nora hat 10 Punkte mehr: jetzt '+p.pts)},2700)})();
 // einmalig auf seinen Wunsch (26.12., 04:50): alle eigenen Tiere erwachsen, Fuersorge 10
 (function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;clearInterval(t);if(S.ew3||!S.pets.length)return;S.ew3=1;
  S.pets.forEach(q=>{if(isBaby(q)){q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=12}q.care=10});save();render();toast('🐾 Alle deine Tiere sind erwachsen und haben Fürsorge 10/10')},2300)})();
