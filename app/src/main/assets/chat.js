@@ -3,20 +3,23 @@
   if (!window.firebase || !firebase.apps.length) return;
   var fs = firebase.firestore(), me = null, inbox = [], outbox = [], offen = null, fehler = false;
   var MAX = 300;
-  var alle = function () { return inbox.concat(outbox).sort(function (a, b) { return a.t - b.t; }); };
+  var alle = function () { return post().concat(outbox).sort(function (a, b) { return a.t - b.t; }); };
+  // Begruessung vom Betreiber (sein Wunsch 26.12.): steht nur auf dem Geraet neuer Zuechter, wird nicht verschickt
+  var gruss = function () { return S.wk && me && me !== CHEF ? [{ from: CHEF, to: me, name: 'Admin Arthur', t: S.wk, text: 'Willkommen in Fellnest! 🐾 Schön, dass du da bist. Bei Fragen schreib mir einfach hier. Viel Spaß!' }] : []; };
+  var post = function () { return inbox.concat(gruss()); };
   var peer = function (m) { return m.from === me ? m.to : m.from; };
   var blocked = function (u) { return (S.blocked || []).indexOf(u) >= 0; };
   var nameOf = function (u) {
     if (PL[u] && PL[u].name) return PL[u].name;
-    var m = inbox.filter(function (x) { return x.from === u; }).pop();
+    var m = post().filter(function (x) { return x.from === u; }).pop();
     return (m && m.name) || 'Züchter';
   };
   var neu = function (u) {
     var seen = (S.seen && S.seen[u]) || 0;
-    return inbox.filter(function (m) { return m.from === u && m.t > seen && !blocked(u); }).length;
+    return post().filter(function (m) { return m.from === u && m.t > seen && !blocked(u); }).length;
   };
   var neuGesamt = function () {
-    var us = {}; inbox.forEach(function (m) { us[m.from] = 1; });
+    var us = {}; post().forEach(function (m) { us[m.from] = 1; });
     return Object.keys(us).reduce(function (n, u) { return n + neu(u); }, 0);
   };
   var zeit = function (t) { return new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); };
@@ -93,8 +96,8 @@
     var o = el('div'); o.id = 'chat';
     o.style.cssText = 'position:fixed;inset:0;z-index:990;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:12px;padding-top:max(12px,env(safe-area-inset-top))';
     var card = el('div', 'card'); card.style.cssText = 'width:100%;max-width:420px;height:70vh;display:flex;flex-direction:column;margin:0';
-    var head = el('div'); head.style.cssText = 'display:flex;gap:6px;align-items:center';
-    var h = el('h3', '', dot(u) + ' ' + nameOf(u)); h.style.cssText = 'flex:1;margin:0;overflow-wrap:anywhere';
+    var head = el('div'); head.style.cssText = 'display:flex;gap:6px;align-items:center;flex-wrap:wrap';
+    var h = el('h3', '', dot(u) + ' ' + nameOf(u)); h.style.cssText = 'flex:1 1 100%;margin:0;overflow-wrap:anywhere';
     var bl = el('button', 'b o', 'Blockieren'), zu = el('button', 'b o', 'Schließen'), me_ = el('button', 'b o', '🚩');
     me_.title = 'Melden'; me_.setAttribute('aria-label', 'Melden'); me_.onclick = function () { window.melden(u, nameOf(u)); };
     head.appendChild(h); head.appendChild(me_); head.appendChild(bl); head.appendChild(zu);
