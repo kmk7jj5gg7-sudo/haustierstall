@@ -402,7 +402,7 @@ function zooCards(){if(!DB)return '';Object.keys(ZO).forEach(k=>{if(ZO[k]&&zooTo
  return `<div class="card"><h2>Zurückgegebene Tiere</h2>${ls.length?'':'<div class="mut">Gerade wartet hier kein Tier.</div>'}</div>`+ls.map(k=>{const l=ZO[k],c=clean(l.pet||{});c.pts=0;c.age=Math.floor((Date.now()-(+(l.pet||{}).born||Date.now()))/(3*864e5));return `<div class="card pet" style="cursor:pointer" data-k="${esc(k)}" onclick="zooInfo(this.dataset.k)">${art(ik(c),c)}<div><h2>${esc(c.name)}</h2><div class="mut">${bname(c.type,c.breed)} ${gz(c.sex)}, ${ageT(c.age)} · ${c.pts} P</div>${rarRow(c)}${cupRow(c)||'<div class="mut" style="font-size:12px">Keine Pokale oder Schleifen</div>'}${l.u===UID?'<div class="mut">Von dir verkauft</div>':''}<button class="b" style="margin-top:8px" data-k="${esc(k)}" onclick="event.stopPropagation();buyZ(this.dataset.k)">Kaufen · 30 🪙</button> <button class="b o" style="margin-top:8px">Stammbaum &amp; Gene</button></div></div>`}).join('')}
 async function buyZ(k){const l=ZO[k];if(!l)return;if(zooTot(l)){render();return toast('Das Tier ist an Altersschwäche gestorben.')}if(S.money<30)return toast('Zu wenig Geld.');
  try{const r=DB.doc('zoo/'+k),s=await r.get();if(!s.exists)return toast('Schon verkauft.');const d=s.data();await r.delete();delete ZO[k];
- S.money-=30;const c=cleanFull(d.pet||{});if(d.u&&d.pet&&d.pet.id)c.fk=fkOk([...(c.fk||[]),d.u+'_'+d.pet.id]);c.pts=0;c.care=0;c.id=S.nid++;hisAdd(c,'z',UID);S.pets.push(c);S.sel=c.id;save();render();toast(c.name+' gehört jetzt dir!')}catch(e){toast('Kauf fehlgeschlagen.')}}
+ S.money-=30;const c=cleanFull(d.pet||{});if(d.u&&d.pet&&d.pet.id)c.fk=fkOk([...(c.fk||[]),d.u+'_'+d.pet.id]);c.pts=0;c.care=kaufPflege(0);c.id=S.nid++;hisAdd(c,'z',UID);S.pets.push(c);S.sel=c.id;save();render();toast(c.name+' gehört jetzt dir!')}catch(e){toast('Kauf fehlgeschlagen.')}}
 function marketCards(){const ls=offers();if(!ls.length)return '';
  let h=`<div class="card"><h2>Angebote an dich</h2></div>`;
  ls.forEach(k=>{const l=MK[k],c=clean(l.pet||{});h+=`<div class="card pet">${art(ik(c),c)}<div><h2>${esc(c.name)}${c.preg?' 🐣':''}</h2><div class="mut">${bname(c.type,c.breed)} ${gz(c.sex)}, ${ageT(c.age)} · ${c.pts} P</div>${rarRow(c)}${cupRow(c)}<div class="mut">von ${esc(String(l.owner||'Züchter').slice(0,24))}</div><button class="b o" style="margin-top:8px" ${merke(c,String(l.u||''))}>Stammbaum &amp; Gene</button> <button class="b" style="margin-top:8px" data-k="${esc(k)}" onclick="buyL(this.dataset.k)">Kaufen · ${Number(l.price)||0} 🪙</button> <button class="b o" style="margin-top:8px" data-k="${esc(k)}" onclick="decline(this.dataset.k)">Ablehnen</button></div></div>`});
@@ -476,10 +476,15 @@ function mate(id,wahl){const p=S.pets.find(x=>x.id==id);
  const pc=x?x.color:pk(COL),mb=p.breed||'',pb=x?(x.breed||''):(BB[p.type]?pk(SHOP[p.type]):'');
  const LIT={cat:[2,5],dog:[2,4],hamster:[2,6],rabbit:[2,6]}[p.type],n=LIT[0]+Math.floor(Math.random()*(LIT[1]-LIT[0]+1));
  p.mat++;const pn=x?x.name:pk(NPCN)+' (Zoohandlung)';
- p.preg={t:Date.now()+DAYS[p.type]*864e5,n,pc,mb,pb,pn,pu:c?c.u:null,pp:x?x.id:0,po:c?c.o:'',sp:x?!!(x.spots&&x.spots.length):Math.random()<.4};
+ p.preg={t:Date.now()+(ohneWarten()?0:DAYS[p.type]*864e5),n,pc,mb,pb,pn,pu:c?c.u:null,pp:x?x.id:0,po:c?c.o:'',sp:x?!!(x.spots&&x.spots.length):Math.random()<.4};
  p.preg.ff=x&&x.fam?x.fam:null;p.preg.od=c&&c.u===UID?x.id:0;const fl=x?null:look(null,false,p.type);p.preg.fg=x?genesOf(x):fl.g;p.preg.fps=x?+(x.ps||x.id)||0:0;p.preg.fmu=(x||fl).mu||0;p.preg.fmc=(x||fl).mc||null;p.preg.fzm=x?zok(x.zm):0;p.preg.fzc=x&&x.zc||null;p.preg.frz=x?zok(x.rz):0;p.preg.frzc=x&&x.rzc||null;p.preg.fre=x&&x.re?1:0;p.preg.pc=colorsOf(p.preg.fg)[0][0];p.preg.sp=colorsOf(p.preg.fg).length>1;
- toast(p.name+' paart sich mit '+pn+(c&&c.u!==UID?' von '+c.o:'')+' und ist jetzt trächtig.');save();render()}
-function birth(p){const g=p.preg;p.preg=null;p.cool=5;
+ toast(p.name+' paart sich mit '+pn+(c&&c.u!==UID?' von '+c.o:'')+' und ist jetzt trächtig.');save();render();return true}
+// Beim Betreiber keine Wartezeit: Geburt sofort, keine Pause danach (sein Wunsch 26.12.). Zum App-Start pruefen, ob das weg soll
+const ohneWarten=()=>UID===CHEF;
+// gekaufte Tiere des Betreibers haben sofort Fuersorge 10
+const kaufPflege=n=>UID===CHEF?10:n;
+function birth(p){const g=p.preg;p.preg=null;p.cool=ohneWarten()?0:5;
+ if(ohneWarten()&&g.od){const v=S.pets.find(x=>x.id==g.od);if(v&&v.vn!=null&&!(v.vo||[]).includes(UID+'_'+p.id))v.vn++}
  const st=S.pets.length;for(let i=0;i<g.n;i++)S.pets.push({id:S.nid++,type:p.type,breed:BB[p.type]?cross(p.type,g.mb,g.pb):null,name:'Baby '+T[p.type].n,fam:{m:node(p.name,p.breed,p.color,p.fam,(UID||'')+'_'+p.id,snap(p)),f:node(g.pn,g.pb,g.pc,g.ff,g.pp?(g.pu||'')+'_'+g.pp:null,g.fg?{g:g.fg,mu:g.fmu||0,mc:g.fmc||null,zm:g.fzm||0,zc:g.fzc||null,ps:g.fps||0}:null)},...kidLook(p,g),pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,sex:Math.random()<.5?'w':'m',mat:0,cool:0,his:[[Date.now(),'b',UID||'']]});
  const nk=S.pets.slice(st).map(k=>({id:k.id,n:k.name,b:k.breed,c:k.color,d:(g.pu||'')+'_'+(g.pp||0),l:snap(k),w:k.born}));p.kids=(p.kids||[]).concat(nk);const dad=g.od&&S.pets.find(x=>x.id==g.od);if(dad)dad.kids=(dad.kids||[]).concat(nk);
  if(g.pu&&!g.od&&g.pu!==UID)S.litters=(S.litters||[]).concat({k:(UID||'')+'_L'+p.id+'_'+Date.now(),dad:g.pu,dadId:g.pp,dadName:String(g.po||g.pn||'Der Vater-Besitzer'),mom:p.name,momId:p.id,dadName2:String(g.pn||'Dein Tier'),ids:nk.map(x=>x.id),first:0,until:Date.now()+PICKT});
@@ -603,7 +608,7 @@ async function decline(k){try{await DB.doc('market/'+k).update({declined:true});
 function unlist(id){delete S.mk[id];DB.doc('market/'+UID+'_'+id).delete().catch(()=>{});save();render()}
 async function buyL(k){const l=MK[k];if(!l||l.sold||l.declined||l.u===UID||l.to!==UID)return;if(S.money<(Number(l.price)||0))return toast('Zu wenig Geld.');
  try{const r=DB.doc('market/'+k),s=await r.get(),d=s.data();if(!s.exists||d.sold)return toast('Schon verkauft.');if(d.pet&&(d.pet.preg||(d.pet.sex=='m'&&verpaart(l.u,d.pet.id).length)))return toast('Verkaufssperre: Dieses Tier ist gerade trächtig oder verpaart.');await r.update({sold:true,buyer:UID});
- S.money-=Number(d.price)||0;const c=cleanFull(d.pet||{});if(d.u&&d.pet&&d.pet.id)c.fk=fkOk([...(c.fk||[]),d.u+'_'+d.pet.id]);c.id=S.nid++;hisAdd(c,Number(d.price)>0?'v':'f',d.u||l.u,UID);S.pets.push(c);save();render();toast(c.name+' gehört jetzt dir!')}catch(e){toast('Kauf fehlgeschlagen.')}}
+ S.money-=Number(d.price)||0;const c=cleanFull(d.pet||{});if(d.u&&d.pet&&d.pet.id)c.fk=fkOk([...(c.fk||[]),d.u+'_'+d.pet.id]);c.care=kaufPflege(c.care);c.id=S.nid++;hisAdd(c,Number(d.price)>0?'v':'f',d.u||l.u,UID);S.pets.push(c);save();render();toast(c.name+' gehört jetzt dir!')}catch(e){toast('Kauf fehlgeschlagen.')}}
 function tog(id){const p=S.pets.find(x=>x.id==id);p.mok=p.mok===false?true:false;save();render()}
 function gear(id,k,c){const p=S.pets.find(x=>x.id==id);if(p[k])return;if(S.money<c)return toast('Zu wenig Geld.');S.money-=c;p[k]=1;save();render();toast(k=='bowl'?'Futternapf gekauft.':TOY[p.type][1]+' gekauft.')}
 function shop(k,n,c){if(S.money<c)return toast('Zu wenig Geld.');S.money-=c;S[k]+=n;save();render()}
@@ -1290,7 +1295,7 @@ const nummer=i=>{let n=0;while(LADEN[heuteId()+'n'+i+'_'+n])n++;return n};
 // Die gewoehnlichen Tiere wechseln jeden Tag um 0:00 Uhr: das Datum steckt in der Kennung
 const heuteId=()=>runde()+'d'+tagDe(Date.now()).replace(/-/g,'');
 const stand=()=>PLAETZE.map(([t],i)=>{const id=heuteId()+'n'+i+'_'+nummer(i);return {id,a:'normal',q:zufall(id,()=>tier(t,'normal'))}});
-function insStall(q,name){const p={id:S.nid++,...q,name:name||T[q.type].n+' '+(S.nid-1),pts:0,care:0,gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,mat:0,cool:0,kids:[]};S.pets.push(p);S.sel=p.id;return p}
+function insStall(q,name){const p={id:S.nid++,...q,name:name||T[q.type].n+' '+(S.nid-1),pts:0,care:kaufPflege(0),gain:0,miss:0,age:0,born:Date.now(),done:{},ren:0,mat:0,cool:0,kids:[]};S.pets.push(p);S.sel=p.id;return p}
 window.ladenInfo=(id,a)=>{const x=(a==='normal'?stand():angebot()).find(y=>y.id===id);if(!x)return render();
  const q={...x.q,born:Date.now()},weg=LADEN&&LADEN[x.id],preis=a==='normal'?P.normal+' 🪙':(a==='episch'?P.episch:P.legende)+' 🍪',[st,f]=SELTEN[stufe(q)];
  const o=document.createElement('div');o.className='tierkarte';o.style.cssText='position:fixed;inset:0;z-index:997;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
@@ -1628,6 +1633,8 @@ const t=setInterval(()=>{if(!SYNC)return;clearInterval(t);let n=0;const geh=o=>{
 (function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;clearInterval(t);if(S.pw3)return;
  const p=S.pets.filter(q=>q.sex!='m'&&String(q.name).trim().toLowerCase()==='nala'&&q.preg&&q.preg.t>Date.now()&&q.preg.t-DAYS[q.type]*864e5<Date.UTC(2026,11,26,3,40)).sort((a,b)=>(b.mat||0)-(a.mat||0))[0];if(!p)return;
  S.pw3=1;p.preg=null;p.cool=0;p.care=10;p.mat=Math.max(2,(+p.mat||0)-1);save();render();toast('❤️ Nala ist wieder frei. Tippe bei ihr auf „Paaren“ und such den Vater aus.')},1900)})();
+// beim Betreiber: laufende Traechtigkeiten und Pausen beim Start beenden
+(function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;clearInterval(t);let n=0;S.pets.forEach(q=>{if(q.cool>0){q.cool=0;n++}if(q.preg&&q.preg.t>Date.now()){q.preg.t=Date.now();n++}});if(n){save();render()}},3500)})();
 // einmalig auf seinen Wunsch (26.12., 04:50): alle eigenen Tiere erwachsen, Fuersorge 10
 (function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;clearInterval(t);if(S.ew3||!S.pets.length)return;S.ew3=1;
  S.pets.forEach(q=>{if(isBaby(q)){q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=12}q.care=10});save();render();toast('🐾 Alle deine Tiere sind erwachsen und haben Fürsorge 10/10')},2300)})();
@@ -1822,9 +1829,9 @@ function abgleich(){if(!SYNC||!S.plock||!UID||!Object.keys(PL).length)return;zae
   const x=fremd(r.to,r.m);
   if(!mOk(r.to,x)||x.type!==ich.type||elternKind(UID,ich,r.to,x)){hinweis('💔 '+n+' hat Ja gesagt, aber '+(r.mn||'das Männchen')+' ist nicht mehr frei. Such dir einen anderen Vater aus.');return false}
   if(ich.care<10||ich.cool>0)return true; // Zusage bleibt, bis die Mutter kann
-  mate(ich.id,{u:r.to,x:clean(x)});
-  if(ich.preg)hinweis('❤️ '+n+' hat Ja gesagt: '+ich.name+' ist jetzt von '+(r.mn||'dem Männchen')+' trächtig.');
-  return !ich.preg});
+  const ok=mate(ich.id,{u:r.to,x:clean(x)});
+  if(ok)hinweis('❤️ '+n+' hat Ja gesagt: '+ich.name+' '+(ich.preg?'ist jetzt von '+(r.mn||'dem Männchen')+' trächtig.':'hat Babys von '+(r.mn||'dem Männchen')+' bekommen.'));
+  return !ok});
  for(const k of Object.keys(dw()))if(!(jetzt-(+(S.dw[k]||[])[1]||0)<HALT))delete S.dw[k];
  if(JSON.stringify([S.da,S.dw,S.dn])!==alt){sofort();render()}}
 function eingang(){const l=[];if(!SYNC||!UID)return l;Object.keys(PL).forEach(u=>{if(u===UID||(S.blocked||[]).includes(u))return;const d=PL[u].da;(Array.isArray(d)?d:[]).slice(0,60).forEach(r=>{
@@ -1836,7 +1843,7 @@ window.paarAntwort=(k,ja)=>{const e=eingang().find(x=>x.r.k===k);if(!e){toast('D
  if(ja){const m=e.r.von==='w'?e.meinT:e.ihr,g=e.r.von==='w'?grundM(UID,m):grundW(UID,e.meinT)||(mOk(e.u,m)?'':e.ihr.name+' ist nicht mehr frei');
   if(g)return toast('Geht gerade nicht: '+(/nicht mehr frei/.test(g)?g:e.meinT.name+': '+g)+'.');
   if(e.r.von==='w'&&Object.keys(PL).some(u=>(Array.isArray(PL[u].da)?PL[u].da:[]).some(r=>r&&r.k!==k&&r.to===UID&&+r.m===e.meinT.id&&r.von==='w'&&(dw()[r.k]||[])[0]&&!(fremd(u,+r.w)||{preg:1}).preg)))return toast(e.meinT.name+' ist schon jemandem zugesagt.');
-  if(e.r.von==='m'){mate(e.meinT.id,{u:e.u,x:clean(m)});if(!e.meinT.preg)return}}
+  if(e.r.von==='m'){if(!mate(e.meinT.id,{u:e.u,x:clean(m)}))return}}
  dw()[k]=[ja?1:0,Date.now()];sofort();render();if(!ja)toast('Anfrage abgelehnt.');else if(e.r.von==='w')toast('Zugesagt! '+e.meinT.name+' ist verpaart, sobald '+nm(e.u)+' das Spiel öffnet.')};
 window.paarZurueck=k=>{S.da=da().filter(r=>r.k!==k);sofort();render();toast('Anfrage zurückgezogen.')};
 window.paarGelesen=()=>{S.dn=[];save();render()};
