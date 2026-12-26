@@ -1511,8 +1511,8 @@ setInterval(punkte,500);
 </script>
 <script>
 // Einmal auf seinen Wunsch (26.12.): beim Betreiber (Admin Arthur) alle Tiere erwachsen und Fuersorge 10
-(function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;if(S.gm26){clearInterval(t);return}if(!S.pets.length)return;clearInterval(t);
- S.pets.forEach(q=>{q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=Math.max(12,+q.age||0);q.care=10});S.gm26=1;save();render();toast('Alle deine Tiere sind erwachsen und haben Fürsorge 10/10.')},1500)})();
+(function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;if(S.gm28){clearInterval(t);return}if(!S.pets.length)return;clearInterval(t);
+ S.pets.forEach(q=>{q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=Math.max(12,+q.age||0);q.care=10});S.gm26=S.gm28=1;save();render();toast('Alle deine Tiere sind erwachsen und haben Fürsorge 10/10.')},1500)})();
 </script>
 <script>
 // Zoohandlung-Partner sind Maennchen (26.12.): frueher vergebene weibliche Namen ersetzen
