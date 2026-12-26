@@ -144,7 +144,6 @@
     S.pets = S.pets.filter(function (x) { return x !== p; });
     if (S.mk && S.mk[id]) delete S.mk[id];
     if (MK[me + '_' + id]) fs.doc('market/' + me + '_' + id).delete().catch(function () {});
-    if (S.sel === id) S.sel = S.pets.length ? S.pets[0].id : null;
     save(); render();
     return p;
   }
