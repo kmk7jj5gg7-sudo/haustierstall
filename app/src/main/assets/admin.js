@@ -110,6 +110,16 @@
       var f = offeneFotos().length;
       c.appendChild(knopf('📷 Fotos prüfen' + (f ? ' (' + f + ')' : ''), fotos));
       c.appendChild(knopf('👥 Züchter: Münzen, Leckerlis, Tiere, Sperren', spieler));
+      // nur die eigenen Tiere des Betreibers (sein Ja 26.12.)
+      var babys = S.pets.filter(isBaby), w = knopf(babys.length ? '🐾 Alle meine Tiere erwachsen (' + babys.length + ')' : '🐾 Alle meine Tiere erwachsen', function () {
+        if (me !== ADMIN) return;
+        var l = S.pets.filter(isBaby);
+        if (!l.length) return toast('Du hast gerade keine Babys.');
+        l.forEach(function (q) { q.born = Math.min(+q.born || Date.now(), Date.now() - 36 * 864e5); q.age = 12; });
+        save(); render(); malen();
+        toast(l.length === 1 ? l[0].name + ' ist jetzt erwachsen.' : l.length + ' Tiere sind jetzt erwachsen.');
+      });
+      c.appendChild(w);
       c.appendChild(knopf('💡 Vorschläge lesen', vorschlaege));
       c.appendChild(knopf('🗳️ Abstimmungen', abstimmungen));
     });
