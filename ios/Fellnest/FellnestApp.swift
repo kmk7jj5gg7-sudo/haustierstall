@@ -64,10 +64,10 @@ struct Spielfenster: UIViewRepresentable {
                                                                 encodedContentRuleList: Self.ohneGoogleFenster) { regel, _ in
             if let regel { web.configuration.userContentController.add(regel) }
             web.load(URLRequest(url: Self.spiel))
+            #if DEBUG
+            Probe.starte(web)
+            #endif
         }
-        #if DEBUG
-        Probe.starte(web)
-        #endif
         return web
     }
 
@@ -137,9 +137,12 @@ final class Waechter: NSObject, WKNavigationDelegate, WKUIDelegate {
 enum Probe {
     static func starte(_ web: WKWebView) {
         guard ProcessInfo.processInfo.environment["PROBE"] == "1" else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 12) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             web.callAsyncJavaScript("""
-            const o = { titel: document.title, ort: location.href, sicher: isSecureContext, version: window.FN_VERSION,
+            const t0 = Date.now(); while (Date.now() - t0 < 120000 && (typeof IMG === 'undefined' || document.readyState !== 'complete')) await new Promise(r => setTimeout(r, 500));
+            if (typeof IMG === 'undefined') return JSON.stringify({ nichtGeladen: location.href, stand: document.readyState, html: document.documentElement.outerHTML.slice(0, 300) });
+            await new Promise(r => setTimeout(r, 4000));
+            const o = { geladenNach: Date.now() - t0, titel: document.title, ort: location.href, sicher: isSecureContext, version: window.FN_VERSION,
               login: !!document.querySelector('#login'), firebase: typeof firebase, teilen: !!navigator.share };
             const bild = await new Promise(r => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 4;
               const x = c.getContext('2d'); x.drawImage(i, 0, 0, 4, 4); x.getImageData(0, 0, 1, 1); r('ok ' + i.width) } catch (e) { r('canvas ' + e.name) } }; i.onerror = () => r('fehlt'); i.src = IMG.falt });
