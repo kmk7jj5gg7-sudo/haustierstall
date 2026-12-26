@@ -119,7 +119,7 @@
     var mail = function () { return o.querySelector('#lm').value.trim(); };
     var pass = function () { return o.querySelector('#lp').value; };
     var fail = function (e) { say(ERR[e.code] || 'Das hat nicht geklappt (' + (e.code || e.message) + ').'); };
-    o.querySelector('#l1').onclick = function () { say('…'); auth.signInWithEmailAndPassword(mail(), pass()).catch(fail); };
+    o.querySelector('#l1').onclick = function () { say('…'); auth.signInWithEmailAndPassword(mail(), pass()).then(function () { try { localStorage.setItem('hs_neu', '1'); } catch (e) {} }, fail); };
     o.querySelector('#l2').onclick = function () { say('…'); auth.createUserWithEmailAndPassword(mail(), pass()).then(erstMail, fail); };
     o.querySelector('#l3').onclick = function () {
       auth.sendPasswordResetEmail(mail()).then(function () { say('Wenn es ein Konto gibt, kommt jetzt eine E-Mail zum Zurücksetzen.'); }).catch(fail);
