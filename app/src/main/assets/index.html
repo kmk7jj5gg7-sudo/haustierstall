@@ -857,16 +857,16 @@ window.zeigTier=id=>{S.sel=id;einzeln=true;save();render();scrollTo(0,0)};
 window.zurListe=()=>{einzeln=false;render();scrollTo(0,0)};
 {const n=window.nav2;window.nav2=t=>{einzeln=false;n(t)}}
 const altStreicheln=()=>S.pets.forEach(p=>{if(p.done&&p.done.stroke){p.done.pet=1;delete p.done.stroke}});
-// Suchen, Sortieren und Alle versorgen: erst ab 5 Tieren
+// Suchen und Sortieren ab 5 Tieren, Alle versorgen ab 15
 let stallSuche='';const KEINS='<div class="card mut" style="text-align:center">Kein Tier gefunden.</div>';
 const stallPasst=x=>{const q=S.pets.length<5?'':stallSuche.trim().toLowerCase();return !q||(x.name+' '+bname(x.type,x.breed)+' '+SELTEN[stufe(x)][0]).toLowerCase().includes(q)};
 const stallSort=l=>{const a=S.pets.length<5?'':S.sort,satt=x=>x.done&&x.done.feed?1:0,f={name:(x,y)=>x.name.localeCompare(y.name,'de',{numeric:true}),selten:(x,y)=>stufe(y)-stufe(x),baby:(x,y)=>isBaby(y)-isBaby(x),hunger:(x,y)=>satt(x)-satt(y)}[a];return f?[...l].sort(f):l};
 const offenes=()=>{const r={n:0,napf:0,spiel:0,futter:{}},vor={...fd()};S.pets.forEach(p=>{const d=p.done||{};if(!d.feed){if(!p.bowl)r.napf++;else if(vor[p.type]<1)r.futter[p.type]=1;else{vor[p.type]--;r.n++}}if(!d.play){if(!p.toy)r.spiel++;else r.n++}if(!d.pet)r.n++});return r};
-window.alleVersorgen=()=>{if(!offenes().n)return;const alt=[toast,render,save];let n=0;toast=render=save=()=>{};
+window.alleVersorgen=()=>{if(S.pets.length<15||!offenes().n)return;const alt=[toast,render,save];let n=0;toast=render=save=()=>{};
  try{S.pets.slice().forEach(p=>{p.done=p.done||{};const vorher=n;if(!p.done.feed&&p.bowl&&fd()[p.type]>0)care(p,'feed'),n++;if(!p.done.play&&p.toy)care(p,'play'),n++;if(!p.done.pet)care(p,'pet'),n++})}finally{[toast,render,save]=alt}
  save();render();const r=offenes(),fehlt=[...Object.keys(r.futter).map(t=>'Futter für '+KN(t)),r.napf?r.napf+'× Napf':'',r.spiel?r.spiel+'× Spielzeug':''].filter(Boolean);toast(fehlt.length?'Fast alle versorgt. Es fehlt: '+fehlt.join(', '):'🐾 Alle Tiere sind versorgt!')};
 const stallLeiste=()=>{if(S.pets.length<5)return '';const o=offenes().n,st='font:inherit;font-size:16px;padding:10px 12px;border:1px solid #bfe3f7;border-radius:14px;background:#fff;color:inherit;min-width:0;box-sizing:border-box';
- return (o?`<button class="b big" style="margin:0 0 10px" onclick="alleVersorgen()">Alle versorgen</button>`:'')+`<div style="display:flex;gap:8px;margin:0 0 12px"><input type="text" placeholder="🔍 Tier suchen" aria-label="Tier suchen" value="${esc(stallSuche)}" oninput="stallTipp(this.value)" style="${st};flex:1"><select aria-label="Sortieren" onchange="S.sort=this.value;save();render()" style="${st};flex:1">${[['','Sortieren'],['name','Name A–Z'],['selten','Seltenheit'],['baby','Babys zuerst'],['hunger','Hungrige zuerst']].map(([v,n])=>`<option value="${v}" ${(S.sort||'')===v?'selected':''}>${n}</option>`).join('')}</select></div>`};
+ return (o&&S.pets.length>=15?`<button class="b big" style="margin:0 0 10px" onclick="alleVersorgen()">Alle versorgen</button>`:'')+`<div style="display:flex;gap:8px;margin:0 0 12px"><input type="text" placeholder="🔍 Tier suchen" aria-label="Tier suchen" value="${esc(stallSuche)}" oninput="stallTipp(this.value)" style="${st};flex:1"><select aria-label="Sortieren" onchange="S.sort=this.value;save();render()" style="${st};flex:1">${[['','Sortieren'],['name','Name A–Z'],['selten','Seltenheit'],['baby','Babys zuerst'],['hunger','Hungrige zuerst']].map(([v,n])=>`<option value="${v}" ${(S.sort||'')===v?'selected':''}>${n}</option>`).join('')}</select></div>`};
 window.stallTipp=v=>{stallSuche=v;stallNeu()};
 function tierliste(m){altStreicheln();S.liste=einzeln?0:1;
  const hero=m.querySelector('.hero');if(!hero)return;
