@@ -139,6 +139,68 @@
       });
     });
   }
+  // ---- Kurzumfrage fuer Tester (sein Auftrag 26.12.): nach 3 Spieltagen einmal, ueber die Karte „Hinweise fuer dich“; liegt auch in ideas ----
+  var UMF = /^\[Umfrage\] /, umfListe = [], uWahl = [{}, {}, {}], uText = '', UFRAGEN = [
+    ['Spaß', '😊 Was macht dir Spaß?', ['Züchten', 'Tiere pflegen', 'Turniere', 'Rennen', 'Handeln', 'Sammeln', 'Freunde']],
+    ['Nervt', '😕 Was nervt dich?', ['Zu viel zu tippen', 'Zu wenig Münzen', 'Zu lange Wartezeiten', 'Zu unübersichtlich', 'Fehler im Spiel', 'Zu wenig los', 'Nichts']],
+    ['Fehlt', '💡 Was fehlt dir noch?', ['Mehr Tierarten', 'Mehr Rassen', 'Mehr Spiele', 'Mehr mit anderen', 'Stall einrichten', 'Bessere Erklärung', 'Nichts']]];
+  window.umfrageOffen = function () { return !!me && me !== ADMIN && !window.GAST && !!S.plock && !S.umf && (S.day || 0) >= 3 && !/^(apfel|apple|play|google)tester$/.test(String(S.pname || '').toLowerCase().replace(/[^a-z]/g, '')); };
+  window.umfrageFragen = function () {
+    if (!window.umfrageOffen()) return;
+    fenster('📝 Kurze Umfrage', function (c) {
+      c.appendChild(el('div', 'mut', 'Tippe an, was für dich passt. Mehrere Antworten sind okay. Sei ruhig ehrlich!'));
+      UFRAGEN.forEach(function (f, n) {
+        var h = el('b', '', f[1]); h.style.cssText = 'display:block;margin-top:14px'; c.appendChild(h);
+        var r = el('div'); r.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:6px'; c.appendChild(r);
+        f[2].forEach(function (a) {
+          var b = el('button', '', a), mal = function () { b.className = 'b' + (uWahl[n][a] ? '' : ' o'); b.setAttribute('aria-pressed', !!uWahl[n][a]); };
+          b.style.cssText = 'padding:8px 12px;font-size:14px;width:auto;margin:0'; mal();
+          b.onclick = function () { uWahl[n][a] = !uWahl[n][a]; mal(); }; r.appendChild(b);
+        });
+      });
+      var t = feld('textarea', 'Möchtest du noch etwas sagen? (freiwillig)', 200); t.value = uText; t.oninput = function () { uText = t.value; }; t.style.marginTop = '14px'; c.appendChild(t);
+      var i = el('div', 'mut', 'Nur der Betreiber liest das. Er sieht deinen Züchternamen dazu.'); i.style.cssText = 'font-size:12.5px;margin-top:8px'; c.appendChild(i);
+      var los = knopf('Abschicken', function () {
+        var w = UFRAGEN.map(function (f, n) { return f[2].filter(function (a) { return uWahl[n][a]; }); }), text = uText.trim().slice(0, 200);
+        if (!text && !w.some(function (x) { return x.length; })) return toast('Tippe erst etwas an.');
+        if (text && window.boese && boese(text)) return toast('Bitte ohne Schimpfwörter.');
+        los.disabled = true;
+        // Antworten als Nummern, damit immer alles in die 500 Zeichen passt
+        var kurz = w.map(function (x, n) { return x.map(function (a) { return UFRAGEN[n][2].indexOf(a); }).join(','); }).join('|');
+        fs.collection('ideas').add({ from: me, name: String(S.pname || 'Züchter').slice(0, 24), text: '[Umfrage] ' + kurz + '\n' + text, t: Date.now() })
+          .then(function () { S.umf = 1; save(); uWahl = [{}, {}, {}]; uText = ''; zu(); toast('Danke für deine ehrliche Meinung! 💙'); })
+          .catch(function () { los.disabled = false; toast('Das hat nicht geklappt. Prüfe dein Internet.'); });
+      });
+      c.appendChild(los);
+    });
+  };
+  function umfrageSeite() {
+    fenster('📝 Umfrage', function (c) {
+      zurueck(c);
+      // je Züchter zählt nur die neueste Antwort (Liste ist nach Zeit sortiert)
+      var da = {}, l = umfListe.filter(function (i) { return da[i.from] ? false : (da[i.from] = 1); }).map(function (i) {
+        var z = String(i.text).replace(UMF, '').split('\n'); return { i: i, w: z[0].split('|').map(function (x) { return x ? x.split(',').map(Number) : []; }), t: z.slice(1).join('\n').trim() };
+      });
+      if (!l.length) return c.appendChild(el('div', 'mut', 'Noch keine Antworten. Die Umfrage kommt bei jedem Züchter nach 3 Spieltagen.'));
+      c.appendChild(el('div', 'mut', l.length === 1 ? '1 Züchter hat geantwortet.' : l.length + ' Züchter haben geantwortet.'));
+      UFRAGEN.forEach(function (f, n) {
+        var h = el('h3', '', f[1]); h.style.margin = '16px 0 4px'; c.appendChild(h);
+        f[2].map(function (a, k) { return [a, l.filter(function (x) { return (x.w[n] || []).indexOf(k) >= 0; }).length]; }).filter(function (x) { return x[1]; }).sort(function (a, b) { return b[1] - a[1]; }).forEach(function (x) {
+          var z = el('div'); z.style.cssText = 'display:flex;justify-content:space-between;gap:8px;margin-top:7px'; z.appendChild(el('span', '', x[0])); z.appendChild(el('b', '', x[1] + '×')); c.appendChild(z);
+          var b = el('div'); b.style.cssText = 'height:8px;border-radius:99px;background:var(--sky);overflow:hidden'; var g = el('div'); g.style.cssText = 'height:100%;background:#1d7ab8;width:' + Math.round(x[1] / l.length * 100) + '%'; b.appendChild(g); c.appendChild(b);
+        });
+      });
+      var h = el('h3', '', 'Einzeln'); h.style.margin = '18px 0 0'; c.appendChild(h);
+      l.forEach(function (x) {
+        var box = el('div'); box.style.cssText = 'margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:10px';
+        box.appendChild(el('b', '', x.i.name));
+        UFRAGEN.forEach(function (f, n) { var a = (x.w[n] || []).map(function (k) { return f[2][k]; }).filter(Boolean); if (a.length) box.appendChild(el('div', 'mut', f[0] + ': ' + a.join(', '))); });
+        if (x.t) { var t = el('div', '', x.t); t.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px'; box.appendChild(t); }
+        box.appendChild(knopf('Löschen', function () { if (confirm('Antwort wirklich löschen?')) umfListe.filter(function (i) { return i.from === x.i.from; }).forEach(function (i) { fs.doc('ideas/' + i.id).delete().catch(fehlt); }); }, true));
+        c.appendChild(box);
+      });
+    });
+  }
   window.ideenDa = function () { return bereit; };
   window.ideenNeu = function () { return polls.some(function (p) { return laeuft(p) && !meine(p); }); };
 
@@ -150,6 +212,7 @@
       c.appendChild(knopf('🚩 Meldungen' + (meldungen.length ? ' (' + meldungen.length + ')' : ''), meldeSeite));
       var f = offeneFotos().length;
       c.appendChild(knopf('🛠️ Fehlermeldungen' + (fehlerListe.length ? ' (' + fehlerListe.length + ')' : ''), fehlerSeite));
+      c.appendChild(knopf('📝 Umfrage' + (umfListe.length ? ' (' + umfListe.length + ')' : ''), umfrageSeite));
       c.appendChild(knopf('📷 Fotos prüfen' + (f ? ' (' + f + ')' : ''), fotos));
       c.appendChild(knopf('👥 Züchter: Münzen, Leckerlis, Tiere, Sperren', spieler));
       // nur die eigenen Tiere des Betreibers (sein Ja 26.12.)
@@ -375,7 +438,7 @@
 
   function vorschlaege() {
     var daten = null;
-    var stop = fs.collection('ideas').onSnapshot(function (q) { daten = liste(q).filter(function (i) { return !i.meldung && !FEHLER.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; }); frisch(); }, function () { daten = []; fehlt(); frisch(); });
+    var stop = fs.collection('ideas').onSnapshot(function (q) { daten = liste(q).filter(function (i) { return !i.meldung && !FEHLER.test(String(i.text)) && !UMF.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; }); frisch(); }, function () { daten = []; fehlt(); frisch(); });
     fenster('💡 Vorschläge', function (c) {
       c.appendChild(knopf('‹ Zurück', function () { stop(); window.verwaltung(); }, true));
       if (!daten) return c.appendChild(el('div', 'mut', '…'));
@@ -488,6 +551,7 @@
     fs.collection('gifts').where('to', '==', me).onSnapshot(function (q) { q.docs.forEach(geschenk); }, nichts);
     if (me === ADMIN) fs.collection('ideas').onSnapshot(function (q) {
       fehlerListe = liste(q).filter(function (i) { return !i.meldung && FEHLER.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; });
+      umfListe = liste(q).filter(function (i) { return !i.meldung && UMF.test(String(i.text)); }).sort(function (a, b) { return b.t - a.t; });
       var neueste = fehlerListe.length ? +fehlerListe[0].t || 0 : 0;
       (function sagen() { if (!SYNC || !S.plock) return setTimeout(sagen, 1500); if (neueste > (S.fehlS || 0)) { S.fehlS = neueste; save(); toast('🛠️ Neue Fehlermeldung. Schau in die Verwaltung.'); } })();
       frisch();
