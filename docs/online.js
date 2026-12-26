@@ -58,6 +58,42 @@
     'auth/operation-not-allowed': 'In Firebase ist „E-Mail-Adresse/Passwort“ noch nicht aktiviert.',
     'auth/configuration-not-found': 'In Firebase ist die Anmeldung (Authentication) noch nicht eingerichtet.'
   };
+  // Gast-Start: erst true setzen, wenn in Firebase unter Authentication „Anonym“ eingeschaltet ist
+  var GAST_AN = false;
+  function start() {
+    var o = screen('<div style="text-align:center"><img src="icon-192.png" alt="" style="width:92px;height:92px;border-radius:22px"><h3 style="margin:10px 0 4px;font-size:26px">Fellnest</h3>' +
+      '<p style="margin:0 0 14px">Hol dir dein erstes Tier und kümmere dich darum. Kostenlos und ohne Anmeldung.</p></div><div id="lx" class="mut" role="status"></div>' +
+      '<button class="b big" id="g1" style="width:100%">Sofort losspielen</button>' +
+      '<button class="b o big" id="g2" style="width:100%;margin-top:8px">Ich habe schon ein Konto</button>' +
+      '<div class="mut" style="margin-top:12px;text-align:center">Es gelten unsere <a href="nutzung.html">Nutzungsbedingungen</a> und die <a href="datenschutz.html">Datenschutzerklärung</a>. <a href="impressum.html">Impressum</a></div>');
+    var g = o.querySelector('#g1');
+    g.onclick = function () {
+      g.disabled = true; g.textContent = '…';
+      auth.signInAnonymously().catch(function (e) {
+        if (/network/.test(e.code || '')) { g.disabled = false; g.textContent = 'Sofort losspielen'; o.querySelector('#lx').textContent = 'Keine Internetverbindung.'; return; }
+        form(); document.getElementById('lx').textContent = 'Das geht gerade nur mit Konto. Es ist kostenlos.';
+      });
+    };
+    o.querySelector('#g2').onclick = form;
+  }
+  // Gast legt ein Konto an: gleiche Kennung, alles bleibt erhalten
+  window.kontoSichern = function (mail, pass) {
+    var u = auth.currentUser;
+    if (!u || !mail || !pass) return Promise.reject('Bitte E-Mail und Passwort eintragen.');
+    if (!u.isAnonymous) { window.GAST = false; return Promise.resolve(); }
+    return u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(mail, pass)).then(function () { window.GAST = false; }, function (e) {
+      return Promise.reject(/already/.test(e.code || '') ? 'Diese E-Mail hat schon ein Konto. Nimm eine andere oder tippe unten auf „Ich habe schon ein Konto“.' : ERR[e.code] || 'Das hat nicht geklappt (' + (e.code || e.message) + ').');
+    });
+  };
+  window.gastWechsel = function () {
+    window.gesperrt = true;
+    auth.signOut().then(function () { try { localStorage.removeItem('hs1'); sessionStorage.setItem('hs_form', '1'); } catch (e) {} location.reload(); })
+      .catch(function () { window.gesperrt = false; });
+  };
+  function anfang() {
+    var k = false; try { k = !!localStorage.getItem('hs_uid') || sessionStorage.getItem('hs_form') === '1'; } catch (e) {}
+    if (GAST_AN && !k) start(); else form();
+  }
   function form() {
     var field = 'style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px"';
     var o = screen('<h3>Fellnest</h3><input type="text" inputmode="email" autocapitalize="off" id="lm" placeholder="E-Mail" ' + field + '>' +
@@ -115,7 +151,8 @@
   }
   var login = new Promise(function (ok) {
     auth.onAuthStateChanged(function (u) {
-      if (!u) { form(); return; }
+      if (!u) { if (!window.gesperrt) anfang(); return; }
+      window.GAST = !!u.isAnonymous;
       var alt = localStorage.getItem('hs_uid');
       localStorage.setItem('hs_uid', u.uid);
       // Anderes Konto auf demselben Handy: fremden Spielstand nicht mitnehmen
@@ -138,12 +175,13 @@
   var list = function (q) { return { docs: q.docs.map(wrap) }; };
   var db = {
     doc: function (path) {
-      var r = fs.doc(path);
+      var r = fs.doc(path), zu = function () { return !!window.GAST && !/^data\/users\//.test(path); }; // Gaeste schreiben nur ihren eigenen Spielstand
       return {
         get: function () { return r.get().then(wrap); },
-        set: function (o) { return window.gesperrt ? Promise.resolve() : r.set(pack(o)); },
+        set: function (o) { return window.gesperrt ? Promise.resolve() : zu() ? Promise.reject(new Error('gast')) : r.set(pack(o)); },
         update: function (patch) {
           if (window.gesperrt) return Promise.resolve();
+          if (zu()) return Promise.reject(new Error('gast'));
           return fs.runTransaction(function (t) {
             return t.get(r).then(function (s) {
               if (!s.exists) throw new Error('fehlt');
@@ -153,7 +191,7 @@
             });
           });
         },
-        delete: function () { return r.delete(); }
+        delete: function () { return zu() ? Promise.reject(new Error('gast')) : r.delete(); }
       };
     },
     collection: function (name) {

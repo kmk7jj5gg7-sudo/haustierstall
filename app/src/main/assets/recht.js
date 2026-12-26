@@ -84,20 +84,21 @@
   }
   function kontoWeg() {
     var f = fenster(), c = f.c;
-    c.appendChild(el('h3', '', 'Konto löschen'));
+    var gast = !!window.GAST;
+    c.appendChild(el('h3', '', gast ? 'Spielstand löschen' : 'Konto löschen'));
     c.appendChild(el('p', '', 'Dein Konto, deine Münzen, Nachrichten und Angebote werden für immer gelöscht. Tiere mit Foto werden ganz gelöscht. Deine anderen Tiere kommen ohne deinen Namen in die Zoohandlung. Das lässt sich nicht rückgängig machen.'));
     var pw = el('input'); pw.type = 'password'; pw.placeholder = 'Dein Passwort zur Bestätigung';
     pw.style.cssText = 'width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px';
     var info = el('div', 'mut');
-    c.appendChild(pw); c.appendChild(info);
-    var los = knopf('Konto endgültig löschen', function () {
+    if (!gast) c.appendChild(pw); c.appendChild(info);
+    var los = knopf(gast ? 'Alles endgültig löschen' : 'Konto endgültig löschen', function () {
       var u = auth.currentUser;
-      if (!pw.value) { info.textContent = 'Bitte gib dein Passwort ein.'; return; }
+      if (!gast && !pw.value) { info.textContent = 'Bitte gib dein Passwort ein.'; return; }
       los.disabled = true; info.textContent = 'Wird geprüft …';
-      u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pw.value)).then(function () {
+      (gast ? Promise.resolve() : u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pw.value))).then(function () {
         // ab jetzt schreibt das Spiel nichts mehr zurueck
         window.gesperrt = true; SYNC = false; info.textContent = 'Wird gelöscht …';
-        return allesLoeschen().then(function () { return u.delete(); }).then(function () {
+        return allesLoeschen().then(function () { return u.delete().catch(function (e) { if (!gast) throw e; return auth.signOut(); }); }).then(function () {
           try { ['hs1', 'hs_uid', 'hs_push_aus'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
           window.addEventListener('beforeunload', function () { try { localStorage.removeItem('hs1'); } catch (e) {} });
           location.reload();
@@ -142,8 +143,9 @@
       var p = el('span', 'mut', '›'); p.style.fontSize = '20px';
       z.appendChild(i); z.appendChild(t); z.appendChild(p); z.onclick = function () { fn(n); }; c.appendChild(z); return z;
     };
-    zeile('🐱', 'Mein Profil', 'so sehen dich andere', function () { zu(); nav2('players'); seite('me'); });
-    if (window.neuerName) zeile('✏️', 'Züchtername ändern', (S.pname || '–') + ' · ' + (window.namensPreis || 150) + ' 🍪', function () { zu(); window.neuerName(); });
+    if (window.GAST) zeile('🔒', 'Konto anlegen', 'Du spielst als Gast. Sichere deine Tiere', function () { zu(); window.gastFrage(); });
+    else zeile('🐱', 'Mein Profil', 'so sehen dich andere', function () { zu(); nav2('players'); seite('me'); });
+    if (window.neuerName && !window.GAST) zeile('✏️', 'Züchtername ändern', (S.pname || '–') + ' · ' + (window.namensPreis || 150) + ' 🍪', function () { zu(); window.neuerName(); });
     if (window.pushKarte) {
       var platz = el('div'); platz.style.display = 'none';
       var z = zeile('🔔', 'Benachrichtigungen', 'an oder aus', function () {
@@ -168,8 +170,8 @@
     }
     if (window.fehlerMelden) zeile('🛠️', 'Fehler melden', 'Etwas klappt nicht?', function () { zu(); window.fehlerMelden(); });
     zeile('📄', 'Regeln und Datenschutz', 'Nutzung, Datenschutz, Impressum', function () { zu(); window.kontoRecht(); });
-    if (window.logout) zeile('🚪', 'Abmelden', '', function (n) { window.logout(n); });
-    zeile('🗑️', 'Konto löschen', '', function () { zu(); kontoWeg(); }, true);
+    if (window.logout && !window.GAST) zeile('🚪', 'Abmelden', '', function (n) { window.logout(n); });
+    zeile('🗑️', window.GAST ? 'Spielstand löschen' : 'Konto löschen', '', function () { zu(); kontoWeg(); }, true);
     o.appendChild(c); document.body.appendChild(o);
   }
   window.einstellungen = einstellungen;
