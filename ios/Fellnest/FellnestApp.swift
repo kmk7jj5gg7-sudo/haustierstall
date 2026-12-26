@@ -135,9 +135,9 @@ final class Waechter: NSObject, WKNavigationDelegate, WKUIDelegate {
 #if DEBUG
 // Nur fuer den Test im Simulator (PROBE=1): Startseite, Bilder und ein Gastkonto, das gleich wieder geloescht wird
 enum Probe {
-    static func starte(_ web: WKWebView) {
+    static func starte(_ web: WKWebView, _ versuch: Int = 0) {
         guard ProcessInfo.processInfo.environment["PROBE"] == "1" else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
             web.callAsyncJavaScript("""
             const t0 = Date.now(); while (Date.now() - t0 < 120000 && (typeof IMG === 'undefined' || document.readyState !== 'complete')) await new Promise(r => setTimeout(r, 500));
             if (typeof IMG === 'undefined') return JSON.stringify({ nichtGeladen: location.href, stand: document.readyState, html: document.documentElement.outerHTML.slice(0, 300) });
@@ -149,13 +149,15 @@ enum Probe {
             o.bild = bild;
             try { localStorage.setItem('probe', '1'); o.speicher = localStorage.getItem('probe'); localStorage.removeItem('probe') } catch (e) { o.speicher = e.name }
             const zeit = (p, n) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('zu langsam ' + n)), 20000))]);
-            try { const t = performance.now(); const u = (await zeit(firebase.auth().signInAnonymously(), 'Anmeldung')).user; o.anmeldung = Math.round(performance.now() - t) + ' ms';
-              try { const s = await zeit(firebase.firestore().doc('data/users/' + u.uid + '/probe').get(), 'Datenbank'); o.datenbank = 'ok ' + s.exists } catch (e) { o.datenbank = e.code || e.message }
+            try { const P = firebase.initializeApp(FIREBASE_CONFIG, 'probe' + Date.now()); const t = performance.now(); const u = (await zeit(P.auth().signInAnonymously(), 'Anmeldung')).user; o.anmeldung = Math.round(performance.now() - t) + ' ms';
+              try { const s = await zeit(P.firestore().doc('data/users/' + u.uid + '/probe').get(), 'Datenbank'); o.datenbank = 'ok ' + s.exists } catch (e) { o.datenbank = e.code || e.message }
               await zeit(u.delete(), 'Loeschen'); o.geloescht = true } catch (e) { o.fehler = e.code || e.message }
             return JSON.stringify(o)
             """, arguments: [:], in: nil, in: .page) { r in
                 let text: String
-                switch r { case .success(let v): text = v as? String ?? "leer"; case .failure(let e): text = "FEHLER " + String(describing: e) }
+                switch r { case .success(let v): text = v as? String ?? "leer"; case .failure(let e):
+                    if versuch < 5 { starte(web, versuch + 1); return }
+                    text = "FEHLER " + String(describing: e) }
                 try? text.write(to: FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("probe.txt"), atomically: true, encoding: .utf8)
             }
         }
