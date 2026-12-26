@@ -1520,6 +1520,12 @@ setInterval(punkte,500);
 const t=setInterval(()=>{if(!SYNC)return;clearInterval(t);let n=0;const geh=o=>{if(!o||typeof o!=='object')return;Object.keys(o).forEach(k=>{const v=o[k];if(typeof v==='string'){if(v==='#c4521e'){o[k]='#a85a24';n++;return}const m=v.match(R);if(m){o[k]=N[m[1]]+' (Zoohandlung)';n++}}else geh(v)})};geh(S);if(n){save();render()}},1200)})();
 </script>
 <script>
+// Einmal auf seinen Wunsch (26.12.): bei allen Züchtern alle Tiere, die es bis dahin gab, erwachsen und Fuersorge 10
+(function(){const BIS=1798246299685,t=setInterval(()=>{if(!SYNC||!S.plock)return;clearInterval(t);if(S.gm27)return;S.gm27=1;
+ const l=S.pets.filter(q=>(+q.born||0)<=BIS);l.forEach(q=>{q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=Math.max(12,+q.age||0);q.care=10});save();
+ if(l.length){render();toast('🎁 Alle deine Tiere sind erwachsen und haben Fürsorge 10/10.')}},2000)})();
+</script>
+<script>
 // Einmal: Leo (Admin Arthur) und Katze 6 (Jaschka 328) werden erwachsen, 10 Punkte, 10 Fuersorge, Katze 6 ist von Leo trächtig
 (function(){
 const reif=q=>{q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=12;q.pts=Math.max(10,q.pts||0);q.care=10};
