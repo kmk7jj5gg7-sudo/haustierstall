@@ -741,7 +741,7 @@ render=function(){
   if(S.pets.length>1)hero.insertAdjacentHTML('beforeend','<button class="arr" style="left:8px" onclick="step(-1)">‹</button><button class="arr" style="right:8px" onclick="step(1)">›</button>');
   const keep=kids.filter(e=>e!==info&&e!==hero&&!e.classList.contains('strip')&&!e.textContent.includes('Ein neuer Tag beginnt'));
   m.innerHTML='';m.append(...keep,hero);
-  m.insertAdjacentHTML('beforeend',`<div class="dots">${S.pets.map((x,n)=>`<b class="${n==i?'on':''}"></b>`).join('')}</div><button class="b big" onclick="seite('mehr')">Mehr über ${esc(p.name)} ›</button>`);
+  m.insertAdjacentHTML('beforeend',`<div class="dots" style="display:block;text-align:center;margin:8px 0 2px;line-height:1"><span style="display:inline-block;background:var(--sky);color:var(--ink);border-radius:99px;padding:7px 18px;font-size:15px;font-weight:800">${i+1} von ${S.pets.length}</span></div><button class="b big" onclick="seite('mehr')">Mehr über ${esc(p.name)} ›</button>`);
   let x0=null;hero.ontouchstart=e=>x0=e.touches[0].clientX;hero.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)step(d<0?1:-1)};return}
  if(tab=='shop'){
   if(!page){m.innerHTML=`<div class="title">Laden</div><div class="tiles">${tile('food','🍖','Futter','für alle Tierarten')}${tile('gear','🥣','Zubehör','Napf und Spielzeug')}${tile('new','🐶','Neues Tier','Zoohandlung')}${tile('zoo','🏠','Abgegeben','suchen ein Zuhause')}</div>`;return}
