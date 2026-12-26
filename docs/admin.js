@@ -7,7 +7,7 @@
   window.tz = function (u) { return tester[u] ? ' ⭐' : ''; };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var knopf = function (text, fn, hell) { var b = el('button', 'b' + (hell ? ' o' : ''), text); b.style.cssText = 'width:100%;margin-top:8px'; b.onclick = fn; return b; };
-  var feld = function (tag, ph, max) { var e = el(tag); e.placeholder = ph; e.maxLength = max; e.style.cssText = 'width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:16px;padding:10px;border:1px solid #bfe3f7;border-radius:12px'; if (tag === 'textarea') e.style.minHeight = '80px'; return e; };
+  var feld = function (tag, ph, max) { var e = el(tag); e.placeholder = ph; e.maxLength = max; e.style.cssText = 'width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:12px'; if (tag === 'textarea') e.style.minHeight = '80px'; return e; };
   var liste = function (q) { return q.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); };
   var nameOf = function (u) { return (PL[u] && PL[u].name) || (bans[u] && bans[u].name) || 'Züchter'; };
   var fehlt = function () { toast('Das hat nicht geklappt. Sind die neuen Regeln in Firebase veröffentlicht?'); };
@@ -43,7 +43,7 @@
   };
   var meine = function (p) { return votes.filter(function (v) { return v.poll === p.id && v.uid === me; })[0]; };
   function umfrage(c, p, verwalten) {
-    var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid #bfe3f7;border-radius:14px;padding:10px';
+    var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px';
     box.appendChild(el('b', '', p.q));
     var alle = votes.filter(function (v) { return v.poll === p.id; }), m = meine(p);
     var ergebnis = verwalten || m || !laeuft(p);
@@ -57,7 +57,7 @@
       }
       var n = alle.filter(function (v) { return v.choice === i; }).length, pr = alle.length ? Math.round(n * 100 / alle.length) : 0;
       var z = el('div', '', o + ' · ' + n + (n === 1 ? ' Stimme' : ' Stimmen') + (m && m.choice === i ? ' ✅' : '')); z.style.marginTop = '8px';
-      var bar = el('div'); bar.style.cssText = 'height:8px;border-radius:99px;background:#dff1fb;overflow:hidden';
+      var bar = el('div'); bar.style.cssText = 'height:8px;border-radius:99px;background:var(--sky);overflow:hidden';
       var f = el('div'); f.style.cssText = 'height:100%;background:#1d7ab8;width:' + pr + '%';
       bar.appendChild(f); box.appendChild(z); box.appendChild(bar);
     });
@@ -229,7 +229,7 @@
       zurueck(c);
       if (!meldungen.length) c.appendChild(el('div', 'mut', 'Keine offenen Meldungen.'));
       meldungen.forEach(function (m) {
-        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid #bfe3f7;border-radius:14px;padding:10px';
+        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px';
         box.appendChild(el('b', '', 'Gemeldet: ' + (m.name || 'Züchter')));
         box.appendChild(el('div', 'mut', new Date(m.t).toLocaleDateString('de-DE') + ' · von ' + (m.melder || 'Züchter')));
         var t = el('div', '', m.text); t.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0';
@@ -278,7 +278,7 @@
     fenster('📷 Fotos prüfen', function (c) {
       zurueck(c);
       var karte = function (x, frei) {
-        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid #bfe3f7;border-radius:14px;padding:10px;text-align:center';
+        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center';
         var img = el('img'); img.src = x.foto; img.alt = ''; img.style.cssText = 'max-width:100%;max-height:260px;border-radius:12px';
         box.appendChild(img);
         box.appendChild(el('div', 'mut', x.tier + ' von ' + nameOf(x.u)));
@@ -329,7 +329,7 @@
       if (!daten) return c.appendChild(el('div', 'mut', '…'));
       if (!daten.length) c.appendChild(el('div', 'mut', 'Noch keine Vorschläge.'));
       daten.forEach(function (i) {
-        var box = el('div'); box.style.cssText = 'margin-top:10px;border:1px solid #bfe3f7;border-radius:14px;padding:10px';
+        var box = el('div'); box.style.cssText = 'margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:10px';
         box.appendChild(el('b', '', i.name));
         box.appendChild(el('div', 'mut', new Date(i.t).toLocaleDateString('de-DE')));
         var t = el('div', '', i.text); t.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px'; box.appendChild(t);
@@ -347,7 +347,7 @@
         var f = feld('input', 'Antwort ' + (i + 1) + (i > 1 ? ' (freiwillig)' : ''), 40); f.value = v; f.oninput = function () { neu.o[i] = f.value; }; c.appendChild(f);
       });
       c.appendChild(el('div', 'mut', 'Wie lange läuft sie?'));
-      var d = el('select'); d.style.cssText = 'width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border:1px solid #bfe3f7;border-radius:12px';
+      var d = el('select'); d.style.cssText = 'width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:12px';
       [[1, '1 Stunde'], [6, '6 Stunden'], [24, '1 Tag'], [72, '3 Tage'], [168, '1 Woche'], [0, 'Ohne Ende (ich beende sie selbst)']].forEach(function (x) { var o = el('option', '', x[1]); o.value = x[0]; d.appendChild(o); });
       d.value = neu.std; d.onchange = function () { neu.std = Number(d.value); }; c.appendChild(d);
       c.appendChild(knopf('Abstimmung starten', function () {
@@ -372,7 +372,7 @@
       }));
       if (!antraege.length) { if (anmZu) c.appendChild(el('div', 'mut', 'Gerade wartet niemand.')); }
       antraege.forEach(function (a) {
-        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid #bfe3f7;border-radius:14px;padding:10px';
+        var box = el('div'); box.style.cssText = 'margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px';
         box.appendChild(el('b', '', String(a.name || 'Ohne Namen').slice(0, 24)));
         box.appendChild(el('div', 'mut', new Date(a.t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })));
         box.appendChild(knopf('✅ Freischalten', function () {
@@ -391,7 +391,7 @@
     window.gesperrt = true;
     if (o) return;
     o = el('div'); o.id = 'gesperrt';
-    o.style.cssText = 'position:fixed;inset:0;z-index:1100;background:#dff1fb;display:flex;align-items:center;justify-content:center;padding:16px';
+    o.style.cssText = 'position:fixed;inset:0;z-index:1100;background:var(--sky);display:flex;align-items:center;justify-content:center;padding:16px';
     var c = el('div', 'card'); c.style.cssText = 'max-width:360px;width:100%;text-align:center';
     c.appendChild(el('h2', '', '🚫 Du bist gesperrt'));
     c.appendChild(el('p', '', 'Der Betreiber hat dein Konto gesperrt. Wenn du das für einen Fehler hältst, schreib an die Adresse im Impressum.'));

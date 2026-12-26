@@ -6,7 +6,7 @@
     var o = document.getElementById('login');
     if (!o) {
       o = document.createElement('div'); o.id = 'login';
-      o.style.cssText = 'position:fixed;inset:0;z-index:1000;background:#dff1fb;display:flex;align-items:center;justify-content:center;padding:16px';
+      o.style.cssText = 'position:fixed;inset:0;z-index:1000;background:var(--sky);display:flex;align-items:center;justify-content:center;padding:16px';
       document.body.appendChild(o);
     }
     o.innerHTML = '<div class="card" style="max-width:360px;width:100%">' + html + '</div>';
@@ -28,7 +28,7 @@
     'auth/configuration-not-found': 'In Firebase ist die Anmeldung (Authentication) noch nicht eingerichtet.'
   };
   function form() {
-    var field = 'style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;font-size:16px;padding:12px;border:1px solid #bfe3f7;border-radius:12px"';
+    var field = 'style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px"';
     var o = screen('<h3>Fellnest</h3><input type="text" inputmode="email" autocapitalize="off" id="lm" placeholder="E-Mail" ' + field + '>' +
       '<input type="password" id="lp" placeholder="Passwort (mind. 6 Zeichen)" ' + field + '><div id="lx" class="mut" style="margin-bottom:8px"></div>' +
       '<button class="b" id="l1" style="width:100%">Anmelden</button><button class="b o" id="l2" style="width:100%;margin-top:8px">Neues Konto erstellen</button>' +
@@ -60,7 +60,7 @@
   }
   function warten(uid, gesendet) {
     var o = screen('<h3>Die Anmeldung ist gerade geschlossen</h3><p id="wt"></p>' +
-      '<input type="text" id="wn" maxlength="24" placeholder="Dein Name" style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;font-size:16px;padding:12px;border:1px solid #bfe3f7;border-radius:12px">' +
+      '<input type="text" id="wn" maxlength="24" placeholder="Dein Name" style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px">' +
       '<div id="wx" class="mut" style="margin-bottom:8px"></div><button class="b" id="w1" style="width:100%">Anfrage senden</button>' +
       '<button class="b o" id="w2" style="width:100%;margin-top:8px">Abmelden</button>');
     var name = o.querySelector('#wn'), knopf = o.querySelector('#w1'), text = o.querySelector('#wt'), info = o.querySelector('#wx');

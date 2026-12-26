@@ -83,7 +83,7 @@
       var mein = m.from === me, w = el('div');
       w.style.cssText = 'margin:6px 0;display:flex;justify-content:' + (mein ? 'flex-end' : 'flex-start');
       var b = el('div');
-      b.style.cssText = 'max-width:80%;padding:8px 12px;border-radius:16px;overflow-wrap:anywhere;white-space:pre-wrap;background:' + (mein ? '#1b78b8;color:#fff' : '#dff1fb;color:#17384d');
+      b.style.cssText = 'max-width:80%;padding:8px 12px;border-radius:16px;overflow-wrap:anywhere;white-space:pre-wrap;background:' + (mein ? '#1b78b8;color:#fff' : 'var(--sky);color:var(--ink)');
       b.appendChild(el('div', '', m.text));
       var z = el('div', '', zeit(m.t)); z.style.cssText = 'font-size:10px;opacity:.7;text-align:right'; b.appendChild(z);
       w.appendChild(b); l.appendChild(w);

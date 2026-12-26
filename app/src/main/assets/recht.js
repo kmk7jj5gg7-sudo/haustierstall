@@ -87,7 +87,7 @@
     c.appendChild(el('h3', '', 'Konto löschen'));
     c.appendChild(el('p', '', 'Dein Konto, deine Münzen, Nachrichten und Angebote werden für immer gelöscht. Tiere mit Foto werden ganz gelöscht. Deine anderen Tiere kommen ohne deinen Namen in die Zoohandlung. Das lässt sich nicht rückgängig machen.'));
     var pw = el('input'); pw.type = 'password'; pw.placeholder = 'Dein Passwort zur Bestätigung';
-    pw.style.cssText = 'width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #bfe3f7;border-radius:12px';
+    pw.style.cssText = 'width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px';
     var info = el('div', 'mut');
     c.appendChild(pw); c.appendChild(info);
     var los = knopf('Konto endgültig löschen', function () {
@@ -131,13 +131,13 @@
     o.onclick = function (e) { if (e.target === o) zu(); };
     var kopf = el('div'); kopf.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px';
     var titel = el('b', '', '⚙️ Einstellungen'); titel.style.fontSize = '21px';
-    var x = el('button', '', '✕'); x.setAttribute('aria-label', 'Schließen'); x.style.cssText = 'border:0;background:none;font-size:24px;color:#6b8799;padding:4px 8px;cursor:pointer'; x.onclick = zu;
+    var x = el('button', '', '✕'); x.setAttribute('aria-label', 'Schließen'); x.style.cssText = 'border:0;background:none;font-size:24px;color:var(--m2);padding:4px 8px;cursor:pointer'; x.onclick = zu;
     kopf.appendChild(titel); kopf.appendChild(x); c.appendChild(kopf);
     var zeile = function (bild, name, unter, fn, rot) {
-      var z = el('button'); z.style.cssText = 'display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid #e6f0f7;background:none;padding:11px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer';
+      var z = el('button'); z.style.cssText = 'display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--l3);background:none;padding:11px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer';
       var i = el('span', '', bild); i.style.cssText = 'font-size:22px;width:30px;text-align:center';
       var t = el('span'); t.style.flex = '1';
-      var n = el('b', '', name); n.style.cssText = 'display:block;font-size:16px' + (rot ? ';color:#b23b3b' : '');
+      var n = el('b', '', name); n.style.cssText = 'display:block;font-size:16px' + (rot ? ';color:var(--rt)' : '');
       t.appendChild(n); if (unter) { var u = el('span', 'mut', unter); u.style.cssText = 'display:block;font-size:12.5px'; t.appendChild(u); }
       var p = el('span', 'mut', '›'); p.style.fontSize = '20px';
       z.appendChild(i); z.appendChild(t); z.appendChild(p); z.onclick = function () { fn(n); }; c.appendChild(z); return z;
@@ -151,6 +151,21 @@
       });
       z.insertAdjacentElement('afterend', platz);
     }
+    if (window.farbe) {
+      var fz = el('div'); fz.style.cssText = 'border-top:1px solid var(--l3);padding:11px 2px';
+      var ft = el('div'); ft.style.cssText = 'display:flex;align-items:center;gap:12px';
+      var fi = el('span', '', '🌙'); fi.style.cssText = 'font-size:22px;width:30px;text-align:center'; ft.appendChild(fi);
+      var fn_ = el('b', '', 'Nachtmodus'); fn_.style.fontSize = '16px'; ft.appendChild(fn_); fz.appendChild(ft);
+      var fr = el('div'); fr.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:6px;margin-top:8px'; fz.appendChild(fr);
+      var malen = function () {
+        fr.textContent = '';
+        [['hell', 'Hell'], ['dunkel', 'Dunkel'], ['auto', 'Wie mein Handy']].forEach(function (w) {
+          var an = window.farbeJetzt === w[0], b = el('button', an ? 'b' : 'b o', w[1]); b.style.cssText = 'padding:10px 4px;font-size:14px'; b.setAttribute('aria-pressed', an);
+          b.onclick = function () { window.farbe(w[0]); malen(); }; fr.appendChild(b);
+        });
+      };
+      malen(); c.appendChild(fz);
+    }
     zeile('📄', 'Regeln und Datenschutz', 'Nutzung, Datenschutz, Impressum', function () { zu(); window.kontoRecht(); });
     if (window.logout) zeile('🚪', 'Abmelden', '', function (n) { window.logout(n); });
     zeile('🗑️', 'Konto löschen', '', function () { zu(); kontoWeg(); }, true);
@@ -159,7 +174,7 @@
   window.einstellungen = einstellungen;
   (function () {
     var h = document.querySelector('header'); if (!h) return;
-    var s = document.createElement('style'); s.textContent = 'header h1{font-size:20px!important}header{gap:6px;padding-left:12px!important;padding-right:12px!important}#hd{margin-left:auto}#zahn{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid #1b6fb0;background:#fff;font-size:17px;line-height:1;padding:0;cursor:pointer}@media(max-width:350px){header h1{display:none}#zahn{width:30px;height:30px;font-size:14px}}';
+    var s = document.createElement('style'); s.textContent = 'header h1{font-size:20px!important}header{gap:6px;padding-left:12px!important;padding-right:12px!important}#hd{margin-left:auto}#zahn{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid #1b6fb0;background:var(--w);font-size:17px;line-height:1;padding:0;cursor:pointer}@media(max-width:350px){header h1{display:none}#zahn{width:30px;height:30px;font-size:14px}}';
     document.head.appendChild(s);
     var z = el('button', '', '⚙️'); z.id = 'zahn'; z.setAttribute('aria-label', 'Einstellungen'); z.onclick = einstellungen; h.appendChild(z);
   })();
@@ -170,7 +185,7 @@
     var merk = 'hs_agb_' + UID, ja = S.agb === 1;
     try { ja = ja || localStorage.getItem(merk) === '1'; } catch (e) {}
     if (ja) return;
-    var f = fenster(), c = f.c, o = c.parentNode; o.id = 'agb'; o.style.zIndex = 998; o.style.background = '#dff1fb';
+    var f = fenster(), c = f.c, o = c.parentNode; o.id = 'agb'; o.style.zIndex = 998; o.style.background = 'var(--sky)';
     c.appendChild(el('h3', '', 'Bevor es losgeht'));
     c.appendChild(el('p', '', 'Sei freundlich: keine Beleidigungen, nichts Sexuelles oder Gewaltsames, keine privaten Daten, kein Schummeln.'));
     [['Nutzungsbedingungen lesen', 'nutzung.html'], ['Datenschutzerklärung', 'datenschutz.html']].forEach(function (x) { c.appendChild(knopf(x[0], function () { location.href = x[1]; }, true)); });
