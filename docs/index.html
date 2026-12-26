@@ -497,7 +497,7 @@ function parents(q){const f=cfam(q.fam);if(!f||(!f.m&&!f.f))return '<div class="
  const row=a=>`<div style="display:flex;gap:6px;margin-top:6px">${a.join('')}</div>`;
  const gp=[[f.m,'Oma','Opa'],[f.f,'Oma','Opa']].flatMap(([e,a,b])=>e&&(e.m||e.f)?[box(e.m,a),box(e.f,b)]:[]);
  const ek=String(q.id+'_'+(q.ps||0)).replace(/[^\w.-]/g,'');
- return `<details style="text-align:left;margin-top:8px" ${elternAuf[ek]?'open':''} ontoggle="elternAuf['${ek}']=this.open"><summary style="cursor:pointer;font-weight:800">${T[p.type]?T[p.type].e.repeat(2):"🐾"} Eltern</summary>${row([box(f.m,'Mutter'),box(f.f,'Vater')])}${gp.length?'<b>Großeltern</b>'+row(gp):''}</details>`}
+ return `<details style="text-align:left;margin-top:8px" ${elternAuf[ek]?'open':''} ontoggle="elternAuf['${ek}']=this.open"><summary style="cursor:pointer;font-weight:800">${T[q.type]?T[q.type].e.repeat(2):"🐾"} Eltern</summary>${row([box(f.m,'Mutter'),box(f.f,'Vater')])}${gp.length?'<b>Großeltern</b>'+row(gp):''}</details>`}
 const LIFE={dog:[15,18],cat:[13,16],rabbit:[5,7],hamster:[3,5]};
 const lifeM=p=>{const [a,b]=LIFE[p.type]||LIFE.cat;return Math.round((a+(b-a)*Math.max(0,Math.min(10,p.care||0))/10)*12)};
 const ageT=m=>{const y=Math.floor(m/12),r=m%12;return y?y+(y==1?' Jahr':' Jahre')+(r?', '+r+(r==1?' Monat':' Monate'):''):r+(r==1?' Monat':' Monate')};
