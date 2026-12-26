@@ -403,7 +403,7 @@ function buy(){if(!pick.t||S.box||(window.ladenDa&&ladenDa()&&S.nid!==1))return;
 function rename(id){const p=S.pets.find(x=>x.id==id);if(p.ren)return;const n=prompt?null:null;
  const v=$('#rn'+id).value.trim();if(!v)return;p.name=v;p.ren=1;save();render()}
 const MAT={cat:10,dog:10,rabbit:10,hamster:10};
-const NPCN=['Bruno','Luna','Max','Mimi','Rocky','Flocke','Emma','Felix','Pepper','Nala'];
+const NPCN=['Bruno','Balu','Max','Milo','Rocky','Oskar','Emil','Felix','Sammy','Charly'];
 const CN={'#ffffff':'weiß','#e0913f':'hellbraun','#a85a24':'braun','#6b3615':'dunkelbraun','#4a4240':'schwarz','#333333':'dunkelgrau','#d8d8d8':'hellgrau','#f7e9d7':'elfenbein','#c7b4a6':'taupe','#c4521e':'fuchsrot','#f3ddae':'creme','#9a948e':'grau','#e8c9b0':'champagner','#e86a10':'orange'};
 function pdesc(g,t){return [bname(t,g.pb),CN[fix(g.pc)],g.sp?'gefleckt':''].filter(Boolean).join(', ')}
 const DAYS={dog:7,cat:5,rabbit:3,hamster:3};
@@ -1476,6 +1476,11 @@ setInterval(punkte,500);
 // Einmal auf seinen Wunsch (26.12.): beim Betreiber (Admin Arthur) alle Tiere erwachsen und Fuersorge 10
 (function(){const t=setInterval(()=>{if(!SYNC||!S.plock||UID!==CHEF)return;if(S.gm26){clearInterval(t);return}if(!S.pets.length)return;clearInterval(t);
  S.pets.forEach(q=>{q.born=Math.min(+q.born||Date.now(),Date.now()-36*864e5);q.age=Math.max(12,+q.age||0);q.care=10});S.gm26=1;save();render();toast('Alle deine Tiere sind erwachsen und haben Fürsorge 10/10.')},1500)})();
+</script>
+<script>
+// Zoohandlung-Partner sind Maennchen (26.12.): frueher vergebene weibliche Namen ersetzen
+(function(){const N={Luna:'Balu',Mimi:'Milo',Flocke:'Oskar',Emma:'Emil',Pepper:'Sammy',Nala:'Charly'},R=/^(Luna|Mimi|Flocke|Emma|Pepper|Nala) \(Zoohandlung\)$/;
+const t=setInterval(()=>{if(!SYNC)return;clearInterval(t);let n=0;const geh=o=>{if(!o||typeof o!=='object')return;Object.keys(o).forEach(k=>{const v=o[k];if(typeof v==='string'){const m=v.match(R);if(m){o[k]=N[m[1]]+' (Zoohandlung)';n++}}else geh(v)})};geh(S);if(n){save();render()}},1200)})();
 </script>
 <script>
 // Einmal: Leo (Admin Arthur) und Katze 6 (Jaschka 328) werden erwachsen, 10 Punkte, 10 Fuersorge, Katze 6 ist von Leo trächtig
