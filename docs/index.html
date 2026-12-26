@@ -1833,6 +1833,9 @@ function abgleich(){if(!SYNC||!S.plock||!UID||!Object.keys(PL).length)return;zae
   const a=antwort(r),n=nm(r.to),ich=mein(r.von==='w'?r.w:r.m);
   if(!ich){return false}
   if(a&&!a[0]){hinweis('❌ '+n+' hat deine Anfrage für '+ich.name+' abgelehnt.');return false}
+  // Anfrage verschwindet, sobald eins der Tiere in Rente, vergeben oder weg ist (26.12.)
+  if(!a||r.von==='w'){const y=fremd(r.to,+(r.von==='w'?r.m:r.w)),yn=(r.von==='w'?r.mn:r.wn)||'das andere Tier',weg=rente(ich)?ich.name+' ist in Zuchtrente':a?'':!y?yn+' ist nicht mehr da':rente(y)?yn+' ist in Zuchtrente':r.von==='w'?(verpaart(r.to,+y.id).length?yn+' ist schon verpaart':''):y.preg?yn+' ist schon trächtig':'';
+   if(weg){hinweis('💔 Anfrage an '+n+' beendet: '+weg+'.');return false}}
   if(r.von==='m'){if(a){hinweis('❤️ '+n+' hat Ja gesagt: '+ich.name+' ist jetzt mit '+(r.wn||'dem Weibchen')+' verpaart.');return false}
    return jetzt-r.t<FRIST&&!verpaart(UID,ich.id).length}
   if(ich.preg)return false;
@@ -1849,7 +1852,7 @@ function abgleich(){if(!SYNC||!S.plock||!UID||!Object.keys(PL).length)return;zae
 function eingang(){const l=[];if(!SYNC||!UID)return l;Object.keys(PL).forEach(u=>{if(u===UID||(S.blocked||[]).includes(u))return;const d=PL[u].da;(Array.isArray(d)?d:[]).slice(0,60).forEach(r=>{
   if(!okR(r)||r.to!==UID||r.k.indexOf(u+'_')!==0||dw()[r.k]||Date.now()-r.t>FRIST)return;
   const meinT=mein(+(r.von==='w'?r.m:r.w)),ihr=fremd(u,+(r.von==='w'?r.w:r.m));if(!meinT||!ihr||meinT.type!==ihr.type||meinT.sex!==(r.von==='w'?'m':'w')||ihr.sex!==(r.von==='w'?'w':'m'))return;
-  if(elternKind(UID,meinT,u,ihr))return;if(r.von==='w'?ihr.preg:verpaart(u,+ihr.id).length)return;l.push({u,r,meinT,ihr})})});return l}
+  if(elternKind(UID,meinT,u,ihr)||rente(meinT)||rente(ihr))return;if(r.von==='w'?ihr.preg:verpaart(u,+ihr.id).length)return;l.push({u,r,meinT,ihr})})});return l}
 window.paarAnfragen=()=>eingang().length;
 window.paarAntwort=(k,ja)=>{const e=eingang().find(x=>x.r.k===k);if(!e){toast('Diese Anfrage gibt es nicht mehr.');return render()}
  if(ja){const m=e.r.von==='w'?e.meinT:e.ihr,g=e.r.von==='w'?grundM(UID,m):grundW(UID,e.meinT)||(mOk(e.u,m)?'':e.ihr.name+' ist nicht mehr frei');
