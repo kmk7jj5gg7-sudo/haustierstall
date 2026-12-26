@@ -193,7 +193,7 @@
     c.appendChild(el('h3', '', 'Bevor es losgeht'));
     c.appendChild(el('p', '', 'Sei freundlich: keine Beleidigungen, nichts Sexuelles oder Gewaltsames, keine privaten Daten, kein Schummeln.'));
     [['Nutzungsbedingungen lesen', 'nutzung.html'], ['Datenschutzerklärung', 'datenschutz.html']].forEach(function (x) { c.appendChild(knopf(x[0], function () { location.href = x[1]; }, true)); });
-    c.appendChild(knopf('Ich stimme den Nutzungsbedingungen zu', function () { S.agb = 1; try { localStorage.setItem(merk, '1'); } catch (e) {} save(); f.zu(); }));
+    c.appendChild(knopf('Ich stimme den Nutzungsbedingungen zu', function () { S.agb = 1; try { localStorage.setItem(merk, '1'); } catch (e) {} save(); f.zu(); if (window.askName) askName(); }));
   }
 
   var zeichnen = render;
