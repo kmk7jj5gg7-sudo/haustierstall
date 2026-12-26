@@ -168,6 +168,7 @@
       };
       malen(); c.appendChild(fz);
     }
+    if (!window.GAST && window.mailFertig && !window.mailFertig()) zeile('✉️', 'E-Mail bestätigen', 'Nötig zum Abstimmen und Verkaufen', function () { zu(); window.mailFenster(); });
     if (window.fehlerMelden) zeile('🛠️', 'Fehler melden', 'Etwas klappt nicht?', function () { zu(); window.fehlerMelden(); });
     zeile('📄', 'Regeln und Datenschutz', 'Nutzung, Datenschutz, Impressum', function () { zu(); window.kontoRecht(); });
     if (window.logout && !window.GAST) zeile('🚪', 'Abmelden', '', function (n) { window.logout(n); });

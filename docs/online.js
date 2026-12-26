@@ -81,9 +81,23 @@
     var u = auth.currentUser;
     if (!u || !mail || !pass) return Promise.reject('Bitte E-Mail und Passwort eintragen.');
     if (!u.isAnonymous) { window.GAST = false; return Promise.resolve(); }
-    return u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(mail, pass)).then(function () { window.GAST = false; }, function (e) {
+    return u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(mail, pass)).then(function () { window.GAST = false; erstMail(); }, function (e) {
       return Promise.reject(/already/.test(e.code || '') ? 'Diese E-Mail hat schon ein Konto. Nimm eine andere oder tippe unten auf „Ich habe schon ein Konto“.' : ERR[e.code] || 'Das hat nicht geklappt (' + (e.code || e.message) + ').');
     });
+  };
+  // E-Mail bestaetigen: noetig zum Abstimmen und Verkaufen (Fenster dazu in index.html, Sperre in firestore.rules)
+  function mailSchicken() { auth.languageCode = 'de'; return auth.currentUser.sendEmailVerification(); }
+  function erstMail() { try { mailSchicken().then(function () { try { localStorage.setItem('hs_mail', Date.now()); } catch (e) {} }).catch(function () {}); } catch (e) {} }
+  window.mailOk = function () { var u = auth.currentUser; return !!(u && u.emailVerified); };
+  window.mailAdr = function () { var u = auth.currentUser; return (u && u.email) || ''; };
+  window.mailSenden = function () {
+    if (!auth.currentUser) return Promise.reject('Bitte melde dich neu an.');
+    return mailSchicken().catch(function (e) { return Promise.reject(/too-many/.test(e.code || '') ? 'Zu viele Mails. Bitte warte ein bisschen und versuch es dann noch einmal.' : ERR[e.code] || 'Das hat nicht geklappt. Prüfe dein Internet.'); });
+  };
+  // nachsehen, ob der Link angetippt wurde; danach den Ausweis fuer die Datenbank erneuern
+  window.mailPruefen = function () {
+    var u = auth.currentUser; if (!u) return Promise.resolve(false);
+    return u.reload().then(function () { u = auth.currentUser; return u && u.emailVerified ? u.getIdToken(true).then(function () { return true; }) : false; });
   };
   window.gastWechsel = function () {
     window.gesperrt = true;
@@ -106,7 +120,7 @@
     var pass = function () { return o.querySelector('#lp').value; };
     var fail = function (e) { say(ERR[e.code] || 'Das hat nicht geklappt (' + (e.code || e.message) + ').'); };
     o.querySelector('#l1').onclick = function () { say('…'); auth.signInWithEmailAndPassword(mail(), pass()).catch(fail); };
-    o.querySelector('#l2').onclick = function () { say('…'); auth.createUserWithEmailAndPassword(mail(), pass()).catch(fail); };
+    o.querySelector('#l2').onclick = function () { say('…'); auth.createUserWithEmailAndPassword(mail(), pass()).then(erstMail, fail); };
     o.querySelector('#l3').onclick = function () {
       auth.sendPasswordResetEmail(mail()).then(function () { say('Wenn es ein Konto gibt, kommt jetzt eine E-Mail zum Zurücksetzen.'); }).catch(fail);
     };
@@ -153,6 +167,7 @@
     auth.onAuthStateChanged(function (u) {
       if (!u) { if (!window.gesperrt) anfang(); return; }
       window.GAST = !!u.isAnonymous;
+      if (u.emailVerified && u.getIdTokenResult) u.getIdTokenResult().then(function (r) { if (!r.claims.email_verified) return u.getIdToken(true); }).catch(function () {});
       var alt = localStorage.getItem('hs_uid');
       localStorage.setItem('hs_uid', u.uid);
       // Anderes Konto auf demselben Handy: fremden Spielstand nicht mitnehmen
