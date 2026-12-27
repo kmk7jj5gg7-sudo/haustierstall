@@ -2,7 +2,7 @@
 // Firebase wird erst beim Absenden geladen. Der Absender bekommt eine kurzlebige Kennung, die danach wieder geloescht wird.
 (function () {
   var f = document.getElementById('kf'); if (!f) return;
-  var g = function (i) { return document.getElementById(i); }, V = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+  var g = function (i) { return document.getElementById(i); }, V = 'firebase-';
   var sag = function (t, ok) { var s = g('ks'); s.textContent = t; s.style.color = ok ? '#1f7a45' : '#b3261e'; };
   g('kt').oninput = function () { g('kz').textContent = g('kt').value.length; };
   var lade = function (u) { return new Promise(function (ok, nein) { var s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = nein; document.head.appendChild(s); }); };
