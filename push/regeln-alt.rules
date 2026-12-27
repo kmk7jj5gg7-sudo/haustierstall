@@ -14,12 +14,16 @@ service cloud.firestore {
     // dabei und nicht gesperrt
     function frei() { return drin() && !exists(/databases/$(database)/documents/bans/$(request.auth.uid)); }
 
+    // E-Mail bestaetigt (gegen Zweitkonten); Betreiber und Tester mit Abzeichen brauchen das nicht
+    function bestaetigt() { return chef() || request.auth.token.get('email_verified', false) == true
+      || exists(/databases/$(database)/documents/tester/$(request.auth.uid)); }
+
     match /data/users/{uid}/{doc} {
       allow read, write: if an() && request.auth.uid == uid;
     }
     match /players/{uid} { allow read: if (an() && request.auth.uid == uid) || drin(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
     match /entries/{uid} { allow read: if drin(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
-    match /ballots/{uid} { allow read: if drin(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /ballots/{uid} { allow read: if drin(); allow create, update: if frei() && request.auth.uid == uid && bestaetigt(); allow delete: if (an() && request.auth.uid == uid) || chef(); }
     match /shows/{uid}   { allow read: if drin(); allow create, update: if frei() && request.auth.uid == uid; allow delete: if (an() && request.auth.uid == uid) || chef(); }
     // Nachrichten: nur Absender und Empfaenger duerfen lesen, nichts nachtraeglich aendern
     match /messages/{id} {
@@ -51,9 +55,10 @@ service cloud.firestore {
       allow read: if an();
       allow create, update, delete: if chef() && id == 'zu';
     }
+    // Angebote nur mit bestaetigter E-Mail; ein Wurf mit fremdem Vater (Kennung _L…) geht immer
     match /market/{id} {
       allow read: if drin();
-      allow create: if meins(id) && frei();
+      allow create: if meins(id) && frei() && (id.matches(request.auth.uid + '_L.*') || bestaetigt());
       allow update: if frei();
       allow delete: if meins(id) || chef();
     }
