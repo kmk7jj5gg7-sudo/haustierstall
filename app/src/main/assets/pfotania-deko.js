@@ -56,7 +56,7 @@ const PFOTANIA_DEKO = {
     herzen: S('Herzen', '25 Leckerlis', ['rosa'], pille('url(#pd-rosa)','#c22e60') + licht + herz(20,18,15,'#ff5a8a',-18) + herz(42,62,8,'#ffc2d5',10) + herz(221,58,15,'#ff5a8a',16) + herz(200,14,8,'#ffc2d5',-10), '#fff', '#c22e60'),
     regenbogen: S('Regenbogen', '25 Leckerlis', ['bogen'], `<rect x="4" y="10" width="232" height="58" rx="29" fill="#fff" stroke="#c9b6ea" stroke-width="2.500"/><rect x="9" y="15" width="222" height="48" rx="24" fill="url(#pd-bogen)"/>` + licht + wolke(26,58,15) + wolke(214,58,15), '#5b4a8a', '#fff', 49),
     edelstein: S('Edelstein', '60 Leckerlis', ['stein'], `<path d="M28 11H212L236 39L212 67H28L4 39Z" fill="url(#pd-stein)" stroke="#4b1c93" stroke-width="3" stroke-linejoin="round"/><path d="M28 11L48 39H4ZM212 11L192 39H236Z" fill="#fff" opacity=".3"/><path d="M48 39L28 67L4 39ZM192 39L212 67L236 39Z" fill="#2c0a66" opacity=".25"/>` + glanz(30,16,10) + glanz(214,60,8), '#fff'),
-    gold: S('Krone', 'nur mit Turniersieg', ['gold'], pille('url(#pd-gold)','#a56a05') + '<rect x="13" y="19" width="214" height="40" rx="20" fill="none" stroke="#fff6cf" stroke-width="2"/>' + krone(120,3,20) + glanz(30,22,9) + glanz(212,55,7), '#5a3500', '', 53)
+    gold: S('Krone', '100 Leckerlis', ['gold'], pille('url(#pd-gold)','#a56a05') + '<rect x="13" y="19" width="214" height="40" rx="20" fill="none" stroke="#fff6cf" stroke-width="2"/>' + krone(120,3,20) + glanz(30,22,9) + glanz(212,55,7), '#5a3500', '', 53)
   },
   abzeichen: () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Züchter-Pass"><defs>${V.gold}</defs><circle cx="20" cy="20" r="18" fill="url(#pd-gold)" stroke="#a56a05" stroke-width="2"/>${pfote(20,20,11,'#7a4b00')}</svg>`
 };
