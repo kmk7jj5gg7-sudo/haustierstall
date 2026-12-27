@@ -12,7 +12,7 @@
     return p('Manche Knöpfe erscheinen erst, wenn du genug Tiere hast. Du hast gerade <b>' + (n === 1 ? '1 Tier' : n + ' Tiere') + '</b>. Heute ist dein <b>' + ((+S.day || 0) + 1) + '. Spieltag</b>.') +
       h('Knöpfe im Stall') + '<div class="ht">' + z('💶 Mehrere Tiere auf einmal verkaufen', 'ab 5 Tieren', n >= 5) + z('🔍 Tiere suchen und sortieren', 'ab 10 Tieren', n >= 10) + z('🍖 Alle versorgen (Füttern, Spielen, Streicheln)', 'ab 15 Tieren', n >= 15) + z('🛁 Alle waschen', 'ab 15 Tieren', n >= 15) + '</div>' +
       p('„Mehrere verkaufen“ siehst du nur, wenn du mindestens 2 Tiere gerade verkaufen darfst. „Alle versorgen“ und „Alle waschen“ siehst du nur, wenn es etwas zu tun gibt.') +
-      h('Für dein Konto') + '<div class="ht">' + z('🗳️ Bei Turnieren abstimmen', 'E-Mail bestätigt, 3 Spieltage', tag && mail && !window.GAST) + z('🤝 An andere Züchter verkaufen und Tiere reservieren', 'E-Mail bestätigt, 3 Spieltage', tag && mail && !window.GAST) + '</div>' +
+      h('Für dein Konto') + '<div class="ht">' + z('🗳️ Bei Turnieren abstimmen', 'mit bestätigter E-Mail', mail && !window.GAST) + z('🤝 An andere Züchter verkaufen und Tiere reservieren', 'E-Mail bestätigt, 3 Spieltage', tag && mail && !window.GAST) + '</div>' +
       h('Für jedes Tier') + tab([['💶 Verkaufen', 'ab dem 4. Tag'], ['❤️ Paaren', 'ab 10 Monaten (30 Tage)'], ['💞 Partner selbst aussuchen', 'ab der 3. Paarung']]);
   }
   var TEIL = [
