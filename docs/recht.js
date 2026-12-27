@@ -73,6 +73,7 @@
       .then(function () { return alle(fs.collection('market'), meins); })
       .then(function () { return tiereInDenZoo(uid); })
       .then(function () {
+        fs.doc('kauf/' + uid).delete().catch(function () {});
         return Promise.all(['players/', 'entries/', 'ballots/', 'shows/'].map(function (p) { return weg(fs.doc(p + uid)); })
           .concat(['save', 'push'].map(function (n) { return weg(fs.doc('data/users/' + uid + '/' + n)); })));
       })

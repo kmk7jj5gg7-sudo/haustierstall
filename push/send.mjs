@@ -17,7 +17,10 @@ const schicken = (sub, n, ttl) => sub.fcm
   ? admin.messaging().send({ token: sub.fcm, notification: { title: n.title, body: n.body }, android: { priority: 'high', ttl: ttl * 1000, notification: { tag: String(n.tag).slice(0, 200), channelId: 'pfotania' } } })
   : webpush.sendNotification(sub, JSON.stringify(n), { TTL: ttl });
 const verfallen = e => e.statusCode === 404 || e.statusCode === 410 || e.code === 'messaging/registration-token-not-registered';
-const lesen = s => { try { return s.exists ? JSON.parse(s.data().j) : null; } catch { return null; } };
+const lesen = s => { try { if (!s.exists) return null; const d = s.data(), o = JSON.parse(d.j);
+  // Angebote: r ist die Antwort des Empfaengers
+  if (typeof d.r === 'string') { const a = JSON.parse(d.r); for (const k of ['sold', 'buyer', 'declined', 'got']) if (a && a[k] !== undefined) o[k] = a[k]; }
+  return o; } catch { return null; } };
 const packen = o => ({ j: JSON.stringify(o) });
 const alle = async name => Object.fromEntries((await db.collection(name).get()).docs.map(x => [x.id, lesen(x) || {}]));
 

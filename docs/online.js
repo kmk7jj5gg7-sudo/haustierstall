@@ -184,8 +184,40 @@
       .catch(function () { btn.textContent = 'Kein Internet – nicht abgemeldet'; });
   };
   var wrap = function (s) {
-    return { id: s.id, exists: s.exists, data: function () { return s.exists ? JSON.parse(s.data().j) : undefined; } };
+    return { id: s.id, exists: s.exists, data: function () { return s.exists ? lesen(s.data()) : undefined; } };
   };
+  // Angebote: j schreibt nur der Verkaeufer, r ist die eine Antwort des Empfaengers (an). So prueft es auch firestore.rules
+  function lesen(d) {
+    var o = JSON.parse(d.j);
+    if (typeof d.r === 'string') try {
+      var a = JSON.parse(d.r);
+      ['sold', 'buyer', 'declined', 'got'].forEach(function (k) { if (a && a[k] !== undefined) o[k] = a[k]; });
+    } catch (e) {}
+    return o;
+  }
+  var markt = function (path) { return /^market\//.test(path); }, empfaenger = function (o) { return String(o.to || o.dad || ''); };
+  // Kauf in der Tierhandlung: zaehlt mit, hoechstens 30 Tiere am Tag (gegen Leerkaufen). Alles in einem Schritt, damit ein Tier nie zweimal verkauft wird
+  var KAUFMAX = 30;
+  function kaufen(path, tun) {
+    var k = fs.doc('kauf/' + auth.currentUser.uid), r = fs.doc(path), tag = function (t) { return Math.floor(t / 864e5); };
+    var versuch = function (anders) {
+      return fs.runTransaction(function (t) {
+        return t.get(k).then(function (alt) {
+          return t.get(r).then(function (s) {
+            if (/^zoo/.test(path) ? !s.exists : s.exists) throw new Error('weg');
+            var o = alt.exists ? alt.data() : null, heute = !!o && tag(o.t.toMillis()) === tag(Date.now());
+            if (anders) heute = !!o && !heute;
+            if (heute && o.n >= KAUFMAX) throw new Error('grenze');
+            t.set(k, { t: firebase.firestore.FieldValue.serverTimestamp(), n: heute ? o.n + 1 : 1, k: path.replace('/', '_') });
+            tun(t, r);
+          });
+        });
+      });
+    };
+    var nein = function (e) { return e && e.code === 'permission-denied'; };
+    // Zweiter Versuch, falls die Uhr am Handy falsch geht
+    return versuch(false).catch(function (e) { if (!nein(e)) throw e; return versuch(true); });
+  }
   var pack = function (o) { return { j: JSON.stringify(o) }; };
   var list = function (q) { return { docs: q.docs.map(wrap) }; };
   var db = {
@@ -193,30 +225,51 @@
       var r = fs.doc(path), zu = function () { return !!window.GAST && !/^data\/users\//.test(path); }; // Gaeste schreiben nur ihren eigenen Spielstand
       return {
         get: function () { return r.get().then(wrap); },
-        set: function (o) { return window.gesperrt ? Promise.resolve() : zu() ? Promise.reject(new Error('gast')) : r.set(pack(o)); },
+        set: function (o) {
+          if (window.gesperrt) return Promise.resolve();
+          if (zu()) return Promise.reject(new Error('gast'));
+          if (/^laden\//.test(path)) return kaufen(path, function (t, x) { t.set(x, pack(o)); }).catch(function (e) { if (e && e.code === 'permission-denied') return r.set(pack(o)); throw e; });
+          return r.set(markt(path) ? Object.assign(pack(o), { an: empfaenger(o) }) : pack(o));
+        },
         update: function (patch) {
           if (window.gesperrt) return Promise.resolve();
           if (zu()) return Promise.reject(new Error('gast'));
           return fs.runTransaction(function (t) {
             return t.get(r).then(function (s) {
               if (!s.exists) throw new Error('fehlt');
-              var o = JSON.parse(s.data().j);
+              var d = s.data(), o = lesen(d);
               if (patch.sold && o.sold) throw new Error('schon verkauft');
-              t.set(r, pack(Object.assign(o, patch)));
+              if (markt(path) && typeof d.an === 'string') { if (d.r) throw new Error('schon beantwortet'); t.update(r, { r: JSON.stringify(patch) }); }
+              else t.set(r, pack(Object.assign(o, patch)));
             });
           });
         },
-        delete: function () { return zu() ? Promise.reject(new Error('gast')) : r.delete(); }
+        delete: function () {
+          if (zu()) return Promise.reject(new Error('gast'));
+          var u = auth.currentUser;
+          if (/^zoo\//.test(path) && u && path.indexOf('zoo/' + u.uid + '_') !== 0 && !(window.verwalterDa && window.verwalterDa()))
+            return kaufen(path, function (t, x) { t.delete(x); }).catch(function (e) { if (e && e.code === 'permission-denied') return r.delete(); throw e; });
+          return r.delete();
+        }
       };
     },
     collection: function (name) {
       var c = fs.collection(name);
       return {
         get: function () { return c.get().then(list); },
-        onSnapshot: function (ok, fail) { return c.onSnapshot(function (q) { ok(list(q)); }, fail); }
+        onSnapshot: function (ok, fail) { return c.onSnapshot(function (q) { if (name === 'market') nachtragen(q); ok(list(q)); }, fail); }
       };
     }
   };
+  // Eigene aeltere Angebote ohne Empfaenger-Feld ergaenzen
+  var nach = {};
+  function nachtragen(q) {
+    var u = auth.currentUser; if (!u || u.isAnonymous || window.gesperrt) return;
+    q.docs.forEach(function (s) {
+      if (nach[s.id] || s.id.indexOf(u.uid + '_') !== 0 || typeof s.data().an === 'string') return;
+      nach[s.id] = 1; try { s.ref.update({ an: empfaenger(lesen(s.data())) }).catch(function () {}); } catch (e) {}
+    });
+  }
   window.claude = {
     use: function (what) {
       return login.then(function (uid) {
