@@ -178,7 +178,7 @@
   window.einstellungen = einstellungen;
   (function () {
     var h = document.querySelector('header'); if (!h) return;
-    var s = document.createElement('style'); s.textContent = 'header h1{font-size:20px!important}header{gap:6px;padding-left:12px!important;padding-right:12px!important}#hd{margin-left:auto}#zahn{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid #1b6fb0;background:var(--w);font-size:17px;line-height:1;padding:0;cursor:pointer}@media(max-width:350px){header h1{display:none}#zahn{width:30px;height:30px;font-size:14px}}';
+    var s = document.createElement('style'); s.textContent = 'header h1{font-size:20px!important}header{gap:6px;padding-left:12px!important;padding-right:12px!important}#hd{margin-left:auto}#zahn{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid #ff7a00;background:var(--w);font-size:17px;line-height:1;padding:0;cursor:pointer}@media(max-width:350px){header h1{display:none}#zahn{width:30px;height:30px;font-size:14px}}';
     document.head.appendChild(s);
     var z = el('button', '', '⚙️'); z.id = 'zahn'; z.setAttribute('aria-label', 'Einstellungen'); z.onclick = einstellungen; h.appendChild(z);
   })();
