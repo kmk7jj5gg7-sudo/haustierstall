@@ -7,8 +7,13 @@ function bau(k,art){const s=SITZ[k];if(!s)return '';const {w,h,p}=s,P=[];for(let
  const L=[];let len=0,v;for(let i=0;i<=40;i++){const q=bez(P,i/40);if(v)len+=Math.hypot(q[0]-v[0],q[1]-v[1]);v=q;L.push(q)}
  const ham=P.length>3,baby=k.startsWith('b:'),W=ham?w*.0235:Math.min(len*.105,w*(baby?.041:.034)),o=ham?w*.0062:Math.min(w*(baby?.011:.0085),W*.27); // Umriss und Bandbreite
  const bei=t=>bez(P,t),tan=t=>{const a=bei(Math.max(0,t-.02)),b=bei(Math.min(1,t+.02)),l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
- const ver=(d)=>{const a=tan(0),b=tan(1);return[[L[0][0]-a[0]*d,L[0][1]-a[1]*d],...L,[v[0]+b[0]*d,v[1]+b[1]*d]]};
- const band=(br,c,gl)=>`<path d="${pf(ver(o*1.1))}" fill="none" stroke="${SZ}" stroke-width="${f1(br+2*o)}" stroke-linejoin="round"/><path d="${pf(ver(o*.1))}" fill="none" stroke="${c}" stroke-width="${f1(br)}" stroke-linejoin="round"/>${gl?`<path d="${pf(L.slice(1,-1).map((q,i)=>{const t=tan((i+1)/40);return[q[0]+t[1]*br*.26,q[1]-t[0]*br*.26]}))}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="${f1(br*.16)}" stroke-linecap="round"/>`:''}`;
+ // Band als Flaeche: beide Enden laufen genau an der Koerperkante entlang (s.k = Winkel der Kante)
+ const flaeche=br=>{const N=60,M=[...Array(N+1)].map((_,i)=>[bei(i/N),tan(i/N)]),A=[0];for(let i=1;i<=N;i++)A.push(A[i-1]+Math.hypot(M[i][0][0]-M[i-1][0][0],M[i][0][1]-M[i-1][0][1]));
+  const weg=(e,d)=>{const t=M[e?N:0][1],a=s.k&&s.k[e]!=null?s.k[e]*Math.PI/180:null;let x=0;if(a!=null){const m=[-Math.sin(a),Math.cos(a)],tm=t[0]*m[0]+t[1]*m[1],nm=-t[1]*m[0]+t[0]*m[1];if(Math.abs(tm)>.25)x=-nm*d/tm;x=Math.max(-br*.62,Math.min(br*.62,x))}return x};
+  const seite=d=>{const v0=weg(0,d)-o*.4,v1=weg(1,d)+o*.4,q=(i,x)=>{const[c,t]=M[i];return[c[0]-t[1]*d+t[0]*x,c[1]+t[0]*d+t[1]*x]},l=[];
+   const an=x=>{if(x<=0)return q(0,x);if(x>=len)return q(N,x-len);let i=0;while(i<N&&A[i+1]<x)i++;return q(i,x-A[i])};l.push(an(v0));for(let i=0;i<=N;i++)if(A[i]>v0+br*.12&&A[i]<len+v1-br*.12)l.push(q(i,0));l.push(an(len+v1));return l};
+  return pf([...seite(-br/2),...seite(br/2).reverse()])+'Z'};
+ const band=(br,c,gl)=>{const d=flaeche(br);return `<path d="${d}" fill="${c}" stroke="${SZ}" stroke-width="${f1(o*2)}" stroke-linejoin="round"/><path d="${d}" fill="${c}"/>`+`${gl?`<path d="${pf(L.slice(1,-1).map((q,i)=>{const t=tan((i+1)/40);return[q[0]+t[1]*br*.26,q[1]-t[0]*br*.26]}))}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="${f1(br*.16)}" stroke-linecap="round"/>`:''}`};
  const T=.2,[mx,my]=bei(T),u=W*(ham?1.3:1.02);const g=(x,y,s,r,i)=>`<g transform="translate(${f1(x)} ${f1(y)})${r?` rotate(${f1(r)})`:''} scale(${(s).toFixed(3)})">${i}</g>`;const sw=o/u; // Strichstaerke in Einheiten
  const ring=y=>`<circle cx="0" cy="${y}" r=".3" fill="none" stroke="${SZ}" stroke-width="${(.2+sw*1.2).toFixed(3)}"/><circle cx="0" cy="${y}" r=".3" fill="none" stroke="#f2c230" stroke-width=".2"/>`;
  let r='',vor='';
@@ -30,7 +35,10 @@ function bau(k,art){const s=SITZ[k];if(!s)return '';const {w,h,p}=s,P=[];for(let
   const e=v,te=tan(1);fell=pf([[c0[0]+t0[1]*H,c0[1]-t0[0]*H],...k1,...hin,[e[0]+te[0]*W*6-te[1]*W*4,e[1]+te[1]*W*6+te[0]*W*4],[e[0]+te[0]*W*6+te[1]*W*6,e[1]+te[1]*W*6-te[0]*W*6]])+'Z';
   const m=k1.slice(art==='perlen'||art==='blumen'?9:5);
   haar=`<path d="${pf(m)}" fill="none" stroke="${SZ}" stroke-width="${f1(o*.75)}" stroke-linecap="round" stroke-linejoin="round"/>`}
+ // Schlappohr: schaut hinter dem Ohr nur noch ein Rest heraus, bleibt er weg (sonst liegt dort eine einzelne Perle)
+ let rest='';if(s.o){const in_=q=>{let d=false;for(let i=0,j=s.o.length-1;i<s.o.length;j=i++){const a=s.o[i],b=s.o[j];if(a[1]>q[1]!==b[1]>q[1]&&q[0]<(b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0])d=!d}return d};let i=L.length-1,vis=0;while(i>0&&!in_(L[i])){vis+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);i--}
+  if(i>0&&vis<w*.075)rest=`<circle cx="${f1(v[0])}" cy="${f1(v[1])}" r="${f1(vis+W*2)}"/>`}
  const cid='so'+Math.random().toString(36).slice(2,8);
- return `<svg class="smk" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${s.o||fell?`<mask id="${cid}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="${w+120}" height="${h+120}"><path fill="#fff" d="M-60-60H${w+60}V${h+60}H-60Z"/>${fell?`<path d="${fell}"/>`:`<path d="${pf(s.o)}Z" stroke="#000" stroke-width="${f1(w*.016)}" stroke-linejoin="round"/>`}</mask><g mask="url(#${cid})">${r}</g>${haar}`:r}${vor}</svg>`}
+ return `<svg class="smk" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${s.o||fell?`<mask id="${cid}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="${w+120}" height="${h+120}"><path fill="#fff" d="M-60-60H${w+60}V${h+60}H-60Z"/>${fell?`<path d="${fell}"/>`:`<path d="${pf(s.o)}Z" stroke="#000" stroke-width="${f1(w*.016)}" stroke-linejoin="round"/>${rest}`}</mask><g mask="url(#${cid})">${r}</g>${haar}`:r}${vor}</svg>`}
 window.schmuckBild=bau;window.SCHMUCKARTEN=['herz','glocke','tuch','fliege','perlen','blumen'];
 })();

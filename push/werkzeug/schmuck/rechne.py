@@ -40,7 +40,16 @@ for z in open('punkte.txt'):
         # Verlaengerung nach vorn: Kurve neu aus Punkten
         c=[bez(P,a+(b-a)*s) for s in np.linspace(0,1,9)];g=len(P)-1
         M=np.array([[math.comb(g,j)*(1-s)**(g-j)*s**j for j in range(g+1)] for s in np.linspace(0,1,9)]);Q=np.linalg.lstsq(M,np.array(c),rcond=None)[0]
-    aus[k]=dict(w=w,h=h,p=[round(float(v),1) for q in Q for v in q],**({'o':ohr} if ohr else {}))
+    # Richtung der Koerperkante an beiden Enden (Winkel in Grad)
+    def kante(p):
+        R=w*.045;x0,y0=int(p[0]),int(p[1]);b=[]
+        for y in range(max(1,int(y0-R)),min(h-1,int(y0+R)+1)):
+            for x in range(max(1,int(x0-R)),min(w-1,int(x0+R)+1)):
+                if math.hypot(x-p[0],y-p[1])<=R and m[y,x] and not(m[y-1,x] and m[y+1,x] and m[y,x-1] and m[y,x+1]):b.append((x,y))
+        if len(b)<5:return None
+        b=np.array(b,float);u,_,vt=np.linalg.svd(b-b.mean(0));return round(math.degrees(math.atan2(vt[0][1],vt[0][0])))
+    ka=[kante(Q[0]),kante(Q[-1])]
+    aus[k]=dict(k=ka,w=w,h=h,p=[round(float(v),1) for q in Q for v in q],**({'o':ohr} if ohr else {}))
 gl={}
 for k,v in o['IMG'].items():
     for q in L:
