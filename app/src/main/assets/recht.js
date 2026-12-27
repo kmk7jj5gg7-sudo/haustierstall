@@ -42,7 +42,7 @@
   };
 
   // ---- Konto loeschen ----
-  // Tiere ohne Foto warten danach ohne Züchternamen in der Zoohandlung, Tiere mit Foto werden ganz geloescht
+  // Tiere ohne Foto warten danach ohne Züchternamen in der Tierhandlung, Tiere mit Foto werden ganz geloescht
   function tiereInDenZoo(uid) {
     var ohneSpur = function (n) { return n ? { n: n.n, b: n.b, c: n.c, k: null, l: n.l || null, m: ohneSpur(n.m), f: ohneSpur(n.f) } : null; };
     var nr = 0, neu = function (pet) {
@@ -86,7 +86,7 @@
     var f = fenster(), c = f.c;
     var gast = !!window.GAST;
     c.appendChild(el('h3', '', gast ? 'Spielstand löschen' : 'Konto löschen'));
-    c.appendChild(el('p', '', 'Dein Konto, deine Münzen, Nachrichten und Angebote werden für immer gelöscht. Tiere mit Foto werden ganz gelöscht. Deine anderen Tiere kommen ohne deinen Namen in die Zoohandlung. Das lässt sich nicht rückgängig machen.'));
+    c.appendChild(el('p', '', 'Dein Konto, deine Münzen, Nachrichten und Angebote werden für immer gelöscht. Tiere mit Foto werden ganz gelöscht. Deine anderen Tiere kommen ohne deinen Namen in die Tierhandlung. Das lässt sich nicht rückgängig machen.'));
     var pw = el('input'); pw.type = 'password'; pw.placeholder = 'Dein Passwort zur Bestätigung';
     pw.style.cssText = 'width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px';
     var info = el('div', 'mut');
