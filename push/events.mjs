@@ -36,11 +36,21 @@ export function faellig(d, now) {
   }
 
   // Besuche: jemand hat ein Tier gestreichelt
-  if (!leise) for (const [uid, { save }] of Object.entries(d.users)) for (const [k, t] of Object.entries((save && save.vis) || {})) {
-    const [to, id] = k.split('|');
-    if (to === uid || !(now - t < TAG)) continue;
-    const tier = ((d.users[to] && d.users[to].save && d.users[to].save.pets) || []).find(p => p.id == id);
-    if (tier) neu(to, `streich|${uid}|${id}|${t}`, '🤚 Besuch', `${kurz(save.pname, 24)} hat ${kurz(tier.name)} gestreichelt.`);
+  // Eine Nachricht je Besucher und Tag, auch wenn er viele Tiere streichelt (28.12.2026)
+  if (!leise) for (const [uid, { save }] of Object.entries(d.users)) {
+    const besuche = {};
+    for (const [k, t] of Object.entries((save && save.vis) || {})) {
+      const [to, id] = k.split('|');
+      if (to === uid || !(now - t < TAG)) continue;
+      const tier = ((d.users[to] && d.users[to].save && d.users[to].save.pets) || []).find(p => p.id == id);
+      if (!tier) continue;
+      const tag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(t);
+      (besuche[`${to}|${tag}`] = besuche[`${to}|${tag}`] || []).push(tier);
+    }
+    for (const [z, tiere] of Object.entries(besuche)) {
+      const [to, tag] = z.split('|');
+      neu(to, `streich|${uid}|${tag}`, '🤚 Besuch', `${kurz(save.pname, 24)} hat ${tiere.length === 1 ? kurz(tiere[0].name) : tiere.length + ' deiner Tiere'} gestreichelt.`);
+    }
   }
 
   // Turniere: eine Runde ist entschieden, sobald ihr 5-Stunden-Fenster vorbei ist
