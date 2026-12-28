@@ -36,13 +36,25 @@ try {
   // Meldungen als E-Mail an die Spielleitung (nur wenn das Secret RESEND_KEY gesetzt ist)
   if (process.env.RESEND_KEY) {
     const post = lesen(await db.doc('server/mailstate').get()) || {};
+    // eigene Domain seit 28.12.2026. Klappt sie einmal nicht, geht es ueber den alten Weg an die Anmeldeadresse, damit keine Meldung verloren geht
+    const mailen = async (subject, text) => {
+      let res; for (const [von, an] of [['meldung@pfotania-spiel.de', 'pfotania@web.de'], ['onboarding@resend.dev', 'gossmann-arthur@web.de']]) {
+        res = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from: `Pfotania <${von}>`, to: [an], subject, text }) });
+        if (res.ok) { console.log('E-Mail verschickt ueber', von.split('@')[1]); return res; }
+        console.log('E-Mail-Weg', von.split('@')[1], 'Status', res.status);
+      }
+      return res; };
+    if (!post.umzug) { // einmalige Probe
+      const p = await mailen('Pfotania: Probe-Mail', 'Hallo Arthur,\n\ndas ist eine Probe. Nachrichten aus dem Kontaktformular und Meldungen kommen ab jetzt an pfotania@web.de.\n\nPfotania');
+      if (p.ok) { post.umzug = now; await db.doc('server/mailstate').set(packen(post)); }
+    }
     const neu = (await db.collection('reports').where('t', '>', now - 7 * 864e5).get()).docs.filter(x => !post[x.id]).slice(0, 10);
     for (const x of neu) {
       const r = x.data();
       const text = `Gemeldet: ${r.name}\nGrund: ${r.grund}\nText: ${r.text || '-'}\nKennung Gemeldeter: ${r.about}\nKennung Melder: ${r.from}\n`
         + `\nAlle Meldungen: https://console.firebase.google.com/project/haustierstall-501a5/firestore/databases/-default-/data/~2Freports`;
-      const res = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: 'Pfotania <onboarding@resend.dev>', to: ['gossmann-arthur@web.de'], subject: 'Pfotania: neue Meldung', text }) });
+      const res = await mailen('Pfotania: neue Meldung', text);
       if (res.ok) post[x.id] = now; else { // Protokolle sind oeffentlich: nur Fehlerart, nie die Antwort selbst ausgeben
         const e = await res.json().catch(() => ({})), m = String(e.message || '');
         console.log('E-Mail nicht verschickt, Status', res.status, String(e.name || '').replace(/[^a-z_]/gi, ''),
