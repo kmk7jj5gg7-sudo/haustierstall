@@ -1,0 +1,13 @@
+name = "pfotania-kauf"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+FIREBASE_PROJEKT = "haustierstall-501a5"
+APP_ANDROID = "de.pfotania.app"
+APP_IPHONE = "de.gossmann.pfotania"
+APPLE_URL = "https://api.storekit.itunes.apple.com"
+# Neuere Adresse laut Apple (Stand Dez. 2026). Beim Einrichten beide noch einmal nachsehen.
+APPLE_TEST_URL = "https://api.storekit-sandbox.apple.com"
+# Beim Einrichten eintragen: APPLE_KEY_ID, APPLE_ISSUER
+# Geheim, nur ueber "wrangler secret put" oder die Cloudflare-Seite: FIREBASE_KONTO, APPLE_KEY
