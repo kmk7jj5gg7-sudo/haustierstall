@@ -2407,4 +2407,12 @@
 "Hunde (¤)":"Psy (¤)",
 "Katzen (¤)":"Koty (¤)",
 "¤ Züchter":"¤ [1:hodowca/hodowców/hodowców]",
-"und die":"i"});
+"und die":"i",
+"Hundebaby":"Szczenięta",
+"Katzenbaby":"Kocięta",
+"Kaninchenbaby":"Małe króliki",
+"Hamsterbaby":"Małe chomiki",
+"Hundebabys":"Szczenięta",
+"Katzenbabys":"Kocięta",
+"Kaninchenbabys":"Małe króliki",
+"Hamsterbabys":"Małe chomiki"});

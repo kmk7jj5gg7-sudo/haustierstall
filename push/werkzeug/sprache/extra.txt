@@ -1,185 +1,193 @@
-Sprache|Language|Język
-Uhr||
-¤ Uhr|¤:00|¤:00
-Welpen|Puppies|Szczenięta
-Zurück zum Spiel|Back to the game|Wróć do gry
-‹ Zurück zum Spiel|‹ Back to the game|‹ Wróć do gry
-Angaben gemäß § 5 DDG|Information according to § 5 DDG (German law)|Informacje zgodnie z § 5 DDG (prawo niemieckie)
-Deutschland|Germany|Niemcy
-E-Mail:|Email:|E-mail:
-Oder direkt über das|Or directly via the|Albo bezpośrednio przez
-Kontaktformular|contact form|formularz kontaktowy
-auf dieser Seite|on this page|na tej stronie
-Verantwortlich für den Inhalt|Responsible for the content|Odpowiedzialny za treść
-Arthur Gossmann, Anschrift wie oben|Arthur Gossmann, address as above|Arthur Gossmann, adres jak wyżej
-Verstöße kannst du im Spiel mit „Melden“, über das Kontaktformular oder per E-Mail melden.|You can report violations in the game with “Report”, via the contact form or by email.|Naruszenia możesz zgłosić w grze przez „Zgłoś”, przez formularz kontaktowy lub e-mailem.
-Meldungen|Reports|Zgłoszenia
-Schreib uns direkt. Du brauchst dafür kein Konto. Wir antworten dir per E-Mail.|Write to us directly. You don't need an account. We'll reply by email.|Napisz do nas bezpośrednio. Nie potrzebujesz konta. Odpowiemy e-mailem.
-Name (freiwillig)|Name (optional)|Imię (opcjonalnie)
-Deine E-Mail|Your email|Twój e-mail
-Deine Nachricht|Your message|Twoja wiadomość
-Bitte leer lassen|Please leave empty|Zostaw puste
-von 1000 Zeichen. Deine Angaben nutzen wir nur, um dir zu antworten. Mehr steht in der|of 1000 characters. We only use your details to reply to you. You can find more in the|z 1000 znaków. Twoich danych używamy tylko, by ci odpowiedzieć. Więcej znajdziesz tu:
-Nachricht senden|Send message|Wyślij wiadomość
-Pfotania – Impressum|Pfotania – Legal notice|Pfotania – Dane wydawcy
-¤ hat Babys bekommen.|¤ has had babies.|¤ ma młode.
-¤ ist Vater geworden. Der Besitzer der Mutter wählt zuerst.|¤ is a father. The mother's owner chooses first.|¤ został ojcem. Najpierw wybiera właściciel matki.
-¤ ist Vater geworden. ¤ wählt zuerst.|¤ is a father. ¤ chooses first.|¤ został ojcem. Najpierw wybiera ¤.
-Hunger!|Hungry!|Głód!
-Deine Tiere haben Hunger und warten auf dich.|Your pets are hungry and waiting for you.|Twoje zwierzęta są głodne i czekają na ciebie.
-Das Quiz ist wieder da: 3 neue Fragen.|The quiz is back: 3 new questions.|Quiz znów jest: 3 nowe pytania.
-Besuch|Visit|Odwiedziny
-¤ deiner Tiere|¤ of your pets|twoje zwierzęta (¤)
-¤ hat ¤ deiner Tiere gestreichelt.|¤ petted ¤ of your pets.|¤ głaska twoje zwierzęta (¤).
-Turnier entschieden|Tournament decided|Turniej rozstrzygnięty
-Turniere entschieden|Tournaments decided|Turnieje rozstrzygnięte
-Ausstellung entschieden|Show decided|Wystawa rozstrzygnięta
-Abstimmung entschieden|Vote decided|Głosowanie rozstrzygnięte
-Dein Ergebnis bei der ¤-Ausstellung ist da.|Your result in the ¤ show is here.|Jest twój wynik wystawy: ¤.
-Dein Ergebnis bei der ¤-Abstimmung ist da.|Your result in the ¤ vote is here.|Jest twój wynik głosowania: ¤.
-Schau dir deine ¤ Ergebnisse an.|Have a look at your ¤ results.|Zobacz swoje wyniki: ¤.
-Hunderennen gelaufen|Dog race finished|Wyścig psów zakończony
-Rennen gewonnen!|Race won!|Wyścig wygrany!
-¤ ist Platz ¤ von ¤. Schau dir das Rennen an.|¤ is in place ¤ of ¤. Watch the race.|¤: miejsce ¤ z ¤. Obejrzyj wyścig.
-¤ hat gegen ¤ Hunde gewonnen.|¤ won against ¤ dogs.|¤ wygrywa, pokonane psy: ¤.
-Neue Tiere warten auf deine Stimme.|New pets are waiting for your vote.|Nowe zwierzęta czekają na twój głos.
-Wähle dein Baby|Choose your baby|Wybierz swoje młode
-Sonst gehören alle Babys von ¤ dem Vater-Besitzer.|Otherwise all of ¤'s babies go to the father's owner.|Inaczej wszystkie młode (¤) dostanie właściciel ojca.
-Alle Babys gehören dir|All babies are yours|Wszystkie młode są twoje
-¤ hat nicht rechtzeitig gewählt. Öffne das Spiel.|¤ didn't choose in time. Open the game.|¤ nie wybrał(a) na czas. Otwórz grę.
-Du bist dran|It's your turn|Twoja kolej
-Such dir ein Baby aus dem Wurf von ¤ aus.|Choose a baby from ¤'s litter.|Wybierz młode z miotu: ¤.
-¤ wurde gekauft: +¤ 🪙|¤ was bought: +¤ 🪙|¤ sprzedane: +¤ 🪙
-Abgelehnt|Declined|Odrzucone
-Kaufangebot|Offer|Oferta
-¤ bietet dir ¤ für ¤ 🪙 an.|¤ offers you ¤ for ¤ 🪙.|¤ oferuje ci: ¤ za ¤ 🪙.
-Paarungsanfrage|Mating request|Prośba o krycie
-¤ möchte ¤ mit ¤ paaren.|¤ would like to mate ¤ with ¤.|¤ prosi o krycie: ¤ i ¤.
-Ja zur Paarung|Yes to the mating|Zgoda na krycie
-Anfrage abgelehnt|Request declined|Prośba odrzucona
-¤ hat auf deine Paarungsanfrage geantwortet.|¤ has answered your mating request.|¤ odpowiada na twoją prośbę o krycie.
-Test: Die Benachrichtigungen funktionieren.|Test: notifications are working.|Test: powiadomienia działają.
-¤ Jahr|¤ [1:year/years]|¤ [1:rok/lata/lat]
-¤ Jahre|¤ [1:year/years]|¤ [1:rok/lata/lat]
-¤ Tag|¤ [1:day/days]|¤ [1:dzień/dni/dni]
-¤ Tagen|¤ [1:day/days]|¤ dni
-¤ Stunde|¤ [1:hour/hours]|¤ godz.
-¤ Stunden|¤ [1:hour/hours]|¤ godz.
-¤ Minute|¤ [1:minute/minutes]|¤ min
-¤ Minuten|¤ [1:minute/minutes]|¤ min
-¤ Monaten|¤ [1:month/months]|¤ mies.
-¤ Münzen|¤ [1:coin/coins]|¤ [1:moneta/monety/monet]
-¤ Leckerlis|¤ [1:treat/treats]|¤ [1:przysmak/przysmaki/przysmaków]
-Münzen|Coins|Monety
-Leckerlis|Treats|Przysmaki
-weiß|white|biały
-hellbraun|light brown|jasnobrązowy
-braun|brown|brązowy
-dunkelbraun|dark brown|ciemnobrązowy
-schwarz|black|czarny
-dunkelgrau|dark gray|ciemnoszary
-hellgrau|light gray|jasnoszary
-elfenbein|ivory|kość słoniowa
-taupe|taupe|taupe
-creme|cream|kremowy
-grau|gray|szary
-champagner|champagne|szampański
-orange|orange|pomarańczowy
-gefleckt|spotted|w łaty
-gestreift|striped|w paski
-ohne|none|bez
-keins|none|brak
-keine|none|brak
-aktiv|active|aktywny
-ruht|dormant|uśpiony
-bald|soon|wkrótce
-heute|today|dziś
-gestern|yesterday|wczoraj
-morgen|tomorrow|jutro
-unbekannt|unknown|nieznane
-geschlossen|closed|zamknięte
-gesperrt|blocked|zablokowane
-fehlt|missing|brak
-erledigt|done|zrobione
-bereit|ready|gotowe
-neu|new|nowe
-selten|rare|rzadkie
-episch|epic|epickie
-Gefleckt|Spotted|W łaty
-Gestreift|Striped|W paski
-Ohne|None|Bez
-Paar|Pair|Para
-Farbe|Color|Kolor
-und|and|i
-oder|or|lub
-von|from|od
-bitte waschen|please wash|umyj mnie
-extra|extra|extra
-4-mal|4 times|4 razy
-Hier beginnt die Geschichte, bei|The story begins here, with|Tu zaczyna się historia, u:
-gedrückt halten|press and hold|przytrzymaj
-Ein ruhendes Gen 💤 sieht man nicht am Fell. Es kann bei den Babys aufwachen (Legendär 1 %, bei beiden Eltern 1,5 %; Episch 4 %, bei beiden Eltern 6 %) oder ruhend weitergegeben werden (Legendär 15 %, Episch 30 %).|You can't see a dormant gene 💤 in the fur. It can wake up in the babies (legendary 1 %, with both parents 1.5 %; epic 4 %, with both parents 6 %) or be passed on dormant (legendary 15 %, epic 30 %).|Uśpionego genu 💤 nie widać na futrze. Może obudzić się u młodych (legendarny 1 %, przy obojgu rodzicach 1,5 %; epicki 4 %, przy obojgu rodzicach 6 %) albo zostać przekazany jako uśpiony (legendarny 15 %, epicki 30 %).
-¤ darf sich jetzt ein Baby aussuchen (bis ¤). Wählt niemand, bleiben alle bei dir.|¤ may now choose a baby (until ¤). If nobody chooses, all stay with you.|¤ może teraz wybrać młode (do ¤). Jeśli nikt nie wybierze, wszystkie zostają u ciebie.
-Wurf von ¤ (¤). Such dir ein Baby aus.|¤'s litter (¤). Choose a baby.|Miot: ¤ (¤). Wybierz młode.
-Wurf von ¤ (¤). ¤ wählt zuerst, danach bist du dran. Wird nicht rechtzeitig gewählt, bekommst du alle Babys.|¤'s litter (¤). ¤ chooses first, then it's your turn. If they don't choose in time, you get all the babies.|Miot: ¤ (¤). Najpierw wybiera ¤, potem ty. Jeśli nie wybierze na czas, dostajesz wszystkie młode.
-¤: Angebot zurückgezogen (Verkaufssperre).|¤: offer withdrawn (can't be sold).|¤: oferta wycofana (blokada sprzedaży).
-¤: Angebot zurückgezogen (Lieblingstier).|¤: offer withdrawn (favorite).|¤: oferta wycofana (ulubione).
-Erst wieder frei, wenn die Babys da sind.|Free again once the babies are here.|Znów wolny, gdy urodzą się młode.
-Paarung erlaubt. Als Vater erst bei Fürsorge 10/10.|Mating allowed. As a father only with care 10/10.|Krycie dozwolone. Jako ojciec dopiero przy opiece 10/10.
-Paarung erst bei Fürsorge 10/10 (jetzt ¤/10).|Mating only with care 10/10 (now ¤/10).|Krycie dopiero przy opiece 10/10 (teraz ¤/10).
-Erholt sich noch (¤ Tage).|Still resting (¤ days).|Jeszcze odpoczywa (¤ dni).
-Erholt sich noch (¤ Tag).|Still resting (¤ day).|Jeszcze odpoczywa (¤ dzień).
-Gewöhnlich ca. 53 %, Selten 33 %, Episch 13,5 %, Legendär 0,5 % (Herz, Stern oder Pfote). Weibchen oder Männchen je 50 %. Mit Wünschen ändern sich die Chancen, ein gewünschtes Zeichen macht das Tier sicher legendär. Dazu kann ein Tier ruhende Gene tragen: Legendär ca. 3 %, Episch ca. 8 %.|Common about 53 %, rare 33 %, epic 13.5 %, legendary 0.5 % (heart, star or paw). Female or male 50 % each. Wishes change the chances; a chosen mark makes the pet legendary for sure. A pet can also carry dormant genes: legendary about 3 %, epic about 8 %.|Zwykłe ok. 53 %, rzadkie 33 %, epickie 13,5 %, legendarne 0,5 % (serce, gwiazda lub łapa). Samica lub samiec po 50 %. Życzenia zmieniają szanse, wybrany znak daje na pewno legendarne zwierzę. Zwierzę może też mieć uśpione geny: legendarny ok. 3 %, epicki ok. 8 %.
-1 Tiermonat = 3 echte Tage. Baby ist ein Tier bis 10 Monate (30 Tage). Verkaufen geht ab dem 4. Tag.|1 pet month = 3 real days. A pet is a baby up to 10 months (30 days). Selling is possible from day 4.|1 miesiąc zwierzęcia = 3 prawdziwe dni. Zwierzę jest młode do 10 miesięcy (30 dni). Sprzedaż od 4. dnia.
-Gehört das Tier jemand anderem, muss der Besitzer erst Ja sagen (3 Tage Zeit). Die Babys: Zuerst wählt der Besitzer der Mutter eins, dann der Besitzer des Vaters eins, der Rest bleibt bei der Mutter.|If the pet belongs to someone else, the owner must say yes first (within 3 days). The babies: first the mother's owner chooses one, then the father's owner, the rest stay with the mother.|Jeśli zwierzę należy do kogoś innego, właściciel musi się najpierw zgodzić (ma 3 dni). Młode: najpierw wybiera właściciel matki, potem właściciel ojca, reszta zostaje przy matce.
-Geht gerade nicht: ¤ (¤).|Not possible right now: ¤ (¤).|Teraz się nie da: ¤ (¤).
-kann erst mit Fürsorge 10/10 Vater werden (jetzt ¤/10).|can only become a father with care 10/10 (now ¤/10).|może zostać ojcem dopiero przy opiece 10/10 (teraz ¤/10).
-Das hat nicht geklappt (¤).|That didn't work (¤).|Nie udało się (¤).
-Keine Fehlermeldungen. Alles gut!|No problem reports. All good!|Brak zgłoszeń. Wszystko dobrze!
-mehr|more|więcej
-¤-Babys|¤ babies|młode: ¤
-¤ ¤-Babys|¤ ¤ babies|¤ młode: ¤
-morgen wieder|again tomorrow|jutro znów
-fehlt noch|still missing|jeszcze brakuje
-¤ Diese Woche zusammen ¤|¤ Together this week: ¤|¤ Razem w tym tygodniu: ¤
-Diese Woche zusammen ¤|Together this week: ¤|Razem w tym tygodniu: ¤
-streicheln|pet animals|głaskanie
-füttern|feeding|karmienie
-züchten|breeding|hodowla
-waschen|washing|mycie
-spielen|playing|zabawa
-besuchen|visiting|odwiedziny
-dich|you|ciebie
-an dich|to you|dla ciebie
-¤ Kind|¤ child|¤ dziecko
-¤ Kinder|¤ children|dzieci: ¤
-¤ Enkel|¤ grandchildren|wnuki: ¤
-bei ¤ Züchter|with ¤ breeder|u ¤ hodowcy
-bei ¤ Züchtern|with ¤ breeders|u ¤ hodowców
-¤-Baby|¤ baby|młode (¤)
-Züchte ein ¤-Baby|Breed a ¤ baby|Wyhoduj młode (¤)
-Züchte ein ¤-Baby aus zwei Rassen|Breed a ¤ baby from two breeds|Wyhoduj młode (¤) z dwóch ras
-Züchte ein ¤-Baby mit weißem Fell|Breed a ¤ baby with white fur|Wyhoduj młode (¤) z białym futrem
-Züchte ein ¤-Baby mit 2 oder mehr Farben|Breed a ¤ baby with 2 or more colors|Wyhoduj młode (¤) z 2 lub więcej kolorami
-Züchte ein ¤-Baby mit der Stufe Selten oder besser|Breed a ¤ baby of rarity Rare or better|Wyhoduj młode (¤) o rzadkości „Rzadkie” lub lepszej
-¤-Baby aus zwei Rassen|¤ baby from two breeds|młode (¤) z dwóch ras
-¤-Baby mit weißem Fell|¤ baby with white fur|młode (¤) z białym futrem
-¤-Baby mit 2 oder mehr Farben|¤ baby with 2 or more colors|młode (¤) z 2 lub więcej kolorami
-¤-Baby mit der Stufe Selten oder besser|¤ baby of rarity Rare or better|młode (¤) o rzadkości „Rzadkie” lub lepszej
-Züchte ein Baby aus zwei Rassen|Breed a baby from two breeds|Wyhoduj młode z dwóch ras
-Züchte ein Baby mit weißem Fell|Breed a baby with white fur|Wyhoduj młode z białym futrem
-Züchte ein Baby mit 2 oder mehr Farben|Breed a baby with 2 or more colors|Wyhoduj młode z 2 lub więcej kolorami
-Züchte ein Baby mit der Stufe Selten oder besser|Breed a baby of rarity Rare or better|Wyhoduj młode o rzadkości „Rzadkie” lub lepszej
-bis zu ¤|up to ¤|do ¤
-bis zu ¤ am Tag|up to ¤ per day|do ¤ dziennie
-¤ am Tag|¤ per day|¤ dziennie
-Gekauft von|Bought by|Kupione przez
-in der Tierhandlung|at the pet shop|w sklepie zoologicznym
-Mehr über ¤ ›|More about ¤ ›|Więcej: ¤ ›
-Hamster (¤)|Hamsters (¤)|Chomiki (¤)
-Kaninchen (¤)|Rabbits (¤)|Króliki (¤)
-Hunde (¤)|Dogs (¤)|Psy (¤)
-Katzen (¤)|Cats (¤)|Koty (¤)
-¤ Züchter|¤ [1:breeder/breeders]|¤ [1:hodowca/hodowców/hodowców]
-und die|and the|i
-und|and|i
+Sprache|Language|Język|Мова
+Uhr|||
+¤ Uhr|¤:00|¤:00|¤:00
+Welpen|Puppies|Szczenięta|Цуценята
+Zurück zum Spiel|Back to the game|Wróć do gry|Назад до гри
+‹ Zurück zum Spiel|‹ Back to the game|‹ Wróć do gry|‹ Назад до гри
+Angaben gemäß § 5 DDG|Information according to § 5 DDG (German law)|Informacje zgodnie z § 5 DDG (prawo niemieckie)|Відомості згідно з § 5 DDG (право Німеччини)
+Deutschland|Germany|Niemcy|Німеччина
+E-Mail:|Email:|E-mail:|Ел. пошта:
+Oder direkt über das|Or directly via the|Albo bezpośrednio przez|Або безпосередньо тут:
+Kontaktformular|contact form|formularz kontaktowy|Форма зв'язку
+auf dieser Seite|on this page|na tej stronie|на цій сторінці
+Verantwortlich für den Inhalt|Responsible for the content|Odpowiedzialny za treść|Відповідальний за зміст
+Arthur Gossmann, Anschrift wie oben|Arthur Gossmann, address as above|Arthur Gossmann, adres jak wyżej|Arthur Gossmann, адреса вказана вище
+Verstöße kannst du im Spiel mit „Melden“, über das Kontaktformular oder per E-Mail melden.|You can report violations in the game with “Report”, via the contact form or by email.|Naruszenia możesz zgłosić w grze przez „Zgłoś”, przez formularz kontaktowy lub e-mailem.|Про порушення можна повідомити в грі через «Поскаржитися», через форму зв'язку або електронною поштою.
+Meldungen|Reports|Zgłoszenia|Повідомлення про порушення
+Schreib uns direkt. Du brauchst dafür kein Konto. Wir antworten dir per E-Mail.|Write to us directly. You don't need an account. We'll reply by email.|Napisz do nas bezpośrednio. Nie potrzebujesz konta. Odpowiemy e-mailem.|Напиши нам безпосередньо. Обліковий запис не потрібен. Ми відповімо електронною поштою.
+Name (freiwillig)|Name (optional)|Imię (opcjonalnie)|Ім'я (за бажанням)
+Deine E-Mail|Your email|Twój e-mail|Твоя ел. пошта
+Deine Nachricht|Your message|Twoja wiadomość|Твоє повідомлення
+Bitte leer lassen|Please leave empty|Zostaw puste|Залиш порожнім
+von 1000 Zeichen. Deine Angaben nutzen wir nur, um dir zu antworten. Mehr steht in der|of 1000 characters. We only use your details to reply to you. You can find more in the|z 1000 znaków. Twoich danych używamy tylko, by ci odpowiedzieć. Więcej znajdziesz tu:|з 1000 символів. Твої дані ми використовуємо лише для відповіді. Докладніше:
+Nachricht senden|Send message|Wyślij wiadomość|Надіслати повідомлення
+Pfotania – Impressum|Pfotania – Legal notice|Pfotania – Dane wydawcy|Pfotania – Правова інформація
+¤ hat Babys bekommen.|¤ has had babies.|¤ ma młode.|¤ має малюків.
+¤ ist Vater geworden. Der Besitzer der Mutter wählt zuerst.|¤ is a father. The mother's owner chooses first.|¤ został ojcem. Najpierw wybiera właściciel matki.|¤ став татом. Спершу обирає власник матері.
+¤ ist Vater geworden. ¤ wählt zuerst.|¤ is a father. ¤ chooses first.|¤ został ojcem. Najpierw wybiera ¤.|¤ став татом. Спершу обирає ¤.
+Hunger!|Hungry!|Głód!|Голод!
+Deine Tiere haben Hunger und warten auf dich.|Your pets are hungry and waiting for you.|Twoje zwierzęta są głodne i czekają na ciebie.|Твої тварини зголодніли й чекають на тебе.
+Das Quiz ist wieder da: 3 neue Fragen.|The quiz is back: 3 new questions.|Quiz znów jest: 3 nowe pytania.|Вікторина знову тут: 3 нові запитання.
+Besuch|Visit|Odwiedziny|Візит
+¤ deiner Tiere|¤ of your pets|twoje zwierzęta (¤)|твої тварини (¤)
+¤ hat ¤ deiner Tiere gestreichelt.|¤ petted ¤ of your pets.|¤ głaska twoje zwierzęta (¤).|¤ гладить твоїх тварин (¤).
+Turnier entschieden|Tournament decided|Turniej rozstrzygnięty|Турнір завершено
+Turniere entschieden|Tournaments decided|Turnieje rozstrzygnięte|Турніри завершено
+Ausstellung entschieden|Show decided|Wystawa rozstrzygnięta|Виставку завершено
+Abstimmung entschieden|Vote decided|Głosowanie rozstrzygnięte|Голосування завершено
+Dein Ergebnis bei der ¤-Ausstellung ist da.|Your result in the ¤ show is here.|Jest twój wynik wystawy: ¤.|Є твій результат виставки: ¤.
+Dein Ergebnis bei der ¤-Abstimmung ist da.|Your result in the ¤ vote is here.|Jest twój wynik głosowania: ¤.|Є твій результат голосування: ¤.
+Schau dir deine ¤ Ergebnisse an.|Have a look at your ¤ results.|Zobacz swoje wyniki: ¤.|Переглянь свої результати: ¤.
+Hunderennen gelaufen|Dog race finished|Wyścig psów zakończony|Собачі перегони відбулися
+Rennen gewonnen!|Race won!|Wyścig wygrany!|Перегони виграно!
+¤ ist Platz ¤ von ¤. Schau dir das Rennen an.|¤ is in place ¤ of ¤. Watch the race.|¤: miejsce ¤ z ¤. Obejrzyj wyścig.|¤: місце ¤ з ¤. Подивися перегони.
+¤ hat gegen ¤ Hunde gewonnen.|¤ won against ¤ dogs.|¤ wygrywa, pokonane psy: ¤.|¤ перемагає, суперників: ¤.
+Neue Tiere warten auf deine Stimme.|New pets are waiting for your vote.|Nowe zwierzęta czekają na twój głos.|Нові тварини чекають на твій голос.
+Wähle dein Baby|Choose your baby|Wybierz swoje młode|Обери свого малюка
+Sonst gehören alle Babys von ¤ dem Vater-Besitzer.|Otherwise all of ¤'s babies go to the father's owner.|Inaczej wszystkie młode (¤) dostanie właściciel ojca.|Інакше всіх малюків (¤) отримає власник батька.
+Alle Babys gehören dir|All babies are yours|Wszystkie młode są twoje|Усі малюки твої
+¤ hat nicht rechtzeitig gewählt. Öffne das Spiel.|¤ didn't choose in time. Open the game.|¤ nie wybrał(a) na czas. Otwórz grę.|¤ не обирає вчасно. Відкрий гру.
+Du bist dran|It's your turn|Twoja kolej|Твоя черга
+Such dir ein Baby aus dem Wurf von ¤ aus.|Choose a baby from ¤'s litter.|Wybierz młode z miotu: ¤.|Обери малюка з виводка: ¤.
+¤ wurde gekauft: +¤ 🪙|¤ was bought: +¤ 🪙|¤ sprzedane: +¤ 🪙|¤ – продано: +¤ 🪙
+Abgelehnt|Declined|Odrzucone|Відхилено
+Kaufangebot|Offer|Oferta|Пропозиція
+¤ bietet dir ¤ für ¤ 🪙 an.|¤ offers you ¤ for ¤ 🪙.|¤ oferuje ci: ¤ za ¤ 🪙.|¤ пропонує тобі: ¤ за ¤ 🪙.
+Paarungsanfrage|Mating request|Prośba o krycie|Запит на парування
+¤ möchte ¤ mit ¤ paaren.|¤ would like to mate ¤ with ¤.|¤ prosi o krycie: ¤ i ¤.|¤ просить про парування: ¤ і ¤.
+Ja zur Paarung|Yes to the mating|Zgoda na krycie|Згода на парування
+Anfrage abgelehnt|Request declined|Prośba odrzucona|Запит відхилено
+¤ hat auf deine Paarungsanfrage geantwortet.|¤ has answered your mating request.|¤ odpowiada na twoją prośbę o krycie.|¤ відповідає на твій запит про парування.
+Test: Die Benachrichtigungen funktionieren.|Test: notifications are working.|Test: powiadomienia działają.|Тест: сповіщення працюють.
+¤ Jahr|¤ [1:year/years]|¤ [1:rok/lata/lat]|¤ [1:рік/роки/років]
+¤ Jahre|¤ [1:year/years]|¤ [1:rok/lata/lat]|¤ [1:рік/роки/років]
+¤ Tag|¤ [1:day/days]|¤ [1:dzień/dni/dni]|¤ [1:день/дні/днів]
+¤ Tagen|¤ [1:day/days]|¤ dni|¤ [1:день/дні/днів]
+¤ Stunde|¤ [1:hour/hours]|¤ godz.|¤ год
+¤ Stunden|¤ [1:hour/hours]|¤ godz.|¤ год
+¤ Minute|¤ [1:minute/minutes]|¤ min|¤ хв
+¤ Minuten|¤ [1:minute/minutes]|¤ min|¤ хв
+¤ Monaten|¤ [1:month/months]|¤ mies.|¤ міс.
+¤ Münzen|¤ [1:coin/coins]|¤ [1:moneta/monety/monet]|¤ [1:монета/монети/монет]
+¤ Leckerlis|¤ [1:treat/treats]|¤ [1:przysmak/przysmaki/przysmaków]|¤ [1:смаколик/смаколики/смаколиків]
+Münzen|Coins|Monety|Монети
+Leckerlis|Treats|Przysmaki|Смаколики
+weiß|white|biały|білий
+hellbraun|light brown|jasnobrązowy|світло-коричневий
+braun|brown|brązowy|коричневий
+dunkelbraun|dark brown|ciemnobrązowy|темно-коричневий
+schwarz|black|czarny|чорний
+dunkelgrau|dark gray|ciemnoszary|темно-сірий
+hellgrau|light gray|jasnoszary|світло-сірий
+elfenbein|ivory|kość słoniowa|слонова кістка
+taupe|taupe|taupe|тауп
+creme|cream|kremowy|кремовий
+grau|gray|szary|сірий
+champagner|champagne|szampański|шампань
+orange|orange|pomarańczowy|помаранчевий
+gefleckt|spotted|w łaty|плямиста
+gestreift|striped|w paski|смугаста
+ohne|none|bez|без
+keins|none|brak|немає
+keine|none|brak|немає
+aktiv|active|aktywny|активний
+ruht|dormant|uśpiony|спить
+bald|soon|wkrótce|скоро
+heute|today|dziś|сьогодні
+gestern|yesterday|wczoraj|вчора
+morgen|tomorrow|jutro|завтра
+unbekannt|unknown|nieznane|невідомо
+geschlossen|closed|zamknięte|закрито
+gesperrt|blocked|zablokowane|заблоковано
+fehlt|missing|brak|бракує
+erledigt|done|zrobione|зроблено
+bereit|ready|gotowe|готова
+neu|new|nowe|нове
+selten|rare|rzadkie|рідкісна
+episch|epic|epickie|епічна
+Gefleckt|Spotted|W łaty|Плямиста
+Gestreift|Striped|W paski|Смугаста
+Ohne|None|Bez|Без
+Paar|Pair|Para|Пара
+Farbe|Color|Kolor|Колір
+und|and|i|і
+oder|or|lub|або
+von|from|od|від
+bitte waschen|please wash|umyj mnie|помий мене
+extra|extra|extra|додатково
+4-mal|4 times|4 razy|4 рази
+Hier beginnt die Geschichte, bei|The story begins here, with|Tu zaczyna się historia, u:|Тут починається історія:
+gedrückt halten|press and hold|przytrzymaj|утримуй
+Ein ruhendes Gen 💤 sieht man nicht am Fell. Es kann bei den Babys aufwachen (Legendär 1 %, bei beiden Eltern 1,5 %; Episch 4 %, bei beiden Eltern 6 %) oder ruhend weitergegeben werden (Legendär 15 %, Episch 30 %).|You can't see a dormant gene 💤 in the fur. It can wake up in the babies (legendary 1 %, with both parents 1.5 %; epic 4 %, with both parents 6 %) or be passed on dormant (legendary 15 %, epic 30 %).|Uśpionego genu 💤 nie widać na futrze. Może obudzić się u młodych (legendarny 1 %, przy obojgu rodzicach 1,5 %; epicki 4 %, przy obojgu rodzicach 6 %) albo zostać przekazany jako uśpiony (legendarny 15 %, epicki 30 %).|Сплячий ген 💤 не видно на хутрі. Він може прокинутися в малюків (легендарний 1 %, від обох батьків 1,5 %; епічний 4 %, від обох батьків 6 %) або передатися сплячим (легендарний 15 %, епічний 30 %).
+¤ darf sich jetzt ein Baby aussuchen (bis ¤). Wählt niemand, bleiben alle bei dir.|¤ may now choose a baby (until ¤). If nobody chooses, all stay with you.|¤ może teraz wybrać młode (do ¤). Jeśli nikt nie wybierze, wszystkie zostają u ciebie.|¤ тепер може обрати малюка (до ¤). Якщо ніхто не обере, усі залишаться в тебе.
+Wurf von ¤ (¤). Such dir ein Baby aus.|¤'s litter (¤). Choose a baby.|Miot: ¤ (¤). Wybierz młode.|Виводок: ¤ (¤). Обери малюка.
+Wurf von ¤ (¤). ¤ wählt zuerst, danach bist du dran. Wird nicht rechtzeitig gewählt, bekommst du alle Babys.|¤'s litter (¤). ¤ chooses first, then it's your turn. If they don't choose in time, you get all the babies.|Miot: ¤ (¤). Najpierw wybiera ¤, potem ty. Jeśli nie wybierze na czas, dostajesz wszystkie młode.|Виводок: ¤ (¤). Спершу обирає ¤, потім ти. Якщо не обере вчасно, усі малюки будуть твої.
+¤: Angebot zurückgezogen (Verkaufssperre).|¤: offer withdrawn (can't be sold).|¤: oferta wycofana (blokada sprzedaży).|¤: пропозицію відкликано (продаж заблоковано).
+¤: Angebot zurückgezogen (Lieblingstier).|¤: offer withdrawn (favorite).|¤: oferta wycofana (ulubione).|¤: пропозицію відкликано (улюблена).
+Erst wieder frei, wenn die Babys da sind.|Free again once the babies are here.|Znów wolny, gdy urodzą się młode.|Знову вільний, коли народяться малюки.
+Paarung erlaubt. Als Vater erst bei Fürsorge 10/10.|Mating allowed. As a father only with care 10/10.|Krycie dozwolone. Jako ojciec dopiero przy opiece 10/10.|Парування дозволено. Як батько лише з доглядом 10/10.
+Paarung erst bei Fürsorge 10/10 (jetzt ¤/10).|Mating only with care 10/10 (now ¤/10).|Krycie dopiero przy opiece 10/10 (teraz ¤/10).|Парування лише з доглядом 10/10 (зараз ¤/10).
+Erholt sich noch (¤ Tage).|Still resting (¤ days).|Jeszcze odpoczywa (¤ dni).|Ще відпочиває (¤ дн.).
+Erholt sich noch (¤ Tag).|Still resting (¤ day).|Jeszcze odpoczywa (¤ dzień).|Ще відпочиває (¤ день).
+Gewöhnlich ca. 53 %, Selten 33 %, Episch 13,5 %, Legendär 0,5 % (Herz, Stern oder Pfote). Weibchen oder Männchen je 50 %. Mit Wünschen ändern sich die Chancen, ein gewünschtes Zeichen macht das Tier sicher legendär. Dazu kann ein Tier ruhende Gene tragen: Legendär ca. 3 %, Episch ca. 8 %.|Common about 53 %, rare 33 %, epic 13.5 %, legendary 0.5 % (heart, star or paw). Female or male 50 % each. Wishes change the chances; a chosen mark makes the pet legendary for sure. A pet can also carry dormant genes: legendary about 3 %, epic about 8 %.|Zwykłe ok. 53 %, rzadkie 33 %, epickie 13,5 %, legendarne 0,5 % (serce, gwiazda lub łapa). Samica lub samiec po 50 %. Życzenia zmieniają szanse, wybrany znak daje na pewno legendarne zwierzę. Zwierzę może też mieć uśpione geny: legendarny ok. 3 %, epicki ok. 8 %.|Звичайна прибл. 53 %, рідкісна 33 %, епічна 13,5 %, легендарна 0,5 % (серце, зірка або лапа). Самка чи самець по 50 %. Побажання змінюють шанси, обраний знак точно робить тварину легендарною. Тварина також може мати сплячі гени: легендарний прибл. 3 %, епічний прибл. 8 %.
+1 Tiermonat = 3 echte Tage. Baby ist ein Tier bis 10 Monate (30 Tage). Verkaufen geht ab dem 4. Tag.|1 pet month = 3 real days. A pet is a baby up to 10 months (30 days). Selling is possible from day 4.|1 miesiąc zwierzęcia = 3 prawdziwe dni. Zwierzę jest młode do 10 miesięcy (30 dni). Sprzedaż od 4. dnia.|1 місяць тварини = 3 справжні дні. До 10 місяців (30 днів) тварина ще малюк. Продавати можна з 4-го дня.
+Gehört das Tier jemand anderem, muss der Besitzer erst Ja sagen (3 Tage Zeit). Die Babys: Zuerst wählt der Besitzer der Mutter eins, dann der Besitzer des Vaters eins, der Rest bleibt bei der Mutter.|If the pet belongs to someone else, the owner must say yes first (within 3 days). The babies: first the mother's owner chooses one, then the father's owner, the rest stay with the mother.|Jeśli zwierzę należy do kogoś innego, właściciel musi się najpierw zgodzić (ma 3 dni). Młode: najpierw wybiera właściciel matki, potem właściciel ojca, reszta zostaje przy matce.|Якщо тварина належить комусь іншому, власник має спершу погодитися (є 3 дні). Малюки: спершу одного обирає власник матері, потім одного власник батька, решта залишається з матір'ю.
+Geht gerade nicht: ¤ (¤).|Not possible right now: ¤ (¤).|Teraz się nie da: ¤ (¤).|Зараз не можна: ¤ (¤).
+kann erst mit Fürsorge 10/10 Vater werden (jetzt ¤/10).|can only become a father with care 10/10 (now ¤/10).|może zostać ojcem dopiero przy opiece 10/10 (teraz ¤/10).|може стати батьком лише з доглядом 10/10 (зараз ¤/10).
+Das hat nicht geklappt (¤).|That didn't work (¤).|Nie udało się (¤).|Не вийшло (¤).
+Keine Fehlermeldungen. Alles gut!|No problem reports. All good!|Brak zgłoszeń. Wszystko dobrze!|Немає повідомлень про помилки. Усе добре!
+mehr|more|więcej|більше
+¤-Babys|¤ babies|młode: ¤|малюків: ¤
+¤ ¤-Babys|¤ ¤ babies|¤ młode: ¤|¤ малюків: ¤
+morgen wieder|again tomorrow|jutro znów|завтра знову
+fehlt noch|still missing|jeszcze brakuje|ще бракує
+¤ Diese Woche zusammen ¤|¤ Together this week: ¤|¤ Razem w tym tygodniu: ¤|¤ Цього тижня разом: ¤
+Diese Woche zusammen ¤|Together this week: ¤|Razem w tym tygodniu: ¤|Цього тижня разом: ¤
+streicheln|pet animals|głaskanie|гладіння
+füttern|feeding|karmienie|годування
+züchten|breeding|hodowla|розведення
+waschen|washing|mycie|миття
+spielen|playing|zabawa|ігри
+besuchen|visiting|odwiedziny|відвідування
+dich|you|ciebie|тебе
+an dich|to you|dla ciebie|для тебе
+¤ Kind|¤ child|¤ dziecko|¤ дитина
+¤ Kinder|¤ children|dzieci: ¤|дітей: ¤
+¤ Enkel|¤ grandchildren|wnuki: ¤|онуків: ¤
+bei ¤ Züchter|with ¤ breeder|u ¤ hodowcy|у ¤ заводчика
+bei ¤ Züchtern|with ¤ breeders|u ¤ hodowców|у ¤ заводчиків
+¤-Baby|¤ baby|młode (¤)|малюк (¤)
+Züchte ein ¤-Baby|Breed a ¤ baby|Wyhoduj młode (¤)|Виведи малюка (¤)
+Züchte ein ¤-Baby aus zwei Rassen|Breed a ¤ baby from two breeds|Wyhoduj młode (¤) z dwóch ras|Виведи малюка (¤) із двох порід
+Züchte ein ¤-Baby mit weißem Fell|Breed a ¤ baby with white fur|Wyhoduj młode (¤) z białym futrem|Виведи малюка (¤) з білим хутром
+Züchte ein ¤-Baby mit 2 oder mehr Farben|Breed a ¤ baby with 2 or more colors|Wyhoduj młode (¤) z 2 lub więcej kolorami|Виведи малюка (¤) із 2 або більше кольорами
+Züchte ein ¤-Baby mit der Stufe Selten oder besser|Breed a ¤ baby of rarity Rare or better|Wyhoduj młode (¤) o rzadkości „Rzadkie” lub lepszej|Виведи малюка (¤) рідкісності «Рідкісна» або вище
+¤-Baby aus zwei Rassen|¤ baby from two breeds|młode (¤) z dwóch ras|малюк (¤) із двох порід
+¤-Baby mit weißem Fell|¤ baby with white fur|młode (¤) z białym futrem|малюк (¤) з білим хутром
+¤-Baby mit 2 oder mehr Farben|¤ baby with 2 or more colors|młode (¤) z 2 lub więcej kolorami|малюк (¤) із 2 або більше кольорами
+¤-Baby mit der Stufe Selten oder besser|¤ baby of rarity Rare or better|młode (¤) o rzadkości „Rzadkie” lub lepszej|малюк (¤) рідкісності «Рідкісна» або вище
+Züchte ein Baby aus zwei Rassen|Breed a baby from two breeds|Wyhoduj młode z dwóch ras|Виведи малюка із двох порід
+Züchte ein Baby mit weißem Fell|Breed a baby with white fur|Wyhoduj młode z białym futrem|Виведи малюка з білим хутром
+Züchte ein Baby mit 2 oder mehr Farben|Breed a baby with 2 or more colors|Wyhoduj młode z 2 lub więcej kolorami|Виведи малюка із 2 або більше кольорами
+Züchte ein Baby mit der Stufe Selten oder besser|Breed a baby of rarity Rare or better|Wyhoduj młode o rzadkości „Rzadkie” lub lepszej|Виведи малюка рідкісності «Рідкісна» або вище
+bis zu ¤|up to ¤|do ¤|до ¤
+bis zu ¤ am Tag|up to ¤ per day|do ¤ dziennie|до ¤ на день
+¤ am Tag|¤ per day|¤ dziennie|¤ на день
+Gekauft von|Bought by|Kupione przez|Покупець:
+in der Tierhandlung|at the pet shop|w sklepie zoologicznym|у зоомагазині
+Mehr über ¤ ›|More about ¤ ›|Więcej: ¤ ›|Більше: ¤ ›
+Hamster (¤)|Hamsters (¤)|Chomiki (¤)|Хом'яки (¤)
+Kaninchen (¤)|Rabbits (¤)|Króliki (¤)|Кролики (¤)
+Hunde (¤)|Dogs (¤)|Psy (¤)|Собаки (¤)
+Katzen (¤)|Cats (¤)|Koty (¤)|Коти (¤)
+¤ Züchter|¤ [1:breeder/breeders]|¤ [1:hodowca/hodowców/hodowców]|¤ [1:заводчик/заводчики/заводчиків]
+und die|and the|i|і
+und|and|i|і
+Hundebaby|Puppy|Szczenięta|Цуценята
+Katzenbaby|Kitten|Kocięta|Кошенята
+Kaninchenbaby|Baby rabbit|Małe króliki|Кроленята
+Hamsterbaby|Baby hamster|Małe chomiki|Хом'ячата
+Hundebabys|Puppies|Szczenięta|Цуценята
+Katzenbabys|Kittens|Kocięta|Кошенята
+Kaninchenbabys|Baby rabbits|Małe króliki|Кроленята
+Hamsterbabys|Baby hamsters|Małe chomiki|Хом'ячата

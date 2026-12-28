@@ -1,10 +1,11 @@
-// Sprache des Spiels: Deutsch ist die Grundlage, Englisch und Polnisch werden beim Anzeigen eingesetzt.
-// Gespeichert bleibt immer der deutsche Text, darum spielen alle Sprachen zusammen. Woerter: sprache-en.js, sprache-pl.js
+// Sprache des Spiels: Deutsch ist die Grundlage, Englisch, Polnisch und Ukrainisch werden beim Anzeigen eingesetzt.
+// Gespeichert bleibt immer der deutsche Text, darum spielen alle Sprachen zusammen. Woerter: sprache-en.js, -pl.js, -uk.js
 (function (G) {
   var MO = 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(' '),
     TG = 'Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag'.split(' '),
     KT = { en: ['January February March April May June July August September October November December'.split(' '), 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ')],
-      pl: ['stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split(' '), 'poniedziałek wtorek środa czwartek piątek sobota niedziela'.split(' ')] };
+      pl: ['stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split(' '), 'poniedziałek wtorek środa czwartek piątek sobota niedziela'.split(' ')],
+      uk: ['січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split(' '), 'понеділок вівторок середа четвер п’ятниця субота неділя'.split(' ')] };
   var AB = /[A-Za-zÄÖÜäöüßé]/;
   function bau(l, buch, tabu) {
     var genau = new Map(), muster = [], merk = new Map(); tabu = tabu || function () { return false; };
@@ -25,7 +26,7 @@
     function setz(z, w) {
       var i = 0; z = z.replace(/\[(\d):([^\]]*)\]/g, function (_, n, f) {
         f = f.split('/'); var x = Math.abs(parseInt(String(w[n - 1]).replace(/\D/g, ''), 10)); if (isNaN(x)) return f[f.length - 1];
-        if (x === 1) return f[0]; if (f.length < 3) return f[1];
+        if (x === 1 || (l === 'uk' && x % 10 === 1 && x % 100 !== 11)) return f[0]; if (f.length < 3) return f[1];
         return x % 10 >= 2 && x % 10 <= 4 && !(x % 100 >= 12 && x % 100 <= 14) ? f[1] : f[2];
       }).replace(/¤/g, function () { var x = w[i++]; if (x === undefined) return ''; var u = tabu(x) ? null : W0(x, 1); return u === null ? tausend(x) : u; });
       if (l === 'en') z = z.replace(/\b(Dog|Cat|Rabbit|Hamster)s (show|vote|cup|tournament|babies|baby|breeds|mixes)/g, '$1 $2');
@@ -80,20 +81,20 @@
   // ---- im Browser ----
   var MERK = 'hs_sprache', l = null;
   try { l = localStorage.getItem(MERK); } catch (e) {}
-  if (!/^(de|en|pl)$/.test(l || '')) {
+  if (!/^(de|en|pl|uk)$/.test(l || '')) {
     var alt = false; try { alt = !!(localStorage.getItem('hs_uid') || localStorage.getItem('hs1')); } catch (e) {}
     var h = String((navigator.languages && navigator.languages[0]) || navigator.language || 'de').slice(0, 2).toLowerCase();
-    l = alt || h === 'de' ? 'de' : h === 'pl' ? 'pl' : 'en'; // wer schon spielt, behaelt Deutsch
+    l = alt || h === 'de' ? 'de' : h === 'pl' || h === 'uk' ? h : 'en'; // wer schon spielt, behaelt Deutsch
     if (alt) try { localStorage.setItem(MERK, 'de'); } catch (e) {}
   }
-  G.SPRACHE = l; G.SPRACHEN = [['de', 'Deutsch'], ['en', 'English'], ['pl', 'Polski']];
+  G.SPRACHE = l; G.SPRACHEN = [['de', 'Deutsch'], ['en', 'English'], ['pl', 'Polski'], ['uk', 'Українська']];
   G.spracheSetzen = function (n) {
     if (n === l) return; try { localStorage.setItem(MERK, n); } catch (e) {}
     try { if (G.save) G.save(); } catch (e) {}
     setTimeout(function () { location.reload(); }, 250);
   };
   G.sprachKnoepfe = function () {
-    var r = document.createElement('div'); r.setAttribute('translate', 'no'); r.setAttribute('role', 'group'); r.setAttribute('aria-label', 'Sprache / Language / Język'); r.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px';
+    var r = document.createElement('div'); r.setAttribute('translate', 'no'); r.setAttribute('role', 'group'); r.setAttribute('aria-label', 'Sprache / Language / Język / Мова'); r.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px';
     G.SPRACHEN.forEach(function (x) { var an = x[0] === l, b = document.createElement('button'); b.type = 'button'; b.lang = x[0]; b.className = an ? 'b' : 'b o'; b.textContent = x[1]; b.style.cssText = 'padding:10px 4px;font-size:14px'; b.setAttribute('aria-pressed', an); b.onclick = function () { G.spracheSetzen(x[0]); }; r.appendChild(b); });
     return r;
   };

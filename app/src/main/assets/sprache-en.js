@@ -2407,4 +2407,12 @@
 "Hunde (¤)":"Dogs (¤)",
 "Katzen (¤)":"Cats (¤)",
 "¤ Züchter":"¤ [1:breeder/breeders]",
-"und die":"and the"});
+"und die":"and the",
+"Hundebaby":"Puppy",
+"Katzenbaby":"Kitten",
+"Kaninchenbaby":"Baby rabbit",
+"Hamsterbaby":"Baby hamster",
+"Hundebabys":"Puppies",
+"Katzenbabys":"Kittens",
+"Kaninchenbabys":"Baby rabbits",
+"Hamsterbabys":"Baby hamsters"});

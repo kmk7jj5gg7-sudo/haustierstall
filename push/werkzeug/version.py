@@ -3,7 +3,7 @@ import hashlib,re,json
 D='/home/claude/haustierstall/docs/';h=hashlib.sha256()
 R=r"window\.FN_VERSION='[0-9a-f]{12}'"
 s=open(D+'index.html').read();assert len(re.findall(R,s))==1;h.update(re.sub(r'\.js\?v=[0-9a-f]{12}','.js',re.sub(R,'',s)).encode())
-for f in ('online.js','chat.js','recht.js','admin.js','push.js','firebase-config.js','pfotania-deko.js','schmuck.js','hilfe.js','sprache.js','sprache-en.js','sprache-pl.js'):h.update(open(D+f,'rb').read())
+for f in ('online.js','chat.js','recht.js','admin.js','push.js','firebase-config.js','pfotania-deko.js','schmuck.js','hilfe.js','sprache.js','sprache-en.js','sprache-pl.js','sprache-uk.js'):h.update(open(D+f,'rb').read())
 v=h.hexdigest()[:12]
 for f in (D+'index.html','/home/claude/haustierstall/app/src/main/assets/index.html'):
     t=open(f).read();open(f,'w').write(re.sub(R,"window.FN_VERSION='%s'"%v,t))

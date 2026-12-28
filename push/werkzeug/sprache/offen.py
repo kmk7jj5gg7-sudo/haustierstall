@@ -1,8 +1,8 @@
 import json,re,sys
-l=sys.argv[1];i={'en':0,'pl':1}[l]
+l=sys.argv[1];i=0
 D={}
 s=open('/home/claude/haustierstall/docs/sprache-%s.js'%l,encoding='utf8').read();D=json.loads(s[s.index('(',s.index('spracheLos'))+1:s.rindex(')')])
-wo=lambda x:set(re.findall('[a-zäöüßA-ZÄÖÜąćęłńóśźżĄĆĘŁŃÓŚŹŻ]{2,}',x))
+wo=lambda x:set(re.findall('[a-zäöüßA-ZÄÖÜąćęłńóśźżĄĆĘŁŃÓŚŹŻа-яіїєґА-ЯІЇЄҐ]{2,}',x))
 de=set().union(*[wo(k) for k in D]);z=set().union(*[wo(k) for k in D.values()]);nur=de-z
 n=0
 for x in open('/tmp/offen_%s.txt'%l,encoding='utf8').read().split('\n'):
