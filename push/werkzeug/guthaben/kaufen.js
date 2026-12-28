@@ -4,6 +4,8 @@
 (function () {
   if (!window.KAUF_AN) return;
   var P = { 50: ['lk50', '0,99 €'], 200: ['lk200', '3,49 €'], 400: ['lk400', '5,99 €'], 800: ['lk800', '10,99 €'] }, laeuft = false, timer = 0;
+  // Fassung der Haekchen-Texte. Aendert sich ein Wort, hier und in worker.js (TEXTE) eine neue Nummer anlegen, die alte dort stehen lassen.
+  var FASSUNG = 'h1';
   var app = function () { return window.PfotaniaKauf; }, ort = function (n) { return 'pf_kauf_' + n + '_' + UID; };
   var lies = function (n, d) { try { return JSON.parse(localStorage.getItem(ort(n))) || d; } catch (e) { return d; } }, merk = function (n, v) { try { localStorage.setItem(ort(n), JSON.stringify(v)); } catch (e) {} };
   document.head.insertAdjacentHTML('beforeend', '<style>#kauf{position:fixed;inset:0;z-index:998;background:#0009;display:flex;align-items:flex-end;justify-content:center}#kauf>div{background:var(--p2);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));text-align:center}#kauf .pk{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:20px;font-weight:800}#kauf label{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid #1245d6;border-radius:14px;padding:12px;margin:12px 0;line-height:1.4;cursor:pointer}#kauf input{width:26px;height:26px;flex:none;margin:0}#kauf .l{text-align:left;line-height:1.45;margin:10px 0}#kauf .kb{background:none;border:0;font:inherit;font-size:15px;color:inherit;text-decoration:underline;padding:12px;min-height:44px;cursor:pointer}</style>');
@@ -24,14 +26,14 @@
     var p = P[n]; if (!p) return;
     if (window.GAST) return window.gastFrage ? gastFrage('Zum Kaufen brauchst du ein Konto. So gehen deine Leckerlis nicht verloren.') : 0;
     if (!app()) return toast('Kaufen kannst du nur in der App.');
-    var o = auf('Leckerlis kaufen', '<div class="pk"><span>🍪 ' + n + ' Leckerlis</span><span style="white-space:nowrap">' + p[1] + '</span></div><label><input type="checkbox" id="kj"><span>Ich stimme ausdrücklich zu, dass mit der Bereitstellung der gekauften Leckerlis unmittelbar nach dem Kauf und damit vor Ablauf der Widerrufsfrist begonnen wird.</span></label><label><input type="checkbox" id="kj2"><span>Ich bestätige, dass ich weiß, dass ich mein Widerrufsrecht mit Beginn der Vertragserfüllung verliere.</span></label><div class="mut" style="font-size:15px;margin:0 0 12px">Ungenutzte Leckerlis kannst du trotzdem 14 Tage lang zurückgeben.</div><button class="b big" id="kw" disabled>Weiter zum Bezahlen</button><button class="b o big" id="kz">Abbrechen</button><button class="kb" id="kb">Kaufbedingungen</button>');
-    var j = o.querySelector('#kj'), j2 = o.querySelector('#kj2'), w = o.querySelector('#kw'), pruef = function () { w.disabled = !(j.checked && j2.checked); };
-    j.checked = !!(ja && ja[0]); j2.checked = !!(ja && ja[1]); pruef(); j.onchange = j2.onchange = pruef;
+    var o = auf('Leckerlis kaufen', '<div class="pk"><span>🍪 ' + n + ' Leckerlis</span><span style="white-space:nowrap">' + p[1] + '</span></div><label><input type="checkbox" id="kj"><span>Ich stimme ausdrücklich zu, dass mit der Bereitstellung der gekauften Leckerlis unmittelbar nach dem Kauf und damit vor Ablauf der Widerrufsfrist begonnen wird.</span></label><label><input type="checkbox" id="kj2"><span>Ich bestätige, dass ich weiß, dass ich mein Widerrufsrecht mit Beginn der Vertragserfüllung verliere.</span></label>' + (S.k18 ? '' : '<label><input type="checkbox" id="kj3"><span>Ich bin mindestens 18 Jahre alt oder meine Eltern haben Käufen in Pfotania zugestimmt.</span></label>') + '<div class="mut" style="font-size:15px;margin:0 0 12px">Ungenutzte Leckerlis kannst du trotzdem 14 Tage lang zurückgeben.</div><button class="b big" id="kw" disabled>Weiter zum Bezahlen</button><button class="b o big" id="kz">Abbrechen</button><button class="kb" id="kb">Kaufbedingungen</button>');
+    var j = o.querySelector('#kj'), j2 = o.querySelector('#kj2'), j3 = o.querySelector('#kj3'), alle = function () { return j.checked && j2.checked && (!j3 || j3.checked); }, w = o.querySelector('#kw'), pruef = function () { w.disabled = !alle(); };
+    j.checked = !!(ja && ja[0]); j2.checked = !!(ja && ja[1]); if (j3) { j3.checked = !!(ja && ja[2]); j3.onchange = pruef; } pruef(); j.onchange = j2.onchange = pruef;
     o.querySelector('#kz').onclick = zu;
-    o.querySelector('#kb').onclick = function () { var h = [j.checked, j2.checked]; kaufBedingungen(function () { kaufen(n, h); }); };
+    o.querySelector('#kb').onclick = function () { var h = [j.checked, j2.checked, !!(j3 && j3.checked)]; kaufBedingungen(function () { kaufen(n, h); }); };
     w.onclick = function () {
-      if (!j.checked || !j2.checked || w.disabled) return; w.disabled = true; w.textContent = 'Einen Moment …';
-      kennung(UID).then(function (k) { merk('ja', { w: p[0], t: Date.now() }); zu(); app().kaufen(p[0], UID, k); }).catch(function () { zu(); toast('Das hat nicht geklappt. Bitte versuch es noch einmal.'); });
+      if (!alle() || w.disabled) return; if (j3) { S.k18 = Date.now(); save(); } // die Frage nach dem Alter kommt nur einmal je Konto w.disabled = true; w.textContent = 'Einen Moment …';
+      kennung(UID).then(function (k) { merk('ja', { w: p[0], t: Date.now(), v: FASSUNG, j: S.k18 }); zu(); app().kaufen(p[0], UID, k); }).catch(function () { zu(); toast('Das hat nicht geklappt. Bitte versuch es noch einmal.'); });
     };
   };
   // ---- Meine Kaeufe: Stand jedes Kaufs und Widerruf. Der Betreiber sieht die letzten Kaeufe von allen. ----
@@ -84,7 +86,7 @@
     if (m.art !== 'ok' || !nr(m)) return toast('Der Kauf hat nicht geklappt. Dir wurde nichts berechnet.');
     if (!UID) return setTimeout(function () { kaufMeldung(m); }, 1000);
     var l = lies('offen', []), ja = lies('ja', null);
-    if (!l.some(function (x) { return nr(x) === nr(m); })) l.push({ store: m.store, token: m.token, id: m.id, z: ja ? ja.t : 0 });
+    if (!l.some(function (x) { return nr(x) === nr(m); })) l.push({ store: m.store, token: m.token, id: m.id, z: ja ? ja.t : 0, v: ja ? ja.v : '', j: ja ? ja.j : 0 });
     merk('offen', l); melden();
   };
   // Beleg so lange melden, bis die Kaufpruefung geantwortet hat. Erst danach schliesst die App den Kauf ab.

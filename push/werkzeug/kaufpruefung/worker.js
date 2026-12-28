@@ -3,6 +3,8 @@
 // Jeder Beleg zaehlt genau einmal (kk/{store_...}). Antwort {ok:true,b:200} heisst: gutgeschrieben, die App darf den Kauf abschliessen.
 // Geheimnisse (nur in Cloudflare eintragen, nie in den Code): FIREBASE_KONTO, APPLE_KEY. Dazu die Angaben aus wrangler.toml.
 const WAREN = { lk50: 50, lk200: 200, lk400: 400, lk800: 800 };
+// Wortlaut der Haekchen vor dem Kauf, je Fassung. Nie aendern, nur neue Fassungen ergaenzen (Nachweis).
+const TEXTE = { h1: ['Ich stimme ausdrücklich zu, dass mit der Bereitstellung der gekauften Leckerlis unmittelbar nach dem Kauf und damit vor Ablauf der Widerrufsfrist begonnen wird.', 'Ich bestätige, dass ich weiß, dass ich mein Widerrufsrecht mit Beginn der Vertragserfüllung verliere.'] };
 const enc = new TextEncoder(), dec = new TextDecoder();
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const roh = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -99,10 +101,10 @@ async function lies(env, p) {
   const r = await holen(db(env) + '/' + p, { headers: { authorization: 'Bearer ' + await google(env) } });
   if (r.status === 404) return null; if (!r.ok) throw new Spaeter('datenbank ' + r.status); return (await r.json()).fields || {};
 }
-async function gutschreiben(env, uid, k, b, z) {
+async function gutschreiben(env, uid, k, b, ja) {
   const s = v => ({ stringValue: String(v) }), i = v => ({ integerValue: String(v) }), zeit = f => ({ fieldPath: f, setToServerValue: 'REQUEST_TIME' });
   const r = await holen(db(env) + ':commit', { method: 'POST', headers: { authorization: 'Bearer ' + await google(env), 'content-type': 'application/json' }, body: JSON.stringify({ writes: [
-    { update: { name: name(env, 'kk/' + k.id), fields: { u: s(uid), w: s(k.ware), m: i(k.menge), b: i(b), o: s(k.bestellung), l: s(k.land), z: i(z), p: { booleanValue: k.probe } } }, currentDocument: { exists: false }, updateTransforms: [zeit('t')] },
+    { update: { name: name(env, 'kk/' + k.id), fields: { u: s(uid), w: s(k.ware), m: i(k.menge), b: i(b), o: s(k.bestellung), l: s(k.land), z: i(ja.z), v: s(ja.v), j: i(ja.j), ht: s((TEXTE[ja.v] || []).join('\n')), p: { booleanValue: k.probe } } }, currentDocument: { exists: false }, updateTransforms: [zeit('t')] },
     { update: { name: name(env, 'lk/' + uid), fields: { a: s('kauf') } }, updateMask: { fieldPaths: ['a'] }, updateTransforms: [{ fieldPath: 'n', increment: i(b) }, { fieldPath: 'k', increment: i(b) }, zeit('t')] }
   ] }) });
   if (r.ok) return true;
@@ -173,7 +175,8 @@ async function kauf(req, env) {
   if (!k) throw new Nein('store');
   if (!Object.hasOwn(WAREN, k.ware) || !(k.menge >= 1 && k.menge <= 10)) throw new Nein('ware');
   if (k.probe && !await lies(env, 'tester/' + uid)) throw new Nein('nur-tester', 403); // Testkaeufe kosten nichts, also nur fuer Tester-Konten
-  const b = WAREN[k.ware] * k.menge, z = Number.isSafeInteger(x.z) && x.z > 0 ? x.z : 0, neu = await gutschreiben(env, uid, k, b, z); // z = Zeitpunkt der Zustimmung vor dem Kauf
+  const b = WAREN[k.ware] * k.menge, zeit = n => Number.isSafeInteger(n) && n > 0 ? n : 0,
+    ja = { z: zeit(x.z), v: Object.hasOwn(TEXTE, x.v) ? x.v : '', j: zeit(x.j) }, neu = await gutschreiben(env, uid, k, b, ja); // Zustimmung: Zeitpunkt, Fassung, Alter/Eltern
   const fertig = await k.danach();                                        // klappt das nicht, meldet die App den Kauf noch einmal, ohne zweite Gutschrift
   return { ok: true, b, neu, fertig };
 }
