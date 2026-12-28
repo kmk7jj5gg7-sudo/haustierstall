@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pfotania: Tierstall und Zucht</title>
+<meta name="description" content="Pfotania ist ein kostenloses Zuchtspiel mit Hunden, Katzen, Kaninchen und Hamstern. Es läuft sofort im Browser, auf dem Handy und am Computer.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#4db8e2">
+<meta property="og:title" content="Pfotania: Tierstall und Zucht"><meta property="og:description" content="Züchte Hunde, Katzen, Kaninchen und Hamster. Kostenlos im Browser."><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:image" content="https://pfotania-spiel.de/bilder/teilen.jpg">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Lilita;src:url(l.woff2);font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito.woff2);font-weight:200 1000;font-display:swap}
+:root{--tinte:#14213d;--blau:#1245d6;--orange:#ff7a00;--wiese:#4fae3f;--hell:#e9f8f5;--leise:#44536f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:500 18px/1.55 Nunito,system-ui,sans-serif;color:var(--tinte);background:#fff}
+img{display:block;max-width:100%;height:auto}a{color:var(--blau)}
+h1,h2{font-family:Lilita,Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,8.4vw,76px);max-width:13ch}h2{font-size:clamp(31px,5vw,48px)}h3{font-size:22px;line-height:1.25;font-weight:900;margin:0 0 4px}
+p{margin:0;max-width:62ch}.breit{width:min(1080px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:4px solid var(--orange);outline-offset:3px;border-radius:6px}
+.knopf{display:inline-block;background:var(--blau);color:#fff;font-weight:900;font-size:20px;text-decoration:none;padding:16px 26px;border-radius:16px;box-shadow:0 5px 0 #0b2f99}
+.knopf:active{transform:translateY(4px);box-shadow:0 1px 0 #0b2f99}
+
+.start{position:relative;overflow:hidden;background:linear-gradient(#4db8e2,#c9edf7 78%);padding-top:26px}
+.start .logo{width:104px;height:104px;border-radius:50%;margin-bottom:22px}
+.start p{font-size:20px;margin:16px 0 24px;max-width:40ch}
+.start small{display:block;font-size:16px;margin-top:18px}
+.weide{position:relative;margin-top:34px;height:clamp(170px,31vw,370px)}
+.weide:before{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:62%;background:var(--wiese);border-radius:50% 50% 0 0/38% 38% 0 0}
+.weide img{position:absolute;bottom:var(--u,7%);left:var(--x);width:var(--b)}
+
+.zucht{background:var(--hell);padding:70px 0 76px}
+.zucht>.breit>p{margin:12px 0 26px}
+.arten{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;border:0;padding:0;min-width:0}
+.arten label{cursor:pointer;font-weight:800;padding:9px 16px;border-radius:12px;background:#fff;border:2px solid #b9dcd6}
+.arten input{position:absolute;opacity:0}.arten label:has(:checked){background:var(--tinte);border-color:var(--tinte);color:#fff}
+.arten label:has(:focus-visible){outline:4px solid var(--orange);outline-offset:2px}
+.paar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 16px}
+.paar .mal{font:400 34px Lilita;color:var(--orange)}
+.bild{height:clamp(110px,21vw,210px);display:flex;justify-content:center;margin-bottom:6px}.bild img{height:100%;width:100%;object-fit:contain}
+select{width:100%;font:800 17px Nunito,sans-serif;color:var(--tinte);background:#fff;border:2px solid #b9c6dd;border-radius:12px;padding:11px 8px;margin-top:10px}
+.wurf{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;border-top:3px dashed #b9dcd6;border-radius:0 0 22px 22px;padding:20px 18px 22px;text-align:center}
+.wurf h3{grid-column:1/-1;font-size:23px}.wurf .bild{height:clamp(130px,26vw,270px)}
+.wurf.neu .bild img{animation:pop .38s ease-out}@keyframes pop{from{transform:scale(.72)}70%{transform:scale(1.05)}}
+.klein{font-size:16px;color:var(--leise);margin-top:14px}
+
+.tun{padding:76px 0 40px}.tun h2{margin-bottom:34px}
+.zeile{display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:22px;align-items:center;margin-bottom:38px}
+.zeile img{border-radius:20px;border:5px solid var(--tinte)}
+.wissen{padding:30px 0 80px}.wissen dl{margin:26px 0 34px;display:grid;gap:18px}.wissen dt{font-weight:900}.wissen dd{margin:0;max-width:62ch}
+
+footer{background:var(--tinte);color:#fff;padding:44px 0 54px}footer a{color:#fff}
+footer h2{font-size:30px;margin-bottom:12px}footer ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}footer li a{display:inline-block;padding:6px 0}
+@media(max-width:600px){.weide{height:200px;margin-top:14px}.weide img:nth-child(1){--x:-3%!important;--b:36%!important;--u:20%!important}.weide img:nth-child(2){--x:67%!important;--b:32%!important;--u:13%!important}.weide img:nth-child(3){--x:21%!important;--b:56%!important;--u:12%!important}.weide img:nth-child(4){--x:8%!important;--b:20%!important;--u:4%!important}.weide img:nth-child(5){display:none}}
+@media(min-width:760px){.zeilen{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px}.zeile{grid-template-columns:200px 1fr}.wissen dl{grid-template-columns:1fr 1fr;gap:24px 48px}
+.start .kopf{display:grid;grid-template-columns:1fr auto;align-items:start}.start .logo{grid-column:2;grid-row:1;width:190px;height:190px}.start .text{grid-column:1;grid-row:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wurf.neu .bild img{animation:none}}
+</style></head><body>
+<header class="start"><div class="breit kopf"><img class="logo" src="bilder/logo.webp" width="512" height="512" alt="Pfotania"><div class="text">
+<h1>Züchte deine eigene Tierfamilie</h1>
+<p>In Pfotania kümmerst du dich um Hunde, Katzen, Kaninchen und Hamster und züchtest Babys mit eigenen Farben und Mustern.</p>
+<a class="knopf" href="https://kmk7jj5gg7-sudo.github.io/pfotania/">Jetzt kostenlos spielen</a>
+<small>Läuft sofort im Browser, ohne Installation. Die App für Android und iPhone ist in Arbeit.</small></div></div>
+<div class="weide" aria-hidden="true"><img src="bilder/t_falt.webp" alt="" style="--x:2%;--b:23%;--u:13%"><img src="bilder/t_hase.webp" alt="" style="--x:23%;--b:20%;--u:8%"><img src="bilder/t_hund.webp" alt="" style="--x:39%;--b:31%;--u:10%"><img src="bilder/t_hamster.webp" alt="" style="--x:66%;--b:13%;--u:5%"><img src="bilder/t_dackel.webp" alt="" style="--x:77%;--b:22%;--u:9%"></div></header>
+<main>
+<section class="zucht"><div class="breit"><h2>Was kommt dabei heraus?</h2><p>Such dir Mama und Papa aus. Darunter siehst du, wie ihr Mischling als Baby und ausgewachsen aussieht.</p>
+<fieldset class="arten" id="arten" aria-label="Tierart"></fieldset>
+<div class="paar"><div><div class="bild"><img id="bm" alt=""></div><select id="mama" aria-label="Rasse der Mama"></select></div><span class="mal" aria-hidden="true">+</span><div><div class="bild"><img id="bp" alt=""></div><select id="papa" aria-label="Rasse vom Papa"></select></div></div>
+<div class="wurf" id="wurf"><h3 id="name" aria-live="polite"></h3><div><div class="bild"><img id="bb" alt=""></div>Als Baby</div><div><div class="bild"><img id="be" alt=""></div>Ausgewachsen</div></div>
+<p class="klein">Das sind nur die Mischlinge aus zwei Rassen. Im Spiel kannst du sie weiter mischen, und Farben und Flecken sind bei jedem Baby anders.</p></div></section>
+<section class="tun"><div class="breit"><h2>Das machst du in Pfotania</h2><div class="zeilen">
+<div class="zeile"><img src="bilder/s_pflege.webp" width="600" height="1223" loading="lazy" alt="Eine Maine-Coon-Katze im Spiel mit Anzeigen für Fürsorge und Punkte"><div><h3>Pflegen</h3><p>Füttern, spielen, streicheln, waschen. Je besser du dich kümmerst, desto länger lebt dein Tier.</p></div></div>
+<div class="zeile"><img src="bilder/s_wurf.webp" width="600" height="1223" loading="lazy" alt="Vier neugeborene Welpen, die gerade ausgepackt wurden"><div><h3>Züchten</h3><p>Farben, Muster und Gene kommen von den Eltern. Mit Glück ist ein seltenes oder legendäres Baby dabei.</p></div></div>
+<div class="zeile"><img src="bilder/s_album.webp" width="600" height="1223" loading="lazy" alt="Das Sammelalbum mit Hundemischlingen"><div><h3>Sammeln</h3><p>Über 50 Mischlinge warten im Album. Im Stammbaum siehst du, von wem dein Tier abstammt.</p></div></div>
+<div class="zeile"><img src="bilder/s_spiel.webp" width="600" height="1223" loading="lazy" alt="Das Minispiel Futter fangen"><div><h3>Mitmachen</h3><p>Tritt mit deinen Tieren bei Ausstellungen, Abstimmungen und Hunderennen gegen andere Züchter an. Dazu gibt es jeden Tag vier Minispiele.</p></div></div>
+</div></div></section>
+<section class="wissen"><div class="breit"><h2>Gut zu wissen</h2><dl>
+<div><dt>Was kostet das Spiel?</dt><dd>Nichts. Du kannst sofort als Gast anfangen und später ein Konto anlegen, damit dein Stall gespeichert bleibt.</dd></div>
+<div><dt>Was brauche ich dafür?</dt><dd>Ein Handy, Tablet oder einen Computer mit Internet.</dd></div>
+<div><dt>Für wen ist es gemacht?</dt><dd>Vor allem für Erwachsene, die Tiere mögen. Wer unter 16 ist, braucht die Erlaubnis der Eltern.</dd></div>
+<div><dt>Wer steckt dahinter?</dt><dd>Pfotania ist ein kleines Projekt von Arthur Gossmann aus Dortmund.</dd></div></dl>
+<a class="knopf" href="https://kmk7jj5gg7-sudo.github.io/pfotania/">Jetzt kostenlos spielen</a></div></section>
+</main>
+<footer><div class="breit"><h2>Fragen oder Ideen?</h2><p>Schreib an <a href="mailto:pfotania@web.de">pfotania@web.de</a>. Du bekommst eine Antwort per E-Mail.</p>
+<p style="margin-top:22px">Pfotania<br>Arthur Gossmann<br>Heidstrang 12<br>44328 Dortmund</p>
+<ul><li><a href="https://kmk7jj5gg7-sudo.github.io/pfotania/impressum.html">Impressum</a></li><li><a href="https://kmk7jj5gg7-sudo.github.io/pfotania/datenschutz.html">Datenschutz</a></li><li><a href="https://kmk7jj5gg7-sudo.github.io/pfotania/nutzung.html">Nutzungsbedingungen</a></li><li><a href="https://kmk7jj5gg7-sudo.github.io/pfotania/loeschen.html">Konto löschen</a></li></ul></div></footer>
+<script>
+const R={dog:['Hunde',{dackel:'Dackel',mops:'Mops',chi:'Chihuahua',neu:'Neufundländer',jack:'Jack Russell',dog:'Windhund'}],cat:['Katzen',{siam:'Siamkatze',perser:'Perserkatze',mainecoon:'Maine Coon',falt:'Faltohrkatze'}],rabbit:['Kaninchen',{widder:'Widderkaninchen',riese:'Deutscher Riese',loewe:'Löwenkopfkaninchen'}],hamster:['Hamster',{zwerg:'Zwerghamster',teddy:'Teddyhamster',feld:'Feldhamster'}]};
+const $=i=>document.getElementById(i),ORD={dog:['dog','dackel','mops','chi','neu','jack'],cat:['siam','perser','mainecoon','falt'],rabbit:['widder','riese','loewe'],hamster:['zwerg','teddy','feld']};
+let art='dog',m='dackel',p='neu';
+function setze(){const n=R[art][1],l=(id,w,x)=>$(id).innerHTML=Object.keys(n).filter(k=>k!==x).map(k=>`<option value="${k}"${k===w?' selected':''}>${n[k]}</option>`).join('');l('mama',m,p);l('papa',p,m);
+const o=ORD[art],[a,b]=[m,p].sort((x,y)=>o.indexOf(x)-o.indexOf(y)),k=`bilder/${art}_${a}_${b}`,t=n[m]+' und '+n[p];
+$('bm').src=`bilder/${art}_${m}.webp`;$('bm').alt=n[m];$('bp').src=`bilder/${art}_${p}.webp`;$('bp').alt=n[p];$('bb').src=k+'_b.webp';$('bb').alt='Baby von '+t;$('be').src=k+'.webp';$('be').alt='Mischling aus '+t;$('name').textContent='Mischling: '+n[m]+' × '+n[p];
+const w=$('wurf');w.classList.remove('neu');void w.offsetWidth;w.classList.add('neu')}
+$('arten').innerHTML=Object.keys(R).map(k=>`<label><input type="radio" name="art" value="${k}"${k===art?' checked':''}>${R[k][0]}</label>`).join('');
+$('arten').onchange=e=>{art=e.target.value;[m,p]=Object.keys(R[art][1]);setze()};$('mama').onchange=e=>{m=e.target.value;setze()};$('papa').onchange=e=>{p=e.target.value;setze()};setze();
+</script></body></html>
