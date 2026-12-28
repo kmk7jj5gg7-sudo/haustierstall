@@ -33,14 +33,15 @@
     var k = fs.doc('lk/' + uid), zeit = firebase.firestore.FieldValue.serverTimestamp(), beleg = x.g && fs.doc('lkb/' + uid + '_' + x.g);
     fs.runTransaction(function (t) {
       return t.get(k).then(function (s) {
-        var n = s.exists ? zahl(s.data().n) : 0;
+        var n = s.exists ? zahl(s.data().n) : 0, g = s.exists ? zahl(s.data().k) : 0; // k = gekaufte, die noch nicht angefasst sind
         if (x.a) {
           if (s.exists && s.data().a === x.a) return n;               // war schon gebucht
-          n = Math.max(0, n + x.b); t.update(k, { n: n, a: x.a, t: zeit }); return n;
+          n = Math.max(0, n + x.b); t.update(k, { n: n, k: Math.min(g, n), a: x.a, t: zeit }); // verdiente zuerst ausgeben
+          return n;
         }
         return t.get(beleg).then(function (b) {
           if (b.exists) return n;                                     // diesen Grund gab es schon
-          t.set(beleg, { u: uid, g: x.g, b: x.b, t: zeit }); t.update(k, { n: n + x.b, a: x.g, t: zeit }); return n + x.b;
+          t.set(beleg, { u: uid, g: x.g, b: x.b, t: zeit }); t.update(k, { n: n + x.b, k: g, a: x.g, t: zeit }); return n + x.b;
         });
       });
     }).then(function (n) { fertig(n); }, function (e) {
@@ -64,7 +65,7 @@
       }, function () { setTimeout(hoeren, 30000); });
     };
     var anlegen = function () {
-      k.get().then(function (s) { if (!s.exists) return k.set({ n: 0, a: '', t: firebase.firestore.FieldValue.serverTimestamp() }); })
+      k.get().then(function (s) { if (!s.exists) return k.set({ n: 0, k: 0, a: '', t: firebase.firestore.FieldValue.serverTimestamp() }); })
         .then(hoeren, function () { setTimeout(anlegen, 15000); });
     };
     anlegen();

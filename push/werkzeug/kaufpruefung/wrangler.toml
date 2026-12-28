@@ -2,6 +2,10 @@ name = "pfotania-kauf"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 
+# einmal am Tag nach Rueckzahlungen bei Google sehen
+[triggers]
+crons = ["17 4 * * *"]
+
 [vars]
 FIREBASE_PROJEKT = "haustierstall-501a5"
 APP_ANDROID = "de.pfotania.app"

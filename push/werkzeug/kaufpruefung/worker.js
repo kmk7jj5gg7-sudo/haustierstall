@@ -103,13 +103,54 @@ async function gutschreiben(env, uid, k, b) {
   const s = v => ({ stringValue: String(v) }), i = v => ({ integerValue: String(v) }), zeit = f => ({ fieldPath: f, setToServerValue: 'REQUEST_TIME' });
   const r = await holen(db(env) + ':commit', { method: 'POST', headers: { authorization: 'Bearer ' + await google(env), 'content-type': 'application/json' }, body: JSON.stringify({ writes: [
     { update: { name: name(env, 'kk/' + k.id), fields: { u: s(uid), w: s(k.ware), m: i(k.menge), b: i(b), o: s(k.bestellung), l: s(k.land), p: { booleanValue: k.probe } } }, currentDocument: { exists: false }, updateTransforms: [zeit('t')] },
-    { update: { name: name(env, 'lk/' + uid), fields: { a: s('kauf') } }, updateMask: { fieldPaths: ['a'] }, updateTransforms: [{ fieldPath: 'n', increment: i(b) }, zeit('t')] }
+    { update: { name: name(env, 'lk/' + uid), fields: { a: s('kauf') } }, updateMask: { fieldPaths: ['a'] }, updateTransforms: [{ fieldPath: 'n', increment: i(b) }, { fieldPath: 'k', increment: i(b) }, zeit('t')] }
   ] }) });
   if (r.ok) return true;
   const alt = await lies(env, 'kk/' + k.id);                              // Beleg schon da?
   if (!alt) throw new Spaeter('datenbank ' + r.status);
   if (alt.u.stringValue !== uid) throw new Nein('schon-benutzt');
   return false;
+}
+
+// ---------- Rueckzahlung (Regel von Arthur, 28.12.2026): Geld zurueck nur, wenn von den gekauften nichts ausgegeben ist ----------
+// Der Store hat das Geld zurueckgegeben: unangetastete Leckerlis wieder abziehen. Ist schon etwas ausgegeben, nur vermerken (e = 'angebrochen').
+async function zurueck(env, id) {
+  const kopf = { authorization: 'Bearer ' + await google(env), 'content-type': 'application/json' }, mit = async p => {
+    const r = await holen(db(env) + '/' + p, { headers: kopf }); if (r.status === 404) return null; if (!r.ok) throw new Spaeter('datenbank ' + r.status); return r.json(); };
+  for (let i = 0; i < 6; i++) {
+    const kk = await mit('kk/' + id); if (!kk || kk.fields.e) return 'nichts';  // unbekannt oder schon erledigt
+    const uid = kk.fields.u.stringValue, b = +kk.fields.b.integerValue, lk = await mit('lk/' + uid), z = f => +(lk && lk.fields[f] && lk.fields[f].integerValue || 0);
+    const voll = !!lk && z('k') >= b && z('n') >= b, e = voll ? 'abgezogen' : 'angebrochen';
+    const writes = [{ update: { name: kk.name, fields: { e: { stringValue: e } } }, updateMask: { fieldPaths: ['e'] }, currentDocument: { updateTime: kk.updateTime }, updateTransforms: [{ fieldPath: 'et', setToServerValue: 'REQUEST_TIME' }] }];
+    if (voll) writes.push({ update: { name: lk.name, fields: { n: { integerValue: String(z('n') - b) }, k: { integerValue: String(z('k') - b) }, a: { stringValue: 'zurueck' } } }, updateMask: { fieldPaths: ['n', 'k', 'a'] }, currentDocument: { updateTime: lk.updateTime }, updateTransforms: [{ fieldPath: 't', setToServerValue: 'REQUEST_TIME' }] });
+    const r = await holen(db(env) + ':commit', { method: 'POST', headers: kopf, body: JSON.stringify({ writes }) });
+    if (r.ok) return e;
+    if (![400, 409, 412].includes(r.status)) throw new Spaeter('datenbank ' + r.status); // 400/409: jemand war gleichzeitig dran, neu lesen
+  }
+  throw new Spaeter('datenbank voll');
+}
+// Google: einmal am Tag die zurueckgezahlten Kaeufe der letzten Tage holen
+async function googleZurueck(env) {
+  const basis = (env.PLAY_URL || 'https://androidpublisher.googleapis.com') + '/androidpublisher/v3/applications/' + env.APP_ANDROID + '/purchases/voidedpurchases?startTime=' + (Date.now() - 7 * 864e5);
+  let seite = '';
+  for (let i = 0; i < 5; i++) {
+    const r = await holen(basis + seite, { headers: { authorization: 'Bearer ' + await google(env) } }); if (!r.ok) throw new Spaeter('google ' + r.status);
+    const d = await r.json(); for (const v of (d.voidedPurchases || []).slice(0, 12)) await zurueck(env, 'google_' + await hex(v.purchaseToken));
+    const n = d.tokenPagination && d.tokenPagination.nextPageToken; if (!n) return; seite = '&token=' + encodeURIComponent(n);
+  }
+}
+// Apple meldet Rueckzahlungen selbst. Der Meldung wird nicht geglaubt: Wir nehmen nur die Kaufnummer und fragen bei Apple nach.
+async function appleMeldung(req, env) {
+  let id; try { const d = teil(JSON.parse((await req.text()).slice(0, 60000)).signedPayload.split('.')[1]); if (d.notificationType !== 'REFUND') return { ok: true }; id = String(teil(d.data.signedTransactionInfo.split('.')[1]).transactionId); } catch (e) { throw new Nein('meldung'); }
+  if (!/^\d{5,25}$/.test(id)) throw new Nein('meldung');
+  const kopf = { authorization: 'Bearer ' + await apple(env) };
+  for (const [u, v] of [[env.APPLE_URL, 'apple_'], [env.APPLE_TEST_URL, 'apple_test_']]) {
+    const r = await holen(u + '/inApps/v1/transactions/' + id, { headers: kopf }); if (!r.ok) { if (r.status >= 500 || r.status === 429) throw new Spaeter('apple ' + r.status); continue; }
+    const d = teil((await r.json()).signedTransactionInfo.split('.')[1]);
+    if (d.bundleId === env.APP_IPHONE && d.revocationDate && String(d.transactionId) === id) await zurueck(env, v + id);
+    return { ok: true };
+  }
+  return { ok: true };
 }
 
 async function kauf(req, env) {
@@ -130,12 +171,14 @@ export default {
     const h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization,content-type', 'access-control-allow-methods': 'POST', 'content-type': 'application/json', 'cache-control': 'no-store' };
     const aus = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: h });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
-    if (new URL(req.url).pathname !== '/kauf' || req.method !== 'POST') return aus({ ok: false }, 404);
-    try { return aus(await kauf(req, env)); }
+    const pfad = new URL(req.url).pathname;
+    if (!['/kauf', '/apple'].includes(pfad) || req.method !== 'POST') return aus({ ok: false }, 404);
+    try { return aus(await (pfad === '/kauf' ? kauf : appleMeldung)(req, env)); }
     catch (e) {
       if (e instanceof Nein) return aus({ ok: false, grund: e.message }, e.status);
       console.log('spaeter:', e instanceof Spaeter ? e.message : e.name);  // nie Namen, Kennungen oder Belege ins Protokoll
       return aus({ ok: false, spaeter: true, grund: e instanceof Spaeter && e.message === 'ausstehend' ? 'ausstehend' : 'spaeter' }, 503);
     }
-  }
+  },
+  async scheduled(ev, env) { try { await googleZurueck(env); } catch (e) { console.log('spaeter:', e instanceof Spaeter ? e.message : e.name); } }
 };

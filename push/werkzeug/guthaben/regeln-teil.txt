@@ -12,16 +12,21 @@
         && get(/databases/$(database)/documents/gifts/$(g.split('_')[1])).data.to == request.auth.uid
         && get(/databases/$(database)/documents/gifts/$(g.split('_')[1])).data.get('treats', 0) == b); }
     match /lk/{uid} {
-      allow get, delete: if an() && request.auth.uid == uid;
-      allow create: if frei() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['n', 'a', 't'])
-        && request.resource.data.n == 0 && request.resource.data.a == '' && request.resource.data.t == request.time;
-      allow update: if frei() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['n', 'a', 't'])
+      allow get: if an() && (request.auth.uid == uid || chef());
+      allow delete: if an() && request.auth.uid == uid;
+      allow create: if frei() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['n', 'k', 'a', 't'])
+        && request.resource.data.n == 0 && request.resource.data.k == 0 && request.resource.data.a == '' && request.resource.data.t == request.time;
+      allow update: if frei() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['n', 'k', 'a', 't'])
+        // k: gekaufte Leckerlis, die noch nicht ausgegeben sind (verdiente gehen zuerst weg)
+        && request.resource.data.k == (request.resource.data.n < resource.data.get('k', 0) ? request.resource.data.n : resource.data.get('k', 0))
         && request.resource.data.t == request.time && request.resource.data.n is int && request.resource.data.n >= 0
         && request.resource.data.a is string && request.resource.data.a.size() <= 60
         && (request.resource.data.n <= resource.data.n
           || (!exists(/databases/$(database)/documents/lkb/$(uid + '_' + request.resource.data.a))
             && getAfter(/databases/$(database)/documents/lkb/$(uid + '_' + request.resource.data.a)).data.b == request.resource.data.n - resource.data.n));
     }
+    // Kaufbelege: schreibt nur der Server, ansehen darf sie nur der Betreiber (fuer Rueckzahlungen)
+    match /kk/{id} { allow read: if chef(); }
     match /lkb/{id} {
       allow get: if meins(id);
       allow list: if an() && resource.data.u == request.auth.uid;
