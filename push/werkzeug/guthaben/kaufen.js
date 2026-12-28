@@ -16,7 +16,7 @@
     ['Bereitstellung', 'Die Leckerlis werden deinem Konto direkt nach der Zahlung gutgeschrieben.'],
     ['Widerruf und Rückgabe', 'Die Leckerlis werden sofort bereitgestellt. Dem stimmst du vor dem Kauf zu, dadurch erlischt dein gesetzliches Widerrufsrecht. Unabhängig davon kannst du den Kauf innerhalb von 14 Tagen zurückgeben, solange du keine der gekauften Leckerlis verwendet hast. Nach der ersten Verwendung ist keine Rückgabe mehr möglich.'],
     ['Verwendung', 'Im Spiel verdiente Leckerlis werden immer vor den gekauften verwendet.'],
-    ['Erstattung', 'Wird der Kaufpreis erstattet, werden die gekauften Leckerlis wieder abgezogen.'],
+    ['Erstattung', 'Wird der Kaufpreis erstattet, werden die gekauften Leckerlis wieder abgezogen, soweit sie noch da sind. Verdiente Leckerlis bleiben dir. War schon etwas davon verwendet, können wir weitere Käufe für dein Konto sperren.'],
     ['Minderjährige', 'Wer unter 18 ist, braucht die Zustimmung der Eltern.']];
   window.kaufBedingungen = function (danach) {
     var o = auf('Kaufbedingungen', BED.map(function (b, i) { return '<div class="l"><b>' + (i + 1) + '. ' + b[0] + '</b><br>' + b[1] + '</div>'; }).join('') + '<button class="b o big" id="kz">Schließen</button>');
@@ -26,10 +26,13 @@
   window.kaufPreise = function (o) { Object.keys(P).forEach(function (n) { if (o && typeof o[P[n][0]] === 'string') P[n][1] = o[P[n][0]].slice(0, 20); }); render(); };
   window.kaufPreis = function (n) { return P[n] ? esc(P[n][1]) : ''; };
   window.kaufKnopf = function (n) { return '<button class="b s" style="width:100%" onclick="kaufen(' + n + ')">Kaufen</button>'; };
+  // Kaufsperre (ks/{uid}): setzt nur die Kaufpruefung, wenn der Store Geld fuer angebrochene Leckerlis zurueckgegeben hat
+  var gesperrt = false, sperre = function () { return firebase.firestore().doc('ks/' + UID).get({ source: 'server' }).then(function (s) { return gesperrt = s.exists; }); };
+  function sperrInfo() { var o = auf('Käufe sind gesperrt', '<div class="l">Ein Kauf wurde erstattet, obwohl schon Leckerlis daraus verwendet waren. Deshalb kannst du mit diesem Konto gerade nichts kaufen. Spielen kannst du ganz normal weiter.</div><div class="l">Stimmt da etwas nicht? Schreib uns an pfotania@web.de.</div><button class="b big" id="kz">Schließen</button>'); o.querySelector('#kz').onclick = zu; }
   window.kaufen = function (n, ja) {
     var p = P[n]; if (!p) return;
     if (window.GAST) return window.gastFrage ? gastFrage('Zum Kaufen brauchst du ein Konto. So gehen deine Leckerlis nicht verloren.') : 0;
-    if (!app()) return toast('Kaufen kannst du nur in der App.');
+    if (!app()) return toast('Kaufen kannst du nur in der App.'); if (gesperrt) return sperrInfo();
     var o = auf('Leckerlis kaufen', '<div class="pk"><span>🍪 ' + n + ' Leckerlis</span><span style="white-space:nowrap">' + esc(p[1]) + '</span></div><label><input type="checkbox" id="kj"><span>Ich stimme ausdrücklich zu, dass mit der Bereitstellung der gekauften Leckerlis unmittelbar nach dem Kauf und damit vor Ablauf der Widerrufsfrist begonnen wird.</span></label><label><input type="checkbox" id="kj2"><span>Ich bestätige, dass ich weiß, dass ich mein Widerrufsrecht mit Beginn der Vertragserfüllung verliere.</span></label>' + (S.k18 ? '' : '<label><input type="checkbox" id="kj3"><span>Ich bin mindestens 18 Jahre alt oder meine Eltern haben Käufen in Pfotania zugestimmt.</span></label>') + '<div class="mut" style="font-size:15px;margin:0 0 12px">Ungenutzte Leckerlis kannst du trotzdem 14 Tage lang zurückgeben.</div><button class="b big" id="kw" disabled>Weiter zum Bezahlen</button><button class="b o big" id="kz">Abbrechen</button><button class="kb" id="kb">Kaufbedingungen</button>');
     var j = o.querySelector('#kj'), j2 = o.querySelector('#kj2'), j3 = o.querySelector('#kj3'), alle = function () { return j.checked && j2.checked && (!j3 || j3.checked); }, w = o.querySelector('#kw'), pruef = function () { w.disabled = !alle(); };
     j.checked = !!(ja && ja[0]); j2.checked = !!(ja && ja[1]); if (j3) { j3.checked = !!(ja && ja[2]); j3.onchange = pruef; } pruef(); j.onchange = j2.onchange = pruef;
@@ -38,15 +41,15 @@
     w.onclick = function () {
       if (!alle() || w.disabled) return; w.disabled = true; w.textContent = 'Einen Moment …';
       if (j3) { S.k18 = Date.now(); save(); } // die Frage nach dem Alter kommt nur einmal je Konto
-      kennung(UID).then(function (k) { merk('ja', { w: p[0], t: Date.now(), v: FASSUNG, j: S.k18, p: p[1] }); zu(); app().kaufen(p[0], UID, k); }).catch(function () { zu(); toast('Das hat nicht geklappt. Bitte versuch es noch einmal.'); });
+      sperre().then(function (x) { return x ? null : kennung(UID); }).then(function (k) { if (!k) return sperrInfo(); merk('ja', { w: p[0], t: Date.now(), v: FASSUNG, j: S.k18, p: p[1] }); zu(); app().kaufen(p[0], UID, k); }).catch(function () { zu(); toast('Das hat nicht geklappt. Bitte versuch es noch einmal.'); });
     };
   };
   // ---- Meine Kaeufe: Stand jedes Kaufs und Widerruf. Der Betreiber sieht die letzten Kaeufe von allen. ----
   var tag = function (t) { return new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }); }, z = function (x) { return Math.max(0, +x || 0); };
   // neueste zuerst: Was von den gekauften noch da ist, zaehlt zuerst zum neuesten Kauf
   function staende(l, k) { return l.map(function (x) { var d = x.t && x.t.toMillis ? x.t.toMillis() : Date.now(), bis = d + 14 * 864e5, ganz = false; if (!x.e) { ganz = k >= x.b; k = ganz ? k - x.b : 0; }
-    return { x: x, d: d, bis: bis, st: x.e === 'widerrufen' ? 'widerrufen' : x.e ? 'erstattet' : !ganz ? 'benutzt' : Date.now() > bis + 864e5 ? 'vorbei' : 'offen' }; }); }
-  var WORT = { widerrufen: 'Widerrufen, das Geld wird erstattet', erstattet: 'Erstattet', benutzt: 'Schon verwendet, kein Widerruf mehr möglich', vorbei: 'Die 14 Tage sind vorbei', offen: 'Noch nichts verwendet' };
+    return { x: x, d: d, bis: bis, st: x.e === 'widerrufen' ? 'widerrufen' : x.e === 'angebrochen' ? 'rest' : x.e ? 'erstattet' : !ganz ? 'benutzt' : Date.now() > bis + 864e5 ? 'vorbei' : 'offen' }; }); }
+  var WORT = { widerrufen: 'Widerrufen, das Geld wird erstattet', erstattet: 'Erstattet', rest: 'Erstattet, der Rest wurde abgezogen', benutzt: 'Schon verwendet, kein Widerruf mehr möglich', vorbei: 'Die 14 Tage sind vorbei', offen: 'Noch nichts verwendet' };
   function zeile(s, oben) { var a = (Object.keys(P).filter(function (n) { return P[n][0] === s.x.w; })[0] || 0), e = a && s.x.m === 1 ? ' · ' + esc(P[a][1]) : '';
     return '<div class="pk" style="font-size:16px;font-weight:400;margin-top:10px;text-align:left"><span style="min-width:0;overflow-wrap:anywhere">' + (oben || '') + '<b>🍪 ' + z(s.x.b) + ' Leckerlis</b><span class="mut" style="display:block">' + tag(s.d) + e + '</span><b style="display:block;font-size:14px' + (s.st === 'offen' ? ';color:var(--gt)' : '') + '">' + WORT[s.st] + '</b></span></div>'; }
   window.meineKaeufe = function () {
@@ -57,13 +60,15 @@
       var l = r.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).sort(function (a, b) { return (b.t ? b.t.toMillis() : 0) - (a.t ? a.t.toMillis() : 0); });
       if (!l.length) { kl.textContent = 'Noch keine Käufe.'; return; }
       var us = l.map(function (x) { return x.u; }).filter(function (u, i, a) { return a.indexOf(u) === i; });
-      return Promise.all(us.map(function (u) { return fs.doc('lk/' + u).get().then(function (s) { return staende(l.filter(function (x) { return x.u === u; }), s.exists ? z(s.data().k) : 0); }); })).then(function (g) {
+      var zuL = []; return (chef ? fs.collection('ks').get().then(function (q) { zuL = q.docs.map(function (d) { return d.id; }); }) : Promise.resolve()).then(function () { return Promise.all(us.map(function (u) { return fs.doc('lk/' + u).get().then(function (s) { return staende(l.filter(function (x) { return x.u === u; }), s.exists ? z(s.data().k) : 0); }); })); }).then(function (g) {
         var a = [].concat.apply([], g).sort(function (x, y) { return y.d - x.d; }); kl.className = '';
         kl.innerHTML = a.map(function (s, i) {
           var oben = chef ? '<span class="mut" style="display:block">' + esc(String((PL[s.x.u] || {}).name || (s.x.u === UID ? S.pname : 'Gelöschtes Konto')).slice(0, 24)) + (s.x.p ? ' · Testkauf' : '') + '</span>' : '';
           return zeile(s, oben) + (chef && s.st === 'widerrufen' ? '<div class="mut" style="text-align:left;overflow-wrap:anywhere">Bitte das Geld in der Play Console zurückgeben. Bestellung: ' + esc(String(s.x.o)) + '</div>' : '')
+            + (chef && s.st === 'rest' && zuL.indexOf(s.x.u) >= 0 ? '<button class="b o big" style="margin-top:8px" data-f="' + i + '">Käufe wieder erlauben</button>' : '')
             + (!chef && s.st === 'offen' ? '<button class="b o big" style="margin-top:8px" data-w="' + i + '">Vertrag widerrufen</button><div class="mut" style="font-size:14px">Möglich bis ' + tag(s.bis) + '</div>' : '');
         }).join('');
+        kl.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { b.disabled = true; fs.doc('ks/' + a[b.dataset.f].x.u).delete().then(function () { toast('Dieses Konto darf wieder kaufen.'); meineKaeufe(); }).catch(function () { b.disabled = false; toast('Das hat nicht geklappt. Prüfe dein Internet.'); }); }; });
         kl.querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { widerrufen(a[b.dataset.w]); }; });
       });
     }).catch(function () { kl.textContent = 'Das konnte nicht geladen werden. Prüfe dein Internet.'; });
@@ -118,5 +123,5 @@
   window.kaufBriefe = briefe; setInterval(function () { if (UID && SYNC) briefe(); }, 300000);
   setInterval(function () { if (UID && !laeuft && lies('offen', []).length) melden(); }, 60000);
   window.addEventListener('online', melden);
-  var w = setInterval(function () { if (UID && SYNC) { clearInterval(w); melden(); if (!window.GAST && app() && app().start) app().start(UID); } }, 1000);
+  var w = setInterval(function () { if (UID && SYNC) { clearInterval(w); melden(); if (!window.GAST) sperre().catch(function () {}); if (!window.GAST && app() && app().start) app().start(UID); } }, 1000);
 })();

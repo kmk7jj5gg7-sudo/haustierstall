@@ -31,7 +31,7 @@ pat(D+'admin.js',[
  ("S.money += z; S.treats = (S.treats || 0) + lk; S.geschenke","S.money += z; if (lk) lkGut('gesch_' + d.id, lk); S.geschenke"),
  ("' 🍪' : ''].filter(Boolean).join(' und '));\n    }\n    d.ref.delete()","' 🍪' : ''].filter(Boolean).join(' und '));\n    }\n    if (window.lkWartet && lkWartet('gesch_' + d.id)) return; // das Leckerli-Konto loescht das Geschenk nach der Buchung\n    d.ref.delete()"),
 ])
-pat(D+'recht.js',[("fs.doc('kauf/' + uid).delete().catch(function () {});","fs.doc('kauf/' + uid).delete().catch(function () {});\n        if (window.GUTHABEN_AN) fs.doc('lk/' + uid).delete().then(function () { return alle(fs.collection('lkb').where('u', '==', uid)); }).catch(function () {});")])
+pat(D+'recht.js',[("fs.doc('kauf/' + uid).delete().catch(function () {});","fs.doc('kauf/' + uid).delete().catch(function () {});\n        if (window.GUTHABEN_AN) fs.doc('lk/' + uid).delete().then(function () { fs.doc('ks/' + uid).delete().catch(function () {}); return alle(fs.collection('lkb').where('u', '==', uid)); }).catch(function () {});")])
 pat(D+'online.js',[("'#blatt,#fest,","'#blatt,#kauf,#fest,")])
 shutil.copy(H+'guthaben.js',D+'guthaben.js');shutil.copy(H+'kaufen.js',D+'kaufen.js')
 if KAUF:

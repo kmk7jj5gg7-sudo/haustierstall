@@ -27,6 +27,9 @@
     }
     // Kaufbelege: schreibt nur der Server, ansehen darf sie der Betreiber und jeder seine eigenen
     match /kk/{id} { allow read: if chef() || (an() && resource.data.u == request.auth.uid); }
+    // Kaufsperre: schreibt nur die Kaufpruefung. Aufheben darf nur der Betreiber; mit dem Konto verschwindet sie auch
+    match /ks/{uid} { allow get: if chef() || (an() && request.auth.uid == uid); allow list: if chef();
+      allow delete: if chef() || (an() && request.auth.uid == uid && !existsAfter(/databases/$(database)/documents/lk/$(uid))); }
     match /lkb/{id} {
       allow get: if meins(id);
       allow list: if an() && resource.data.u == request.auth.uid;
