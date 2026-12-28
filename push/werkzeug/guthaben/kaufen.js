@@ -34,6 +34,47 @@
       kennung(UID).then(function (k) { merk('ja', { w: p[0], t: Date.now() }); zu(); app().kaufen(p[0], UID, k); }).catch(function () { zu(); toast('Das hat nicht geklappt. Bitte versuch es noch einmal.'); });
     };
   };
+  // ---- Meine Kaeufe: Stand jedes Kaufs und Widerruf. Der Betreiber sieht die letzten Kaeufe von allen. ----
+  var tag = function (t) { return new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }); }, z = function (x) { return Math.max(0, +x || 0); };
+  // neueste zuerst: Was von den gekauften noch da ist, zaehlt zuerst zum neuesten Kauf
+  function staende(l, k) { return l.map(function (x) { var d = x.t && x.t.toMillis ? x.t.toMillis() : Date.now(), bis = d + 14 * 864e5, ganz = false; if (!x.e) { ganz = k >= x.b; k = ganz ? k - x.b : 0; }
+    return { x: x, d: d, bis: bis, st: x.e === 'widerrufen' ? 'widerrufen' : x.e ? 'erstattet' : !ganz ? 'benutzt' : Date.now() > bis + 864e5 ? 'vorbei' : 'offen' }; }); }
+  var WORT = { widerrufen: 'Widerrufen, das Geld wird erstattet', erstattet: 'Erstattet', benutzt: 'Schon verwendet, kein Widerruf mehr möglich', vorbei: 'Die 14 Tage sind vorbei', offen: 'Noch nichts verwendet' };
+  function zeile(s, oben) { var a = (Object.keys(P).filter(function (n) { return P[n][0] === s.x.w; })[0] || 0), e = a && s.x.m === 1 ? ' · ' + P[a][1] : '';
+    return '<div class="pk" style="font-size:16px;font-weight:400;margin-top:10px;text-align:left"><span style="min-width:0;overflow-wrap:anywhere">' + (oben || '') + '<b>🍪 ' + z(s.x.b) + ' Leckerlis</b><span class="mut" style="display:block">' + tag(s.d) + e + '</span><b style="display:block;font-size:14px' + (s.st === 'offen' ? ';color:var(--gt)' : '') + '">' + WORT[s.st] + '</b></span></div>'; }
+  window.meineKaeufe = function () {
+    if (window.GAST) return window.gastFrage ? gastFrage('Käufe gibt es nur mit einem Konto.') : 0;
+    var chef = !!(window.verwalterDa && verwalterDa()), fs = firebase.firestore(), o = auf(chef ? 'Alle Käufe' : 'Meine Käufe', '<div id="kl" class="mut">Einen Moment …</div><button class="b o big" id="kz">Schließen</button>'); o.querySelector('#kz').onclick = zu;
+    var kl = o.querySelector('#kl'), q = chef ? fs.collection('kk').orderBy('t', 'desc').limit(60) : fs.collection('kk').where('u', '==', UID);
+    q.get().then(function (r) {
+      var l = r.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).sort(function (a, b) { return (b.t ? b.t.toMillis() : 0) - (a.t ? a.t.toMillis() : 0); });
+      if (!l.length) { kl.textContent = 'Noch keine Käufe.'; return; }
+      var us = l.map(function (x) { return x.u; }).filter(function (u, i, a) { return a.indexOf(u) === i; });
+      return Promise.all(us.map(function (u) { return fs.doc('lk/' + u).get().then(function (s) { return staende(l.filter(function (x) { return x.u === u; }), s.exists ? z(s.data().k) : 0); }); })).then(function (g) {
+        var a = [].concat.apply([], g).sort(function (x, y) { return y.d - x.d; }); kl.className = '';
+        kl.innerHTML = a.map(function (s, i) {
+          var oben = chef ? '<span class="mut" style="display:block">' + esc(String((PL[s.x.u] || {}).name || (s.x.u === UID ? S.pname : 'Gelöschtes Konto')).slice(0, 24)) + (s.x.p ? ' · Testkauf' : '') + '</span>' : '';
+          return zeile(s, oben) + (chef && s.st === 'widerrufen' ? '<div class="mut" style="text-align:left;overflow-wrap:anywhere">Bitte das Geld in der Play Console zurückgeben. Bestellung: ' + esc(String(s.x.o)) + '</div>' : '')
+            + (!chef && s.st === 'offen' ? '<button class="b o big" style="margin-top:8px" data-w="' + i + '">Vertrag widerrufen</button><div class="mut" style="font-size:14px">Möglich bis ' + tag(s.bis) + '</div>' : '');
+        }).join('');
+        kl.querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { widerrufen(a[b.dataset.w]); }; });
+      });
+    }).catch(function () { kl.textContent = 'Das konnte nicht geladen werden. Prüfe dein Internet.'; });
+  };
+  function widerrufen(s) {
+    var apfel = /^apple_/.test(s.x.id), o = auf('Vertrag widerrufen', zeile(s) + '<div class="l">' + (apfel ? 'Käufe aus dem App Store erstattet Apple. Dort kannst du den Kauf jetzt zurückgeben. Danach werden die ' + z(s.x.b) + ' Leckerlis abgezogen.' : 'Die ' + z(s.x.b) + ' Leckerlis werden sofort abgezogen. Danach bekommst du dein Geld über Google Play zurück.') + '</div><button class="b big" id="kw">' + (apfel ? 'Weiter zu Apple' : 'Widerruf bestätigen') + '</button><button class="b o big" id="kz">Abbrechen</button>');
+    o.querySelector('#kz').onclick = meineKaeufe;
+    var w = o.querySelector('#kw'); w.onclick = function () {
+      if (apfel) { zu(); if (app() && app().erstattung) app().erstattung(String(s.x.o)); else window.open('https://reportaproblem.apple.com', '_blank'); return; }
+      w.disabled = true; w.textContent = 'Einen Moment …';
+      firebase.auth().currentUser.getIdToken().then(function (t) { return fetch(window.KAUF_URL.replace(/kauf$/, 'widerruf'), { method: 'POST', headers: { authorization: 'Bearer ' + t, 'content-type': 'application/json' }, body: JSON.stringify({ id: s.x.id }) }); })
+        .then(function (r) { return r.json(); }).then(function (r) {
+          if (!r.ok) { meineKaeufe(); return toast(r.grund === 'angebrochen' ? 'Von diesem Kauf ist schon etwas verwendet.' : r.grund === 'frist' ? 'Die 14 Tage sind vorbei.' : r.grund === 'erledigt' ? 'Dieser Kauf ist schon widerrufen.' : 'Das hat nicht geklappt. Bitte versuch es später noch einmal.'); }
+          firebase.firestore().collection('ideas').add({ from: UID, name: String(S.pname || 'Züchter').slice(0, 24), text: '[Widerruf] ' + z(s.x.b) + ' Leckerlis, Kauf vom ' + tag(s.d) + '. Bestellung: ' + s.x.o + '. Bitte das Geld in der Play Console zurückgeben.', t: Date.now() }).catch(function () {});
+          var d = auf('Widerruf eingegangen', '<div class="l">Dein Widerruf vom ' + new Date().toLocaleString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr ist bei uns angekommen.</div><div class="l">' + z(s.x.b) + ' Leckerlis, Kauf vom ' + tag(s.d) + '<br>Bestellung: ' + esc(String(s.x.o)) + '</div><div class="l">Du bekommst dein Geld innerhalb von 14 Tagen über Google Play zurück.</div><button class="b big" id="kz">Schließen</button>'); d.querySelector('#kz').onclick = zu;
+        }).catch(function () { meineKaeufe(); toast('Das hat nicht geklappt. Prüfe dein Internet.'); });
+    };
+  }
   // gleiche Rechnung wie appleKennung in worker.js
   function kennung(uid) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode('pfotania:' + uid)).then(function (b) { var h = [].map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); return h.slice(0, 8) + '-' + h.slice(8, 12) + '-5' + h.slice(13, 16) + '-a' + h.slice(17, 20) + '-' + h.slice(20, 32); }); }
   var nr = function (x) { return x.token || x.id; };

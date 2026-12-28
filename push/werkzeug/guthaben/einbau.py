@@ -16,6 +16,7 @@ pat(D+'index.html',[
  (m[0],m[0]+"<script>window.GUTHABEN_AN=%s;window.lkGut=(g,b)=>{S.treats=(S.treats||0)+b}</script><script src=\"guthaben.js\"></script><script>window.KAUF_AN=%s;window.KAUF_URL='%s'</script><script src=\"kaufen.js\"></script>"%('true' if AN else 'false','true' if KAUF else 'false',KAUF)),
  ("Das Kaufen ist noch nicht möglich, es kommt bald.","${window.KAUF_AN?'Bezahlt wird über Google Play oder den App Store. <a href=\"#\" onclick=\"kaufBedingungen();return false\">Kaufbedingungen</a>':'Das Kaufen ist noch nicht möglich, es kommt bald.'}"),
  ('<button class="b s" style="width:100%" disabled>Bald</button></div>`).join',"${window.KAUF_AN?kaufKnopf(k):'<button class=\"b s\" style=\"width:100%\" disabled>Bald</button>'}</div>`).join"),
+ ("</div>`).join('')}</div></div>`+\n `<div class=\"card\"><h3>So bekommst du","</div>`).join('')}</div>${window.KAUF_AN?'<button class=\"b o big\" style=\"margin-top:12px\" onclick=\"meineKaeufe()\">'+(window.verwalterDa&&verwalterDa()?'Alle Käufe':'Meine Käufe')+'</button>':''}</div>`+\n `<div class=\"card\"><h3>So bekommst du"),
  ("if(!h[k]&&hat>=z){h[k]=1;m+=muenzen;t+=kekse;neu=true}","if(!h[k]&&hat>=z){h[k]=1;m+=muenzen;t+=kekse;if(kekse)lkGut('ml_'+k,kekse);neu=true}"),
  ("if(m||t){S.money+=m;"+P+"t;save();render()}","if(m||t){S.money+=m;save();render()}"),
  ("if(lang){"+P+"5;S.pets","if(lang){lkGut('wieder_'+Math.floor((Math.floor(Date.now()/864e5)+3)/7),5);S.pets"),

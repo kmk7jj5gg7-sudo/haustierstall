@@ -114,13 +114,19 @@ async function gutschreiben(env, uid, k, b, z) {
 
 // ---------- Rueckzahlung (Regel von Arthur, 28.12.2026): Geld zurueck nur, wenn von den gekauften nichts ausgegeben ist ----------
 // Der Store hat das Geld zurueckgegeben: unangetastete Leckerlis wieder abziehen. Ist schon etwas ausgegeben, nur vermerken (e = 'angebrochen').
-async function zurueck(env, id) {
+// wer = Spieler widerruft selbst (Google): nur wenn alles da ist, sofort abziehen, e = 'widerrufen'. Das Geld gibt danach Arthur zurueck.
+async function zurueck(env, id, nutzer) {
   const kopf = { authorization: 'Bearer ' + await google(env), 'content-type': 'application/json' }, mit = async p => {
     const r = await holen(db(env) + '/' + p, { headers: kopf }); if (r.status === 404) return null; if (!r.ok) throw new Spaeter('datenbank ' + r.status); return r.json(); };
   for (let i = 0; i < 6; i++) {
-    const kk = await mit('kk/' + id); if (!kk || kk.fields.e) return 'nichts';  // unbekannt oder schon erledigt
+    const kk = await mit('kk/' + id);
+    if (nutzer && (!kk || kk.fields.u.stringValue !== nutzer)) throw new Nein('unbekannt', 404);
+    if (nutzer && kk.fields.e) throw new Nein('erledigt');
+    if (nutzer && Date.now() > Date.parse(kk.fields.t.timestampValue) + 15 * 864e5) throw new Nein('frist'); // 14 Tage, der letzte Tag zaehlt ganz
+    if (!kk || kk.fields.e) return 'nichts';  // unbekannt oder schon erledigt
     const uid = kk.fields.u.stringValue, b = +kk.fields.b.integerValue, lk = await mit('lk/' + uid), z = f => +(lk && lk.fields[f] && lk.fields[f].integerValue || 0);
-    const voll = !!lk && z('k') >= b && z('n') >= b, e = voll ? 'abgezogen' : 'angebrochen';
+    const voll = !!lk && z('k') >= b && z('n') >= b, e = nutzer ? 'widerrufen' : voll ? 'abgezogen' : 'angebrochen';
+    if (nutzer && !voll) throw new Nein('angebrochen');
     const writes = [{ update: { name: kk.name, fields: { e: { stringValue: e } } }, updateMask: { fieldPaths: ['e'] }, currentDocument: { updateTime: kk.updateTime }, updateTransforms: [{ fieldPath: 'et', setToServerValue: 'REQUEST_TIME' }] }];
     if (voll) writes.push({ update: { name: lk.name, fields: { n: { integerValue: String(z('n') - b) }, k: { integerValue: String(z('k') - b) }, a: { stringValue: 'zurueck' } } }, updateMask: { fieldPaths: ['n', 'k', 'a'] }, currentDocument: { updateTime: lk.updateTime }, updateTransforms: [{ fieldPath: 't', setToServerValue: 'REQUEST_TIME' }] });
     const r = await holen(db(env) + ':commit', { method: 'POST', headers: kopf, body: JSON.stringify({ writes }) });
@@ -153,6 +159,12 @@ async function appleMeldung(req, env) {
   return { ok: true };
 }
 
+async function widerruf(req, env) {
+  const uid = await wer(req, env); let x; try { x = JSON.parse((await req.text()).slice(0, 1000)); } catch (e) { throw new Nein('beleg'); }
+  if (!x || typeof x.id !== 'string' || !/^google_[0-9a-f]{64}$/.test(x.id)) throw new Nein('beleg'); // Apple-Kaeufe erstattet nur Apple
+  await zurueck(env, x.id, uid); return { ok: true };
+}
+
 async function kauf(req, env) {
   const uid = await wer(req, env);
   const text = await req.text(); if (text.length > 4000) throw new Nein('beleg');
@@ -172,8 +184,8 @@ export default {
     const aus = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: h });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     const pfad = new URL(req.url).pathname;
-    if (!['/kauf', '/apple'].includes(pfad) || req.method !== 'POST') return aus({ ok: false }, 404);
-    try { return aus(await (pfad === '/kauf' ? kauf : appleMeldung)(req, env)); }
+    if (!['/kauf', '/widerruf', '/apple'].includes(pfad) || req.method !== 'POST') return aus({ ok: false }, 404);
+    try { return aus(await ({ '/kauf': kauf, '/widerruf': widerruf, '/apple': appleMeldung })[pfad](req, env)); }
     catch (e) {
       if (e instanceof Nein) return aus({ ok: false, grund: e.message }, e.status);
       console.log('spaeter:', e instanceof Spaeter ? e.message : e.name);  // nie Namen, Kennungen oder Belege ins Protokoll

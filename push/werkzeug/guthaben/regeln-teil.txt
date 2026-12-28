@@ -25,8 +25,8 @@
           || (!exists(/databases/$(database)/documents/lkb/$(uid + '_' + request.resource.data.a))
             && getAfter(/databases/$(database)/documents/lkb/$(uid + '_' + request.resource.data.a)).data.b == request.resource.data.n - resource.data.n));
     }
-    // Kaufbelege: schreibt nur der Server, ansehen darf sie nur der Betreiber (fuer Rueckzahlungen)
-    match /kk/{id} { allow read: if chef(); }
+    // Kaufbelege: schreibt nur der Server, ansehen darf sie der Betreiber und jeder seine eigenen
+    match /kk/{id} { allow read: if chef() || (an() && resource.data.u == request.auth.uid); }
     match /lkb/{id} {
       allow get: if meins(id);
       allow list: if an() && resource.data.u == request.auth.uid;
