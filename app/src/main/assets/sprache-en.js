@@ -2415,4 +2415,13 @@
 "Hundebabys":"Puppies",
 "Katzenbabys":"Kittens",
 "Kaninchenbabys":"Baby rabbits",
-"Hamsterbabys":"Baby hamsters"});
+"Hamsterbabys":"Baby hamsters",
+"Katze ¤":"Cat ¤",
+"Hund ¤":"Dog ¤",
+"Kaninchen ¤":"Rabbit ¤",
+"Hamster ¤":"Hamster ¤",
+"Tier ¤":"Pet ¤",
+"Baby Katze":"Kitten",
+"Baby Hund":"Puppy",
+"Baby Kaninchen":"Baby rabbit",
+"Baby Hamster":"Baby hamster"});

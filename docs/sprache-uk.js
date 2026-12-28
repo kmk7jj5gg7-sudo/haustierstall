@@ -2415,4 +2415,13 @@
 "Hundebabys":"Цуценята",
 "Katzenbabys":"Кошенята",
 "Kaninchenbabys":"Кроленята",
-"Hamsterbabys":"Хом'ячата"});
+"Hamsterbabys":"Хом'ячата",
+"Katze ¤":"Кіт ¤",
+"Hund ¤":"Собака ¤",
+"Kaninchen ¤":"Кролик ¤",
+"Hamster ¤":"Хом'як ¤",
+"Tier ¤":"Тварина ¤",
+"Baby Katze":"Кошеня",
+"Baby Hund":"Цуценя",
+"Baby Kaninchen":"Кроленя",
+"Baby Hamster":"Хом'яченя"});

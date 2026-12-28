@@ -8,7 +8,9 @@
       uk: ['січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split(' '), 'понеділок вівторок середа четвер п’ятниця субота неділя'.split(' ')] };
   var AB = /[A-Za-zÄÖÜäöüßé]/;
   function bau(l, buch, tabu) {
-    var genau = new Map(), muster = [], merk = new Map(); tabu = tabu || function () { return false; };
+    var genau = new Map(), muster = [], merk = new Map(); var eigen = tabu || function () { return false; };
+    // Automatische Namen wie „Katze 12“ und Rassen sind keine selbst gewaehlten Namen: immer uebersetzen
+    tabu = function (x) { return eigen(x) && !/^(Baby )?(Katze|Hund|Kaninchen|Hamster|Tier|Welpe)( \d+)?$/.test(x) && !/^(Windhund|Dackel|Mops|Hauskatze|Siamkatze|Perserkatze|Goldhamster|Zwerghamster|Teddyhamster|Widderkaninchen|Deutscher Riese|Löwenkopfkaninchen|Feldhamster|Neufundländer|Schottische Faltohrkatze)$/.test(x); };
     var norm = function (s) { return s.replace(/­/g, '').replace(/\s+/g, ' ').trim(); };
     for (var k in buch) {
       var n = norm(k); if (n.indexOf('¤') < 0) { genau.set(n, buch[k]); continue; }

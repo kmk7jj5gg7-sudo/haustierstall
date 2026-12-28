@@ -2415,4 +2415,13 @@
 "Hundebabys":"Szczenięta",
 "Katzenbabys":"Kocięta",
 "Kaninchenbabys":"Małe króliki",
-"Hamsterbabys":"Małe chomiki"});
+"Hamsterbabys":"Małe chomiki",
+"Katze ¤":"Kot ¤",
+"Hund ¤":"Pies ¤",
+"Kaninchen ¤":"Królik ¤",
+"Hamster ¤":"Chomik ¤",
+"Tier ¤":"Zwierzę ¤",
+"Baby Katze":"Kociątko",
+"Baby Hund":"Szczeniak",
+"Baby Kaninchen":"Króliczek",
+"Baby Hamster":"Chomiczek"});

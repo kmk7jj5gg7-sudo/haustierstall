@@ -4,8 +4,9 @@ const D='/home/claude/haustierstall/docs/';await c.addInitScript(l=>localStorage
 await p.route('https://fellnest.test/**',r=>{const n=new URL(r.request().url()).pathname.slice(1);if(n==='crawl.html')return r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync('/home/claude/probe/crawl.html','utf8').replace('<body>',()=>'<body><script src="sprache.js"></scr'+'ipt>')});const f=D+n;fs.existsSync(f)?r.fulfill({path:f}):r.abort()});
 await p.goto('https://fellnest.test/crawl.html');await p.waitForTimeout(2000);
 await p.evaluate(()=>{window.OF=new Map();window.AL=new Map();window.SPR_ALLE=(u,t)=>AL.set(u,t);window.SPR_OFFEN=(t,n)=>{t=t.replace(/\s+/g,' ').trim();if(/[a-zäöüß]{3}/i.test(t))OF.set(t,(n.parentElement.className||n.parentElement.nodeName)+'')};});
-p.on('console',m=>/^[XY] /.test(m.text())&&console.log(m.text().slice(0,300)));
+await p.evaluate(a=>{window.MIT_AUTO=a},!process.argv[3]);p.on('console',m=>/^[XY] /.test(m.text())&&console.log(m.text().slice(0,300)));
 const r=await p.evaluate(async()=>{S.gm27=S.gm28=S.gb1=S.vk1=1;const f=[];let n=0;const w=ms=>new Promise(o=>setTimeout(o,ms)),t=async(x,g)=>{n++;try{await g()}catch(e){f.push(x+': '+e.message)}await w(25)};await w(300);S.neu=NEU.id;
+ if(MIT_AUTO)S.pets.forEach((q,i)=>{if(i%2)q.name=T[q.type].n+' '+(i+10);else if(i%4===2)q.name='Baby '+T[q.type].n});save();
  S.pets.forEach(q=>{q.fam=q.fam||{m:node('Mama',q.breed,'#ffffff'),f:node('Papa',q.breed,'#ffffff')}});
  for(const x of ['stall','shop','players','show','quiz'])await t(x,()=>nav2(x));
  for(const [x,ps] of Object.entries({shop:['food','gear','new','zoo','leck'],show:['aus','ab','rennen','thema','sieg','champ','halle'],players:['all','msg','offers','me'],quiz:['quiz','album']}))for(const s of ps)await t(x+'/'+s,()=>{nav2(x);seite(s)});

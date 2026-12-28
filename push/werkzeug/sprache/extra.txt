@@ -191,3 +191,12 @@ Hundebabys|Puppies|Szczenięta|Цуценята
 Katzenbabys|Kittens|Kocięta|Кошенята
 Kaninchenbabys|Baby rabbits|Małe króliki|Кроленята
 Hamsterbabys|Baby hamsters|Małe chomiki|Хом'ячата
+Katze ¤|Cat ¤|Kot ¤|Кіт ¤
+Hund ¤|Dog ¤|Pies ¤|Собака ¤
+Kaninchen ¤|Rabbit ¤|Królik ¤|Кролик ¤
+Hamster ¤|Hamster ¤|Chomik ¤|Хом'як ¤
+Tier ¤|Pet ¤|Zwierzę ¤|Тварина ¤
+Baby Katze|Kitten|Kociątko|Кошеня
+Baby Hund|Puppy|Szczeniak|Цуценя
+Baby Kaninchen|Baby rabbit|Króliczek|Кроленя
+Baby Hamster|Baby hamster|Chomiczek|Хом'яченя
