@@ -9,12 +9,15 @@ permissions:
   contents: write
 jobs:
   probe:
-    runs-on: macos-26-intel
+    strategy:
+      fail-fast: false
+      matrix: { mac: [macos-26, macos-26-intel, macos-15] } # wer zuerst einen freien Rechner bekommt
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: curl -fsSL -o /tmp/x.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip && unzip -q /tmp/x.zip -d /tmp/x && echo /tmp/x/xcodegen/bin >> "$GITHUB_PATH"
-      - run: cd ios && xcodegen generate
+      - run: cd ios && xcodegen generate --spec probe.yml
       - name: Bauen und starten
         run: |
           set -o pipefail
@@ -31,7 +34,9 @@ jobs:
           xcrun simctl io "$ID" screenshot start.png
           cat "$D/Documents/probe.txt" > probe.txt || echo "keine Antwort" > probe.txt
           echo "::notice::$(cat probe.txt)"
-          mkdir -p /tmp/e; cp start.png probe.txt /tmp/e
+          set +e; ( xcodebuild test -project Fellnest.xcodeproj -scheme Fellnest -destination "id=$ID" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO > test.log 2>&1 ); set -e
+          grep -E "error:|Test Case .*(passed|failed)|TEST (SUCC|FAIL)" test.log | sort -u | head -20 > test.txt || true; tail -5 test.log >> test.txt; cat test.txt
+          mkdir -p /tmp/e; echo '${{ matrix.mac }}' >> test.txt; cp start.png probe.txt test.txt /tmp/e
       - run: |
           git config user.name Pfotania; git config user.email noreply@github.com
-          git checkout -q --orphan iphone-ergebnis; git rm -rfq --cached . ; cp /tmp/e/* .; git add -f start.png probe.txt; git commit -qm Ergebnis; git push -qf origin iphone-ergebnis
+          git checkout -q --orphan iphone-ergebnis; git rm -rfq --cached . ; cp /tmp/e/* .; git add -f start.png probe.txt test.txt; git commit -qm Ergebnis; git push -qf origin iphone-ergebnis

@@ -1,0 +1,13 @@
+# Nur zum Testen: xcodegen generate --spec probe.yml (nachgestellter App Store, siehe probe/Tests)
+include: [project.yml]
+targets:
+  KaufTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [probe/Tests]
+    dependencies: [{target: Fellnest}, {sdk: StoreKitTest.framework}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES, TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Fellnest.app/Fellnest", BUNDLE_LOADER: "$(TEST_HOST)"}}
+schemes:
+  Fellnest:
+    build: {targets: {Fellnest: all, KaufTests: [test]}}
+    test: {targets: [KaufTests]}
