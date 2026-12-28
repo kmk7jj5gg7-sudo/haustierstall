@@ -15,4 +15,14 @@ try{const P=firebase.initializeApp(FIREBASE_CONFIG,'probe'+Date.now()),u=(await 
 if(o.bruecke){const alt=window.appMeldung;o.mitteilungsadresse=await z(new Promise(r=>{window.appMeldung=(a,w)=>{if(a==='adresse')r(w?'bekommen':'leer')};PfotaniaApp.adresse()}),'Adresse').catch(e=>e.message);window.appMeldung=alt}
 return JSON.stringify(o)})()`;
 const e = await ruf('Runtime.evaluate', { expression: code, awaitPromise: true, returnByValue: true });
-fs.writeFileSync('probe.txt', (e.result?.result?.value || JSON.stringify(e).slice(0, 500)) + ' Fehler: ' + JSON.stringify(fehler)); process.exit(0);
+// Kaufen ist ausgeschaltet. Hier nur: Bruecke da, ohne Google Play kein Absturz, sondern eine Meldung. Danach die Zurueck-Geste.
+const js = async x => (await ruf('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true })).result?.result?.value;
+const kauf = await js(`(async()=>{const o={bruecke:typeof PfotaniaKauf,an:!!window.KAUF_AN};window.kaufMeldung=m=>{o.meldung=m.art};window.kaufPreise=m=>{o.preise=m};PfotaniaKauf.start('probe');await new Promise(r=>setTimeout(r,4000));PfotaniaKauf.kaufen('lk50','probe','');for(let i=0;i<40&&!o.meldung;i++)await new Promise(r=>setTimeout(r,500));return JSON.stringify(o)})()`);
+const vorn = () => /de\.pfotania\.app/.test(sh('adb shell dumpsys activity activities | grep -E "topResumedActivity|ResumedActivity" | head -1').toString());
+await js(`window.ZR=[];window.ZALT=wischZurueck;window.wischZurueck=()=>{ZR.push(1);return ZR.length<2};1`);
+sh('adb shell input keyevent 4'); await warte(1500); const z1 = { imSpielZurueck: await js('ZR.length'), nochVorn: vorn() };
+sh('adb shell input keyevent 4'); await warte(2000); const z2 = { danachVorn: vorn(), laeuftNoch: !!sh('adb shell pidof de.pfotania.app || true').toString().trim() };
+sh('adb shell am start -n de.pfotania.app/de.haustierstall.app.MainActivity'); await warte(2500);
+await js(`location.href='impressum.html'`); await warte(2500); const s1 = await js('location.pathname'); sh('adb shell input keyevent 4'); await warte(6000);
+const z3 = { seite: s1, zurueckAuf: await js('location.pathname') };
+fs.writeFileSync('probe.txt', (e.result?.result?.value || JSON.stringify(e).slice(0, 500)) + ' Kauf: ' + kauf + ' Zurueck: ' + JSON.stringify({ ...z1, ...z2, ...z3 }) + ' Fehler: ' + JSON.stringify(fehler)); process.exit(0);

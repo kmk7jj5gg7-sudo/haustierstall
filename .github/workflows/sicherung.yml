@@ -4,6 +4,7 @@ on:
     - cron: '17 1 * * *'   # jede Nacht
   workflow_dispatch:
   push:
+    branches: [main]
     paths: ['push/sicherung-start']
 permissions:
   contents: read

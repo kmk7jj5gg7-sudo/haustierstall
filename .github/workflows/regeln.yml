@@ -2,6 +2,7 @@ name: Regeln
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths: ['push/regeln-start']
 permissions:
   contents: read

@@ -2,6 +2,7 @@ name: Wiederherstellen
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths: ['push/wiederherstellen-start']
 permissions:
   contents: read

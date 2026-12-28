@@ -1,6 +1,7 @@
 name: APK bauen
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 jobs:
   apk:

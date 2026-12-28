@@ -1,5 +1,6 @@
 // Leckerlis kaufen: Kauf-Fenster, Kaufbedingungen und Meldung an die Kaufpruefung. Texte: Arthur 28.12.2026, 14:51; die zwei Haekchen im Wortlaut von Arthur, 15:08.
 // Bruecke zur App: PfotaniaKauf.kaufen(ware, uid, appleKennung) und PfotaniaKauf.fertig(beleg).
+// Dazu PfotaniaKauf.start(uid) beim Anmelden: Die App holt die echten Preise (kaufPreise({lk50:'0,99 €'})) und meldet offene Kaeufe noch einmal.
 // Die App meldet zurueck: kaufMeldung({art:'ok',store:'google',token}|{art:'ok',store:'apple',id}|{art:'abbruch'|'ausstehend'|'fehler'}).
 (function () {
   if (!window.KAUF_AN) return;
@@ -21,18 +22,22 @@
     var o = auf('Kaufbedingungen', BED.map(function (b, i) { return '<div class="l"><b>' + (i + 1) + '. ' + b[0] + '</b><br>' + b[1] + '</div>'; }).join('') + '<button class="b o big" id="kz">Schließen</button>');
     o.querySelector('#kz').onclick = function () { if (danach) danach(); else zu(); };
   };
+  // Echte Preise aus dem Store, gemeldet von der App. Bis dahin gelten die Preise oben.
+  window.kaufPreise = function (o) { Object.keys(P).forEach(function (n) { if (o && typeof o[P[n][0]] === 'string') P[n][1] = o[P[n][0]].slice(0, 20); }); render(); };
+  window.kaufPreis = function (n) { return P[n] ? esc(P[n][1]) : ''; };
   window.kaufKnopf = function (n) { return '<button class="b s" style="width:100%" onclick="kaufen(' + n + ')">Kaufen</button>'; };
   window.kaufen = function (n, ja) {
     var p = P[n]; if (!p) return;
     if (window.GAST) return window.gastFrage ? gastFrage('Zum Kaufen brauchst du ein Konto. So gehen deine Leckerlis nicht verloren.') : 0;
     if (!app()) return toast('Kaufen kannst du nur in der App.');
-    var o = auf('Leckerlis kaufen', '<div class="pk"><span>🍪 ' + n + ' Leckerlis</span><span style="white-space:nowrap">' + p[1] + '</span></div><label><input type="checkbox" id="kj"><span>Ich stimme ausdrücklich zu, dass mit der Bereitstellung der gekauften Leckerlis unmittelbar nach dem Kauf und damit vor Ablauf der Widerrufsfrist begonnen wird.</span></label><label><input type="checkbox" id="kj2"><span>Ich bestätige, dass ich weiß, dass ich mein Widerrufsrecht mit Beginn der Vertragserfüllung verliere.</span></label>' + (S.k18 ? '' : '<label><input type="checkbox" id="kj3"><span>Ich bin mindestens 18 Jahre alt oder meine Eltern haben Käufen in Pfotania zugestimmt.</span></label>') + '<div class="mut" style="font-size:15px;margin:0 0 12px">Ungenutzte Leckerlis kannst du trotzdem 14 Tage lang zurückgeben.</div><button class="b big" id="kw" disabled>Weiter zum Bezahlen</button><button class="b o big" id="kz">Abbrechen</button><button class="kb" id="kb">Kaufbedingungen</button>');
+    var o = auf('Leckerlis kaufen', '<div class="pk"><span>🍪 ' + n + ' Leckerlis</span><span style="white-space:nowrap">' + esc(p[1]) + '</span></div><label><input type="checkbox" id="kj"><span>Ich stimme ausdrücklich zu, dass mit der Bereitstellung der gekauften Leckerlis unmittelbar nach dem Kauf und damit vor Ablauf der Widerrufsfrist begonnen wird.</span></label><label><input type="checkbox" id="kj2"><span>Ich bestätige, dass ich weiß, dass ich mein Widerrufsrecht mit Beginn der Vertragserfüllung verliere.</span></label>' + (S.k18 ? '' : '<label><input type="checkbox" id="kj3"><span>Ich bin mindestens 18 Jahre alt oder meine Eltern haben Käufen in Pfotania zugestimmt.</span></label>') + '<div class="mut" style="font-size:15px;margin:0 0 12px">Ungenutzte Leckerlis kannst du trotzdem 14 Tage lang zurückgeben.</div><button class="b big" id="kw" disabled>Weiter zum Bezahlen</button><button class="b o big" id="kz">Abbrechen</button><button class="kb" id="kb">Kaufbedingungen</button>');
     var j = o.querySelector('#kj'), j2 = o.querySelector('#kj2'), j3 = o.querySelector('#kj3'), alle = function () { return j.checked && j2.checked && (!j3 || j3.checked); }, w = o.querySelector('#kw'), pruef = function () { w.disabled = !alle(); };
     j.checked = !!(ja && ja[0]); j2.checked = !!(ja && ja[1]); if (j3) { j3.checked = !!(ja && ja[2]); j3.onchange = pruef; } pruef(); j.onchange = j2.onchange = pruef;
     o.querySelector('#kz').onclick = zu;
     o.querySelector('#kb').onclick = function () { var h = [j.checked, j2.checked, !!(j3 && j3.checked)]; kaufBedingungen(function () { kaufen(n, h); }); };
     w.onclick = function () {
-      if (!alle() || w.disabled) return; if (j3) { S.k18 = Date.now(); save(); } // die Frage nach dem Alter kommt nur einmal je Konto w.disabled = true; w.textContent = 'Einen Moment …';
+      if (!alle() || w.disabled) return; w.disabled = true; w.textContent = 'Einen Moment …';
+      if (j3) { S.k18 = Date.now(); save(); } // die Frage nach dem Alter kommt nur einmal je Konto
       kennung(UID).then(function (k) { merk('ja', { w: p[0], t: Date.now(), v: FASSUNG, j: S.k18 }); zu(); app().kaufen(p[0], UID, k); }).catch(function () { zu(); toast('Das hat nicht geklappt. Bitte versuch es noch einmal.'); });
     };
   };
@@ -42,7 +47,7 @@
   function staende(l, k) { return l.map(function (x) { var d = x.t && x.t.toMillis ? x.t.toMillis() : Date.now(), bis = d + 14 * 864e5, ganz = false; if (!x.e) { ganz = k >= x.b; k = ganz ? k - x.b : 0; }
     return { x: x, d: d, bis: bis, st: x.e === 'widerrufen' ? 'widerrufen' : x.e ? 'erstattet' : !ganz ? 'benutzt' : Date.now() > bis + 864e5 ? 'vorbei' : 'offen' }; }); }
   var WORT = { widerrufen: 'Widerrufen, das Geld wird erstattet', erstattet: 'Erstattet', benutzt: 'Schon verwendet, kein Widerruf mehr möglich', vorbei: 'Die 14 Tage sind vorbei', offen: 'Noch nichts verwendet' };
-  function zeile(s, oben) { var a = (Object.keys(P).filter(function (n) { return P[n][0] === s.x.w; })[0] || 0), e = a && s.x.m === 1 ? ' · ' + P[a][1] : '';
+  function zeile(s, oben) { var a = (Object.keys(P).filter(function (n) { return P[n][0] === s.x.w; })[0] || 0), e = a && s.x.m === 1 ? ' · ' + esc(P[a][1]) : '';
     return '<div class="pk" style="font-size:16px;font-weight:400;margin-top:10px;text-align:left"><span style="min-width:0;overflow-wrap:anywhere">' + (oben || '') + '<b>🍪 ' + z(s.x.b) + ' Leckerlis</b><span class="mut" style="display:block">' + tag(s.d) + e + '</span><b style="display:block;font-size:14px' + (s.st === 'offen' ? ';color:var(--gt)' : '') + '">' + WORT[s.st] + '</b></span></div>'; }
   window.meineKaeufe = function () {
     if (window.GAST) return window.gastFrage ? gastFrage('Käufe gibt es nur mit einem Konto.') : 0;
@@ -103,5 +108,5 @@
   }
   setInterval(function () { if (UID && !laeuft && lies('offen', []).length) melden(); }, 60000);
   window.addEventListener('online', melden);
-  var w = setInterval(function () { if (UID && SYNC) { clearInterval(w); melden(); } }, 1000);
+  var w = setInterval(function () { if (UID && SYNC) { clearInterval(w); melden(); if (!window.GAST && app() && app().start) app().start(UID); } }, 1000);
 })();

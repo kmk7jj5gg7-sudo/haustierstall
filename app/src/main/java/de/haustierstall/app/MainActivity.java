@@ -20,7 +20,10 @@ import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
     private static final int FOTO = 72;
+    private static final String START = "https://appassets.androidplatform.net/assets/index.html";
     private Meldungen meldungen;
+    private Kauf kauf;
+    private WebView web;
     private ValueCallback<Uri[]> fotoWahl;
 
     @Override
@@ -37,6 +40,25 @@ public class MainActivity extends Activity {
         if (nr == Meldungen.FRAGE && meldungen != null) meldungen.antwort();
     }
 
+    /** Zurueck-Geste: erst im Spiel eine Seite zurueck (wischZurueck in index.html), aus Impressum usw. ins Spiel, sonst die App in den Hintergrund */
+    private void zurueck() {
+        web.evaluateJavascript("window.wischZurueck?(wischZurueck()?'spiel':'raus'):'seite'", w -> {
+            if ("\"spiel\"".equals(w)) return;
+            if (!"\"seite\"".equals(w)) moveTaskToBack(true); else if (web.canGoBack()) web.goBack(); else web.loadUrl(START);
+        });
+    }
+
+    // bis Android 12. Danach meldet Android die Geste nur noch ueber den OnBackInvokedDispatcher (siehe onCreate)
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onBackPressed() { zurueck(); }
+
+    @Override
+    protected void onResume() { super.onResume(); if (kauf != null) kauf.wiederDa(); }
+
+    @Override
+    protected void onDestroy() { if (kauf != null) kauf.ende(); super.onDestroy(); }
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -44,12 +66,17 @@ public class MainActivity extends Activity {
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
         WebView w = new WebView(this);
+        web = w;
+        if (Build.VERSION.SDK_INT >= 33)
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::zurueck);
         // nur in der Testversion: Fehlersuche von aussen erlauben
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
         w.getSettings().setJavaScriptEnabled(true);
         w.getSettings().setDomStorageEnabled(true);
         meldungen = new Meldungen(this, w);
         w.addJavascriptInterface(meldungen, "PfotaniaApp");
+        kauf = new Kauf(this, w);
+        w.addJavascriptInterface(kauf, "PfotaniaKauf");
         w.setWebViewClient(new WebViewClient() {
             // Fremde Seiten oeffnet der Browser, damit nur das Spiel selbst die Bruecke benutzen kann
             @Override
@@ -88,6 +115,6 @@ public class MainActivity extends Activity {
             int hell = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
             getWindow().getInsetsController().setSystemBarsAppearance(hell, hell);
         }
-        w.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+        w.loadUrl(START);
     }
 }
