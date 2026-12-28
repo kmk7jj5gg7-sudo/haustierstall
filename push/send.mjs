@@ -2,6 +2,7 @@
 import admin from 'firebase-admin';
 import webpush from 'web-push';
 import { faellig, buendeln, kontaktPost } from './events.mjs';
+import { inSprache } from './sprache.mjs';
 
 if (!process.env.FIREBASE_SERVICE_ACCOUNT) { console.log('Noch nicht eingerichtet (Secret fehlt).'); process.exit(0); }
 let konto;
@@ -132,7 +133,7 @@ try {
     for (const k of n.keys) stand.sent[k] = now;
     const u = users[n.uid];
     for (const sub of [...u.subs]) {
-      try { await schicken(sub, { title: n.title, body: n.body, tag: n.key }, 86400); ok++; }
+      try { await schicken(sub, { ...inSprache(n, sub.l, spieler), tag: n.key }, 86400); ok++; }
       catch (e) {
         fehler++;
         if (verfallen(e)) { u.subs = u.subs.filter(x => x !== sub); await db.doc(`data/users/${n.uid}/push`).set(packen({ subs: u.subs })); }

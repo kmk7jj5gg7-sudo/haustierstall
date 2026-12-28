@@ -1,0 +1,351 @@
+2107|Ends in ¤|Kończy się za ¤
+2108|The vote is already over.|Głosowanie już się skończyło.
+2110|Vote counted.|Głos policzony.
+2111|¤ · ¤ vote|¤ · ¤ głos
+2112|¤ · ¤ votes|¤ · ¤ [2:głos/głosy/głosów]
+2115|Ideas & polls|Pomysły i ankiety
+2116|No poll is running right now.|Teraz nie ma żadnej ankiety.
+2117|Your suggestion|Twoja propozycja
+2118|What would you like? Only the operator reads this.|Czego sobie życzysz? Czyta to tylko operator.
+2119|Your idea …|Twój pomysł …
+2120|Send suggestion|Wyślij propozycję
+2121|Write down your idea first.|Najpierw zapisz swój pomysł.
+2122|Please wait a moment before the next suggestion.|Poczekaj chwilę przed następną propozycją.
+2123|Thank you, your suggestion has arrived.|Dziękujemy, propozycja dotarła.
+2128|Sign in first.|Najpierw się zaloguj.
+2129|What isn't working? Just write it down briefly.|Co nie działa? Napisz krótko.
+2130|Where did it happen?|Gdzie to się stało?
+2131|Other|Inne
+2132|For example: I tap Feed, but nothing happens.|Na przykład: Dotykam „Nakarm”, ale nic się nie dzieje.
+2133|Your breeder name, the game version and whether you use iPhone, Android or a computer are sent along.|Wysyłane są też: nazwa hodowcy, wersja gry i to, czy używasz iPhone'a, Androida czy komputera.
+2134|Send|Wyślij
+2135|Briefly write what isn't working.|Napisz krótko, co nie działa.
+2136|Please wait a moment before the next report.|Poczekaj chwilę przed następnym zgłoszeniem.
+2137|App|Aplikacja
+2139|Thank you! Your report has arrived.|Dziękujemy! Twoje zgłoszenie dotarło.
+2142|¤:00|¤
+2144|Fun|Zabawa
+2145|What do you enjoy?|Co sprawia ci przyjemność?
+2146|Breeding|Hodowla
+2147|Looking after pets|Opieka nad zwierzętami
+2148|Races|Wyścigi
+2149|Trading|Handel
+2150|Collecting|Kolekcjonowanie
+2151|Annoying|Denerwuje
+2152|What annoys you?|Co cię denerwuje?
+2153|Too much tapping|Za dużo dotykania
+2154|Not enough coins|Za mało monet
+2155|Waiting times too long|Za długie czekanie
+2156|Too confusing|Mało przejrzyste
+2157|Bugs in the game|Błędy w grze
+2158|Not enough going on|Za mało się dzieje
+2159|Missing|Brakuje
+2160|What are you still missing?|Czego jeszcze ci brakuje?
+2161|More species|Więcej gatunków
+2162|More breeds|Więcej ras
+2163|More games|Więcej gier
+2164|More with others|Więcej z innymi
+2165|Decorate the barn|Urządzanie zagrody
+2166|Better explanations|Lepsze objaśnienia
+2167|Tap what fits for you. Several answers are fine. Feel free to be honest!|Dotknij, co do ciebie pasuje. Możesz wybrać kilka odpowiedzi. Bądź szczery!
+2168|Would you like to say anything else? (optional)|Chcesz coś dodać? (opcjonalnie)
+2169|Only the operator reads this. They see your breeder name with it.|Czyta to tylko operator. Widzi przy tym twoją nazwę hodowcy.
+2170|Tap something first.|Najpierw coś zaznacz.
+2172|Thank you for your honest opinion! 💙|Dziękujemy za szczerą opinię! 💙
+2173|Survey|Ankieta
+2212|¤ has been deleted.|¤ – usunięto.
+2246|Photo not approved|Zdjęcie niezatwierdzone
+2247|The photo of ¤ was not approved. You can upload another one for free.|Zdjęcie (¤) nie zostało zatwierdzone. Możesz za darmo wgrać inne.
+2256|Answer ¤|Odpowiedź ¤
+2276|You are blocked|Masz blokadę
+2277|The operator has blocked your account. If you think this is a mistake, write to the address in the legal notice.|Operator zablokował twoje konto. Jeśli uważasz to za błąd, napisz na adres z danych wydawcy.
+2278|Pet removed|Zwierzę usunięte
+2279|The operator has deleted your pet “¤”. If you think this is a mistake, write to the address in the legal notice.|Operator usunął twoje zwierzę „¤”. Jeśli uważasz to za błąd, napisz na adres z danych wydawcy.
+2280|Gift from the operator:|Prezent od operatora:
+2281|You've received the tester badge!|Dostajesz odznakę testera!
+2289|Not allowed. You can change it in your phone's settings.|Brak zgody. Możesz to zmienić w ustawieniach telefonu.
+2290|Notifications are on.|Powiadomienia są włączone.
+2291|Loading … please tap again in a moment.|Wczytywanie … dotknij za chwilę ponownie.
+2292|On iPhone: in Safari tap “Share” at the bottom, then “Add to Home Screen”. Then open the game via the new icon and sign in.|Na iPhonie: w Safari dotknij na dole „Udostępnij”, potem „Do ekranu początkowego”. Następnie otwórz grę nową ikoną i zaloguj się.
+2293|This browser can't show notifications.|Ta przeglądarka nie obsługuje powiadomień.
+2294|Not enabled yet.|Jeszcze niewłączone.
+2295|Blocked in your phone's settings. Allow notifications for the game there.|Zablokowane w ustawieniach telefonu. Zezwól tam na powiadomienia z gry.
+2296|On: births, hunger, tournaments, quiz, messages and offers.|Włączone: narodziny, głód, turnieje, quiz, wiadomości i oferty.
+2297|Turn off|Wyłącz
+2298|Get notified about births, hunger, tournaments, quiz, messages and offers.|Otrzymuj powiadomienia o narodzinach, głodzie, turniejach, quizie, wiadomościach i ofertach.
+2299|Turn on|Włącz
+2300|Allow notifications?|Zezwolić na powiadomienia?
+2301|Then you'll know when a baby is born, a pet is hungry or someone writes to you.|Dowiesz się, gdy urodzi się młode, zwierzę będzie głodne albo ktoś do ciebie napisze.
+2302|Yes, allow|Tak, zezwól
+2303|Some buttons only appear once you have enough pets. You currently have|Niektóre przyciski pojawią się, gdy masz dość zwierząt. Teraz masz
+2304|Today is your|Dziś jest twój
+2305|game day ¤|¤. dzień gry
+2306|Buttons in the barn|Przyciski w zagrodzie
+2307|Sell several pets at once|Sprzedaż kilku zwierząt naraz
+2308|from 5 pets|od 5 zwierząt
+2309|Search and sort pets|Szukanie i sortowanie zwierząt
+2310|from 10 pets|od 10 zwierząt
+2311|Care for all (feed, play, pet)|Zadbaj o wszystkie (karmienie, zabawa, głaskanie)
+2312|from 15 pets|od 15 zwierząt
+2313|You only see “Sell several” if you may currently sell at least 2 pets. You only see “Care for all” and “Wash all” when there's something to do.|„Sprzedaj kilka” widać tylko, gdy możesz teraz sprzedać co najmniej 2 zwierzęta. „Zadbaj o wszystkie” i „Umyj wszystkie” widać tylko, gdy jest coś do zrobienia.
+2314|For your account|Dla twojego konta
+2315|Vote in tournaments|Głosowanie w turniejach
+2316|with confirmed email|z potwierdzonym e-mailem
+2317|Sell to other breeders and reserve pets|Sprzedaż innym hodowcom i rezerwacja zwierząt
+2318|email confirmed, 3 game days|potwierdzony e-mail, 3 dni gry
+2319|For each pet|Dla każdego zwierzęcia
+2320|from day 4|od 4. dnia
+2321|from 10 months (30 days)|od 10 miesięcy (30 dni)
+2322|Choose the partner yourself|Samodzielny wybór partnera
+2323|from the 3rd mating|od 3. krycia
+2324|The beginning|Początek
+2325|First steps|Pierwsze kroki
+2326|You start with 50 🪙 and some food.|Zaczynasz z 50 🪙 i odrobiną karmy.
+2327|Choose your first pet in the shop. It costs 30 🪙. You get a bowl and toy for free.|Wybierz w sklepie pierwsze zwierzę. Kosztuje 30 🪙. Miskę i zabawkę dostajesz gratis.
+2328|Feed it, play with it, pet it and wash it.|Karm je, baw się z nim, głaszcz i myj.
+2329|Check “Today” every day. It shows everything you can do right now.|Zaglądaj codziennie do „Dziś”. Jest tam wszystko, co możesz teraz zrobić.
+2330|Once your pet has care 10, it can have babies.|Gdy zwierzę ma opiekę 10, może mieć młode.
+2331|The buttons at the bottom|Przyciski na dole
+2332|Food, accessories, pets|Karma, akcesoria, zwierzęta
+2333|visit other players|odwiedzaj innych graczy
+2334|Contests|Zawody
+2335|Tasks and gifts|Zadania i prezenty
+2336|Tip: press and hold a pet in the list to open a quick menu.|Wskazówka: przytrzymaj zwierzę na liście, by otworzyć szybkie menu.
+2337|What's possible when?|Od kiedy co można?
+2338|sell several bulk wash all automatically feed all care for all unlock search sort|sprzedaj kilka hurtowo umyj wszystkie automatycznie nakarm wszystkie odblokuj szukaj sortuj
+2339|Guest and account|Gość i konto
+2340|You can start as a guest. Not possible as a guest: tournaments, visiting other breeders, mating, selling and buying a second pet.|Możesz zacząć jako gość. Jako gość nie możesz: brać udziału w turniejach, odwiedzać innych hodowców, kryć, sprzedawać i kupić drugiego zwierzęcia.
+2341|With a free account everything works, and your game is also there on a new phone. Everything you have as a guest is kept.|Z darmowym kontem działa wszystko, a twoja gra jest też na nowym telefonie. Zachowasz wszystko, co masz jako gość.
+2342|Confirm your email too. Before that you can't vote or sell to other breeders.|Potwierdź też swój e-mail. Wcześniej nie możesz głosować ani sprzedawać innym hodowcom.
+2343|Caring for your pets|Opieka nad zwierzętami
+2344|Feeding, playing, petting|Karmienie, zabawa, głaskanie
+2345|Feeding:|Karmienie:
+2346|twice a day. There must be at least 4 hours in between.|dwa razy dziennie. Między posiłkami muszą minąć co najmniej 4 godziny.
+2347|Playing and petting:|Zabawa i głaskanie:
+2348|once a day each.|po jednym razie dziennie.
+2349|A new day starts at midnight, then everything begins again.|O północy zaczyna się nowy dzień i wszystko rusza od nowa.
+2350|What you need|Czego potrzebujesz
+2351|1 food|1 karma
+2352|Bowl, once per pet|Miska, raz na zwierzę
+2353|Toy, once per pet|Zabawka, raz na zwierzę
+2354|Every species has its own food. You get everything in the shop.|Każdy gatunek ma swoją karmę. Wszystko kupisz w sklepie.
+2355|food bowl toy hunger cost price dog cat rabbit hamster|karma miska zabawka głód koszt cena pies kot królik chomik
+2356|Care and points|Opieka i punkty
+2357|goes up to 10. You need care 10 so your pet can mate. You get at most 2 more per day:|sięga do 10. Potrzebujesz opieki 10, by zwierzę mogło się parzyć. Dziennie dostajesz najwyżej 2:
+2358|Fed twice|2× nakarmione
+2359|Played with and petted|Pobawione i pogłaskane
+2360|If you don't look after your pet, care drops by 1 a day from the 3rd day.|Jeśli o nie nie dbasz, opieka od 3. dnia spada o 1 dziennie.
+2361|are collected when you care for your pet: 1 a day, hamsters up to 2. From 30 points it's worth more when sold.|zwierzę zbiera, gdy o nie dbasz: 1 dziennie, chomik do 2. Od 30 punktów jest przy sprzedaży warte więcej.
+2362|If care is at 0, your pet loses points. At -30 points it goes back to the pet shop.|Gdy opieka wynosi 0, zwierzę traci punkty. Przy -30 punktach wraca do sklepu zoologicznego.
+2363|Only days on which you open the game count.|Liczą się tylko dni, w które otwierasz grę.
+2364|care neglected|opieka zaniedbane
+2365|At midnight all pets get dirty again.|O północy wszystkie zwierzęta znów się brudzą.
+2366|Tap “Wash” and rub with your finger until everything is clean.|Dotknij „Umyj” i pocieraj palcem, aż wszystko będzie czyste.
+2367|Only clean pets may enter tournaments and races.|Tylko czyste zwierzęta mogą brać udział w turniejach i wyścigach.
+2368|From 15 pets there is a “Wash all” button in the barn. Then all are clean at once.|Od 15 zwierząt w zagrodzie jest przycisk „Umyj wszystkie”. Wtedy wszystkie są czyste naraz.
+2369|Washing costs nothing.|Mycie nic nie kosztuje.
+2370|dirty clean automatic wash salon|brudne czyste automatycznie myjnia
+2371|1 pet month takes 3 real days. So 1 pet year is 36 days.|1 miesiąc zwierzęcia to 3 prawdziwe dni. 1 rok zwierzęcia to więc 36 dni.
+2372|Up to 10 months your pet is a baby. After that it's an adult.|Do 10 miesięcy zwierzę jest młode. Potem jest dorosłe.
+2373|How old pets get|Ile żyją zwierzęta
+2374|15 to 18 years|15 do 18 lat
+2375|13 to 16 years|13 do 16 lat
+2376|5 to 7 years|5 do 7 lat
+2377|3 to 5 years|3 do 5 lat
+2378|With good care pets live longer. These are pet years: a dog lives for more than 500 real days in the game.|Przy dobrej opiece zwierzęta żyją dłużej. To lata zwierząt: pies żyje w grze ponad 500 prawdziwych dni.
+2379|If a late pet had cups or ribbons, you'll find it under “Tournaments” in the hall of fame.|Jeśli zmarłe zwierzę miało puchary lub wstęgi, znajdziesz je w „Turniejach” w galerii sław.
+2380|dog cat rabbit hamster die death adult baby months years|pies kot królik chomik śmierć dorosłe młode miesiące lata
+2381|Every pet can learn 4 tricks. Practice once a day. After 5 practices it knows the trick, and you get|Każde zwierzę może nauczyć się 4 sztuczek. Ćwicz raz dziennie. Po 5 ćwiczeniach umie sztuczkę, a ty dostajesz
+2382|sit paw roll practice|siad łapa turlaj ćwicz
+2383|Mating pets|Krycie zwierząt
+2384|Both pets need:|Oba zwierzęta potrzebują:
+2385|10 months or older|10 miesięcy lub więcej
+2386|Care 10|Opieka 10
+2387|the same species|ten sam gatunek
+2388|Who is the partner?|Kto jest partnerem?
+2389|1st and 2nd mating:|1. i 2. krycie:
+2390|The game draws the father for your female at random. He comes from another breeder or from the pet shop.|Gra losuje ojca dla twojej samicy. Pochodzi od innego hodowcy lub ze sklepu zoologicznego.
+2391|From the 3rd mating:|Od 3. krycia:
+2392|You choose the partner yourself. If it belongs to another breeder, they get a request and must say yes within 3 days.|Partnera wybierasz sam. Jeśli należy do innego hodowcy, dostaje on prośbę i musi zgodzić się w ciągu 3 dni.
+2393|What isn't possible|Czego nie można
+2394|Each pet can be mated at most|Każde zwierzę można kryć najwyżej
+2395|. After that it is retired from breeding. It stays with you and may still enter tournaments.|. Potem jest na emeryturze hodowlanej. Zostaje u ciebie i nadal może startować w turniejach.
+2396|After the birth the mother rests for 5 game days.|Po porodzie matka odpoczywa 5 dni gry.
+2397|The male is taken until the babies are here.|Samiec jest zajęty do narodzin młodych.
+2398|Don't want your male to be drawn at random? Tap “Mate” on him, there you can block it.|Nie chcesz, by twój samiec był losowany? Dotknij przy nim „Krycie”, tam możesz to zablokować.
+2399|With the breeding calculator 🧬 you can see in advance what the babies can become.|Kalkulator hodowlany 🧬 pokaże ci wcześniej, jakie mogą być młode.
+2400|mating breeding cross father mother retired calculator|krycie hodowla krzyżowanie ojciec matka emerytura kalkulator
+2401|Pregnancy and birth|Ciąża i poród
+2402|7 days, 2 to 4 babies|7 dni, 2 do 4 młodych
+2403|5 days, 2 to 5 babies|5 dni, 2 do 5 młodych
+2404|3 days, 2 to 6 babies|3 dni, 2 do 6 młodych
+2405|You can't sell pregnant pets. The instant birth potion costs 60 🍪, it brings the babies right away.|Zwierząt w ciąży nie można sprzedać. Eliksir natychmiastowego porodu kosztuje 60 🍪, wtedy młode są od razu.
+2406|Who owns the babies?|Do kogo należą młode?
+2407|If mother and father are yours or the father is from the pet shop, you keep them all. If the father belongs to another breeder, they are shared:|Jeśli matka i ojciec są twoi albo ojciec jest ze sklepu, zatrzymujesz wszystkie. Jeśli ojciec należy do innego hodowcy, młode się dzieli:
+2408|First the mother's owner chooses a baby. They have 3 days.|Najpierw młode wybiera właściciel matki. Ma na to 3 dni.
+2409|Then the father's owner may choose one. They also have 3 days.|Potem jedno może wybrać właściciel ojca. Też ma 3 dni.
+2410|All other babies stay with the mother.|Wszystkie pozostałe młode zostają przy matce.
+2411|Attention:|Uwaga:
+2412|If the mother's owner doesn't choose in time, the other breeder gets all the babies.|Jeśli właściciel matki nie wybierze na czas, wszystkie młode dostaje drugi hodowca.
+2413|The baby you picked may enter tournaments and races right away. You can only enter or sell the other babies once the litter has been divided. Renaming is only possible after that for all of them.|Wybrane młode może od razu startować w turniejach i wyścigach. Pozostałe zgłosisz lub sprzedasz dopiero po podziale miotu. Imiona wszystkich też zmienisz dopiero wtedy.
+2414|dog cat rabbit hamster pregnant litter babies share duration instant birth|pies kot królik chomik ciąża miot młode podział czas poród
+2415|Colors, breeds and rarity|Kolory, rasy i rzadkość
+2416|Babies inherit colors and patterns from both parents. With two different breeds the result can also be a mix.|Młode dziedziczą kolory i wzory po obojgu rodzicach. Przy dwóch różnych rasach może też wyjść mieszaniec.
+2417|1 to 2 colors|1 do 2 kolorów
+2418|3 colors|3 kolory
+2419|4 colors|4 kolory
+2420|Heart, star or paw in the fur|Serce, gwiazda lub łapa na futrze
+2421|A pattern (spotted or striped) counts like a color.|Wzór (łaty lub paski) liczy się jak kolor.
+2422|Chance of an epic baby|Szansa na epickie młode
+2423|Both parents epic|Oboje rodzice epiccy
+2424|One parent epic|Jeden rodzic epicki
+2425|No parent|Żaden rodzic
+2426|Chance of a legendary baby|Szansa na legendarne młode
+2427|Both parents legendary|Oboje rodzice legendarni
+2428|One parent legendary|Jeden rodzic legendarny
+2429|Some pets carry a|Niektóre zwierzęta mają
+2430|dormant gene 💤|uśpiony gen 💤
+2431|You can't see it in the fur, but it can wake up in the babies. Then the chances are higher. You'll find it on the pet under “Genes”.|Nie widać go na futrze, ale może obudzić się u młodych. Wtedy szanse są większe. Znajdziesz go przy zwierzęciu w „Geny”.
+2432|epic legendary rare common genes inheritance chance mix percent|epickie legendarne rzadkie zwykłe geny dziedziczenie szansa mieszaniec procent
+2433|Buying and selling|Kupno i sprzedaż
+2434|Buying pets|Kupowanie zwierząt
+2435|In the shop under “Pet shop”:|W sklepie w „Sklep zoologiczny”:
+2436|Baby pets, new every day at midnight|Młode zwierzęta, codziennie nowe o północy
+2437|Given-up pets from breeders|Zwierzęta oddane przez hodowców
+2438|Epic pet, new every 2 days|Epickie zwierzę, nowe co 2 dni
+2439|Legendary pet, new every Saturday at 18:00|Legendarne zwierzę, nowe w każdą sobotę o 18:00
+2440|Each pet exists only once. Whoever buys first gets it. Tap a pet to see its genes.|Każde zwierzę jest tylko jedno. Kto pierwszy kupi, ten je ma. Dotknij zwierzęcia, by zobaczyć geny.
+2441|You can buy at most 30 pets a day. Other breeders can also offer you pets. You'll find the offer under “Breeders”.|Dziennie możesz kupić najwyżej 30 zwierząt. Inni hodowcy też mogą ci je oferować. Ofertę znajdziesz w „Hodowcy”.
+2442|shop pet shop price cost|sklep zoologiczny cena koszt
+2443|Selling pets|Sprzedaż zwierząt
+2444|Open your pet and tap “Sale”. This works from day 4.|Otwórz zwierzę i dotknij „Sprzedaż”. Działa od 4. dnia.
+2445|To the pet shop|Do sklepu zoologicznego
+2446|To another breeder|Innemu hodowcy
+2447|If your pet has 30 points ⭐ or more, you get as many coins as it has points in both cases. So with 45 points it's 45 🪙.|Jeśli zwierzę ma 30 punktów ⭐ lub więcej, w obu przypadkach dostajesz tyle monet, ile ma punktów. Przy 45 punktach to 45 🪙.
+2448|Another breeder has to accept your offer first. Until then the pet stays with you.|Inny hodowca musi najpierw przyjąć ofertę. Do tego czasu zwierzę zostaje u ciebie.
+2449|Several at once|Kilka naraz
+2450|From 5 pets there is a “Sell several” button in the barn. These pets go to the pet shop.|Od 5 zwierząt w zagrodzie jest przycisk „Sprzedaj kilka”. Te zwierzęta trafiają do sklepu zoologicznego.
+2451|Pets you can't sell|Tych zwierząt nie sprzedasz
+2452|Favorites with|Ulubione z
+2453|pregnant and mated pets|zwierzęta w ciąży i po kryciu
+2454|Pets you've reserved or already offered. Selling to the breeder they're reserved for works.|Zwierzęta zarezerwowane lub już zaoferowane. Hodowcy, dla którego są zarezerwowane, możesz je sprzedać.
+2455|Babies, as long as the litter hasn't been divided|Młode, dopóki miot nie jest podzielony
+2456|If you don't want to sell a pet by accident, give it a heart ❤️.|Jeśli nie chcesz sprzedać zwierzęcia przez pomyłkę, daj mu serce ❤️.
+2457|sale bulk reserve offer price|sprzedaż hurtowo rezerwacja oferta cena
+2458|Quiz, 3 questions a day|Quiz, 3 pytania dziennie
+2459|5 each|po 5
+2460|up to 15 🪙 a day|do 15 🪙 dziennie
+2461|5 🪙 a day|5 🪙 dziennie
+2462|5 🪙 per breeder, up to 25 🪙 a day|5 🪙 za hodowcę, do 25 🪙 dziennie
+2463|Won a dog race|Wygrany wyścig psów
+2464|15 🪙, puppies 5|15 🪙, szczenięta 5
+2465|3 or 5|3 lub 5
+2466|Learned a trick|Opanowana sztuczka
+2467|5 🪙 or food, 20 on day 7|5 🪙 lub karma, 7. dnia 20
+2468|up to 50|do 50
+2469|40, 15 and 15 🪙 per week|40, 15 i 15 🪙 tygodniowo
+2470|Weekly allowance, every 7th game day|Tygodniówka, co 7. dzień gry
+2471|15 🪙, with good care 25|15 🪙, przy dobrej opiece 25
+2472|Album group complete|Pełna grupa w albumie
+2473|Selling pets and the milestones also bring coins.|Monety dają też sprzedaż zwierząt i kamienie milowe.
+2474|money earn weekly allowance quiz petting|pieniądze zarabiać tygodniówka quiz głaskanie
+2475|Getting and spending treats|Zdobywanie i wydawanie przysmaków
+2476|How to get them|Tak je zdobędziesz
+2477|Ranking, place 1, 2, 3|Ranking, miejsce 1, 2, 3
+2478|20 and 50 🍪|20 i 50 🍪
+2479|What you can spend them on|Na co możesz je wydać
+2480|Epic or legendary pet|Epickie lub legendarne zwierzę
+2481|80 or 150 🍪|80 lub 150 🍪
+2482|Jewelry, frame, background|Ozdoby, ramka, tło
+2483|Grow-up potion for babies|Eliksir dorosłości dla młodych
+2484|Photo of your own|Własne zdjęcie
+2485|Rename pet, from the 2nd time|Zmiana imienia, od 2. razu
+2486|cost price treats cookies potion grow-up|koszt cena przysmaki ciastka eliksir dorosłość
+2487|Playing and winning|Granie i wygrywanie
+2488|Your pet must be clean. Babies have their own tournaments. If a litter hasn't been divided yet, only the baby you picked may take part.|Zwierzę musi być czyste. Młode mają własne turnieje. Jeśli miot nie jest podzielony, udział może wziąć tylko wybrane przez ciebie młode.
+2489|Show and vote|Wystawa i głosowanie
+2490|Both take place every day for every species. You can enter from 0:00 to 22:00, then it is decided. You may enter one pet per tournament.|Jedno i drugie jest codziennie dla każdego gatunku. Zgłaszać możesz od 0:00 do 22:00, potem jest rozstrzygnięcie. Do każdego turnieju możesz zgłosić jedno zwierzę.
+2491|Show:|Wystawa:
+2492|Care, points and a bit of luck decide.|Decydują opieka, punkty i trochę szczęścia.
+2493|Vote:|Głosowanie:
+2494|The breeders decide. You have 3 votes.|Decydują hodowcy. Masz 3 głosy.
+2495|Place 1, 2, 3|Miejsce 1, 2, 3
+2496|This applies from 3 participants. Otherwise there's a small consolation prize.|Dotyczy to od 3 uczestników. Inaczej jest mała nagroda pocieszenia.
+2497|A new topic starts every day at 22:00, for example “spotted pets”. The prizes are the same.|Codziennie o 22:00 zaczyna się nowy temat, na przykład „zwierzęta w łaty”. Nagrody są takie same.
+2498|Enter a pet and cast a vote. The winner is decided on Sunday at 20:00 and gets 20 🍪.|Zgłoś zwierzę i oddaj głos. W niedzielę o 20:00 poznamy zwycięzcę. Dostaje 20 🍪.
+2499|Your breeder points from Monday to Sunday count here.|Tu liczą się twoje punkty hodowcy od poniedziałku do niedzieli.
+2500|show vote contest cup ribbon topic of the day ranking|wystawa głosowanie zawody puchar wstęga temat dnia ranking
+2501|A race between breeders starts every 6 hours: at 0:00, 6:00, 12:00 and 18:00. Enter a dog beforehand. All entered dogs run. Puppies have their own race.|Co 6 godzin rusza wyścig między hodowcami: o 0:00, 6:00, 12:00 i 18:00. Wcześniej zgłoś psa. Biegną wszystkie zgłoszone psy. Szczenięta mają własny wyścig.
+2502|Winner|Zwycięzca
+2503|15 🪙 and 5|15 🪙 i 5
+2504|Winner among the puppies|Zwycięzca wśród szczeniąt
+2505|5 🪙 and 5|5 🪙 i 5
+2506|All other places get nothing. The race starts from 5 dogs. If there are fewer, everyone stays entered for the next race.|Pozostałe miejsca nic nie dostają. Wyścig rusza od 5 psów. Jeśli jest ich mniej, wszystkie zostają zgłoszone do następnego wyścigu.
+2507|Good care and race points (⭐) make your dog faster, plus a bit of luck. Pregnant and dirty dogs may not run. Under “Latest races” you can watch every race.|Dobra opieka i punkty wyścigowe (⭐) sprawiają, że pies jest szybszy, do tego trochę szczęścia. Psy brudne i w ciąży nie mogą biegać. W „Ostatnie wyścigi” obejrzysz każdy wyścig.
+2508|race enter puppies race points|wyścig zgłoś szczenięta punkty wyścigowe
+2509|There are 4 games. You'll find them at the top of the barn. Each can be played once a day.|Są 4 gry. Znajdziesz je u góry zagrody. W każdą zagrasz raz dziennie.
+2510|up to 3 food|do 3 karm
+2511|up to 2 food|do 2 karm
+2512|memory catch food hamster hideout|memory łap karmę chomik kryjówka
+2513|Breeding tasks and community goal|Zlecenia hodowlane i wspólny cel
+2514|Breeding tasks:|Zlecenia hodowlane:
+2515|You get 3 new ones every Monday. Babies born in your barn count. They bring 40, 15 and 15 🪙.|W każdy poniedziałek dostajesz 3 nowe. Liczą się młode urodzone w twojej zagrodzie. Jest za nie 40, 15 i 15 🪙.
+2516|Community goal:|Wspólny cel:
+2517|All breeders complete one task together each week. Join in at least 10 times and you get the reward too:|Wszyscy hodowcy wykonują razem jedno zadanie w tygodniu. Weź udział co najmniej 10 razy, a też dostaniesz nagrodę:
+2518|Halfway|Połowa
+2519|3 food per species|3 karmy na gatunek
+2520|Fully done|Cały cel
+2521|Well exceeded (150 %)|Dużo ponad cel (150 %)
+2522|Weekly badge|Odznaka tygodnia
+2523|The three most active get a medal in their profile.|Trzy najbardziej aktywne osoby dostają medal w profilu.
+2524|task medal week|zlecenie medal tydzień
+2525|Breeder levels|Poziomy hodowcy
+2526|With breeder points you move up, from beginner to legend. You never lose points. Every new level brings 10 🍪.|Dzięki punktom hodowcy awansujesz, od początkującego do legendy. Punktów nigdy nie tracisz. Każdy nowy poziom daje 10 🍪.
+2527|All pets cared for, once a day|Wszystkie zwierzęta zadbane, raz dziennie
+2528|You'll find your level under “Breeders”.|Swój poziom znajdziesz w „Hodowcy”.
+2529|level up points legend|poziom awans punkty legenda
+2530|And also|Poza tym
+2531|Swipe back|Przesuń, by wrócić
+2532|Swipe with your finger from left to right to go back one page. Only let go when the arrow is blue.|Przesuń palcem od lewej do prawej, by wrócić o stronę. Puść dopiero, gdy strzałka jest niebieska.
+2533|If you have a pet open, swiping goes to the next pet. To go back there, start at the very left edge.|Gdy masz otwarte zwierzę, przesunięcie przechodzi do następnego. Aby tam wrócić, zacznij od samej lewej krawędzi.
+2534|This doesn't work while washing or during a mini-game, so nothing closes by accident.|Podczas mycia i minigry to nie działa, by nic nie zamknęło się przypadkiem.
+2535|back swipe page browse controls|wstecz przesuń strona przeglądanie obsługa
+2536|Make pets prettier|Upiększanie zwierząt
+2537|Tap 🖼️ on your pet. You can try everything first, it costs nothing.|Dotknij przy zwierzęciu 🖼️. Wszystko możesz najpierw wypróbować, to nic nie kosztuje.
+2538|200 🪙 or from 40 🍪|200 🪙 lub od 40 🍪
+2539|200 🪙 or from 25 🍪|200 🪙 lub od 25 🍪
+2540|One item of each kind can be bought with coins, all others cost treats. It always applies to that one pet and goes with it when sold.|Po jednej sztuce każdego rodzaju kupisz za monety, reszta kosztuje przysmaki. Dotyczy zawsze jednego zwierzęcia i przechodzi z nim przy sprzedaży.
+2541|Name:|Imię:
+2542|Tap ✏️. The first time is free.|Dotknij ✏️. Pierwszy raz jest za darmo.
+2543|Photo of your own:|Własne zdjęcie:
+2544|It costs 200 🍪. Others only see it once it has been checked.|Kosztuje 200 🍪. Inni zobaczą je dopiero po sprawdzeniu.
+2545|cost price jewelry collar frame sign background photo name rename|koszt cena ozdoby obroża ramka tabliczka tło zdjęcie imię zmiana
+2546|Friends and other breeders|Znajomi i inni hodowcy
+2547|Visit other barns under “Breeders” and pet the animals there. Once you've petted all pets of a breeder, you get|Odwiedzaj inne zagrody w „Hodowcy” i głaszcz tam zwierzęta. Gdy pogłaszczesz wszystkie zwierzęta hodowcy, dostajesz
+2548|This works once a day with each breeder, at most 25 🪙 a day in total.|Działa raz dziennie u każdego hodowcy, łącznie najwyżej 25 🪙 dziennie.
+2549|If you are friends, you can give each other one food every day. It costs nothing.|Jeśli jesteście znajomymi, możecie codziennie podarować sobie karmę. Nic to nie kosztuje.
+2550|Invite new friends: you get 20 🍪 for the first, 50 🍪 for 3 friends, and with 5 friends you may design a legendary dream pet.|Zapraszaj nowych znajomych: za pierwszego jest 20 🍪, za 3 znajomych 50 🍪, a przy 5 możesz zaprojektować legendarne wymarzone zwierzę.
+2551|An invited friend counts if they are new, complete the first steps, confirm their email and play on 3 days.|Zaproszony znajomy liczy się, gdy jest nowy, ukończy pierwsze kroki, potwierdzi e-mail i zagra przez 3 dni.
+2552|invite visit give friend|zaproś odwiedź podaruj znajomy
+2553|Help and reporting problems|Pomoc i zgłaszanie błędów
+2554|Something isn't working or you have a question? Tap ⚙️ at the top. There you can report a problem.|Coś nie działa albo masz pytanie? Dotknij u góry ⚙️. Tam możesz zgłosić błąd.
+2555|Is a breeder behaving badly? Open their profile. At the very bottom you can report or block them.|Hodowca źle się zachowuje? Otwórz jego profil. Na samym dole możesz go zgłosić lub zablokować.
+2556|problem contact support report block|problem kontakt pomoc zgłoś zablokuj
+2557|Game guide|Instrukcja gry
+2558|Search, for example: Wash|Szukaj, na przykład: Mycie
+2559|Search the guide|Szukaj w instrukcji
+2560|I found nothing for that. Try another word.|Nic nie znaleziono. Spróbuj innego słowa.
+2561|Paws|Łapki
+2562|Blossoms|Kwiaty
+2563|Hearts|Serca
+2564|Rainbow|Tęcza
+2565|Gem|Klejnot
+2566|only with pass|tylko z karnetem
+2567|25 treats|25 przysmaków
+2568|Crown|Korona
+2570|Please enter your email address correctly.|Wpisz poprawny adres e-mail.
+2571|Please write briefly what it's about.|Napisz krótko, o co chodzi.
+2572|Please wait a minute before the next message.|Poczekaj minutę przed następną wiadomością.
+2573|Sending …|Wysyłanie …
+2578|Thank you! Your message has arrived.|Dziękujemy! Twoja wiadomość dotarła.
+2579|That didn't work. Please write to us at pfotania@web.de.|Nie udało się. Napisz do nas na pfotania@web.de.

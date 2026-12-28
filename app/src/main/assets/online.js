@@ -66,6 +66,7 @@
       '<button class="b big" id="g1" style="width:100%">Sofort losspielen</button>' +
       '<button class="b o big" id="g2" style="width:100%;margin-top:8px">Ich habe schon ein Konto</button>' +
       '<div class="mut" style="margin-top:12px;text-align:center">Es gelten unsere <a href="nutzung.html">Nutzungsbedingungen</a> und die <a href="datenschutz.html">Datenschutzerklärung</a>. <a href="impressum.html">Impressum</a></div>');
+    if (window.sprachKnoepfe) { var sk = window.sprachKnoepfe(); sk.style.marginTop = '14px'; o.firstChild.appendChild(sk); }
     var g = o.querySelector('#g1');
     g.onclick = function () {
       g.disabled = true; g.textContent = '…';

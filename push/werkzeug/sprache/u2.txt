@@ -1,0 +1,482 @@
+900|Mark (makes it legendary)|Znak (czyni je legendarnym)
+901|Mark color|Kolor znaku
+902|Take this pet|Weź to zwierzę
+903|Good to have you back!|Dobrze, że znów jesteś!
+904|You were away for ¤ days.|Nie było cię ¤ dni.
+905|3× food for every species|3× karma dla każdego gatunku
+906|5 treats|5 przysmaków
+907|All pets are freshly washed|Wszystkie zwierzęta są świeżo umyte
+908|You can start right away|Możesz od razu zacząć
+909|Accept all|Przyjmij wszystko
+910|You were away for ¤ days. Your pets missed you.|Nie było cię ¤ dni. Zwierzęta za tobą tęskniły.
+911|Your pets missed you.|Zwierzęta za tobą tęskniły.
+912|Game is still loading.|Gra jeszcze się wczytuje.
+913|+2 food per species|+2 karmy na gatunek
+914|¤ is entered|¤ – zgłoszone
+915|Vote cast|Głos oddany
+916|This breeder doesn't exist.|Nie ma takiego hodowcy.
+917|Food sent to ¤|Karma wysłana do: ¤
+918|+3 food per species, +5 🍪 and all clean|+3 karmy na gatunek, +5 🍪 i wszystkie czyste
+919|+3 food per species|+3 karmy na gatunek
+921|Play Pfotania with me! My breeder name is ¤.|Zagraj ze mną w Pfotanię! Moja nazwa hodowcy to ¤.
+922|Pfotania|Pfotania
+923|Link copied|Link skopiowany
+924|Your link|Twój link
+925|Thanks for inviting! +¤ 🍪|Dzięki za zaproszenie! +¤ 🍪
+926|Your legendary pet is here!|Twoje legendarne zwierzę już jest!
+927|You are friends|Jesteście znajomymi
+928|Request sent|Zaproszenie wysłane
+929|Accept friendship|Przyjmij zaproszenie
+930|¤ new requests|nowe zaproszenia: ¤
+931|¤ new request|¤ nowe zaproszenie
+932|Gifts|Prezenty
+933|Calendar|Kalendarz
+934|Invite|Zaproś
+935|Wash salon|Myjnia
+936|Ideas|Pomysły
+937|Admin|Admin
+938|Mile­stones|Kamienie milowe
+939|More to do|Więcej atrakcji
+940|Active female|Aktywna samica
+941|Active male|Aktywny samiec
+942|Dormant female|Uśpiona samica
+943|Dormant male|Uśpiony samiec
+945|New: jewelry for your pets.|Nowość: ozdoby dla zwierząt.
+946|Collars, bandana, bow tie, pearl necklace and flower wreath. Tap 🖼️ on your pet and then “Jewelry”. Trying on is free.|Obroże, chusta, muszka, naszyjnik z pereł i wianek. Dotknij przy zwierzęciu 🖼️, a potem „Ozdoby”. Przymierzanie nic nie kosztuje.
+947|New: backgrounds for your pets.|Nowość: tła dla zwierząt.
+948|Tap 🖼️ on your pet and then “Background”. Trying out is free.|Dotknij przy zwierzęciu 🖼️, a potem „Tło”. Wypróbowanie nic nie kosztuje.
+949|New: breeding tasks.|Nowość: zlecenia hodowlane.
+950|3 tasks with coins every week. You'll find them at the top of the barn.|Co tydzień 3 zlecenia za monety. Znajdziesz je u góry zagrody.
+951|New: pet of the week.|Nowość: zwierzę tygodnia.
+952|Enter your pet under “Tournaments” and vote. The winner is decided on Sunday at 20:00.|Zgłoś zwierzę w „Turniejach” i głosuj. W niedzielę o 20:00 poznamy zwycięzcę.
+953|New: diary.|Nowość: dziennik.
+954|Tap a pet and then “Diary”. You can also write something yourself.|Dotknij zwierzęcia, a potem „Dziennik”. Możesz też coś napisać.
+955|New: 4 mini-games!|Nowość: 4 minigry!
+956|Win food and coins every day. You'll find them at the top of the barn.|Codziennie wygrywaj karmę i monety. Znajdziesz je u góry zagrody.
+957|New: feed your pets twice a day|Nowość: karm zwierzęta dwa razy dziennie
+958|with a 4-hour break in between.|z 4 godzinami przerwy.
+959|New: your pets now stand in the barn.|Nowość: zwierzęta stoją teraz w zagrodzie.
+960|Tap a pet!|Dotknij zwierzęcia!
+961|New: frames and name signs|Nowość: ramki i tabliczki z imieniem
+962|for your pets. Tap 🖼️ on your pet.|dla twoich zwierząt. Dotknij przy zwierzęciu 🖼️.
+963|Two new breeds:|Dwie nowe rasy:
+964|the Lionhead rabbit and the European hamster. They can now appear in the pet shop.|królik lwia główka i chomik europejski. Mogą teraz pojawić się w sklepie zoologicznym.
+965|13 new mixes:|13 nowych mieszańców:
+966|7 cats with folded ears, 3 rabbits and 3 hamsters. Many other pets have been redrawn.|7 kotów z opadającymi uszami, 3 króliki i 3 chomiki. Wiele innych zwierząt narysowano na nowo.
+967|New: siblings!|Nowość: rodzeństwo!
+968|Tap a pet and then “Family”. There you see the whole litter and where each one lives today.|Dotknij zwierzęcia, a potem „Rodzina”. Zobaczysz tam cały miot i gdzie dziś mieszka każde zwierzę.
+969|Fellnest is now called Pfotania.|Fellnest nazywa się teraz Pfotania.
+970|Your pets, coins and account stay the same.|Twoje zwierzęta, monety i konto pozostają bez zmian.
+971|Pfotania is in its test phase|Pfotania jest w fazie testów
+972|Great that you're already here!|Super, że już tu jesteś!
+973|When Pfotania launches as a real app, everyone starts over.|Gdy Pfotania wystartuje jako prawdziwa aplikacja, wszyscy zaczną od nowa.
+974|Your current pets will then be deleted.|Twoje obecne zwierzęta zostaną wtedy usunięte.
+975|Until then you can try everything.|Do tego czasu możesz wszystko wypróbować.
+976|Got it|Rozumiem
+977|What's new?|Co nowego?
+978|Your pet has won!|Twoje zwierzę wygrało!
+979|Place ¤ for your pet!|Miejsce ¤ dla twojego zwierzęcia!
+980|Great!|Super!
+981|Won in the topic of the day!|Wygrana w temacie dnia!
+982|¤ 🪙 are waiting for you.|Czeka na ciebie ¤ 🪙.
+983|Later|Później
+984|The photo didn't work.|Zdjęcie się nie udało.
+985|Photo saved. Others will see it once it's approved.|Zdjęcie zapisane. Inni zobaczą je po zatwierdzeniu.
+986|The photo could not be read.|Nie udało się odczytać zdjęcia.
+987|Photo removed.|Zdjęcie usunięte.
+988|Buy|Kup
+989|After that you'll have ¤ left|Zostanie ci ¤
+990|5 per correct answer|5 za poprawną odpowiedź
+991|up to 15 per day|do 15 dziennie
+992|Win a dog race|Wygraj wyścig psów
+993|Random task|Losowe zadanie
+994|5 per day|5 dziennie
+995|Pet all pets of one breeder|Pogłaszcz wszystkie zwierzęta hodowcy
+996|5 per breeder, up to 25 per day|5 za hodowcę, do 25 dziennie
+997|Pet memory|Memory ze zwierzętami
+998|up to 5 per day|do 5 dziennie
+999|Breeding tasks|Zlecenia hodowlane
+1000|up to 70 per week|do 70 tygodniowo
+1001|5, day 7: 20|5, 7. dzień: 20
+1002|Weekly allowance|Tygodniówka
+1003|How to earn coins|Jak zarabiać monety
+1004|To the quiz|Do quizu
+1005|m|mln
+1006|Earn coins|Zarabiaj monety
+1007|Treat shop|Sklep z przysmakami
+1008|Load new pets?|Wczytać nowe zwierzęta?
+1009|All pets in the pet shop will be replaced, for|Wszystkie zwierzęta w sklepie zostaną wymienione, u
+1010|all breeders|wszystkich hodowców
+1011|The old ones will then be gone.|Stare wtedy znikną.
+1012|Yes, new pets|Tak, nowe zwierzęta
+1013|New pets are here!|Są nowe zwierzęta!
+1014|That didn't work. Are you online?|Nie udało się. Masz internet?
+1015|Sold|Sprzedane
+1016|Already sold. Someone was faster.|Już sprzedane. Ktoś był szybszy.
+1017|Your new pet is here!|Twoje nowe zwierzę już jest!
+1018|Purchase not possible. Maybe someone was faster.|Zakup niemożliwy. Może ktoś był szybszy.
+1019|this time a mix|tym razem mieszaniec
+1020|LEGENDARY|LEGENDARNE
+1021|Only 1 available|Tylko 1 sztuka
+1022|New pet on Saturdays at 18:00 · this time a mix|Nowe zwierzę w soboty o 18:00 · tym razem mieszaniec
+1023|New pet on Saturdays at 18:00|Nowe zwierzę w soboty o 18:00
+1027|¤ · 1 year old|¤ · 1 rok
+1028|View genes|Zobacz geny
+1029|Take · ¤|Weź · ¤
+1030|Your first pet|Twoje pierwsze zwierzę
+1031|These three young females are waiting for you. Take your time and choose one. If you look after her well, she can soon have babies.|Te trzy młode samiczki czekają na ciebie. Obejrzyj je spokojnie i wybierz jedną. Jeśli dobrze się nią zajmiesz, wkrótce może mieć młode.
+1032|Load new pets (for everyone)|Wczytaj nowe zwierzęta (dla wszystkich)
+1033|Epic · new every 2 days|Epickie · nowe co 2 dni
+1034|Each pet exists only once. Tap a pet to see its genes and colors. New baby pets arrive every day at midnight.|Każde zwierzę jest tylko jedno. Dotknij, by zobaczyć jego geny i kolory. Nowe młode są codziennie o północy.
+1035|Special|Wyjątkowe
+1036|Baby pets|Młode zwierzęta
+1037|Set collected: special pet and 100 coins|Zestaw odebrany: wyjątkowe zwierzę i 100 monet
+1038|Breeder set collected|Zestaw hodowcy odebrany
+1039|Master set collected|Zestaw mistrza odebrany
+1040|¤ · soon|¤ · wkrótce
+1041|Test set (only you)|Testuj zestaw (tylko ty)
+1042|Set|Zestaw
+1043|1 pet with legendary and epic gene|1 zwierzę z genem legendarnym i epickim
+1044|always legendary, random breed and color · only once per account|zawsze legendarne, rasa i kolor losowe · tylko 1× na konto
+1045|Breeder set|Zestaw hodowcy
+1046|250 🍪 treats|250 🍪 przysmaków
+1047|1 instant birth potion|1 eliksir natychmiastowego porodu
+1048|1 grow-up potion|1 eliksir dorosłości
+1049|only once per account|tylko 1× na konto
+1050|Master set|Zestaw mistrza
+1051|500 🍪 treats|500 🍪 przysmaków
+1052|1 legendary pet, you choose the species|1 legendarne zwierzę, gatunek wybierasz ty
+1053|1 photo of your own|1 własne zdjęcie
+1054|Random breed and color · only once per account|Rasa i kolor losowe · tylko 1× na konto
+1055|Test with ¤ (only you)|Testuj: ¤ (tylko ty)
+1056|Small|Mały
+1057|Medium|Średni
+1058|Large|Duży
+1059|Huge|Ogromny
+1060|New breeder level|Nowy poziom hodowcy
+1061|Pet of the week|Zwierzę tygodnia
+1062|Ranking of the week|Ranking tygodnia
+1063|5 to 15 🍪|5 do 15 🍪
+1064|Community goal|Wspólny cel
+1065|10 and 20 🍪|10 i 20 🍪
+1066|20 to 50 🍪|20 do 50 🍪
+1067|In the pet shop|W sklepie zoologicznym
+1068|Epic pet|Epickie zwierzę
+1069|Legendary pet|Legendarne zwierzę
+1070|On your pet in the barn|Przy zwierzęciu w zagrodzie
+1071|Instant birth potion|Eliksir natychmiastowego porodu
+1072|Grow-up potion|Eliksir dorosłości
+1073|Frame|Ramka
+1074|from 40 🍪|od 40 🍪
+1075|Name sign|Tabliczka z imieniem
+1076|from 25 🍪|od 25 🍪
+1077|Background|Tło
+1078|Photo of your real pet|Zdjęcie twojego pupila
+1079|Renaming (from the 2nd time)|Zmiana imienia (od 2. razu)
+1080|At the top under ⚙|U góry w ⚙
+1081|Change breeder name|Zmień nazwę hodowcy
+1082|Soon|Wkrótce
+1083|Tap to open|Dotknij, by rozwinąć
+1084|You have|Masz
+1085|Buy treats|Kup przysmaki
+1086|Buying isn't possible yet, it's coming soon.|Kupowanie nie jest jeszcze możliwe, będzie wkrótce.
+1087|How to get treats in the game|Jak zdobyć przysmaki w grze
+1088|Price list|Cennik
+1089|New name|Nowe imię
+1090|Random name|Losowe imię
+1091|Rename · ¤ 🍪|Zmień imię · ¤ 🍪
+1092|Rename|Zmień imię
+1188|Save · ¤ 🍪|Zapisz · ¤ 🍪
+1189|Save|Zapisz
+1190|Enter the new name first.|Najpierw wpisz nowe imię.
+1191|Rename to “¤”?|Zmienić na „¤”?
+1192|Get the babies right now?|Młode od razu?
+1193|Make ¤ an adult right now?|¤ – od razu dorosłe?
+1194|Free with voucher|Z bonem za darmo
+1195|The babies are here!|Młode już są!
+1196|¤ is now an adult.|¤ jest już dorosłe.
+1197|Photo for ¤|Zdjęcie dla: ¤
+1198|You can upload it and change it once, but not delete it.|Możesz je wgrać i raz zmienić, ale nie usunąć.
+1199|No people|Żadnych ludzi
+1200|in the photo. After approval all breeders can see it. It is lost when the pet is sold.|na zdjęciu. Po zatwierdzeniu zobaczą je wszyscy hodowcy. Przy sprzedaży przepada.
+1201|Unlocked. Tap “Upload photo”.|Odblokowane. Dotknij „Wgraj zdjęcie”.
+1202|Voucher|Bon
+1203|Instant birth potion · voucher|Eliksir porodu · bon
+1204|Instant birth potion · ¤ 🍪|Eliksir porodu · ¤ 🍪
+1205|Grow-up potion · voucher|Eliksir dorosłości · bon
+1206|Grow-up potion · ¤ 🍪|Eliksir dorosłości · ¤ 🍪
+1207|Change photo (1 more time)|Zmień zdjęcie (jeszcze 1×)
+1208|Upload photo|Wgraj zdjęcie
+1209|New photo|Nowe zdjęcie
+1210|New photo · voucher|Nowe zdjęcie · bon
+1211|New photo · ¤ 🍪|Nowe zdjęcie · ¤ 🍪
+1212|Photo of your real pet · voucher|Zdjęcie twojego pupila · bon
+1213|Photo of your real pet · ¤ 🍪|Zdjęcie twojego pupila · ¤ 🍪
+1214|Remove photo (only you)|Usuń zdjęcie (tylko ty)
+1215|Your photo is approved.|Twoje zdjęcie jest zatwierdzone.
+1216|Your photo is still being checked. Until then others see the drawing.|Twoje zdjęcie jest sprawdzane. Do tego czasu inni widzą rysunek.
+1217|Only again in ¤ days.|Znów dopiero za ¤ dni.
+1218|New breeder name|Nowa nazwa hodowcy
+1219|This name already exists.|Ta nazwa już istnieje.
+1220|You are now called ¤.|Nazywasz się teraz ¤.
+1221|all pets|wszystkie zwierzęta
+1222|what you get for them|co za nie dostajesz
+1223|They're looking for a new home, 30 🪙 each.|Szukają nowego domu, po 30 🪙.
+1224|Loading …|Wczytywanie …
+1225|EPIC 💜|EPICKIE 💜
+1226|¤ male|¤ Samiec
+1227|¤ female|¤ Samica
+1228|¤ new pets have moved in.|Wprowadziły się nowe zwierzęta: ¤.
+1229|Your new pet has moved in!|Twoje nowe zwierzę się wprowadziło!
+1230|¤ has moved in.|¤ już tu mieszka.
+1231|What should he be called?|Jak ma mieć na imię?
+1232|What should she be called?|Jak ma mieć na imię?
+1233|Enter name|Wpisz imię
+1234|Name|Imię
+1235|Your starter gift:|Twój prezent na start:
+1236|Bowl and ¤ are included!|Miska i ¤ już są!
+1237|Done|Gotowe
+1238|To the barn|Do zagrody
+1239|Congratulations!|Gratulacje!
+1240|Mom|Mama
+1241|1 baby|1 młode
+1242|¤ babies|młode: ¤
+1243|the gift|prezent
+1244|the gifts|prezenty
+1245|has had 1 baby. Tap the gift.|ma 1 młode. Dotknij prezentu.
+1246|has had 1 baby. Tap the gifts.|ma 1 młode. Dotknij prezentów.
+1247|has had ¤ babies. Tap the gift.|ma młode: ¤. Dotknij prezentu.
+1248|has had ¤ babies. Tap the gifts.|ma młode: ¤. Dotknij prezentów.
+1249|Open gift ¤|Otwórz prezent ¤
+1250|Tap!|Dotknij!
+1251|All gifts are open.|Wszystkie prezenty otwarte.
+1252|¤ of ¤ opened|Otwarte: ¤ z ¤
+1253|Open all at once|Otwórz wszystkie naraz
+1255|All full and happy!|Wszystkie najedzone i szczęśliwe!
+1256|See you tomorrow|Do jutra
+1257|Nice!|Super!
+1262|feed|nakarm
+1263|Food pack|Pakiet karmy
+1264|30 🪙 and 20 🍪|30 🪙 i 20 🍪
+1265|Weekly badge 🏅|Odznaka tygodnia 🏅
+1266|Community goal: ¤|Wspólny cel: ¤
+1267|¤ Place ¤ in the community goal! You joined in ¤ times last week. The medal is now in your profile.|¤ Miejsce ¤ we wspólnym celu! W zeszłym tygodniu brałeś udział ¤ razy. Medal jest teraz w twoim profilu.
+1268|Place ¤ · ¤×|Miejsce ¤ · ¤×
+1269|At the end of the week the medals go into the profile.|Na koniec tygodnia medale trafią do profilu.
+1270|rewards from 10|nagrody od 10
+1271|you're in|bierzesz udział
+1272|(you have ¤)|(masz ¤)
+1273|¤ Together this week ¤|¤ Razem w tym tygodniu ¤
+1274|Your contribution:|Twój wkład:
+1275|¤Half (¤): food pack|¤Połowa (¤): pakiet karmy
+1276|¤Goal (¤): 30 🪙 + 20 🍪|¤Cel (¤): 30 🪙 + 20 🍪
+1277|¤Extra goal (¤): badge 🏅 (you have ¤)|¤Cel dodatkowy (¤): odznaka 🏅 (masz ¤)
+1278|¤Extra goal (¤): badge 🏅|¤Cel dodatkowy (¤): odznaka 🏅
+1279|Visit ¤ barns today|Odwiedź dziś zagrody: ¤
+1280|Visit a barn today|Odwiedź dziś jedną zagrodę
+1281|Pet an animal of another breeder|Pogłaszcz zwierzę u innego hodowcy
+1282|Answer 3 quiz questions|Odpowiedz na 3 pytania quizu
+1283|Buy food|Kup karmę
+1284|Have a look at the pet shop today|Zajrzyj dziś do sklepu zoologicznego
+1285|Random task done: +5|Losowe zadanie wykonane: +5
+1286|A new task comes tomorrow.|Jutro będzie nowe zadanie.
+1287|Reward: 5|Nagroda: 5
+1288|First pet|Pierwsze zwierzę
+1289|First litter|Pierwszy miot
+1290|A pet with care 10/10|Zwierzę z opieką 10/10
+1291|First cup or first ribbon|Pierwszy puchar lub pierwsza wstęga
+1292|5 pets in the barn|5 zwierząt w zagrodzie
+1293|10 pets in the barn|10 zwierząt w zagrodzie
+1294|25 pets in the barn|25 zwierząt w zagrodzie
+1295|7 game days|7 dni gry
+1296|30 game days|30 dni gry
+1297|Your barn is now empty.|Twoja zagroda jest teraz pusta.
+1298|Tasks|Zadania
+1299|¤ of ¤ ▴|¤ z ¤ ▴
+1300|¤ of ¤ ▾|¤ z ¤ ▾
+1301|All your pets are adults with care 10/10.|Wszystkie twoje zwierzęta są dorosłe i mają opiekę 10/10.
+1302|Your baby is|Twoje młode jest
+1303|Your ¤ babies are|Twoje młode (¤) są
+1304|Your baby is now old enough to sell.|Twoje młode można już sprzedać.
+1305|Your ¤ babies are now old enough to sell.|Twoje młode (¤) można już sprzedać.
+1313|clean, ¤ h left|czyste, jeszcze ¤ godz.
+1314|dirty|brudne
+1315|¤ · ✨ clean, ¤ h left|¤ · ✨ czyste, jeszcze ¤ godz.
+1316|¤ · 🟤 dirty|¤ · 🟤 brudne
+1317|You don't have a pet yet.|Nie masz jeszcze zwierzęcia.
+1318|Wash salon|Myjnia
+1319|Who should be washed? At midnight all pets get dirty again.|Kogo umyć? O północy wszystkie zwierzęta znów się brudzą.
+1320|Rub with your finger until everything is clean.|Pocieraj palcem, aż wszystko będzie czyste.
+1322|¤ % clean|czyste w ¤ %
+1323|Sparkling clean!|Lśni czystością!
+1324|¤ stays clean until midnight.|¤ – czystość do północy.
+1325|Next dirty pet (¤)|Następne brudne zwierzę (¤)
+1326|All pets are clean!|Wszystkie zwierzęta są czyste!
+1327|¤ is still clean.|¤ jest jeszcze czyste.
+1328|Sit|Siad
+1329|Paw|Daj łapę
+1330|Roll over|Turlaj się
+1331|Dance|Taniec
+1332|your learned trick|wyuczoną sztuczkę
+1333|¤ learned tricks|wyuczone sztuczki (¤)
+1334|+¤ 🪙 for your learned trick|+¤ 🪙 za wyuczoną sztuczkę
+1335|+¤ 🪙 for ¤ learned tricks|+¤ 🪙 za wyuczone sztuczki (¤)
+1336|your pet|twoje zwierzę
+1337|other colors|inne kolory
+1338|What the babies can become|Jakie mogą być młode
+1339|The numbers are chances for each single baby. Pattern and mark come on top.|Liczby to szanse dla każdego młodego. Do tego dochodzą wzór i znak.
+1340|the father|ojciec
+1341|¤ and ¤|¤ i ¤
+1342|There's no suitable partner right now.|Teraz nie ma odpowiedniego partnera.
+1343|Breeding calculator|Kalkulator hodowlany
+1344|Who should ¤ be compared with? For the first two matings the partner is drawn at random, from the 3rd you choose yourself.|Z kim porównać ¤? Przy pierwszych dwóch kryciach partner jest losowany, od 3. wybierasz sam.
+1345|I can|umiem
+1346|All tricks learned!|Wszystkie sztuczki opanowane!
+1347|Keep practicing tomorrow|Ćwicz dalej jutro
+1348|Practice today|Ćwicz dziś
+1349|Once a day. After ¤ practices the trick is learned and you get ¤ 🪙.|Raz dziennie. Po ¤ ćwiczeniach sztuczka jest opanowana i dostajesz ¤ 🪙.
+1350|Tricks|Sztuczki
+1351|Well done!|Dobry trening!
+1352|¤ can now ¤! ⭐ +¤|¤ umie teraz: ¤! ⭐ +¤
+1353|Knows: ¤|Umie: ¤
+1354|Tricks ¤/¤|Sztuczki ¤/¤
+1356|no longer there|już nie ma
+1357|Mating is blocked|Krycie jest zablokowane
+1358|retired from breeding|na emeryturze hodowlanej
+1359|Care only ¤/10|Opieka dopiero ¤/10
+1360|is pregnant|jest w ciąży
+1361|is still resting|jeszcze odpoczywa
+1362|¤ declined your request for ¤.|¤ odrzuca twoją prośbę o ¤.
+1363|the other pet|drugie zwierzę
+1364|¤ is retired from breeding|¤ jest na emeryturze hodowlanej
+1365|¤ is no longer there|¤ już nie ma
+1366|¤ has already mated|¤ jest już po kryciu
+1367|¤ is already pregnant|¤ jest już w ciąży
+1368|Request to ¤ ended: ¤.|Prośba do ¤ zakończona: ¤.
+1369|another female|inną samicą
+1370|Request to ¤ ended: ¤ has already mated with ¤.|Prośba do ¤ zakończona: ¤ jest już po kryciu z ¤.
+1371|the female|samicą
+1372|¤ said yes: ¤ has now mated with ¤.|¤ mówi tak: ¤ jest teraz po kryciu z ¤.
+1373|the male|samiec
+1374|¤ said yes, but ¤ is no longer free. Choose another father.|¤ mówi tak, ale ¤ nie jest już wolny. Wybierz innego ojca.
+1375|the male|samcem
+1376|is now pregnant by ¤.|jest teraz w ciąży, ojciec: ¤.
+1377|has had babies by ¤.|ma młode, ojciec: ¤.
+1378|¤ said yes: ¤ is now pregnant by ¤.|¤ mówi tak: ¤ jest teraz w ciąży, ojciec: ¤.
+1379|¤ said yes: ¤ has had babies by ¤.|¤ mówi tak: ¤ ma młode, ojciec: ¤.
+1380|This request no longer exists.|Tej prośby już nie ma.
+1381|Not possible right now: ¤ from ¤ only has care ¤/10.|Teraz się nie da: ¤ (hodowca: ¤) ma dopiero opiekę ¤/10.
+1382|¤ is no longer free|¤ nie jest już wolny
+1383|Not possible right now: ¤.|Teraz się nie da: ¤.
+1384|¤ is already promised to someone.|¤ jest już komuś obiecany.
+1385|Request declined.|Prośba odrzucona.
+1386|Agreed! ¤ will be mated as soon as ¤ opens the game.|Zgoda! ¤ – krycie nastąpi, gdy ¤ otworzy grę.
+1387|Request withdrawn.|Prośba wycofana.
+1388|Request not possible right now: ¤: ¤.|Prośba teraz niemożliwa: ¤: ¤.
+1389|Already requested.|Prośba już wysłana.
+1390|You already have 5 open requests for ¤.|Masz już 5 otwartych próśb dla: ¤.
+1391|Both pets need care 10/10.|Oba zwierzęta potrzebują opieki 10/10.
+1392|¤ males free|wolne samce: ¤
+1393|¤ females free|wolne samice: ¤
+1394|Search breeder or pet|Szukaj hodowcy lub zwierzęcia
+1395|All breeds|Wszystkie rasy
+1396|Your barn|Twoja zagroda
+1397|online|online
+1398|1 online|1 online
+1399|Requested|Wysłano prośbę
+1400|Request|Poproś
+1401|Your pets|Twoje zwierzęta
+1402|All other breeders|Wszyscy inni hodowcy
+1403|All other breeders (¤)|Wszyscy inni hodowcy (¤)
+1404|Breeders (¤)|Hodowcy (¤)
+1405|Show more breeders|Pokaż więcej hodowców
+1406|Nothing found.|Nic nie znaleziono.
+1407|is related to ¤ (siblings)|jest spokrewnione z ¤ (rodzeństwo)
+1408|is the child of ¤|to dziecko: ¤
+1409|is the father of|to ojciec:
+1410|is the mother of|to matka:
+1411|Blocked for random matings. You can still send requests yourself.|Zablokowany dla losowania. Nadal możesz sam wysyłać prośby.
+1412|¤ is searching:|¤ szuka partnerki:
+1413|Others can get him as a random father. You can still send a request. Whatever works first counts.|Inni mogą go wylosować jako ojca. Mimo to możesz wysłać prośbę. Liczy się to, co uda się pierwsze.
+1414|No suitable male is free right now.|Teraz nie ma wolnego odpowiedniego samca.
+1415|No suitable female is free right now.|Teraz nie ma wolnej odpowiedniej samicy.
+1416|Random father|Losowy ojciec
+1417|Let him search again|Niech znów szuka
+1418|Stop searching (block)|Nie szukaj więcej (zablokuj)
+1419|Not possible right now (¤)|Teraz niemożliwe (¤)
+1420|Choose father|Wybierz ojca
+1421|This is mating ¤ of ¤ for|To krycie ¤ z ¤:
+1422|Tap a picture to see the genes.|Dotknij obrazka, by zobaczyć geny.
+1423|Who gets the babies?|Kto dostaje młode?
+1424|No suitable ¤ is free right now.|Teraz nie ma wolnego: ¤.
+1425|Choose mother|Wybierz matkę
+1426|¤ no longer searches. You can still send requests.|¤ już nie szuka. Nadal możesz sam wysyłać prośby.
+1427|¤ is searching again.|¤ znów szuka.
+1428|still needs care|potrzebuje jeszcze opieki
+1429|You don't have to do anything. When another breeder mates their female, the game can draw|Nie musisz nic robić. Gdy inny hodowca kryje swoją samicę, gra może wylosować
+1430|as the father.|jako ojca.
+1431|¤ is searching|¤ szuka
+1432|The first 2 matings are random. From the 3rd you choose the mother yourself.|Pierwsze 2 krycia są losowe. Od 3. sam wybierasz matkę.
+1433|So far ¤ of ¤ matings|Dotąd krycia: ¤ z ¤
+1434|¤ still needs care|¤ potrzebuje jeszcze opieki
+1435|¤ no longer searches.|¤ już nie szuka.
+1436|Requests only with care 10/10 (now ¤/10)|Prośby dopiero przy opiece 10/10 (teraz ¤/10)
+1437|Request not possible right now: ¤|Prośba teraz niemożliwa: ¤
+1438|Request mating|Poproś o krycie
+1439|a female|samicy
+1440|a male|samca
+1441|mated ¤ times so far|dotąd krycia: ¤
+1442|For this you need a female of the same species that has already been mated twice. From the 3rd mating you may choose the partner yourself.|Do tego potrzebujesz samicy tego samego gatunku po 2 kryciach. Od 3. krycia możesz sam wybrać partnera.
+1443|For this you need a male of the same species that has already been mated twice. From the 3rd mating you may choose the partner yourself.|Do tego potrzebujesz samca tego samego gatunku po 2 kryciach. Od 3. krycia możesz sam wybrać partnera.
+1444|Too closely related|Zbyt bliskie pokrewieństwo
+1445|can be mated|może być kryte
+1446|Which of your pets should mate with|Które z twoich zwierząt ma być kryte z
+1447|from ¤?|(hodowca: ¤)?
+1448|Retired|Emerytura
+1449|your male|twój samiec
+1450|your female|twoja samica
+1451|1 baby, after the mother's owner has chosen first|1 młode, gdy właściciel matki wybierze pierwszy
+1452|the babies; the father's owner may pick 1 after you've chosen first|młode; właściciel ojca może wybrać 1, gdy ty wybierzesz pierwszy
+1453|would like your male|prosi o twojego samca
+1454|You get 1 baby after the mother's owner has chosen first.|Dostajesz 1 młode, gdy właściciel matki wybierze pierwszy.
+1455|Yes|Tak
+1456|No|Nie
+1457|You get the babies; the father's owner may pick 1 after you've chosen first.|Dostajesz młode; właściciel ojca może wybrać 1, gdy ty wybierzesz pierwszy.
+1458|would like your female|prosi o twoją samicę
+1459|¤ said yes. Mating starts as soon as both pets have care 10/10 and|¤ mówi tak. Krycie nastąpi, gdy oba zwierzęta będą miały opiekę 10/10 i
+1460|is done resting.|skończy odpoczywać.
+1461|from ¤ for|(hodowca: ¤) dla
+1462|pregnant or mated|w ciąży lub po kryciu
+1463|reserved|zarezerwowane
+1464|only from day 4|dopiero od 4. dnia
+1465|already offered|już zaoferowane
+1466|Clear selection|Wyczyść wybór
+1467|Select all except those with|Zaznacz wszystkie oprócz tych z
+1468|You can't sell any pet right now.|Teraz nie możesz sprzedać żadnego zwierzęcia.
+1469|Not possible right now|Teraz niemożliwe
+1470|Nothing selected yet|Jeszcze nic nie zaznaczono
+1471|Tap the pets that should go to the pet shop.|Dotknij zwierząt, które mają trafić do sklepu zoologicznego.
+1472|is a special pet|jest wyjątkowe zwierzę
+1473|are ¤ special pets|są wyjątkowe zwierzęta: ¤
+1474|One special pet is included: ¤|Jest wśród nich wyjątkowe zwierzę: ¤
+1475|¤ special pets are included: ¤|Są wśród nich wyjątkowe zwierzęta (¤): ¤
+1476|Yes, sell|Tak, sprzedaj
+1477|Really sell?|Na pewno sprzedać?
+1478|¤ for a total of|¤ razem za
+1479|The pets go to the pet shop. Anyone can buy them there.|Zwierzęta trafią do sklepu zoologicznego. Każdy może je tam kupić.
+1480|You can't sell these pets right now.|Tych zwierząt nie możesz teraz sprzedać.
+1481|¤ sold. +¤|Sprzedano: ¤. +¤
+1483|This is ¤!|Oto ¤!
+1485|¤ old|wiek: ¤
+1486|¤ × gold|¤ × złoto
+1487|¤ × silver|¤ × srebro
+1489|Painting the picture …|Obrazek się maluje …
+1491|¤'s card|Karta: ¤
+1492|Share|Udostępnij
+1493|This is ¤ from Pfotania 🐾 Play for free: ¤?einladung=¤|To ¤ z Pfotanii 🐾 Zagraj za darmo: ¤?einladung=¤
+1494|Sharing didn't work.|Udostępnianie się nie udało.
+1495|To save: tap “Share”, then “Save image”.|Aby zapisać: dotknij „Udostępnij”, potem „Zachowaj obraz”.
+1496|Take a screenshot to send the card.|Zrób zrzut ekranu, aby wysłać kartę.
+1497|Save image|Zapisz obraz
+1498|The picture could not be painted. Check your internet and try again.|Nie udało się namalować obrazka. Sprawdź internet i spróbuj ponownie.
+1499|in ¤ days|za ¤ dni

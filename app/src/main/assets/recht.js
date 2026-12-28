@@ -117,7 +117,7 @@
     var f = fenster(), c = f.c;
     c.appendChild(el('h3', '', 'Regeln und Datenschutz'));
     [['Impressum', 'impressum.html'], ['Nutzungsbedingungen', 'nutzung.html'], ['Datenschutzerklärung', 'datenschutz.html']].forEach(function (x) {
-      c.appendChild(knopf(x[0], function () { location.href = x[1]; }, true));
+      c.appendChild(knopf(x[0], function () { location.href = window.sprachSeite ? window.sprachSeite(x[1]) : x[1]; }, true));
     });
     (S.blocked || []).forEach(function (u) { c.appendChild(knopf(spieler(u) + ' wieder freigeben', function () { window.blockieren(u); f.zu(); }, true)); });
     c.appendChild(knopf('Schließen', f.zu));
@@ -169,6 +169,13 @@
       };
       malen(); c.appendChild(fz);
     }
+    if (window.sprachKnoepfe) {
+      var sz = el('div'); sz.style.cssText = 'border-top:1px solid var(--l3);padding:11px 2px';
+      var st = el('div'); st.style.cssText = 'display:flex;align-items:center;gap:12px;margin-bottom:8px';
+      var si = el('span', '', '🌐'); si.style.cssText = 'font-size:22px;width:30px;text-align:center'; st.appendChild(si);
+      var sn = el('b', '', 'Sprache'); sn.style.fontSize = '16px'; st.appendChild(sn); sz.appendChild(st);
+      sz.appendChild(window.sprachKnoepfe()); c.appendChild(sz);
+    }
     if (!window.GAST && window.mailFertig && !window.mailFertig()) zeile('✉️', 'E-Mail bestätigen', 'Nötig zum Abstimmen und Verkaufen', function () { zu(); window.mailFenster(); });
     if (window.fehlerMelden) zeile('🛠️', 'Fehler melden', 'Etwas klappt nicht?', function () { zu(); window.fehlerMelden(); });
     zeile('📄', 'Regeln und Datenschutz', 'Nutzung, Datenschutz, Impressum', function () { zu(); window.kontoRecht(); });
@@ -193,7 +200,7 @@
     var f = fenster(), c = f.c, o = c.parentNode; o.id = 'agb'; o.style.zIndex = 998; o.style.background = 'var(--sky)';
     c.appendChild(el('h3', '', 'Bevor es losgeht'));
     c.appendChild(el('p', '', 'Sei freundlich: keine Beleidigungen, nichts Sexuelles oder Gewaltsames, keine privaten Daten, kein Schummeln.'));
-    [['Nutzungsbedingungen lesen', 'nutzung.html'], ['Datenschutzerklärung', 'datenschutz.html']].forEach(function (x) { c.appendChild(knopf(x[0], function () { location.href = x[1]; }, true)); });
+    [['Nutzungsbedingungen lesen', 'nutzung.html'], ['Datenschutzerklärung', 'datenschutz.html']].forEach(function (x) { c.appendChild(knopf(x[0], function () { location.href = window.sprachSeite ? window.sprachSeite(x[1]) : x[1]; }, true)); });
     c.appendChild(knopf('Ich stimme den Nutzungsbedingungen zu', function () { S.agb = 1; try { localStorage.setItem(merk, '1'); } catch (e) {} save(); f.zu(); if (window.askName) askName(); }));
   }
 

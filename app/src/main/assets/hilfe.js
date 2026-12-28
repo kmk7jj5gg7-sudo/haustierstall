@@ -61,6 +61,10 @@
     o.querySelector('[data-z]').onclick = zu;
     var D = [].slice.call(o.querySelectorAll('details')), alle = [].concat.apply([], TEIL.map(function (t) { return t[1]; }));
     var klein = function (s) { return s.toLowerCase().replace(/­/g, ''); }, titel = alle.map(function (x) { return klein(x[1] + ' ' + (x[3] || '')); }), text = alle.map(function (x) { return klein(nur(x[2]())); });
+    if (window.sprText) setTimeout(function () { // andere Sprache: in den angezeigten Texten suchen
+      titel = alle.map(function (x, i) { var s = D[i].querySelector('summary'); return klein((s ? window.sprText(s) : '') + ' ' + window.W(x[3] || '')); });
+      text = D.map(function (d) { return klein(window.sprText(d)); });
+    }, 0);
     o.querySelector('input').oninput = function () {
       var w = klein(this.value).trim().split(/\s+/).filter(Boolean), n = 0;
       // Zuerst Themen, bei denen das Wort im Titel oder in den Stichworten steht, sonst im ganzen Text
@@ -78,7 +82,7 @@
   }
   // Wird es oben zu eng (kleines Handy, grosse Zahlen), macht die Tagesanzeige Platz
   function eng() { var k = document.querySelector('header'); if (!k) return; k.classList.remove('eng'); if (k.scrollWidth > k.clientWidth + 1) k.classList.add('eng'); }
-  var malen = render; render = function () { malen.apply(this, arguments); knopf(); eng(); };
+  var malen = render; render = function () { malen.apply(this, arguments); knopf(); eng(); if (window.SPRACHE && window.SPRACHE !== 'de') setTimeout(eng, 0); };
   window.addEventListener('resize', eng);
   setInterval(knopf, 1000); knopf(); eng(); document.addEventListener('DOMContentLoaded', knopf);
 })();

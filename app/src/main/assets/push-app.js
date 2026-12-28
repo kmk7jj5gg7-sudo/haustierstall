@@ -6,7 +6,7 @@
   function speichern(dazu, weg) {
     return doc().get().then(function (s) {
       var l = ((s.exists && s.data().subs) || []).filter(function (x) { return x.endpoint !== weg && (!dazu || x.endpoint !== dazu.endpoint); });
-      if (dazu) l.push(dazu);
+      if (dazu) { dazu.l = window.SPRACHE || 'de'; l.push(dazu); }
       return doc().set({ subs: l.slice(-5) });
     });
   }

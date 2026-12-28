@@ -1,0 +1,573 @@
+1500|from the pet shop|ze sklepu zoologicznego
+1501|(your pet)|(twoje zwierzę)
+1502|another breeder|inny hodowca
+1503|is having babies · dad: ¤|będzie mieć młode · tata: ¤
+1504|Dad: ¤|Tata: ¤
+1505|(with ¤)|(u: ¤)
+1506|can again once ¤'s babies are here|może znów, gdy urodzą się młode: ¤
+1507|is waiting for ¤'s babies|czeka na młode: ¤
+1508|can mate again|może się znów parzyć
+1509|is resting after the birth|odpoczywa po porodzie
+1510|Allow|Zezwól
+1511|needs care 10, has ¤|potrzebuje opieki 10, ma ¤
+1512|you choose|wybierasz ty
+1513|partner is random|partner losowy
+1514|is chosen at random|losowany
+1515|¤ of ¤ · you choose|¤ z ¤ · wybierasz ty
+1516|¤ of ¤ · partner is random|¤ z ¤ · partner losowy
+1517|¤ of ¤ · is chosen at random|¤ z ¤ · losowany
+1518|Sun|Nd
+1519|Mon|Pn
+1520|Tue|Wt
+1521|Wed|Śr
+1522|Thu|Cz
+1523|Fri|Pt
+1524|Sat|So
+1525|Tomorrow|Jutro
+1526|Tap a day to see the pets.|Dotknij dnia, by zobaczyć zwierzęta.
+1527|Babies coming soon|Wkrótce młode
+1528|Can now|Może teraz
+1529|Resting|Odpoczywa
+1530|Not ready yet|Jeszcze nie gotowe
+1531|No pet is available for mating right now.|Teraz nie ma zwierzęcia do krycia.
+1532|Still too young (mating from ¤ months): ¤|Jeszcze za młode (krycie od ¤ mies.): ¤
+1533|Retired from breeding: ¤|Na emeryturze hodowlanej: ¤
+1534|The rest only gets shorter on days when you open the game.|Odpoczynek skraca się tylko w dni, gdy zaglądasz do gry.
+1535|Mating calendar|Kalendarz kryć
+1536|babies coming · ❤️ can again|będą młode · ❤️ może znów
+1537|Mating allowed|Krycie dozwolone
+1538|your pets|twoje zwierzęta
+1539|your game|twoją grę
+1540|Email|E-mail
+1541|Password (min. 6 characters)|Hasło (min. 6 znaków)
+1542|Secure ¤|Zabezpiecz ¤
+1543|¤ With a free account nothing gets lost, not even on a new phone. Everything you have stays with you.|¤ Z darmowym kontem nic nie przepadnie, nawet na nowym telefonie. Zachowasz wszystko, co masz.
+1544|Create account|Załóż konto
+1545|I already have an account|Mam już konto
+1546|With a free account nothing gets lost, not even on a new phone. Everything you have stays with you.|Z darmowym kontem nic nie przepadnie, nawet na nowym telefonie. Zachowasz wszystko, co masz.
+1547|Your account has been created.|Twoje konto zostało założone.
+1548|Your guest pet will be lost. Sign in anyway?|Twoje zwierzę gościa przepadnie. Mimo to zalogować?
+1549|You need an account for tournaments.|Do turniejów potrzebujesz konta.
+1550|You need an account to vote.|Do głosowania potrzebujesz konta.
+1551|You need an account to sell.|Do sprzedaży potrzebujesz konta.
+1552|You need an account to sell and reserve.|Do sprzedaży i rezerwacji potrzebujesz konta.
+1553|You need an account for more pets.|Na więcej zwierząt potrzebujesz konta.
+1554|You need an account for mating.|Do krycia potrzebujesz konta.
+1555|You need an account to report.|Do zgłaszania potrzebujesz konta.
+1556|You need an account for ideas.|Do pomysłów potrzebujesz konta.
+1557|You need an account to visit other breeders.|Aby odwiedzać innych hodowców, potrzebujesz konta.
+1558|You need an account to meet other breeders.|Aby spotykać innych hodowców, potrzebujesz konta.
+1559|You're playing as a guest|Grasz jako gość
+1560|Without an account your pet can get lost.|Bez konta twoje zwierzę może przepaść.
+1561|Secure|Zabezpiecz
+1562|Come back tomorrow.|Wróć jutro.
+1563|¤ more days.|Jeszcze ¤ dni.
+1564|¤ is available from your game day ¤. Come back tomorrow.|¤ – od twojego ¤. dnia gry. Wróć jutro.
+1565|¤ is available from your game day ¤. ¤ more days.|¤ – od twojego ¤. dnia gry. Jeszcze ¤ dni.
+1566|only works once your email is confirmed.|działa dopiero po potwierdzeniu e-maila.
+1567|Please confirm your email once. Otherwise you can't vote or sell pets to other breeders.|Potwierdź raz swój e-mail. Inaczej nie możesz głosować ani sprzedawać zwierząt innym hodowcom.
+1568|Tap the link in the email. Check your spam folder too.|Dotknij linku w e-mailu. Sprawdź też folder spam.
+1569|We'll send you an email with a link. Just tap it.|Wyślemy ci e-mail z linkiem. Wystarczy go dotknąć.
+1570|Confirm email|Potwierdź e-mail
+1571|only works once your email is confirmed. This keeps the game fair for everyone.|działa dopiero po potwierdzeniu e-maila. Dzięki temu gra jest uczciwa dla wszystkich.
+1572|Send email|Wyślij e-mail
+1573|I've tapped the link|Link już dotknięty
+1574|Please confirm your email once. Otherwise you can't vote or sell pets to other breeders. This keeps the game fair for everyone.|Potwierdź raz swój e-mail. Inaczej nie możesz głosować ani sprzedawać zwierząt innym hodowcom. Dzięki temu gra jest uczciwa dla wszystkich.
+1575|Send email again|Wyślij e-mail ponownie
+1576|The email is on its way. You can send it again in ¤ seconds.|E-mail jest w drodze. Ponownie wyślesz za ¤ s.
+1577|The email is on its way. Tap the link in it. Check your spam folder too.|E-mail jest w drodze. Dotknij linku w nim. Sprawdź też folder spam.
+1578|Not confirmed yet. Tap the link in the email first.|Jeszcze niepotwierdzony. Najpierw dotknij linku w e-mailu.
+1579|No internet connection.|Brak połączenia z internetem.
+1580|Your email is confirmed. Thank you!|Twój e-mail jest potwierdzony. Dziękujemy!
+1581|Selling and reserving|Sprzedaż i rezerwacja
+1585|Everything starts from the beginning …|Wszystko zaczyna się od nowa …
+1590|¤ new pets for testing|nowe zwierzęta do testów: ¤
+1591|Your pets are back.|Twoje zwierzęta wróciły.
+1592|Part of it didn't work.|Część się nie udała.
+1593|Favorites have stayed.|Ulubione zostały.
+1600|Catch the food|Łap karmę
+1601|Up to 3 food|Do 3 karm
+1602|Move the bowl with your finger and catch the food. You get 1 food per 10 points, 3 at most.|Przesuwaj miskę palcem i łap karmę. Za każde 10 punktów dostajesz 1 karmę, najwyżej 3.
+1603|A shoe costs one heart.|But kosztuje jedno serce.
+1604|A bomb ends the game immediately. You keep what you've caught.|Bomba od razu kończy grę. To, co złapiesz, zostaje twoje.
+1605|3 or 5 coins|3 lub 5 monet
+1606|Find the 6 pairs. You get 3 coins for finishing. With 12 tries or fewer it's 5 coins.|Znajdź 6 par. Za ukończenie są 3 monety. Przy najwyżej 12 próbach jest 5 monet.
+1607|Hamster hideout|Kryjówka chomika
+1608|Up to 2 food|Do 2 karm
+1609|Remember the cup with the hamster. Then the cups are shuffled. There are 5 rounds.|Zapamiętaj kubek z chomikiem. Potem kubki się mieszają. Jest 5 rund.
+1610|You get 1 food from 3 correct, and 2 food for all 5.|Od 3 trafień jest 1 karma, za wszystkie 5 są 2 karmy.
+1611|Sort the food|Sortuj karmę
+1612|Swipe the food to the right pet or tap the pet. You have 30 seconds.|Przesuń karmę do właściwego zwierzęcia albo dotknij zwierzęcia. Masz 30 sekund.
+1613|10 correct: 1 food, 20 correct: 2 food. A mistake costs one point.|10 trafień: 1 karma, 20 trafień: 2 karmy. Błąd kosztuje jeden punkt.
+1615|Then there are no coins for memory today.|Wtedy dziś nie będzie monet za memory.
+1616|You get what you've achieved so far.|Dostajesz to, co udało się dotąd.
+1617|End round?|Zakończyć rundę?
+1618|Then there are no coins for memory today. You can play again tomorrow.|Wtedy dziś nie będzie monet za memory. Jutro możesz zagrać znowu.
+1619|Keep playing|Graj dalej
+1620|End|Zakończ
+1621|You get what you've achieved so far. You can play again tomorrow.|Dostajesz to, co udało się dotąd. Jutro możesz zagrać znowu.
+1622|Ended|Zakończone
+1623|Mini-games|Minigry
+1624|Again tomorrow|Znów jutro
+1625|You can play each game once a day.|W każdą grę możesz zagrać raz dziennie.
+1626|Played for today. More tomorrow.|Na dziś zagrane. Ciąg dalszy jutro.
+1627|Who is the food for?|Dla kogo jest karma?
+1628|Start game|Zacznij grę
+1629|point|punkt
+1630|¤ of 5 correct|¤ z 5 dobrze
+1631|¤ correct|dobrze: ¤
+1632|Done in ¤ tries|Udało się, próby: ¤
+1633|Nothing won today, sorry|Dziś niestety bez wygranej
+1634|You can play again tomorrow.|Jutro możesz zagrać znowu.
+1635|More mini-games|Inne minigry
+1636|Move the bowl with your finger|Przesuwaj miskę palcem
+1637|No hearts left|Brak serc
+1638|Boom! That was a bomb|Bum! To była bomba
+1639|Card|Karta
+1640|Find the matching pets|Znajdź takie same zwierzęta
+1641|Memory|Memory
+1642|Pairs ¤/6|Pary ¤/6
+1643|Tries ¤|Próby ¤
+1644|All pairs found!|Wszystkie pary znalezione!
+1645|Cup|Kubek
+1647|All found!|Wszystko znalezione!
+1648|Well spotted!|Dobre oko!
+1649|Too bad!|Szkoda!
+1650|Hideout|Kryjówka
+1651|Round ¤/5|Runda ¤/5
+1652|Remember the cup with the hamster|Zapamiętaj kubek z chomikiem
+1653|Watch closely …|Patrz uważnie …
+1656|Which cup is the hamster under?|Pod którym kubkiem jest chomik?
+1657|Right, there it is!|Tak, tu jest!
+1658|Empty, sorry|Niestety pusto
+1659|Swipe the food to the right pet|Przesuń karmę do właściwego zwierzęcia
+1660|Time is up!|Czas minął!
+1661|Female dog|Suczka
+1662|from two breeds|z dwóch ras
+1663|with white fur|z białym futrem
+1664|with 2 or more colors|z 2 lub więcej kolorami
+1665|of rarity Rare or better|o rzadkości co najmniej „Rzadkie”
+1666|Breeding task done: +¤|Zlecenie hodowlane wykonane: +¤
+1667|baby (¤)|młode (¤)
+1668|Baby|Młode
+1669|Breed a ¤|Wyhoduj ¤
+1670|1 baby, any species|1 młode, dowolny gatunek
+1671|only today|tylko dziś
+1672|One moment, your game is loading.|Chwileczkę, gra się wczytuje.
+1673|Done!|Udało się!
+1674|¤ of ¤ born|urodzone: ¤ z ¤
+1675|Done! +¤|Udało się! +¤
+1676|Reward: ¤|Nagroda: ¤
+1677|Find suitable parents|Szukaj pasujących rodziców
+1678|Task of the week|Zlecenie tygodnia
+1679|Completed in total:|Łącznie wykonane:
+1680|3 new tasks every Monday.|W każdy poniedziałek 3 nowe zlecenia.
+1681|Babies born in your barn count.|Liczą się młode urodzone w twojej zagrodzie.
+1682|is already expecting babies|już spodziewa się młodych
+1683|rests ¤ more day|odpoczywa jeszcze ¤ dzień
+1684|rests ¤ more days|odpoczywa jeszcze ¤ dni
+1685|ready|gotowe
+1686|good match|pasuje
+1687|ready · good match|gotowe · pasuje
+1688|¤ · good match|¤ · pasuje
+1689|You don't have a suitable adult pet right now. You can find new pets in the pet shop or from other breeders.|Nie masz teraz odpowiedniego dorosłego zwierzęcia. Nowe znajdziesz w sklepie zoologicznym lub u innych hodowców.
+1690|For a baby from two breeds, mom and dad need to be different breeds.|Aby młode było z dwóch ras, mama i tata muszą być różnych ras.
+1691|Other parents can also have a suitable baby. There's always some luck involved.|Inni rodzice też mogą mieć pasujące młode. Zawsze potrzeba trochę szczęścia.
+1692|Suitable parents|Pasujący rodzice
+1693|today until 20:00|dziś do 20:00
+1694|until tomorrow, 20:00|do jutra, 20:00
+1695|until Sun, 20:00|do nd, 20:00
+1697|until Sun, ¤|do nd, ¤
+1698|1 vote|1 głos
+1699|Congratulations!|Serdeczne gratulacje!
+1700|Congratulated|Pogratulowano
+1701|Congratulate|Gratuluj
+1702|Visit|Odwiedź
+1703|Last week's winner|Zwycięzca zeszłego tygodnia
+1704|by ¤ · 1 vote · 🎉 ¤|od: ¤ · 1 głos · 🎉 ¤
+1705|by ¤ · 1 vote|od: ¤ · 1 głos
+1706|by ¤ · ¤ votes · 🎉 ¤|od: ¤ · ¤ [2:głos/głosy/głosów] · 🎉 ¤
+1707|by ¤ · ¤ votes|od: ¤ · ¤ [2:głos/głosy/głosów]
+1708|Is taking part this week. Good luck!|Bierze udział w tym tygodniu. Powodzenia!
+1709|Enter a pet. The other breeders vote.|Zgłoś zwierzę. Inni hodowcy głosują.
+1710|Enter pet|Zgłoś zwierzę
+1711|Who do you choose this week?|Kogo wybierasz w tym tygodniu?
+1712|Chosen|Wybrane
+1713|You've already voted.|Twój głos już jest oddany.
+1714|The winner is decided on Sunday at 20:00.|W niedzielę o 20:00 poznamy zwycięzcę.
+1715|Give ¤ my vote|Mój głos: ¤
+1716|Tap a pet|Dotknij zwierzęcia
+1717|You have one vote per week.|Masz jeden głos na tydzień.
+1718|No other breeder has entered a pet yet. Check back later.|Żaden inny hodowca nie zgłosił jeszcze zwierzęcia. Zajrzyj później.
+1719|The winner gets ¤ 🍪.|Zwycięzca dostaje ¤ 🍪.
+1720|You can vote all week, until Sunday at 20:00.|Głosować możesz cały tydzień, do niedzieli do 20:00.
+1721|Your vote has been counted!|Twój głos został policzony!
+1722|Congratulations sent!|Gratulacje wysłane!
+1723|This breeder isn't here right now.|Tego hodowcy teraz nie ma.
+1724|You don't have a pet right now.|Nie masz teraz zwierzęcia.
+1725|Who would you like to enter?|Kogo chcesz zgłosić?
+1726|One pet per week. You can't swap it afterwards.|Jedno zwierzę na tydzień. Potem nie można go zamienić.
+1727|¤ is entered!|¤ – zgłoszone!
+1728|1 breeder|1 hodowca
+1729|¤ is pet of the week! Congratulations, 1 breeder voted for your pet. You get ¤ 🍪 treats.|¤ to zwierzę tygodnia! Gratulacje, na twoje zwierzę zagłosował 1 hodowca. Dostajesz ¤ 🍪 przysmaków.
+1730|¤ is pet of the week! Congratulations, ¤ breeders voted for your pet. You get ¤ 🍪 treats.|¤ to zwierzę tygodnia! Gratulacje, liczba głosujących hodowców: ¤. Dostajesz ¤ 🍪 przysmaków.
+1731|Dad|Tata
+1732|Dad again|Znów tata
+1733|Mom again|Znów mama
+1734|Dad for the first time|Pierwszy raz tata
+1735|Mom for the first time|Pierwszy raz mama
+1736|Learned a new trick|Nowa sztuczka
+1737|Completely happy|Pełnia szczęścia
+1738|Care 10 of 10|Opieka 10 z 10
+1739|Now ¤ is an adult|¤ jest już dorosłe
+1740|Delete|Usuń
+1741|The best moments will soon be here.|Wkrótce będą tu najpiękniejsze chwile.
+1742|Diary|Dziennik
+1743|Write your own entry|Napisz własny wpis
+1744|You can't have more than 20 own entries. Delete an old one first.|Możesz mieć najwyżej 20 własnych wpisów. Najpierw usuń stary.
+1745|For example: Today we played for a long time.|Na przykład: Dziś długo się bawiliśmy.
+1746|What did ¤ experience?|Co się wydarzyło? (¤)
+1747|Only you can read your entries. If you give the pet away, they are gone.|Tylko ty możesz czytać swoje wpisy. Gdy oddasz zwierzę, przepadną.
+1748|Write something first.|Najpierw coś napisz.
+1749|Saved|Zapisane
+1750|Delete entry?|Usunąć wpis?
+1751|It will be gone for good.|Zniknie na zawsze.
+1752|Win food|Wygraj karmę
+1753|all done|wszystko zrobione
+1754|¤ of 3 done|gotowe: ¤ z 3
+1755|loading …|wczytywanie …
+1756|Enter your pet|Zgłoś swoje zwierzę
+1757|Cast your vote|Oddaj swój głos
+1758|You need an account for this.|Do tego potrzebujesz konta.
+1759|with account|z kontem
+1760|¤ Place ¤ of the week|¤ Miejsce ¤ tygodnia
+1761|1 point|1 punkt
+1762|from Monday|od poniedziałku
+1763|until tomorrow|jeszcze do jutra
+1764|¤ to ¤|¤ do ¤
+1765|The first round starts on Monday. Everyone starts with 0 points.|Pierwsza runda zaczyna się w poniedziałek. Wszyscy startują od 0 punktów.
+1766|Nobody has points yet. Grab first place!|Nikt nie ma jeszcze punktów. Zdobądź pierwsze miejsce!
+1767|You don't have any points this week yet.|Nie masz jeszcze punktów w tym tygodniu.
+1768|¤ more and you'll overtake ¤!|Jeszcze ¤ i wyprzedzisz: ¤!
+1769|You're in the lead!|Prowadzisz!
+1770|Tournament place 1, 2, 3|Turniej: miejsce 1, 2, 3
+1771|New litter|Nowy miot
+1772|New breed in the album|Nowa rasa w albumie
+1773|All pets cared for (once a day)|Wszystkie zwierzęta zadbane (1× dziennie)
+1774|How to get points|Jak zdobyć punkty
+1775|Place ¤|Miejsce ¤
+1776|What you can win|Co można wygrać
+1777|You also get a badge in your profile. Everyone can see it for a week. A new round starts every Monday.|Do tego dostajesz odznakę w profilu. Przez tydzień widzą ją wszyscy. W każdy poniedziałek zaczyna się nowa runda.
+1778|¤ Place ¤ in the ranking of the week with ¤! Congratulations! You get ¤ 🍪 treats and a badge in your profile.|¤ Miejsce ¤ w rankingu tygodnia, wynik: ¤! Gratulacje! Dostajesz ¤ 🍪 przysmaków i odznakę w profilu.
+1779|you are in place ¤|zajmujesz miejsce ¤
+1780|new every week|co tydzień nowe
+1781|Ranking|Ranking
+1782|How Pfotania works|Jak działa Pfotania
+1783|Guide in 6 steps|Poradnik w 6 krokach
+1784|Test phase|Faza testów
+1785|Everyone starts over at the app launch|Przy starcie aplikacji wszyscy zaczynają od nowa
+1786|Read|Czytaj
+1787|Needed to vote and sell|Potrzebne do głosowania i sprzedaży
+1788|Open|Otwórz
+1789|Short survey|Krótka ankieta
+1790|3 questions, just tap|3 pytania, wystarczy dotknąć
+1791|Notes for you|Wskazówki dla ciebie
+1792|Read them whenever you like|Czytaj, kiedy chcesz
+1793|Notes|Wskazówki
+1794|All read|Wszystko przeczytane
+1795|Beginner|Początkujący
+1796|Animal friend|Przyjaciel zwierząt
+1797|Hobby breeder|Hodowca hobbysta
+1798|Experienced breeder|Doświadczony hodowca
+1799|Pro breeder|Zawodowy hodowca
+1800|Master breeder|Mistrz hodowli
+1801|Legend|Legenda
+1802|¤ more point to “¤”|Jeszcze ¤ punkt do „¤”
+1803|¤ more points to “¤”|Jeszcze ¤ [1:punkt/punkty/punktów] do „¤”
+1804|You've reached the highest level!|Masz już najwyższy poziom!
+1805|You are here|Jesteś tutaj
+1806|from ¤|od ¤
+1807|All pets fed twice, played with and petted|Wszystkie zwierzęta 2× nakarmione, pobawione i pogłaskane
+1808|+2 per day|+2 dziennie
+1809|New litter in your barn|Nowy miot w twojej zagrodzie
+1810|Tournament place 1, 2, 3 (from 3 participants)|Turniej: miejsce 1, 2, 3 (od 3 uczestników)
+1811|Your level|Twój poziom
+1812|You never lose points. You get 10 🍪 for every new level.|Punktów nigdy nie tracisz. Za każdy nowy poziom jest 10 🍪.
+1813|All pets cared for! +2|Wszystkie zwierzęta zadbane! +2
+1814|New level: ¤! +¤ 🍪|Nowy poziom: ¤! +¤ 🍪
+1815|My level|Mój poziom
+1818|died|umarło
+1819|Half-siblings|Rodzeństwo przyrodnie
+1820|Siblings|Rodzeństwo
+1821|Half-siblings · ¤|Rodzeństwo przyrodnie · ¤
+1822|Siblings · ¤|Rodzeństwo · ¤
+1823|This pet|To zwierzę
+1824|Litter from ¤|Miot z ¤
+1825|Litter without date|Miot bez daty
+1826|¤ baby · dad: ¤|¤ młode · tata: ¤
+1827|¤ babies · dad: ¤|młode: ¤ · tata: ¤
+1828|born on ¤|ur. ¤
+1829|The litter of ¤ and ¤, born on ¤|Miot: ¤ i ¤, ur. ¤
+1830|The litter of ¤ and ¤|Miot: ¤ i ¤
+1831|Older siblings|Starsze rodzeństwo
+1832|¤'s litter|Miot: ¤
+1833|Younger siblings|Młodsze rodzeństwo
+1834|All of ¤'s litters|Wszystkie mioty: ¤
+1835|Siblings (¤)|Rodzeństwo (¤)
+1837|child|dziecko
+1838|children|dzieci
+1839|breeders|hodowców
+1840|with ¤|u: ¤
+1841|grandchildren|wnuki
+1842|Grandchildren (¤)|Wnuki (¤)
+1843|No babies of its own yet|Jeszcze bez własnych młodych
+1844|No babies of its own yet (¤)|Jeszcze bez własnych młodych (¤)
+1845|Best placement|Najlepsze miejsce
+1846|Rarest fur|Najrzadsze futro
+1847|Descendants of ¤|Potomkowie: ¤
+1848|¤ · ¤ grandchildren · with ¤|¤ · wnuki: ¤ · u: ¤
+1849|Tap a pet to look at it|Dotknij zwierzęcia, by je obejrzeć
+1850|¤ · ¤ grandchildren|¤ · wnuki: ¤
+1851|Done|Zrobione
+1852|Possible now|Teraz możliwe
+1853|fed twice|2× nakarmione
+1854|1 of 2, ¤|1 z 2, ¤
+1855|Bowl missing|Brak miski
+1856|Food missing|Brak karmy
+1857|2nd time possible|możliwe 2. raz
+1858|possible now|teraz możliwe
+1859|clean until midnight|czyste do północy
+1860|from care 10/10|od opieki 10/10
+1861|tap to allow|dotknij, by zezwolić
+1862|until the babies are here|do narodzin młodych
+1863|from ¤ months|od ¤ mies.
+1865|Care|Pielęgnacja
+1866|Sale|Sprzedaż
+1867|None yet. Enter your pet under “Tournaments”.|Jeszcze nic. Zgłoś zwierzę w „Turniejach”.
+1868|Cups and ribbons|Puchary i wstęgi
+1869|practiced today|dziś ćwiczone
+1870|practice now|ćwicz teraz
+1871|the mother|matkę
+1872|the father|ojca
+1873|You may now choose the mother yourself|Możesz teraz sam wybrać matkę
+1874|You may now choose the father yourself|Możesz teraz sam wybrać ojca
+1875|From the 3rd mating you choose the mother yourself|Od 3. krycia matkę wybierasz sam
+1876|From the 3rd mating you choose the father yourself|Od 3. krycia ojca wybierasz sam
+1877|Reserved for|Zarezerwowane dla
+1878|¤ of 10|¤ z 10
+1879|Dirty|Brudne
+1880|¤ h left|jeszcze ¤ godz.
+1882|Frame, sign, background and jewelry|Ramka, tabliczka, tło i ozdoby
+1885|¤: ¤ is still missing.|¤: brakuje jeszcze: ¤.
+1886|¤ is cared for!|¤ – zadbane!
+1887|Do everything|Zrób wszystko
+1888|Practice tricks|Ćwicz sztuczki
+1889|View family|Zobacz rodzinę
+1890|Share picture|Udostępnij obrazek
+1891|Tap outside to close|Dotknij obok, by zamknąć
+1892|Gift collected|Prezent odebrany
+1893|Your gift is waiting|Twój prezent czeka
+1894|Get it|Odbierz
+1895|Pet quiz|Quiz o zwierzętach
+1896|New questions tomorrow|Jutro nowe pytania
+1897|1 question left|Jeszcze 1 pytanie
+1898|¤ questions left|Jeszcze ¤ [1:pytanie/pytania/pytań]
+1899|1 question left, 5 🪙 per correct one|Jeszcze 1 pytanie, 5 🪙 za poprawną
+1900|¤ questions left, 5 🪙 per correct one|Jeszcze ¤ [1:pytanie/pytania/pytań], 5 🪙 za poprawną
+1901|Care for pets|Zadbaj o zwierzęta
+1902|All done for today|Na dziś wszystko zrobione
+1903|Second meal ¤|Drugi posiłek ¤
+1904|later|później
+1905|Everyone is happy|Wszystkie są szczęśliwe
+1906|1 pet is waiting for you|Czeka na ciebie 1 zwierzę
+1907|¤ pets are waiting for you|Czekają na ciebie zwierzęta: ¤
+1908|Entered, start at ¤:00|Zgłoszone, start o ¤:00
+1909|You need an adult dog for this|Do tego potrzebujesz dorosłego psa
+1910|Enter your dog, start at ¤:00|Zgłoś psa, start o ¤:00
+1911|Wash a dog first|Najpierw umyj psa
+1912|Closed today|Dziś zamknięte
+1913|from midnight|od północy
+1914|You need a pet for this|Do tego potrzebujesz zwierzęcia
+1915|Enter and vote|Zgłoś i zagłosuj
+1916|Cast your votes|Oddaj swoje głosy
+1917|Enter a pet|Zgłoś zwierzę
+1918|1 pet entered|zgłoszone: 1 zwierzę
+1919|¤ pets entered|zgłoszone zwierzęta: ¤
+1920|Decided at 22:00|Rozstrzygnięcie o 22:00
+1921|See who has won|Zobacz, kto wygrał
+1922|from 22:00|od 22:00
+1923|¤'s babies|Młode: ¤
+1924|Press and hold a pet for the quick menu|Przytrzymaj zwierzę, by otworzyć szybkie menu
+1925|How it works|Jak to działa
+1926|a frame|ramkę
+1927|a name sign|tabliczkę z imieniem
+1928|a background|tło
+1929|Jewelry|Ozdoby
+1930|new jewelry|nową ozdobę
+1931|Signs|Tabliczki
+1932|Tournament win|Zwycięstwo w turnieju
+1933|Preview, not bought yet|Podgląd, jeszcze nie kupione
+1934|This is how it looks. Not bought yet.|Tak to wygląda. Jeszcze nie kupione.
+1935|Backgrounds|Tła
+1936|¤ is showing a photo of its own right now. Jewelry is only for the drawings.|¤ pokazuje teraz własne zdjęcie. Ozdoby są tylko dla rysunków.
+1937|¤ is showing a photo of its own right now. Backgrounds are only for the drawings.|¤ pokazuje teraz własne zdjęcie. Tła są tylko dla rysunków.
+1938|Your frame “¤” stays saved.|Twoja ramka „¤” pozostaje zapisana.
+1939|Pass frame|Ramka karnetu
+1940|Bought: ¤|Kupione: ¤
+1941|No frame|Bez ramki
+1942|What should be shown?|Co ma być widoczne?
+1943|Switching is always free. Your frame “¤” stays saved.|Zmiana jest zawsze darmowa. Twoja ramka „¤” pozostaje zapisana.
+1944|Switching is always free.|Zmiana jest zawsze darmowa.
+1945|Bought, hidden right now|Kupione, teraz ukryte
+1946|Bought, visible to everyone|Kupione, widoczne dla wszystkich
+1947|Show|Pokaż
+1948|Hide|Ukryj
+1949|Bought|Kupione
+1950|Only pets that have won a show or a vote get the crown.|Koronę dostają tylko zwierzęta, które wygrały wystawę lub głosowanie.
+1951|No tournament win yet|Jeszcze bez zwycięstwa w turnieju
+1952|Take for free|Weź za darmo
+1953|¤ is showing a photo of its own right now. ¤ is only for the drawings.|¤ pokazuje teraz własne zdjęcie. ¤ – tylko dla rysunków.
+1954|Switching is always free.¤|Zmiana jest zawsze darmowa.¤
+1955|Withdraw the sale offer first.|Najpierw wycofaj ofertę sprzedaży.
+1956|After that you'll have ¤ 🍪 left|Zostanie ci ¤ 🍪
+1957|The old frame|Stara ramka
+1958|The old background|Stare tło
+1959|The old jewelry|Stara ozdoba
+1960|The old sign|Stara tabliczka
+1961|¤ already has “¤”. The old frame will then be gone.|¤ ma już „¤”. Stara ramka wtedy przepadnie.
+1962|¤ already has “¤”. The old background will then be gone.|¤ ma już „¤”. Stare tło wtedy przepadnie.
+1963|¤ already has “¤”. The old jewelry will then be gone.|¤ ma już „¤”. Stara ozdoba wtedy przepadnie.
+1964|¤ already has “¤”. The old sign will then be gone.|¤ ma już „¤”. Stara tabliczka wtedy przepadnie.
+1965|¤ “¤” for ¤?|¤ „¤” dla: ¤?
+1966|¤ now has ¤!|¤ ma teraz ¤!
+1967|Frames, jewelry and more|Ramki, ozdoby i więcej
+1968|Breeder pass|Karnet hodowcy
+1969|for ¤ days|za ¤ dni
+1970|¤ treats from the breeder pass for ¤ days|¤ przysmaków z karnetu hodowcy za ¤ dni
+1971|¤ treats from the breeder pass|¤ przysmaków z karnetu hodowcy
+1972|All pets show the pass frame.|Wszystkie zwierzęta pokazują ramkę karnetu.
+1973|All pets show their own frame again.|Wszystkie zwierzęta znów pokazują własną ramkę.
+1974|Your breeder pass is active.|Twój karnet hodowcy jest aktywny.
+1975|Preview: later this button looks for your purchase at Google or Apple.|Podgląd: później ten przycisk wyszuka twój zakup w Google lub Apple.
+1976|You don't have a pass right now.|Nie masz teraz karnetu.
+1977|Undo cancellation|Cofnij wypowiedzenie
+1978|Cancel subscription|Wypowiedz
+1979|Manage subscription|Zarządzaj subskrypcją
+1980|Preview: in the app, Google Play or the App Store will open here later.|Podgląd: w aplikacji otworzy się tu później Google Play lub App Store.
+1981|End month now|Zakończ miesiąc od razu
+1982|Canceled. The pass runs until ¤.|Wypowiedziano. Karnet działa do ¤.
+1983|The pass continues.|Karnet działa dalej.
+1984|The pass has ended.|Karnet się skończył.
+1985|Canceled. It ends on ¤.|Wypowiedziano. Kończy się ¤.
+1986|It renews on ¤.|Przedłuży się ¤.
+1987|Your pass is active|Twój karnet jest aktywny
+1988|This is how it looks with the pass|Tak to wygląda z karnetem
+1989|Show on all|Pokaż u wszystkich
+1990|Off for all|Wyłącz u wszystkich
+1991|Currently on ¤ of ¤ pets. You can change it for each pet via 🖼️. Bought frames stay saved.|Teraz u ¤ z ¤ zwierząt. Pojedynczo zmienisz to przy zwierzęciu przez 🖼️. Kupione ramki pozostają zapisane.
+1992|¤ treats every day|¤ przysmaków codziennie
+1993|You get missed days the next time you open the game|Opuszczone dni dostaniesz przy następnym otwarciu
+1994|Golden paw badge|Złota odznaka z łapą
+1995|Shown next to your name, everyone sees it|Przy twojej nazwie, widzą ją wszyscy
+1996|Pass frame for all your pets|Ramka karnetu dla wszystkich zwierząt
+1997|On or off for each pet, your bought frame stays|Włącz lub wyłącz przy każdym zwierzęciu, kupiona ramka zostaje
+1998|Turn on as a preview|Włącz na próbę
+1999|Restore purchases|Przywróć zakupy
+2000|Preview, only you see this.|Podgląd, widzisz to tylko ty.
+2001|Nothing is paid here. Others can't see the badge and pass frame yet.|Tu nic się nie płaci. Odznaki i ramki karnetu inni jeszcze nie widzą.
+2002|The pass gives no advantages in tournaments.|Karnet nie daje przewagi w turniejach.
+2003|per month|miesięcznie
+2004|The subscription runs for 1 month and renews automatically for 1 month at a time for ¤ until you cancel. You can cancel at any time in Google Play or the App Store. The pass then stays until the end of the paid month. You keep your treats.|Subskrypcja trwa 1 miesiąc i przedłuża się automatycznie o kolejny miesiąc za ¤, dopóki jej nie wypowiesz. Wypowiedzieć możesz w każdej chwili w Google Play lub App Store. Karnet działa wtedy do końca opłaconego miesiąca. Przysmaki zostają twoje.
+2005|Terms of use|Regulamin
+2006|Privacy policy|Polityka prywatności
+2007|active|aktywny
+2008|Preview, only you|Podgląd, tylko ty
+2013|No internet|Brak internetu
+2014|Please turn on the internet.|Włącz internet.
+2015|Try again|Spróbuj ponownie
+2016|This email already has an account. Tap “Sign in”.|Ten e-mail ma już konto. Dotknij „Zaloguj się”.
+2017|The email address isn't correct.|Adres e-mail jest nieprawidłowy.
+2018|The password needs at least 6 characters.|Hasło musi mieć co najmniej 6 znaków.
+2019|Email or password is wrong.|E-mail lub hasło jest nieprawidłowe.
+2022|Get your first pet and look after it. Free and without signing up.|Weź swoje pierwsze zwierzę i dbaj o nie. Za darmo i bez rejestracji.
+2023|Play now|Graj od razu
+2024|Please note our|Obowiązują nasze:
+2025|Legal notice|Dane wydawcy
+2026|This only works with an account right now. It's free.|Teraz działa to tylko z kontem. Jest darmowe.
+2027|Please enter email and password.|Wpisz e-mail i hasło.
+2028|This email already has an account. Use another one or tap “I already have an account” below.|Ten e-mail ma już konto. Użyj innego albo dotknij niżej „Mam już konto”.
+2029|Please sign in again.|Zaloguj się ponownie.
+2030|Too many emails. Please wait a bit and then try again.|Za dużo e-maili. Poczekaj chwilę i spróbuj ponownie.
+2031|That didn't work. Check your internet.|Nie udało się. Sprawdź internet.
+2032|Create new account|Załóż nowe konto
+2033|Forgot password|Nie pamiętam hasła
+2034|If there is an account, an email for resetting it is on its way.|Jeśli konto istnieje, zaraz przyjdzie e-mail do zmiany hasła.
+2035|Your name|Twoja nazwa
+2036|Sign-up is closed right now|Rejestracja jest teraz zamknięta
+2037|Send request|Wyślij prośbę
+2038|Sign out|Wyloguj się
+2039|Your request has arrived. Once you've been approved, it continues here by itself.|Twoja prośba dotarła. Gdy ktoś ją zatwierdzi, gra ruszy tu sama.
+2040|New breeders are currently approved one by one. Enter your name so we can recognize you.|Nowi hodowcy są teraz zatwierdzani pojedynczo. Wpisz swoją nazwę, by można cię było rozpoznać.
+2041|Names with “Admin” aren't allowed.|Nazwy z „Admin” są niedozwolone.
+2042|Not sent. Please try again.|Nie wysłano. Spróbuj ponownie.
+2043|Really sign out?|Na pewno się wylogować?
+2044|No internet – not signed out|Brak internetu – nie wylogowano
+2046|Welcome to Pfotania! 🐾 Great to have you here. If you have questions, just write to me here. Have fun!|Witaj w Pfotanii! 🐾 Fajnie, że jesteś. Jeśli masz pytania, po prostu napisz tutaj. Miłej zabawy!
+2047|Write message|Napisz wiadomość
+2048|Messages aren't enabled yet.|Wiadomości nie są jeszcze włączone.
+2049|No messages yet. To write, tap someone under “All breeders”.|Jeszcze bez wiadomości. Aby napisać, dotknij kogoś w „Wszyscy hodowcy”.
+2050|¤ new|nowe: ¤
+2051|You:|Ty:
+2052|Unblock ¤|Odblokuj: ¤
+2053|No messages yet.|Jeszcze bez wiadomości.
+2054|Block|Zablokuj
+2055|Report|Zgłoś
+2056|Send|Wyślij
+2057|Really?|Na pewno?
+2058|No connection. The message will be sent once you're online again.|Brak połączenia. Wiadomość zostanie wysłana, gdy wróci internet.
+2059|Not sent. Please try again in a moment.|Nie wysłano. Spróbuj za chwilę ponownie.
+2060|Report ¤|Zgłoś: ¤
+2061|Insult or harassment|Obraza lub nękanie
+2062|Inappropriate name|Niestosowna nazwa
+2063|Advertising or fraud|Reklama lub oszustwo
+2064|Something else|Coś innego
+2065|What happened? (optional)|Co się stało? (opcjonalnie)
+2066|Send report|Wyślij zgłoszenie
+2067|No connection. Please try again later.|Brak połączenia. Spróbuj później.
+2068|Thank you, your report has arrived.|Dziękujemy, zgłoszenie dotarło.
+2069|Reporting isn't enabled yet.|Zgłaszanie nie jest jeszcze włączone.
+2070|¤ is blocked.|¤ – zablokowano.
+2071|¤ is unblocked again.|¤ – odblokowano.
+2074|Delete game|Usuń grę
+2075|Delete account|Usuń konto
+2076|Your account, your coins, messages and offers will be deleted forever. Pets with a photo are deleted completely. Your other pets go to the pet shop without your name. This can't be undone.|Twoje konto, monety, wiadomości i oferty zostaną usunięte na zawsze. Zwierzęta ze zdjęciem zostaną całkiem usunięte. Pozostałe trafią bez twojej nazwy do sklepu zoologicznego. Tego nie można cofnąć.
+2077|Your password to confirm|Twoje hasło dla potwierdzenia
+2078|Delete everything for good|Usuń wszystko na zawsze
+2079|Delete account for good|Usuń konto na zawsze
+2080|Please enter your password.|Wpisz swoje hasło.
+2081|Checking …|Sprawdzanie …
+2082|Deleting …|Usuwanie …
+2083|The password is wrong.|Hasło jest nieprawidłowe.
+2084|Deleting isn't enabled yet. Please write to the address in the legal notice.|Usuwanie nie jest jeszcze włączone. Napisz na adres z danych wydawcy.
+2085|Rules and privacy|Zasady i prywatność
+2086|Settings|Ustawienia
+2087|You're playing as a guest. Secure your pets|Grasz jako gość. Zabezpiecz swoje zwierzęta
+2088|My profile|Mój profil
+2089|how others see you|tak widzą cię inni
+2090|Notifications|Powiadomienia
+2091|on or off|włącz lub wyłącz
+2092|Night mode|Tryb nocny
+2093|Light|Jasny
+2094|Dark|Ciemny
+2095|Like my phone|Jak w telefonie
+2096|Report a problem|Zgłoś błąd
+2097|Something isn't working?|Coś nie działa?
+2098|Terms, privacy, legal notice|Regulamin, prywatność, dane wydawcy
+2099|Before you start|Zanim zaczniesz
+2100|Be kind: no insults, nothing sexual or violent, no private data, no cheating.|Bądź miły: żadnych obelg, treści seksualnych ani przemocy, danych prywatnych ani oszukiwania.
+2101|Read terms of use|Przeczytaj regulamin
+2102|I agree to the terms of use|Akceptuję regulamin
+2103|Report breeder|Zgłoś hodowcę
+2104|Unblock|Odblokuj
+2105|Block breeder|Zablokuj hodowcę
+2106|That didn't work. Please try again in a moment.|Nie udało się. Spróbuj za chwilę ponownie.

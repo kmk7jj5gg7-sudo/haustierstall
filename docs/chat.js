@@ -59,7 +59,7 @@
       var b = el('button', 'b o'); b.style.cssText = 'width:100%;text-align:left;margin-top:6px';
       var n = neu(u);
       b.appendChild(el('div', '', nameOf(u) + (n ? '  •  ' + n + ' neu' : '')));
-      var t = el('div', 'mut', (last[u].from === me ? 'Du: ' : '') + last[u].text);
+      var t = el('div', 'mut', last[u].from === me ? 'Du: ' : ''), lt = el('span', '', last[u].text); lt.setAttribute('translate', 'no'); t.appendChild(lt);
       t.style.cssText = 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400';
       b.appendChild(t);
       b.onclick = function () { open(u); };
@@ -84,7 +84,7 @@
       w.style.cssText = 'margin:6px 0;display:flex;justify-content:' + (mein ? 'flex-end' : 'flex-start');
       var b = el('div');
       b.style.cssText = 'max-width:80%;padding:8px 12px;border-radius:16px;overflow-wrap:anywhere;white-space:pre-wrap;background:' + (mein ? '#1245d6;color:#fff' : 'var(--sky);color:var(--ink)');
-      b.appendChild(el('div', '', m.text));
+      var mt = el('div', '', m.text); mt.setAttribute('translate', 'no'); b.appendChild(mt);
       var z = el('div', '', zeit(m.t)); z.style.cssText = 'font-size:10px;opacity:.7;text-align:right'; b.appendChild(z);
       w.appendChild(b); l.appendChild(w);
     });
