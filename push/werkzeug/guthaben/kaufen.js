@@ -38,7 +38,7 @@
     w.onclick = function () {
       if (!alle() || w.disabled) return; w.disabled = true; w.textContent = 'Einen Moment …';
       if (j3) { S.k18 = Date.now(); save(); } // die Frage nach dem Alter kommt nur einmal je Konto
-      kennung(UID).then(function (k) { merk('ja', { w: p[0], t: Date.now(), v: FASSUNG, j: S.k18 }); zu(); app().kaufen(p[0], UID, k); }).catch(function () { zu(); toast('Das hat nicht geklappt. Bitte versuch es noch einmal.'); });
+      kennung(UID).then(function (k) { merk('ja', { w: p[0], t: Date.now(), v: FASSUNG, j: S.k18, p: p[1] }); zu(); app().kaufen(p[0], UID, k); }).catch(function () { zu(); toast('Das hat nicht geklappt. Bitte versuch es noch einmal.'); });
     };
   };
   // ---- Meine Kaeufe: Stand jedes Kaufs und Widerruf. Der Betreiber sieht die letzten Kaeufe von allen. ----
@@ -77,8 +77,9 @@
       firebase.auth().currentUser.getIdToken().then(function (t) { return fetch(window.KAUF_URL.replace(/kauf$/, 'widerruf'), { method: 'POST', headers: { authorization: 'Bearer ' + t, 'content-type': 'application/json' }, body: JSON.stringify({ id: s.x.id }) }); })
         .then(function (r) { return r.json(); }).then(function (r) {
           if (!r.ok) { meineKaeufe(); return toast(r.grund === 'angebrochen' ? 'Von diesem Kauf ist schon etwas verwendet.' : r.grund === 'frist' ? 'Die 14 Tage sind vorbei.' : r.grund === 'erledigt' ? 'Dieser Kauf ist schon widerrufen.' : 'Das hat nicht geklappt. Bitte versuch es später noch einmal.'); }
+          if (r.mail === false) nachholen('widerruf', { id: s.x.id });
           firebase.firestore().collection('ideas').add({ from: UID, name: String(S.pname || 'Züchter').slice(0, 24), text: '[Widerruf] ' + z(s.x.b) + ' Leckerlis, Kauf vom ' + tag(s.d) + '. Bestellung: ' + s.x.o + '. Bitte das Geld in der Play Console zurückgeben.', t: Date.now() }).catch(function () {});
-          var d = auf('Widerruf eingegangen', '<div class="l">Dein Widerruf vom ' + new Date().toLocaleString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr ist bei uns angekommen.</div><div class="l">' + z(s.x.b) + ' Leckerlis, Kauf vom ' + tag(s.d) + '<br>Bestellung: ' + esc(String(s.x.o)) + '</div><div class="l">Du bekommst dein Geld innerhalb von 14 Tagen über Google Play zurück.</div><button class="b big" id="kz">Schließen</button>'); d.querySelector('#kz').onclick = zu;
+          var d = auf('Widerruf eingegangen', '<div class="l">Dein Widerruf vom ' + new Date().toLocaleString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr ist bei uns angekommen.</div><div class="l">' + z(s.x.b) + ' Leckerlis, Kauf vom ' + tag(s.d) + '<br>Bestellung: ' + esc(String(s.x.o)) + '</div><div class="l">Du bekommst dein Geld innerhalb von 14 Tagen über Google Play zurück.</div>' + (r.mail === null ? '' : '<div class="l">Die Bestätigung schicken wir dir auch per E-Mail.</div>') + '<button class="b big" id="kz">Schließen</button>'); d.querySelector('#kz').onclick = zu;
         }).catch(function () { meineKaeufe(); toast('Das hat nicht geklappt. Prüfe dein Internet.'); });
     };
   }
@@ -91,7 +92,7 @@
     if (m.art !== 'ok' || !nr(m)) return toast('Der Kauf hat nicht geklappt. Dir wurde nichts berechnet.');
     if (!UID) return setTimeout(function () { kaufMeldung(m); }, 1000);
     var l = lies('offen', []), ja = lies('ja', null);
-    if (!l.some(function (x) { return nr(x) === nr(m); })) l.push({ store: m.store, token: m.token, id: m.id, z: ja ? ja.t : 0, v: ja ? ja.v : '', j: ja ? ja.j : 0 });
+    if (!l.some(function (x) { return nr(x) === nr(m); })) l.push({ store: m.store, token: m.token, id: m.id, z: ja ? ja.t : 0, v: ja ? ja.v : '', j: ja ? ja.j : 0, w: ja ? ja.w : '', p: ja ? ja.p : '' }); // p = gezeigter Preis fuer die Bestaetigung
     merk('offen', l); melden();
   };
   // Beleg so lange melden, bis die Kaufpruefung geantwortet hat. Erst danach schliesst die App den Kauf ab.
@@ -101,11 +102,20 @@
     u.getIdToken().then(function (t) { return fetch(window.KAUF_URL, { method: 'POST', headers: { authorization: 'Bearer ' + t, 'content-type': 'application/json' }, body: JSON.stringify(x) }); })
       .then(function (r) { return r.json(); }).then(function (r) {
         laeuft = false;
-        if (r.ok) { weg(); if (app()) app().fertig(nr(x)); if (r.neu) toast('🍪 +' + r.b + ' Leckerlis. Danke für deinen Kauf!'); return melden(); }
+        if (r.ok) { weg(); if (r.mail === false) nachholen('kauf', x); if (app()) app().fertig(nr(x)); if (r.neu) toast('🍪 +' + r.b + ' Leckerlis. Danke für deinen Kauf!'); return melden(); }
         if (r.spaeter || r.grund === 'ausweis') { if (r.grund === 'ausstehend') { weg(); return melden(); } throw 0; } // ausstehend: die App meldet sich, wenn bezahlt ist
         weg(); toast('Der Kauf konnte nicht bestätigt werden. Bitte schreib uns über das Kontaktformular.'); melden();
       }).catch(function () { laeuft = false; timer = setTimeout(melden, 30000); });
   }
+  // Bestaetigung per E-Mail kam nicht durch: alle paar Minuten noch einmal darum bitten
+  function nachholen(weg, x) { var l = lies('brief', []); l.push({ a: weg, x: x, n: 0 }); merk('brief', l.slice(-20)); }
+  function briefe() {
+    var l = lies('brief', []), b = l[0], u = firebase.auth().currentUser; if (!b || !u || u.uid !== UID) return;
+    l.shift(); if (++b.n < 300) l.push(b); merk('brief', l);
+    u.getIdToken().then(function (t) { return fetch(window.KAUF_URL.replace(/kauf$/, b.a), { method: 'POST', headers: { authorization: 'Bearer ' + t, 'content-type': 'application/json' }, body: JSON.stringify(b.x) }); })
+      .then(function (r) { return r.json(); }).then(function (r) { if (r.spaeter || r.mail === false || r.grund === 'ausweis') return; merk('brief', lies('brief', []).filter(function (y) { return JSON.stringify(y.x) !== JSON.stringify(b.x) || y.a !== b.a; })); }).catch(function () {});
+  }
+  window.kaufBriefe = briefe; setInterval(function () { if (UID && SYNC) briefe(); }, 300000);
   setInterval(function () { if (UID && !laeuft && lies('offen', []).length) melden(); }, 60000);
   window.addEventListener('online', melden);
   var w = setInterval(function () { if (UID && SYNC) { clearInterval(w); melden(); if (!window.GAST && app() && app().start) app().start(UID); } }, 1000);

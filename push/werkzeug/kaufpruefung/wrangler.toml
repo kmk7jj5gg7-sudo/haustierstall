@@ -14,4 +14,4 @@ APPLE_URL = "https://api.storekit.itunes.apple.com"
 # Neuere Adresse laut Apple (Stand Dez. 2026). Beim Einrichten beide noch einmal nachsehen.
 APPLE_TEST_URL = "https://api.storekit-sandbox.apple.com"
 # Beim Einrichten eintragen: APPLE_KEY_ID, APPLE_ISSUER
-# Geheim, nur ueber "wrangler secret put" oder die Cloudflare-Seite: FIREBASE_KONTO, APPLE_KEY
+# Geheim, nur ueber "wrangler secret put" oder die Cloudflare-Seite: FIREBASE_KONTO, APPLE_KEY, RESEND_KEY (eigener Schluessel, nur Senden, nur pfotania-spiel.de)
