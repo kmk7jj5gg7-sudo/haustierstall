@@ -132,3 +132,15 @@ export function buendeln(liste, sent) {
     : { uid, key: l[0].key, keys: l.map(n => n.key), title: '🏆 Turniere entschieden', body: `Schau dir deine ${l.length} Ergebnisse an.` });
   return raus;
 }
+
+// Nachrichten aus dem Kontaktformular liegen in Stuecken "[Kontakt kennung 1/3] mail\ntext" in ideas: zusammensetzen, unvollstaendige warten bis zum naechsten Lauf
+export function kontaktPost(docs, erledigt, hoechstens = 10) {
+  const g = new Map();
+  for (const d of docs) {
+    const m = /^\[Kontakt (\w{1,8}) (\d{1,2})\/(\d{1,2})\] ([^\n]{0,200})\n([\s\S]*)$/.exec(String(d.text || '')); if (!m || typeof d.from !== 'string') continue;
+    const key = 'kontakt_' + d.from + '_' + m[1]; if (erledigt[key]) continue;
+    const a = g.get(key) || { key, n: +m[3], mail: m[4].trim(), name: String(d.name || 'Ohne Namen').slice(0, 24), t: [] }; a.t[+m[2] - 1] = m[5]; g.set(key, a);
+  }
+  return [...g.values()].filter(a => a.n > 0 && a.t.length === a.n && a.t.filter(x => typeof x === 'string').length === a.n).slice(0, hoechstens)
+    .map(a => ({ key: a.key, mail: /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(a.mail) ? a.mail : undefined, text: `Von: ${a.name}\nE-Mail: ${a.mail}\n\n${a.t.join('')}\n\n----\nDiese Nachricht kommt aus dem Kontaktformular im Impressum. Mit „Antworten“ schreibst du direkt an den Absender.` }));
+}

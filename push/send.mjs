@@ -1,7 +1,7 @@
 // Laeuft alle paar Minuten bei GitHub. Die Protokolle sind oeffentlich: nie Namen, Texte oder Schluessel ausgeben.
 import admin from 'firebase-admin';
 import webpush from 'web-push';
-import { faellig, buendeln } from './events.mjs';
+import { faellig, buendeln, kontaktPost } from './events.mjs';
 
 if (!process.env.FIREBASE_SERVICE_ACCOUNT) { console.log('Noch nicht eingerichtet (Secret fehlt).'); process.exit(0); }
 let konto;
@@ -37,10 +37,10 @@ try {
   if (process.env.RESEND_KEY) {
     const post = lesen(await db.doc('server/mailstate').get()) || {};
     // eigene Domain seit 28.12.2026. Klappt sie einmal nicht, geht es ueber den alten Weg an die Anmeldeadresse, damit keine Meldung verloren geht
-    const mailen = async (subject, text) => {
+    const mailen = async (subject, text, antwort) => {
       let res; for (const [von, an] of [['meldung@pfotania-spiel.de', 'pfotania@web.de'], ['onboarding@resend.dev', 'gossmann-arthur@web.de']]) {
         res = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ from: `Pfotania <${von}>`, to: [an], subject, text }) });
+          body: JSON.stringify({ from: `Pfotania <${von}>`, to: [an], subject, text, ...(antwort ? { reply_to: antwort } : {}) }) });
         if (res.ok) { console.log('E-Mail verschickt ueber', von.split('@')[1]); return res; }
         console.log('E-Mail-Weg', von.split('@')[1], 'Status', res.status);
       }
@@ -61,7 +61,10 @@ try {
           /own email/i.test(m) ? '(Empfaenger ist nicht die Konto-Adresse)' : /api key/i.test(m) ? '(Schluessel)' : /domain/i.test(m) ? '(Absender-Domain)' : '');
       }
     }
-    if (neu.length) await db.doc('server/mailstate').set(packen(post));
+    // Kontaktformular: seit 28.12.2026, 17:56 (Arthur: Ja) zusaetzlich als E-Mail, „Antworten“ geht direkt an den Absender
+    const anfragen = kontaktPost((await db.collection('ideas').where('t', '>', Math.max(now - 7 * 864e5, 1798477200000)).get()).docs.map(x => x.data()), post);
+    for (const a of anfragen) if ((await mailen('Pfotania: Nachricht über das Kontaktformular', a.text, a.mail)).ok) post[a.key] = now;
+    if (neu.length || anfragen.length) await db.doc('server/mailstate').set(packen(post));
   }
   const users = {}, spieler = await alle('players');
   const admins = ['70UWGhoOOsefhZNwZ1leEXUgKly2'].filter(u => spieler[u]); // bekommt Hinweise auf Meldungen
