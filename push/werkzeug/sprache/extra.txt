@@ -209,3 +209,22 @@ Fang alles Futter! Vorbei kostet ein Herz.|Catch all the food! A miss costs one 
 Futter fangen:|Catch the food:|Łap karmę:|Лови корм:
 Du hast 3 Herzen. Fliegt Futter vorbei oder landet ein Schuh im Napf, ist ein Herz weg. Eine Bombe im Napf beendet das Spiel sofort.|You have 3 hearts. If food gets past you or a shoe lands in the bowl, you lose one heart. A bomb in the bowl ends the game immediately.|Masz 3 serca. Gdy karma przeleci obok albo but wpadnie do miski, tracisz jedno serce. Bomba w misce od razu kończy grę.|У тебе 3 серця. Якщо корм пролетів повз або черевик потрапив у миску, одне серце зникає. Бомба в мисці відразу завершує гру.
 memory futter fangen hamster versteck herz bombe schuh|memory catch food hamster hideout heart bomb shoe|memory łap karmę chomik kryjówka serce bomba but|меморі лови корм хом'як схованка серце бомба черевик
+Finde die 8 Paare. Pass auf: Manche Tiere sehen fast gleich aus!|Find the 8 pairs. Watch out: some pets look almost the same!|Znajdź 8 par. Uwaga: niektóre zwierzęta wyglądają prawie tak samo!|Знайди 8 пар. Увага: деякі тварини майже однакові!
+Geschafft gibt es 3 Münzen. Mit höchstens 16 Versuchen sind es 5 Münzen.|You get 3 coins for finishing. With 16 tries or fewer it's 5 coins.|Za ukończenie są 3 monety. Przy najwyżej 16 próbach jest 5 monet.|За завершення – 3 монети. Якщо спроб не більше 16, то 5 монет.
+Paare ¤/8|Pairs ¤/8|Pary ¤/8|Пари ¤/8
+Bis zu 5 Futter|Up to 5 food|Do 5 karm|До 5 кормів
+Schaffst du 25 richtige in 30 Sekunden? Wisch das Futter zum richtigen Tier oder tippe das Tier an.|Can you get 25 right in 30 seconds? Swipe the food to the right pet or tap the pet.|Uda ci się 25 trafień w 30 sekund? Przesuń karmę do właściwego zwierzęcia albo dotknij zwierzęcia.|Зможеш 25 правильних за 30 секунд? Проведи корм до правильної тварини або торкнись тварини.
+25 richtige: 5 Futter|25 correct: 5 food|25 trafień: 5 karm|25 правильних: 5 кормів
+ab 10 richtigen: 3 Futter|from 10 correct: 3 food|od 10 trafień: 3 karmy|від 10 правильних: 3 корми
+weniger: 1 Futter|fewer: 1 food|mniej: 1 karma|менше: 1 корм
+Ein Fehler kostet einen Punkt. Die Tiere tauschen immer wieder die Plätze!|A mistake costs one point. The pets keep swapping places!|Błąd kosztuje jeden punkt. Zwierzęta ciągle zamieniają się miejscami!|Помилка коштує один бал. Тварини постійно міняються місцями!
+Schaffst du 25 richtige?|Can you get 25 right?|Uda ci się 25 trafień?|Зможеш 25 правильних?
+1, 3 oder 5 Futter|1, 3 or 5 food|1, 3 lub 5 karm|1, 3 або 5 кормів
+Tier-Memory:|Pet memory:|Memory ze zwierzętami:|Меморі з тваринами:
+8 Paare. Mit höchstens 16 Versuchen gibt es 5 🪙, sonst 3 🪙.|8 pairs. With 16 tries or fewer you get 5 🪙, otherwise 3 🪙.|8 par. Przy najwyżej 16 próbach jest 5 🪙, inaczej 3 🪙.|8 пар. Якщо спроб не більше 16, буде 5 🪙, інакше 3 🪙.
+Futter sortieren:|Sort the food:|Sortuj karmę:|Сортуй корм:
+25 richtige in 30 Sekunden geben 5 Futter, ab 10 richtigen gibt es 3, sonst 1.|25 correct in 30 seconds give 5 food, from 10 correct you get 3, otherwise 1.|25 trafień w 30 sekund daje 5 karm, od 10 trafień są 3, inaczej 1.|25 правильних за 30 секунд дають 5 кормів, від 10 правильних – 3, інакше 1.
++¤ Hundefutter|+¤ dog food|+¤ karma dla psa|+¤ корм для собак
++¤ Katzenfutter|+¤ cat food|+¤ karma dla kota|+¤ корм для котів
++¤ Kaninchenfutter|+¤ rabbit food|+¤ karma dla królika|+¤ корм для кроликів
++¤ Hamsterfutter|+¤ hamster food|+¤ karma dla chomika|+¤ корм для хом'яків
