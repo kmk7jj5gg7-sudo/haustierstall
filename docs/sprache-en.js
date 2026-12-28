@@ -2426,4 +2426,11 @@
 "Baby Kaninchen":"Baby rabbit",
 "Baby Hamster":"Baby hamster",
 "Neu: Sprachen.":"New: languages.",
-"Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.":"Play now in Deutsch, English, Polski or Українська. Tap ⚙️ at the top and choose your language."});
+"Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.":"Play now in Deutsch, English, Polski or Українська. Tap ⚙️ at the top and choose your language.",
+"Futter, das vorbeifliegt, kostet ein Herz.":"Food that gets past you costs one heart.",
+"Ein Schuh im Napf kostet auch ein Herz.":"A shoe in the bowl costs one heart too.",
+"Eine Bombe im Napf beendet das Spiel sofort. Was du gefangen hast, behältst du.":"A bomb in the bowl ends the game immediately. You keep what you've caught.",
+"Fang alles Futter! Vorbei kostet ein Herz.":"Catch all the food! A miss costs one heart.",
+"Futter fangen:":"Catch the food:",
+"Du hast 3 Herzen. Fliegt Futter vorbei oder landet ein Schuh im Napf, ist ein Herz weg. Eine Bombe im Napf beendet das Spiel sofort.":"You have 3 hearts. If food gets past you or a shoe lands in the bowl, you lose one heart. A bomb in the bowl ends the game immediately.",
+"memory futter fangen hamster versteck herz bombe schuh":"memory catch food hamster hideout heart bomb shoe"});

@@ -2426,4 +2426,11 @@
 "Baby Kaninchen":"Кроленя",
 "Baby Hamster":"Хом'яченя",
 "Neu: Sprachen.":"Нове: мови.",
-"Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.":"Грай тепер мовами Deutsch, English, Polski або Українська. Торкнись угорі ⚙️ й обери свою мову."});
+"Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.":"Грай тепер мовами Deutsch, English, Polski або Українська. Торкнись угорі ⚙️ й обери свою мову.",
+"Futter, das vorbeifliegt, kostet ein Herz.":"Корм, який пролетів повз, коштує одне серце.",
+"Ein Schuh im Napf kostet auch ein Herz.":"Черевик у мисці теж коштує одне серце.",
+"Eine Bombe im Napf beendet das Spiel sofort. Was du gefangen hast, behältst du.":"Бомба в мисці відразу завершує гру. Те, що зловиш, залишається твоїм.",
+"Fang alles Futter! Vorbei kostet ein Herz.":"Лови весь корм! Промах коштує серце.",
+"Futter fangen:":"Лови корм:",
+"Du hast 3 Herzen. Fliegt Futter vorbei oder landet ein Schuh im Napf, ist ein Herz weg. Eine Bombe im Napf beendet das Spiel sofort.":"У тебе 3 серця. Якщо корм пролетів повз або черевик потрапив у миску, одне серце зникає. Бомба в мисці відразу завершує гру.",
+"memory futter fangen hamster versteck herz bombe schuh":"меморі лови корм хом'як схованка серце бомба черевик"});

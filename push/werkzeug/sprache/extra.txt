@@ -202,3 +202,10 @@ Baby Kaninchen|Baby rabbit|Króliczek|Кроленя
 Baby Hamster|Baby hamster|Chomiczek|Хом'яченя
 Neu: Sprachen.|New: languages.|Nowość: języki.|Нове: мови.
 Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.|Play now in Deutsch, English, Polski or Українська. Tap ⚙️ at the top and choose your language.|Graj teraz w języku Deutsch, English, Polski lub Українська. Dotknij u góry ⚙️ i wybierz swój język.|Грай тепер мовами Deutsch, English, Polski або Українська. Торкнись угорі ⚙️ й обери свою мову.
+Futter, das vorbeifliegt, kostet ein Herz.|Food that gets past you costs one heart.|Karma, której nie złapiesz, kosztuje jedno serce.|Корм, який пролетів повз, коштує одне серце.
+Ein Schuh im Napf kostet auch ein Herz.|A shoe in the bowl costs one heart too.|But w misce też kosztuje jedno serce.|Черевик у мисці теж коштує одне серце.
+Eine Bombe im Napf beendet das Spiel sofort. Was du gefangen hast, behältst du.|A bomb in the bowl ends the game immediately. You keep what you've caught.|Bomba w misce od razu kończy grę. To, co złapiesz, zostaje twoje.|Бомба в мисці відразу завершує гру. Те, що зловиш, залишається твоїм.
+Fang alles Futter! Vorbei kostet ein Herz.|Catch all the food! A miss costs one heart.|Złap całą karmę! Pudło kosztuje serce.|Лови весь корм! Промах коштує серце.
+Futter fangen:|Catch the food:|Łap karmę:|Лови корм:
+Du hast 3 Herzen. Fliegt Futter vorbei oder landet ein Schuh im Napf, ist ein Herz weg. Eine Bombe im Napf beendet das Spiel sofort.|You have 3 hearts. If food gets past you or a shoe lands in the bowl, you lose one heart. A bomb in the bowl ends the game immediately.|Masz 3 serca. Gdy karma przeleci obok albo but wpadnie do miski, tracisz jedno serce. Bomba w misce od razu kończy grę.|У тебе 3 серця. Якщо корм пролетів повз або черевик потрапив у миску, одне серце зникає. Бомба в мисці відразу завершує гру.
+memory futter fangen hamster versteck herz bombe schuh|memory catch food hamster hideout heart bomb shoe|memory łap karmę chomik kryjówka serce bomba but|меморі лови корм хом'як схованка серце бомба черевик

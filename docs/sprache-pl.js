@@ -2426,4 +2426,11 @@
 "Baby Kaninchen":"Króliczek",
 "Baby Hamster":"Chomiczek",
 "Neu: Sprachen.":"Nowość: języki.",
-"Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.":"Graj teraz w języku Deutsch, English, Polski lub Українська. Dotknij u góry ⚙️ i wybierz swój język."});
+"Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.":"Graj teraz w języku Deutsch, English, Polski lub Українська. Dotknij u góry ⚙️ i wybierz swój język.",
+"Futter, das vorbeifliegt, kostet ein Herz.":"Karma, której nie złapiesz, kosztuje jedno serce.",
+"Ein Schuh im Napf kostet auch ein Herz.":"But w misce też kosztuje jedno serce.",
+"Eine Bombe im Napf beendet das Spiel sofort. Was du gefangen hast, behältst du.":"Bomba w misce od razu kończy grę. To, co złapiesz, zostaje twoje.",
+"Fang alles Futter! Vorbei kostet ein Herz.":"Złap całą karmę! Pudło kosztuje serce.",
+"Futter fangen:":"Łap karmę:",
+"Du hast 3 Herzen. Fliegt Futter vorbei oder landet ein Schuh im Napf, ist ein Herz weg. Eine Bombe im Napf beendet das Spiel sofort.":"Masz 3 serca. Gdy karma przeleci obok albo but wpadnie do miski, tracisz jedno serce. Bomba w misce od razu kończy grę.",
+"memory futter fangen hamster versteck herz bombe schuh":"memory łap karmę chomik kryjówka serce bomba but"});
