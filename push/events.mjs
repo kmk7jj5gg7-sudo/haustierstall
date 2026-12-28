@@ -63,10 +63,14 @@ export function faellig(d, now) {
   // Ausstellung: eine pro Tag, entschieden um 22 Uhr deutscher Zeit (aeltere Anmeldungen wie frueher)
   const AUSAB = 1798002000000;
   ergebnis(Object.fromEntries(Object.entries(d.shows).map(([u, x]) => [u, { e: (x.e || []).filter(e => e.t < AUSAB) }])), 'aus');
+  const istRennen = e => String(e.k).startsWith('rennen');
   const tagVon = t => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(t + 2 * H);
   for (const [uid, x] of Object.entries(d.shows)) for (const e of x.e || [])
-    if (e.t >= AUSAB && tagVon(e.t) < tagVon(now) && now - e.t < 2 * TAG)
+    if (!istRennen(e) && e.t >= AUSAB && tagVon(e.t) < tagVon(now) && now - e.t < 2 * TAG)
       neu(uid, `aus|${e.k}|${e.t}`, '🏆 Ausstellung entschieden', `Dein Ergebnis bei der ${TIER[e.k] || ''}-Ausstellung ist da.`);
+  // Hunderennen: alle 6 Stunden, ab 5 Hunden. Gleiche Rechnung wie rplan in index.html. Nachts nicht, dann kommt die Nachricht ab 8 Uhr
+  if (!leise) for (const r of rennen(d.shows, now)) if (now - r.ab < 20 * H) r.g.forEach((e, i) =>
+    neu(e.u, `rennen|${e.k}|${e.t}`, i ? '🐕 Hunderennen gelaufen' : '🥇 Rennen gewonnen!', i ? `${kurz(e.n, 20)} ist Platz ${i + 1} von ${r.g.length}. Schau dir das Rennen an.` : `${kurz(e.n, 20)} hat gegen ${r.g.length - 1} Hunde gewonnen.`));
   // Abstimmung: eine pro Tag, entschieden um 22 Uhr (aeltere Anmeldungen wie frueher)
   const VAB = 1798002000000;
   ergebnis(Object.fromEntries(Object.entries(d.entries).map(([u, x]) => [u, { e: (x.e || []).filter(e => e.t < VAB) }])), 'ab');
@@ -143,4 +147,20 @@ export function kontaktPost(docs, erledigt, hoechstens = 10) {
   }
   return [...g.values()].filter(a => a.n > 0 && a.t.length === a.n && a.t.filter(x => typeof x === 'string').length === a.n).slice(0, hoechstens)
     .map(a => ({ key: a.key, mail: /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(a.mail) ? a.mail : undefined, text: `Von: ${a.name}\nE-Mail: ${a.mail}\n\n${a.t.join('')}\n\n----\nDiese Nachricht kommt aus dem Kontaktformular im Impressum. Mit „Antworten“ schreibst du direkt an den Absender.` }));
+}
+
+export function rennen(shows, now) {
+  const slot = t => { const [d, h] = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit' }).format(t).split(' '); return d + '|' + Math.floor(+h / 6); };
+  const jetzt = slot(now - 6e4), raus = [], w = e => Math.max(0, Math.min(1.7, +e.w || 0));
+  let vor = now; while (slot(vor) === slot(now)) vor -= 6e4; // Beginn des laufenden Abschnitts = Start des letzten Rennens
+  for (const k of ['rennen', 'rennen_baby']) {
+    const ein = {}; let pool = [];
+    Object.entries(shows).flatMap(([u, x]) => (Array.isArray(x.e) ? x.e : []).map(e => ({ ...e, u }))).filter(e => e.k === k && +e.t > now - 14 * TAG && e.pet && typeof e.pet === 'object')
+      .sort((x, y) => x.t - y.t || (x.u < y.u ? -1 : 1)).forEach(e => { (ein[slot(+e.t)] ||= []).push(e); });
+    for (const s of Object.keys(ein).sort()) {
+      for (const e of ein[s]) if (!pool.some(x => x.u === e.u)) pool.push(e);
+      if (s < jetzt && pool.length >= 5) { const l = pool.reduce((a, e) => Math.max(a, +e.t), 0); raus.push({ s, ab: Math.min(vor, l + 6 * H), g: pool.sort((x, y) => w(y) - w(x) || x.t - y.t || (x.u < y.u ? -1 : 1)) }); pool = []; }
+    }
+  }
+  return raus;
 }
