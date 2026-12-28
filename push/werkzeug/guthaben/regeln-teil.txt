@@ -1,0 +1,34 @@
+    // Leckerli-Konto (lk) und Belege (lkb): ausgeben geht immer, gutschreiben nur mit neuem Beleg und festem Betrag.
+    // Gekaufte Leckerlis bucht nur der Server, er braucht diese Regeln nicht.
+    function lkWoche(g) { return int(g.split('_')[1]) <= (request.time.toMillis() / 86400000 + 3) / 7 + 1
+      && int(g.split('_')[1]) >= (request.time.toMillis() / 86400000 + 3) / 7 - 2; }
+    function lkBetrag(g, b) { return (g.matches('stufe_[1-7]') && b == 10)
+      || (g == 'ml_tier25' && b == 10) || (g == 'ml_tag30' && b == 20)
+      || (g == 'einl_1' && b == 20) || (g == 'einl_3' && b == 50)
+      || (g.matches('(ziel|tdw)_[0-9]{4}') && b == 20 && lkWoche(g))
+      || (g.matches('rang_[0-9]{4}') && b in [15, 10, 5] && lkWoche(g))
+      || (g.matches('wieder_[0-9]{4}') && b == 5 && lkWoche(g))
+      || (g.matches('gesch_[A-Za-z0-9]{10,40}') && b > 0
+        && get(/databases/$(database)/documents/gifts/$(g.split('_')[1])).data.to == request.auth.uid
+        && get(/databases/$(database)/documents/gifts/$(g.split('_')[1])).data.get('treats', 0) == b); }
+    match /lk/{uid} {
+      allow get, delete: if an() && request.auth.uid == uid;
+      allow create: if frei() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['n', 'a', 't'])
+        && request.resource.data.n == 0 && request.resource.data.a == '' && request.resource.data.t == request.time;
+      allow update: if frei() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['n', 'a', 't'])
+        && request.resource.data.t == request.time && request.resource.data.n is int && request.resource.data.n >= 0
+        && request.resource.data.a is string && request.resource.data.a.size() <= 60
+        && (request.resource.data.n <= resource.data.n
+          || (!exists(/databases/$(database)/documents/lkb/$(uid + '_' + request.resource.data.a))
+            && getAfter(/databases/$(database)/documents/lkb/$(uid + '_' + request.resource.data.a)).data.b == request.resource.data.n - resource.data.n));
+    }
+    match /lkb/{id} {
+      allow get: if meins(id);
+      allow list: if an() && resource.data.u == request.auth.uid;
+      allow create: if frei() && request.resource.data.keys().hasOnly(['u', 'g', 'b', 't'])
+        && request.resource.data.u == request.auth.uid && request.resource.data.g is string && request.resource.data.b is int
+        && id == request.auth.uid + '_' + request.resource.data.g && request.resource.data.t == request.time
+        && lkBetrag(request.resource.data.g, request.resource.data.b);
+      // Belege verschwinden nur zusammen mit dem Konto
+      allow delete: if meins(id) && !existsAfter(/databases/$(database)/documents/lk/$(request.auth.uid));
+    }

@@ -1,0 +1,24 @@
+import { initializeTestEnvironment } from '@firebase/rules-unit-testing';import firebase from 'firebase/compat/app';import 'firebase/compat/firestore';import fs from 'fs';
+const CHEF='70UWGhoOOsefhZNwZ1leEXUgKly2';let f=0;const aus=(n,ok,z='')=>{console.log(ok?'ok    ':'FALSCH',n,z);if(!ok)f++};
+const geht=async(n,p)=>{try{await p();aus(n,true)}catch(e){aus(n,false,e.code)}},nein=async(n,p)=>{try{await p();aus(n,false,'ging durch')}catch(e){aus(n,/permission/i.test(e.code||e.message),e.code)}};
+const env=await initializeTestEnvironment({projectId:'lk'+Date.now().toString(36),firestore:{rules:fs.readFileSync('/home/claude/guthaben/neu/firestore.rules','utf8'),host:'127.0.0.1',port:8199}});
+const T=()=>firebase.firestore.FieldValue.serverTimestamp(),db=(u,g)=>env.authenticatedContext(u,{email_verified:!g,firebase:{sign_in_provider:g?'anonymous':'password'}}).firestore();
+const roh=fn=>env.withSecurityRulesDisabled(c=>fn(c.firestore()));const W=Math.floor((Math.floor(Date.now()/864e5)+3)/7);
+const gut=async(d,u,g,b,von,extra)=>{const t=d.batch();t.set(d.doc('lkb/'+u+'_'+g),{u,g,b,t:T()});t.update(d.doc('lk/'+u),{n:von+(extra??b),a:g,t:T()});return t.commit()};
+const a=db('anna'),m=db('mia'),g=db('gast',true);
+await nein('Konto mit 1000 anlegen',()=>a.doc('lk/anna').set({n:1000,a:'',t:T()}));
+await geht('Konto mit 0 anlegen',()=>a.doc('lk/anna').set({n:0,a:'',t:T()}));await geht('Mia Konto',()=>m.doc('lk/mia').set({n:0,a:'',t:T()}));await geht('Gast Konto',()=>g.doc('lk/gast').set({n:0,a:'',t:T()}));
+await geht('Stufe 1',()=>gut(a,'anna','stufe_1',10,0));await nein('Stufe 1 nochmal',()=>gut(a,'anna','stufe_1',10,10));await geht('Gast Stufe',()=>gut(g,'gast','stufe_1',10,0));
+await geht('Gemeinschaftsziel diese Woche',()=>gut(a,'anna','ziel_'+W,20,10));await geht('Tier der Woche Vorwoche',()=>gut(a,'anna','tdw_'+(W-1),20,30));await geht('Rang 2',()=>gut(a,'anna','rang_'+(W-1),10,50));
+await geht('Einladung 3 Freunde',()=>gut(a,'anna','einl_3',50,60));await geht('Meilenstein',()=>gut(a,'anna','ml_tag30',20,110));await geht('Wieder da',()=>gut(a,'anna','wieder_'+W,5,130));
+await nein('Ziel alte Woche',()=>gut(a,'anna','ziel_'+(W-9),20,135));await nein('Ziel Zukunft',()=>gut(a,'anna','ziel_'+(W+5),20,135));await nein('Stufe 8 gibt es nicht',()=>gut(a,'anna','stufe_8',10,135));
+await nein('falscher Betrag',()=>gut(a,'anna','stufe_2',500,135));await nein('Beleg 10, Konto +500',()=>gut(a,'anna','stufe_2',10,135,500));await nein('erfundener Grund',()=>gut(a,'anna','kauf_1',50,135));await nein('ohne Beleg erhoehen',()=>a.doc('lk/anna').update({n:9999,a:'x',t:T()}));
+await nein('alter Beleg erneut',()=>a.doc('lk/anna').update({n:145,a:'stufe_1',t:T()}));
+await nein('fremdes Konto lesen',()=>m.doc('lk/anna').get());await nein('fremdes Konto leeren',()=>m.doc('lk/anna').update({n:0,a:'x',t:T()}));await nein('fremder Beleg',()=>m.doc('lkb/anna_stufe_3').set({u:'mia',g:'stufe_3',b:10,t:T()}));
+await nein('negativ',()=>a.doc('lk/anna').update({n:-5,a:'x',t:T()}));await nein('Kommazahl',()=>a.doc('lk/anna').update({n:1.5,a:'x',t:T()}));await geht('ausgeben',()=>a.doc('lk/anna').update({n:95,a:'abc',t:T()}));await nein('danach wieder hoch',()=>a.doc('lk/anna').update({n:135,a:'abc',t:T()}));
+await nein('Beleg loeschen und nochmal',()=>a.doc('lkb/anna_stufe_1').delete());
+await roh(async d=>{await d.doc('gifts/AbCdEf1234567890xyz1').set({to:'anna',coins:0,treats:200,t:1});await d.doc('gifts/AbCdEf1234567890xyz2').set({to:'mia',coins:0,treats:200,t:1})});
+await geht('Geschenk vom Betreiber',()=>gut(a,'anna','gesch_AbCdEf1234567890xyz1',200,95));await nein('Geschenk zweimal',()=>gut(a,'anna','gesch_AbCdEf1234567890xyz1',200,295));await nein('fremdes Geschenk',()=>gut(a,'anna','gesch_AbCdEf1234567890xyz2',200,295));await nein('Geschenk hoeher',()=>gut(m,'mia','gesch_AbCdEf1234567890xyz2',900,0));
+await roh(d=>d.doc('bans/mia').set({t:1}));await nein('gesperrt: keine Gutschrift',()=>gut(m,'mia','stufe_1',10,0));
+await geht('Konto loeschen, dann Belege',async()=>{await a.doc('lk/anna').delete();const s=await a.collection('lkb').where('u','==','anna').get();if(s.size<7)throw{code:'zu wenig'};for(const d of s.docs)await d.ref.delete()});
+await env.cleanup();console.log('FEHLER',f);process.exit(f?1:0)
