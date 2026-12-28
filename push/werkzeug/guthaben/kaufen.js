@@ -1,4 +1,4 @@
-// Leckerlis kaufen: Kauf-Fenster, Kaufbedingungen und Meldung an die Kaufpruefung. Texte: Arthur 28.12.2026, 14:51.
+// Leckerlis kaufen: Kauf-Fenster, Kaufbedingungen und Meldung an die Kaufpruefung. Texte: Arthur 28.12.2026, 14:51; die zwei Haekchen im Wortlaut von Arthur, 15:08.
 // Bruecke zur App: PfotaniaKauf.kaufen(ware, uid, appleKennung) und PfotaniaKauf.fertig(beleg).
 // Die App meldet zurueck: kaufMeldung({art:'ok',store:'google',token}|{art:'ok',store:'apple',id}|{art:'abbruch'|'ausstehend'|'fehler'}).
 (function () {
@@ -11,7 +11,7 @@
   function zu() { var o = document.getElementById('kauf'); if (o) o.remove(); }
   var BED = [['Bezahlung', 'Einmalige Zahlung über Google Play oder den App Store, kein Abo. Alle Preise sind Endpreise.'],
     ['Bereitstellung', 'Die Leckerlis werden deinem Konto direkt nach der Zahlung gutgeschrieben.'],
-    ['Widerruf', 'Du kannst den Kauf innerhalb von 14 Tagen widerrufen, solange du keine der gekauften Leckerlis verwendet hast. Mit der ersten Verwendung erlischt das Widerrufsrecht.'],
+    ['Widerruf und Rückgabe', 'Die Leckerlis werden sofort bereitgestellt. Dem stimmst du vor dem Kauf zu, dadurch erlischt dein gesetzliches Widerrufsrecht. Unabhängig davon kannst du den Kauf innerhalb von 14 Tagen zurückgeben, solange du keine der gekauften Leckerlis verwendet hast. Nach der ersten Verwendung ist keine Rückgabe mehr möglich.'],
     ['Verwendung', 'Im Spiel verdiente Leckerlis werden immer vor den gekauften verwendet.'],
     ['Erstattung', 'Wird der Kaufpreis erstattet, werden die gekauften Leckerlis wieder abgezogen.'],
     ['Minderjährige', 'Wer unter 18 ist, braucht die Zustimmung der Eltern.']];
@@ -24,13 +24,13 @@
     var p = P[n]; if (!p) return;
     if (window.GAST) return window.gastFrage ? gastFrage('Zum Kaufen brauchst du ein Konto. So gehen deine Leckerlis nicht verloren.') : 0;
     if (!app()) return toast('Kaufen kannst du nur in der App.');
-    var o = auf('Leckerlis kaufen', '<div class="pk"><span>🍪 ' + n + ' Leckerlis</span><span style="white-space:nowrap">' + p[1] + '</span></div><label><input type="checkbox" id="kj"><span>Ich stimme zu, dass die Leckerlis sofort bereitgestellt werden. Mir ist bekannt, dass mein Widerrufsrecht erlischt, sobald ich davon etwas verwende.</span></label><button class="b big" id="kw" disabled>Weiter zum Bezahlen</button><button class="b o big" id="kz">Abbrechen</button><button class="kb" id="kb">Kaufbedingungen</button>');
-    var j = o.querySelector('#kj'), w = o.querySelector('#kw');
-    j.checked = ja === true; w.disabled = !j.checked; j.onchange = function () { w.disabled = !j.checked; };
+    var o = auf('Leckerlis kaufen', '<div class="pk"><span>🍪 ' + n + ' Leckerlis</span><span style="white-space:nowrap">' + p[1] + '</span></div><label><input type="checkbox" id="kj"><span>Ich stimme ausdrücklich zu, dass mit der Bereitstellung der gekauften Leckerlis unmittelbar nach dem Kauf und damit vor Ablauf der Widerrufsfrist begonnen wird.</span></label><label><input type="checkbox" id="kj2"><span>Ich bestätige, dass ich weiß, dass ich mein Widerrufsrecht mit Beginn der Vertragserfüllung verliere.</span></label><div class="mut" style="font-size:15px;margin:0 0 12px">Ungenutzte Leckerlis kannst du trotzdem 14 Tage lang zurückgeben.</div><button class="b big" id="kw" disabled>Weiter zum Bezahlen</button><button class="b o big" id="kz">Abbrechen</button><button class="kb" id="kb">Kaufbedingungen</button>');
+    var j = o.querySelector('#kj'), j2 = o.querySelector('#kj2'), w = o.querySelector('#kw'), pruef = function () { w.disabled = !(j.checked && j2.checked); };
+    j.checked = !!(ja && ja[0]); j2.checked = !!(ja && ja[1]); pruef(); j.onchange = j2.onchange = pruef;
     o.querySelector('#kz').onclick = zu;
-    o.querySelector('#kb').onclick = function () { var h = j.checked; kaufBedingungen(function () { kaufen(n, h); }); };
+    o.querySelector('#kb').onclick = function () { var h = [j.checked, j2.checked]; kaufBedingungen(function () { kaufen(n, h); }); };
     w.onclick = function () {
-      if (!j.checked || w.disabled) return; w.disabled = true; w.textContent = 'Einen Moment …';
+      if (!j.checked || !j2.checked || w.disabled) return; w.disabled = true; w.textContent = 'Einen Moment …';
       kennung(UID).then(function (k) { merk('ja', { w: p[0], t: Date.now() }); zu(); app().kaufen(p[0], UID, k); }).catch(function () { zu(); toast('Das hat nicht geklappt. Bitte versuch es noch einmal.'); });
     };
   };
