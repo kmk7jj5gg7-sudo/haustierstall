@@ -26,7 +26,7 @@
     var c = offen.c; c.textContent = '';
     c.appendChild(el('h3', '', offen.titel));
     offen.bauen(c);
-    c.appendChild(knopf('Schließen', zu));
+    c.appendChild(knopf(offen.zuText || 'Schließen', zu));
   }
   function zu() { if (offen) offen.o.remove(); offen = null; }
   // neue Daten: nur neu zeichnen, wenn gerade niemand tippt
@@ -139,15 +139,15 @@
       });
     });
   }
-  // ---- Kurzumfrage fuer Tester (sein Auftrag 26.12.): nach 3 Spieltagen einmal, ueber die Karte „Hinweise fuer dich“; liegt auch in ideas ----
+  // ---- Kurzumfrage fuer Tester (sein Auftrag 26.12.): geht seit 28.12. einmal sofort beim Einloggen auf (S.umfA), danach ueber die Karte „Hinweise fuer dich“; liegt auch in ideas ----
   var UMF = /^\[Umfrage\] /, umfListe = [], uWahl = [{}, {}, {}], uText = '', UFRAGEN = [
     ['Spaß', '😊 Was macht dir Spaß?', ['Züchten', 'Tiere pflegen', 'Turniere', 'Rennen', 'Handeln', 'Sammeln', 'Freunde']],
     ['Nervt', '😕 Was nervt dich?', ['Zu viel zu tippen', 'Zu wenig Münzen', 'Zu lange Wartezeiten', 'Zu unübersichtlich', 'Fehler im Spiel', 'Zu wenig los', 'Nichts']],
     ['Fehlt', '💡 Was fehlt dir noch?', ['Mehr Tierarten', 'Mehr Rassen', 'Mehr Spiele', 'Mehr mit anderen', 'Stall einrichten', 'Bessere Erklärung', 'Nichts']]];
-  window.umfrageOffen = function () { return !!me && me !== ADMIN && !window.GAST && !!S.plock && !S.umf && (S.day || 0) >= 3 && !/^(apfel|apple|play|google)tester$/.test(String(S.pname || '').toLowerCase().replace(/[^a-z]/g, '')); };
+  window.umfrageOffen = function () { return !!me && me !== ADMIN && !window.GAST && !!S.plock && !S.umf && !/^(apfel|apple|play|google)tester$/.test(String(S.pname || '').toLowerCase().replace(/[^a-z]/g, '')); };
   window.umfrageFragen = function () {
     if (!window.umfrageOffen()) return;
-    fenster('📝 Kurze Umfrage', function (c) {
+    fenster('📝 Kurze Umfrage', function (c) { offen.zuText = 'Später';
       c.appendChild(el('div', 'mut', 'Tippe an, was für dich passt. Mehrere Antworten sind okay. Sei ruhig ehrlich!'));
       UFRAGEN.forEach(function (f, n) {
         var h = el('b', '', f[1]); h.style.cssText = 'display:block;margin-top:14px'; c.appendChild(h);
@@ -174,6 +174,15 @@
       c.appendChild(los);
     });
   };
+  // einmal von selbst, sobald kein anderes Fenster offen ist (ganz neue Zuechter: beim zweiten Einloggen, vorher haben sie noch nichts gesehen)
+  var hatTier = null;
+  setInterval(function () {
+    if (!SYNC) return; if (hatTier === null) hatTier = (S.pets || []).length > 0;
+    if (!hatTier || S.umfA || !window.umfrageOffen() || document.hidden || offen) return;
+    var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+    if (document.querySelector('#login,#blatt,#fest,#box,#chat,#wasch,#nameask,#news,#agb,#anl,#kfrage,#mg,.tierkarte,.recht,[data-lauf]')) return;
+    S.umfA = 1; save(); window.umfrageFragen();
+  }, 1500);
   function umfrageSeite() {
     fenster('📝 Umfrage', function (c) {
       zurueck(c);
@@ -181,7 +190,7 @@
       var da = {}, l = umfListe.filter(function (i) { return da[i.from] ? false : (da[i.from] = 1); }).map(function (i) {
         var z = String(i.text).replace(UMF, '').split('\n'); return { i: i, w: z[0].split('|').map(function (x) { return x ? x.split(',').map(Number) : []; }), t: z.slice(1).join('\n').trim() };
       });
-      if (!l.length) return c.appendChild(el('div', 'mut', 'Noch keine Antworten. Die Umfrage kommt bei jedem Züchter nach 3 Spieltagen.'));
+      if (!l.length) return c.appendChild(el('div', 'mut', 'Noch keine Antworten. Die Umfrage kommt bei jedem Züchter einmal beim Einloggen.'));
       c.appendChild(el('div', 'mut', l.length === 1 ? '1 Züchter hat geantwortet.' : l.length + ' Züchter haben geantwortet.'));
       UFRAGEN.forEach(function (f, n) {
         var h = el('h3', '', f[1]); h.style.margin = '16px 0 4px'; c.appendChild(h);
