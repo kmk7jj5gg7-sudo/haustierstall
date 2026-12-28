@@ -200,3 +200,5 @@ Baby Katze|Kitten|Kociątko|Кошеня
 Baby Hund|Puppy|Szczeniak|Цуценя
 Baby Kaninchen|Baby rabbit|Króliczek|Кроленя
 Baby Hamster|Baby hamster|Chomiczek|Хом'яченя
+Neu: Sprachen.|New: languages.|Nowość: języki.|Нове: мови.
+Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.|Play now in Deutsch, English, Polski or Українська. Tap ⚙️ at the top and choose your language.|Graj teraz w języku Deutsch, English, Polski lub Українська. Dotknij u góry ⚙️ i wybierz swój język.|Грай тепер мовами Deutsch, English, Polski або Українська. Торкнись угорі ⚙️ й обери свою мову.

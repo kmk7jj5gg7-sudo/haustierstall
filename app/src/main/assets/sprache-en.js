@@ -2424,4 +2424,6 @@
 "Baby Katze":"Kitten",
 "Baby Hund":"Puppy",
 "Baby Kaninchen":"Baby rabbit",
-"Baby Hamster":"Baby hamster"});
+"Baby Hamster":"Baby hamster",
+"Neu: Sprachen.":"New: languages.",
+"Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.":"Play now in Deutsch, English, Polski or Українська. Tap ⚙️ at the top and choose your language."});

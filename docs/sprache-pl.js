@@ -2424,4 +2424,6 @@
 "Baby Katze":"Kociątko",
 "Baby Hund":"Szczeniak",
 "Baby Kaninchen":"Króliczek",
-"Baby Hamster":"Chomiczek"});
+"Baby Hamster":"Chomiczek",
+"Neu: Sprachen.":"Nowość: języki.",
+"Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.":"Graj teraz w języku Deutsch, English, Polski lub Українська. Dotknij u góry ⚙️ i wybierz swój język."});

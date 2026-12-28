@@ -2424,4 +2424,6 @@
 "Baby Katze":"Кошеня",
 "Baby Hund":"Цуценя",
 "Baby Kaninchen":"Кроленя",
-"Baby Hamster":"Хом'яченя"});
+"Baby Hamster":"Хом'яченя",
+"Neu: Sprachen.":"Нове: мови.",
+"Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.":"Грай тепер мовами Deutsch, English, Polski або Українська. Торкнись угорі ⚙️ й обери свою мову."});
