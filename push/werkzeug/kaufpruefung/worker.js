@@ -99,10 +99,10 @@ async function lies(env, p) {
   const r = await holen(db(env) + '/' + p, { headers: { authorization: 'Bearer ' + await google(env) } });
   if (r.status === 404) return null; if (!r.ok) throw new Spaeter('datenbank ' + r.status); return (await r.json()).fields || {};
 }
-async function gutschreiben(env, uid, k, b) {
+async function gutschreiben(env, uid, k, b, z) {
   const s = v => ({ stringValue: String(v) }), i = v => ({ integerValue: String(v) }), zeit = f => ({ fieldPath: f, setToServerValue: 'REQUEST_TIME' });
   const r = await holen(db(env) + ':commit', { method: 'POST', headers: { authorization: 'Bearer ' + await google(env), 'content-type': 'application/json' }, body: JSON.stringify({ writes: [
-    { update: { name: name(env, 'kk/' + k.id), fields: { u: s(uid), w: s(k.ware), m: i(k.menge), b: i(b), o: s(k.bestellung), l: s(k.land), p: { booleanValue: k.probe } } }, currentDocument: { exists: false }, updateTransforms: [zeit('t')] },
+    { update: { name: name(env, 'kk/' + k.id), fields: { u: s(uid), w: s(k.ware), m: i(k.menge), b: i(b), o: s(k.bestellung), l: s(k.land), z: i(z), p: { booleanValue: k.probe } } }, currentDocument: { exists: false }, updateTransforms: [zeit('t')] },
     { update: { name: name(env, 'lk/' + uid), fields: { a: s('kauf') } }, updateMask: { fieldPaths: ['a'] }, updateTransforms: [{ fieldPath: 'n', increment: i(b) }, { fieldPath: 'k', increment: i(b) }, zeit('t')] }
   ] }) });
   if (r.ok) return true;
@@ -161,7 +161,7 @@ async function kauf(req, env) {
   if (!k) throw new Nein('store');
   if (!Object.hasOwn(WAREN, k.ware) || !(k.menge >= 1 && k.menge <= 10)) throw new Nein('ware');
   if (k.probe && !await lies(env, 'tester/' + uid)) throw new Nein('nur-tester', 403); // Testkaeufe kosten nichts, also nur fuer Tester-Konten
-  const b = WAREN[k.ware] * k.menge, neu = await gutschreiben(env, uid, k, b);
+  const b = WAREN[k.ware] * k.menge, z = Number.isSafeInteger(x.z) && x.z > 0 ? x.z : 0, neu = await gutschreiben(env, uid, k, b, z); // z = Zeitpunkt der Zustimmung vor dem Kauf
   const fertig = await k.danach();                                        // klappt das nicht, meldet die App den Kauf noch einmal, ohne zweite Gutschrift
   return { ok: true, b, neu, fertig };
 }
