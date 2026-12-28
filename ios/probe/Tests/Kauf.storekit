@@ -1,0 +1,4 @@
+{"identifier":"A1B2C3D4","nonRenewingSubscriptions":[],"products":[
+{"displayPrice":"0.99","familyShareable":false,"internalID":"1001","localizations":[{"description":"50 Leckerlis","displayName":"50 Leckerlis","locale":"de"}],"productID":"lk50","referenceName":"lk50","type":"Consumable"},
+{"displayPrice":"3.49","familyShareable":false,"internalID":"1002","localizations":[{"description":"200 Leckerlis","displayName":"200 Leckerlis","locale":"de"}],"productID":"lk200","referenceName":"lk200","type":"Consumable"}
+],"settings":{"_locale":"de","_storefront":"DEU"},"subscriptionGroups":[],"version":{"major":3,"minor":0}}
