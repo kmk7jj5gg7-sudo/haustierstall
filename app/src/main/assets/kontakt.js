@@ -30,7 +30,7 @@
       });
     Promise.race([los, zeit]).then(function () {
       letzte = Date.now(); f.reset(); g('kz').textContent = '0'; sag('✅ Danke! Deine Nachricht ist angekommen.', true);
-    }).catch(function () { sag('Das hat nicht geklappt. Schreib uns bitte an Gossmann-Arthur@web.de.'); })
+    }).catch(function () { sag('Das hat nicht geklappt. Schreib uns bitte an pfotania@web.de.'); })
       .then(function () { b.disabled = false; if (nutzer) nutzer.delete().catch(function () {}); });
   };
 })();
