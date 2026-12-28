@@ -1,0 +1,1 @@
+{"geladenNach":4001,"titel":"Pfotania","ort":"pfotania://spiel/index.html","sicher":true,"version":"403ad8398805","login":true,"firebase":"object","netz":"TypeError: Load failed","teilen":true,"bild":"ok 420","speicher":"1","anmeldung":"5925 ms","datenbank":"ok false","geloescht":true}

@@ -1,0 +1,10 @@
+** TEST SUCCEEDED **
+2026-12-28 23:57:03.218897+0000 Fellnest[20934:70176] [ProcessSuspension] 0x1171a4540 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'XPCConnectionTerminationWatchdog' for process with PID=22588, error: (null)
+Test Case '-[KaufTests.KaufTests testKauf]' passed (10.888 seconds).
+Test Case '-[KaufTests.KaufTests testKennung]' passed (0.003 seconds).
+	/Users/runner/work/haustierstall/haustierstall/ios/build/dd/Logs/Test/Test-Fellnest-2026.12.28_23-52-40-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+macos-26-intel
