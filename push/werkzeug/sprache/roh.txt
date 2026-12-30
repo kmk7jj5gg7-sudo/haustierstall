@@ -1,0 +1,3201 @@
+0|1187|/pfotania/¤
+1|1608|hell
+2|9664|Katze
+3|9664|Hund
+4|9664|Kaninchen
+5|9664|Hamster
+6|9664|Windhund
+7|9664|Dackel
+8|9664|Mops
+9|9664|Hauskatze
+10|9664|Siamkatze
+11|9664|Perserkatze
+12|9664|Goldhamster
+13|9664|Zwerghamster
+14|9664|Teddyhamster
+15|9664|dog
+16|9664|dackel
+17|9664|mops
+18|9664|siam
+19|9664|perser
+20|9664|zwerg
+21|9664|teddy
+22|9664|Widderkaninchen
+23|9664|Deutscher Riese
+24|9664|Löwenkopfkaninchen
+25|9664|riese
+26|9664|widder
+27|9664|loewe
+28|9664|feld
+29|9664|Feldhamster
+30|9664|Chihuahua
+31|9664|Neufundländer
+32|9664|Maine Coon
+33|9664|Jack Russell
+34|9664|chi
+35|9664|neu
+36|9664|jack
+37|9664|mainecoon
+38|9664|falt
+39|9664|Schottische Faltohrkatze
+40|9664|riese+widder
+41|9664|loewe+riese
+42|9664|loewe+widder
+43|9664|loewe+riese+widder
+44|9664|chi+dackel
+45|9664|chi+dog
+46|9664|chi+mops
+47|9664|dackel+jack
+48|9664|dackel+neu
+49|9664|dog+jack
+50|9664|jack+mops
+51|9664|mops+neu
+52|9664|neu+mops
+53|9664|chi+jack
+54|9664|jack+neu
+55|9664|chi+dog+jack
+56|9664|dog+mops+neu
+57|9664|dog+jack+neu
+58|9664|dog+jack+mops
+59|9664|jack+mops+neu
+60|9664|dackel+dog+neu
+61|9664|dackel+mops+neu
+62|9664|dackel+dog+jack
+63|9664|dackel+jack+neu
+64|9664|dackel+jack+mops
+65|9664|chi+dog+neu
+66|9664|chi+dog+mops
+67|9664|chi+mops+neu
+68|9664|chi+jack+neu
+69|9664|chi+jack+mops
+70|9664|chi+dackel+dog
+71|9664|chi+dackel+neu
+72|9664|chi+dackel+jack
+73|9664|chi+dackel+jack+neu
+74|9664|chi+jack+mops+neu
+75|9664|mops+dackel
+76|9664|dackel+mops
+77|9664|mops+dog
+78|9664|dog+mops
+79|9664|dackel+dog
+80|9664|dog+dackel
+81|9664|dackel+dog+mops
+82|9664|chi+neu
+83|9664|chi+dackel+mops
+84|9664|dog+neu
+85|9664|chi+dackel+dog+mops+neu
+86|9664|dackel+mops+chi+dog
+87|9664|mops+dog+dackel+chi
+88|9664|chi+neu+dackel+mops
+89|9664|dog+dackel+neu+mops
+90|9664|mainecoon+perser
+91|9664|perser+siam
+92|9664|mainecoon+siam
+93|9664|mainecoon+perser+siam
+94|9664|falt+siam
+95|9664|falt+perser
+96|9664|falt+mainecoon
+97|9664|falt+perser+siam
+98|9664|falt+mainecoon+siam
+99|9664|falt+mainecoon+perser
+100|9664|falt+mainecoon+perser+siam
+101|9664|teddy+zwerg
+102|9664|feld+teddy
+103|9664|feld+zwerg
+104|9664|feld+teddy+zwerg
+105|9664|hmix
+106|9664|Mix: ¤
+107|9664|pfoten
+108|9664|blueten
+109|9664|sterne
+110|9664|herzen
+111|9664|regenbogen
+112|9664|edelstein
+113|9664|gold
+114|9664|Bauernhof
+115|9664|200 Münzen
+116|9664|Blumenwiese
+117|9664|40 Leckerlis
+118|9664|Strand
+119|9664|Herbstwald
+120|9664|Winterwald
+121|9664|Kirschblüten
+122|9664|60 Leckerlis
+123|9664|Kaminzimmer
+124|9664|Sternennacht
+125|9664|100 Leckerlis
+126|9664|Königssaal
+127|9664|Halsband mit Herz
+128|9664|Halsband mit Glöckchen
+129|9664|Halstuch
+130|9664|Fliege
+131|9664|Perlenkette
+132|9664|Blumenkranz
+133|9664|so:¤
+134|9664|pass
+135|9664|viewBox="0 0 200 177"
+136|9664|viewBox="-10 -14 220 205" width="220" height="205"
+137|9664|data:image/svg+xml,¤
+138|9664|pd¤-
+139|9664|fuchsrot
+140|9664|creme
+141|9664|grau
+142|9664|cat
+143|9664|Herz
+144|9664|Stern
+145|9664|Pfote
+146|9664|M-.55 .5C-.6 .05 -.2 -.12 .05 -.1C.35 -.1 .62 .1 .56 .48C.5 .9 .12 .72 -.02 .74C-.18 .76 -.5 .92 -.55 .5ZM-.98 -.18a.24 .3 -25 1 0 .48 0a.24 .3 -25 1 0 -.48 0ZM-.5 -.62a.23 .3 -8 1 0 .46 0a.23 .3 -8 1 0 -.46 0ZM.08 -.64a.23 .3 10 1 0 .46 0a.23 .3 10 1 0 -.46 0ZM.54 -.2a.23 .29 28 1 0 .46 0a.23 .29 28 1 0 -.46 0Z
+147|9664|Gewöhnlich
+148|9664|Selten
+149|9664|Episch
+150|9664|Legendär
+151|9664|¤-Gen
+152|9664|💜 Episch-Gen
+153|9664|✨ Legendär-Gen
+154|9664|aktiv
+155|9664|ruht
+156|9664|keins
+157|9664|url(data:image/svg+xml,¤) center/100% 100% no-repeat,
+158|9664|Dein erstes Tier: Art und Rasse suchst du aus, die Farbe ist Zufall.
+159|9664|Zufall
+160|9664|Selbst wählen · ¤ 🍪
+161|9664|wahl('g¤','¤')
+162|9664|Farbgen ¤
+163|9664|ohne
+164|9664|gefleckt
+165|9664|gestreift
+166|9664|wahl('mu',¤)
+167|9664|wahl('zm',¤)
+168|9664|wahl('zc','¤')
+169|9664|Alles, was du nicht festlegst, bleibt Zufall. Wünsche kosten 🍪 Leckerlis.
+170|9664|Farben
+171|9664|Muster · ¤ 🍪
+172|9664|Zeichen · ¤ 🍪
+173|9664|box
+174|9664|Deine Transportbox …
+175|9664|¤ Ein besonderes Tier!
+176|9664|Da ist es!
+177|9664|bunt
+178|9664|ohne Muster
+179|9664|· Zeichen ¤
+180|9664|disabled
+181|9664|Neu würfeln · ¤ 🪙
+182|9664|Noch ¤× möglich. Dieses Aussehen ist dann weg.
+183|9664|¤ · gefleckt · Zeichen ¤
+184|9664|Behalten
+185|9664|¤ · gefleckt
+186|9664|¤ · gestreift · Zeichen ¤
+187|9664|¤ · gestreift
+188|9664|¤ · ohne Muster · Zeichen ¤
+189|9664|¤ · ohne Muster
+190|9664|Zu wenig Münzen.
+191|9664|stall
+192|9664|Neues Tier im Stall!
+193|9664|url('data:image/svg+xml,¤') center/100% 100%
+194|9664|Männchen
+195|9664|Weibchen
+196|9664|ruht 💤 (¤)
+197|9664|ruht 💤
+198|9664|🤍 Albino-Gen:
+199|9664|🐕 Ohne-Rute-Gen:
+200|9664|· Zeichen:
+201|9664|Gen
+202|9664|Gene
+203|9664|¤ Gen ¤
+204|9664|¤ Gene ¤
+205|9664|🧬 Gene
+206|9664|✨ Legendär-Gen:
+207|9664|💜 Episch-Gen:
+208|9664|Ein ruhendes Gen 💤 sieht man nicht am Fell. Es kann bei den Babys aufwachen (Legendär 1 %, bei beiden Eltern 1,5 %; Episch 4 %, bei beiden Eltern 6 %) oder ruhend weitergegeben werden (Legendär 15 %, Episch 30 %).
+209|9664|Muster:
+210|9664|data-fk="¤"
+211|9664|zeichnung
+212|9664|hatfoto
+213|9664|klein
+214|9664|Foto
+215|9664|Wie nennt man einen männlichen Hund?
+216|9664|Rüde
+217|9664|Kater
+218|9664|Bock
+219|9664|Wie nennt man eine weibliche Katze?
+220|9664|Kätzin
+221|9664|Häsin
+222|9664|Wie nennt man ein weibliches Kaninchen?
+223|9664|Welpe
+224|9664|Was fressen Kaninchen am liebsten?
+225|9664|Heu und Gemüse
+226|9664|Fleisch
+227|9664|Fisch
+228|9664|Wann sind Hamster am aktivsten?
+229|9664|Nachts
+230|9664|Mittags
+231|9664|Nur im Winter
+232|9664|Welche Hunderasse hat einen langen Körper und kurze Beine?
+233|9664|Welche Hunderasse ist besonders schnell?
+234|9664|Was ist für Hunde giftig?
+235|9664|Schokolade
+236|9664|Reis
+237|9664|Gekochtes Huhn
+238|9664|Wie lange schlafen Katzen etwa am Tag?
+239|9664|12 bis 16 Stunden
+240|9664|2 Stunden
+241|9664|24 Stunden
+242|9664|Was brauchen Kaninchenzähne?
+243|9664|Etwas zum Nagen
+244|9664|Zahnpasta
+245|9664|Nichts
+246|9664|Was zeigt eine Katze mit hochgestelltem Schwanz oft?
+247|9664|Zufriedenheit
+248|9664|Wut
+249|9664|Müdigkeit
+250|9664|Welches Tier gehört zu den Nagetieren?
+251|9664|Was nutzen Hamster zum Laufen?
+252|9664|Ein Laufrad
+253|9664|Eine Leine
+254|9664|Ein Seil aus Metall
+255|9664|Wie viele Beine hat ein Hamster?
+256|9664|Wie nennt man einen jungen Hund?
+257|9664|Fohlen
+258|9664|Küken
+259|9664|Wie viele Münzen bekommt der 1. Platz bei einer Ausstellung?
+260|9664|Wie viele Münzen bekommt der 3. Platz?
+261|9664|Wie viele Fürsorgepunkte sind höchstens möglich?
+262|9664|Wie viele Punkte kann ein Hamster pro Tag bekommen?
+263|9664|Ab wie vielen Monaten können sich Hamster im Spiel paaren?
+264|9664|Ab wie vielen Monaten können sich Katzen und Hunde im Spiel paaren?
+265|9664|Wie lange ist ein Hund im Spiel trächtig?
+266|9664|7 Tage
+267|9664|3 Tage
+268|9664|10 Tage
+269|9664|Wie lange ist eine Katze im Spiel trächtig?
+270|9664|5 Tage
+271|9664|1 Tag
+272|9664|Was bekommst du für ein Tier unter 30 Punkten von der Tierhandlung?
+273|9664|Was bekommst du für ein Tier unter 30 Punkten von einem Züchter?
+274|9664|Wie oft kannst du ein Tier kostenlos umbenennen?
+275|9664|Einmal
+276|9664|Dreimal
+277|9664|Jeden Tag
+278|9664|Wann geht ein Tier zurück an die Tierhandlung?
+279|9664|Bei -30 Punkten
+280|9664|Bei 10 Punkten
+281|9664|Nie
+282|9664|Was bekommst du für eine richtige Quizantwort?
+283|9664|pointerdown
+284|9664|touchstart
+285|9664|pointerup
+286|9664|pointercancel
+287|9664|touchend
+288|9664|touchcancel
+289|9664|(Zoohandlung)
+290|9664|(Tierhandlung)
+291|9664|bznsavfwp
+292|9664|nicht mehr in deinem Stall
+293|9664|dir
+294|9664|ein früherer Züchter
+295|9664|einem früheren Züchter
+296|9664|Geboren bei ¤
+297|9664|Gekauft von ¤ in der Tierhandlung
+298|9664|Eingezogen bei ¤
+299|9664|Hier beginnt die Geschichte, bei ¤
+300|9664|Verkauft von ¤ an die Tierhandlung
+301|9664|Verkauft von ¤ an ¤
+302|9664|Verschenkt von ¤ an ¤
+303|9664|Aus dem Wurf bei ¤ zu ¤
+304|9664|Blaue Schleife bei der ¤-Ausstellung
+305|9664|Gold
+306|9664|Silber
+307|9664|Bronze
+308|9664|¤ bei der ¤-Abstimmung
+309|9664|numeric
+310|9664|long
+311|9664|Europe/Berlin
+312|9664|📜 Geschichte
+313|9664|70UWGhoOOsefhZNwZ1leEXUgKly2
+314|9664|Züchter
+315|9664|players/¤
+316|9664|pagehide
+317|9664|online
+318|9664|offline
+319|9664|Minute
+320|9664|Minuten
+321|9664|Stunde
+322|9664|Stunden
+323|9664|Tag
+324|9664|Tagen
+325|9664|Monat
+326|9664|Monaten
+327|9664|Jahr
+328|9664|Jahren
+329|9664|zuletzt online vor ¤
+330|9664|data/users/¤/save
+331|9664|user
+332|9664|Spielstand konnte nicht geladen werden. Bitte neu laden.
+333|9664|Tiger
+334|9664|Mama Mops
+335|9664|Welpe 1
+336|9664|Welpe 2
+337|9664|Welpe 3
+338|9664|Bruno (Zoohandlung)
+339|9664|Dackel (Zoohandlung)
+340|9664|shows
+341|9664|zoo
+342|9664|market
+343|9664|entries
+344|9664|ballots
+345|9664|players
+346|9664|nameask
+347|9664|Züchtername
+348|9664|Dein Züchtername
+349|9664|Such dir deinen Züchternamen aus. Ändern kannst du ihn später nur mit Leckerlis.
+350|9664|Weiter
+351|9664|NFKC
+352|9664|Bitte mindestens 2 Zeichen.
+353|9664|Bitte ohne Schimpfwörter.
+354|9664|Diesen Züchternamen gibt es schon. Such dir einen anderen aus.
+355|9664|„¤“ – so heißen? Ändern kostet später Leckerlis.
+356|9664|Ja, so heiße ich
+357|9664|Willkommen, ¤!
+358|9664|von ¤
+359|9664|unbekannt
+360|9664|dich
+361|9664|🔖 Reserviert für ¤
+362|9664|🤰 Trächtig, ¤
+363|9664|Partner: ¤
+364|9664|¤, ¤ alt
+365|9664|Punkte:
+366|9664|· Fürsorge ¤/10
+367|9664|Züchterprofile
+368|9664|Andere Züchter siehst du, sobald du angemeldet und online bist.
+369|9664|Alle Züchter
+370|9664|Profil wird geladen…
+371|9664|⭐ Tester der ersten Stunde
+372|9664|1 Tier
+373|9664|¤ Tiere
+374|9664|role="button" onclick="zStufen()"
+375|9664|¤ (du)
+376|9664|¤ · 1 Tier
+377|9664|¤ · ¤ Tiere
+378|9664|‹ Zurück
+379|9664|Seite ¤ von ¤
+380|9664|Weiter ›
+381|9664|¤ (du) · 1 Tier · ¤
+382|9664|¤ (du) · ¤ Tiere · ¤
+383|9664|¤ · 1 Tier · ¤
+384|9664|¤ · ¤ Tiere · ¤
+385|9664|Noch niemand sichtbar.
+386|9664|🐕 Freunde hinzufügen
+387|9664|ABCDEFGHIJKLMNOPQRSTUVWXYZ
+388|9664|sv-SE
+389|9664|Tier
+390|9664|Namen kannst du erst ändern, wenn der Wurf aufgeteilt ist.
+391|9664|🍼 Der Wurf ist noch nicht aufgeteilt. Nur dein ausgesuchtes Baby darf schon mitmachen.
+392|9664|🍼 Wurf noch nicht aufgeteilt
+393|9664|tierkarte
+394|9664|Schließen
+395|9664|Nehmen
+396|9664|news
+397|9664|🍼 Babys!
+398|9664|Ansehen
+399|9664|Dein Tier
+400|9664|¤ ist Vater geworden! ¤ von ¤ hat Babys. Zuerst wählt ¤, dann du.
+401|9664|Du bist dran: Such dir ein Baby aus dem Wurf von ¤ aus.
+402|9664|¤ ist Vater geworden! Es gab nur ein Baby, es bleibt bei ¤.
+403|9664|Wurf von ¤
+404|9664|¤ darf sich jetzt ein Baby aussuchen (bis ¤). Wählt niemand, bleiben alle bei dir.
+405|9664|pickMom
+406|9664|¤ hat Babys: Du wählst zuerst
+407|9664|Such dir eins aus. Danach darf ¤ (Vater) eins nehmen, der Rest bleibt bei dir. Wählst du nicht bis ¤ Uhr, gehören alle Babys ¤.
+408|9664|Such dir ein Baby aus.
+409|9664|¤ wählt zuerst, danach bist du dran. Wird nicht rechtzeitig gewählt, bekommst du alle Babys.
+410|9664|pickDad
+411|9664|¤ ist Vater geworden
+412|9664|Wurf von ¤ (¤). Such dir ein Baby aus.
+413|9664|Wurf von ¤ (¤). ¤ wählt zuerst, danach bist du dran. Wird nicht rechtzeitig gewählt, bekommst du alle Babys.
+414|9664|Gerade keine Verbindung.
+415|9664|Die Zeit ist abgelaufen.
+416|9664|market/¤
+417|9664|Jetzt ist ¤ an der Reihe.
+418|9664|Es gab nur ein Baby, es bleibt bei dir.
+419|9664|Das hat nicht geklappt.
+420|9664|Nicht mehr möglich.
+421|9664|Das Baby ist jetzt in deinem Stall.
+422|9664|all
+423|9664|Der Mutter-Besitzer
+424|9664|¤ hat nicht rechtzeitig gewählt. Alle ¤ Babys gehören jetzt dir.
+425|9664|🐾 Alle Babys von ¤ bleiben bei dir.
+426|9664|Du hast nicht rechtzeitig gewählt. Alle ¤ Babys von ¤ gehören jetzt ¤.
+427|9664|¤ hat sich ein Baby ausgesucht.
+428|9664|Niemand hat gewählt, alle Babys bleiben bei dir.
+429|9664|Der Züchter
+430|9664|¤ hat dein Angebot abgelehnt.
+431|9664|Dein Tier wurde verkauft: +¤ 🪙
+432|9664|¤-Pokal
+433|9664|Blaue Schleife
+434|9664|Schleife ×¤
+435|9664|Schleife
+436|9664|¤-Abstimmung
+437|9664|und ein Pokal in ¤
+438|9664|¤-Abstimmung: Platz ¤! +¤ 🪙
+439|9664|Für heute geschlossen. Ab 0 Uhr wieder.
+440|9664|Du hast für das ¤-Turnier schon ein Tier angemeldet.
+441|9664|entries/¤
+442|9664|Anmeldung fehlgeschlagen.
+443|9664|ballots/¤
+444|9664|Abstimmen fehlgeschlagen.
+445|9664|Danke für deine Wahl!
+446|9664|¤Morgen gibt es das nächste Turnier. ¤
+447|9664|Noch keine Tiere von anderen Züchtern angemeldet.
+448|9664|Du hast alle Tiere gesehen.
+449|9664|Stimme
+450|9664|Stimmen
+451|9664|Keine Stimme
+452|9664|Stimme geben
+453|9664|Noch ¤ Stimme
+454|9664|¤ · von ¤
+455|9664|Antippen für Gene & Stammbaum
+456|9664|Noch ¤ Stimmen
+457|9664|¤ Std. ¤ Min. ¤ Sek.
+458|9664|de-DE
+459|9664|Für heute geschafft
+460|9664|Das Quiz gibt es einmal am Tag mit 3 Fragen. Neue Fragen ab 0:00 Uhr.
+461|9664|Nächstes Quiz in
+462|9664|Frage ¤ von 3 · 5 🪙 pro richtige Antwort
+463|9664|aus
+464|9664|Katzen
+465|9664|Hunde
+466|9664|baby
+467|9664|¤_baby
+468|9664|Ausgewachsene
+469|9664|🍼 Babys
+470|9664|⭐ ¤ Rennpunkte
+471|9664|rennen
+472|9664|heute
+473|9664|gestern
+474|9664|am ¤.¤.
+475|9664|heute um ¤ Uhr
+476|9664|gestern um ¤ Uhr
+477|9664|am ¤.¤. um ¤ Uhr
+478|9664|Das Rennen braucht eine Internetverbindung.
+479|9664|Du hast schon einen Hund angemeldet.
+480|9664|shows/¤
+481|9664|Welpenrennen
+482|9664|Hunderennen
+483|9664|und ¤ Rennpunkte
+484|9664|🐕 Dein Hunderennen ist gelaufen!
+485|9664|calc((100% - 102px)*¤)
+486|9664|🐶 Welpenrennen
+487|9664|🐕 Hunderennen
+488|9664|Sie laufen!
+489|9664|Ziel!
+490|9664|data-lauf="¤/¤"
+491|9664|¤, ¤ Hunde. Sie laufen!
+492|9664|Zur Übersicht
+493|9664|¤, ¤ Hunde. Ziel!
+494|9664|¤ Std.
+495|9664|fehlt noch 1 Hund
+496|9664|fehlen noch ¤ Hunde
+497|9664|Es fehlt noch 1 Hund. Sind es bis zum Start zu wenige, bleiben alle für das nächste Rennen angemeldet.
+498|9664|Es fehlen noch ¤ Hunde. Sind es bis zum Start zu wenige, bleiben alle für das nächste Rennen angemeldet.
+499|9664|Das Rennen findet statt!
+500|9664|trächtig, läuft nicht
+501|9664|Anmelden
+502|9664|keinen Welpen
+503|9664|keinen ausgewachsenen Hund
+504|9664|Du hast keinen Welpen.
+505|9664|Du hast keinen ausgewachsenen Hund.
+506|9664|, du bist Platz ¤
+507|9664|¤ Hunde, du bist Platz ¤
+508|9664|¤ Hunde
+509|9664|Letzte Rennen
+510|9664|🐕 Welpenrennen
+511|9664|Alle 6 Stunden startet ein Rennen: um 0, 6, 12 und 18 Uhr. Alle angemeldeten Hunde laufen mit, los geht es ab ¤ Hunden. Nur der Sieger gewinnt: ¤ 🪙 und ¤ Rennpunkte. Rennpunkte und gute Fürsorge machen deinen Hund schneller, dazu kommt etwas Glück.
+512|9664|Nächster Start um ¤ Uhr, in ¤ Std. ¤ Min.
+513|9664|Angemeldet: ¤
+514|9664|Deinen Hund anmelden
+515|9664|Nächster Start um ¤ Uhr, in ¤ Min.
+516|9664|🏆 Ausstellung
+517|9664|🗳️ Abstimmung
+518|9664|Turniere
+519|9664|Turniere brauchen eine Internetverbindung.
+520|9664|Noch ¤ Std. ¤ Min., dann wird entschieden.
+521|9664|Noch ¤ Min., dann wird entschieden.
+522|9664|Ausstellung
+523|9664|Abstimmung
+524|9664|Jeden Tag eine Ausstellung je Tierart. Anmelden kannst du dich von 0 bis 22 Uhr, dann vergibt das System die Plätze nach Pflege, Punkten und Zufall. Du darfst nur ein Tier anmelden. Ab 3 Teilnehmern: Platz 1: ¤ 🪙 und eine blaue Schleife, Platz 2: ¤ 🪙, Platz 3: ¤ 🪙. Bei weniger Teilnehmern gibt es ¤ 🪙 Trostpreis.
+525|9664|Jeden Tag eine Abstimmung je Tierart. Anmelden und abstimmen kannst du von 0 bis 22 Uhr, dann wird entschieden. Ausgewachsene Tiere (ab 10 Monaten) und Babys treten getrennt an. Du darfst hier nur ein Tier anmelden. Du hast drei Stimmen. Ab 3 Teilnehmern: Pokale in Gold, Silber und Bronze. Platz 1: ¤ 🪙, Platz 2: ¤ 🪙, Platz 3: ¤ 🪙. Bei weniger Teilnehmern gibt es ¤ 🪙 Trostpreis.
+526|9664|¤-Ausstellung
+527|9664|Anmelden geht wieder in
+528|9664|ist angemeldet für heute.
+529|9664|show
+530|9664|enter
+531|9664|kein Baby
+532|9664|kein ausgewachsenes Tier
+533|9664|Du hast kein Baby dieser Art.
+534|9664|Du hast kein ausgewachsenes Tier dieser Art.
+535|9664|Dein Tier anmelden
+536|9664|Heute angemeldet
+537|9664|Angemeldet
+538|9664|Heute angemeldet: ¤
+539|9664|Gruppe ¤,
+540|9664|¤: Gruppe ¤, Platz ¤ · +¤ 🪙
+541|9664|¤: Gruppe ¤, Platz ¤
+542|9664|¤: Platz ¤ · +¤ 🪙
+543|9664|¤: Platz ¤
+544|9664|Deine Ergebnisse
+545|9664|Schon verkauft.
+546|9664|Kaufen · 30 🪙
+547|9664|Besitzer: Tierhandlung
+548|9664|Du (¤)
+549|9664|Besitzer
+550|9664|Abgegeben von
+551|9664|Angemeldet von
+552|9664|Diesen Züchter gibt es nicht mehr.
+553|9664|· ¤ Punkte
+554|9664|16px auto 14px
+555|9664|Noch keine Pokale oder Schleifen
+556|9664|¤, ¤ · ¤ Punkte
+557|9664|data-t="¤" onclick="tierInfo(this.dataset.t)"
+558|9664|zoo/¤
+559|9664|Gerade wartet hier kein Tier.
+560|9664|Keine Pokale oder Schleifen
+561|9664|Von dir verkauft
+562|9664|Stammbaum & Gene
+563|9664|Zurückgegebene Tiere
+564|9664|Das Tier ist an Altersschwäche gestorben.
+565|9664|¤ gehört jetzt dir!
+566|9664|Kauf fehlgeschlagen.
+567|9664|Du hast heute schon 30 Tiere gekauft. Morgen geht es weiter.
+568|9664|Angebote an dich
+569|9664|Kaufen · ¤ 🪙
+570|9664|Ablehnen
+571|9664|Katzenfutter
+572|9664|Hundefutter
+573|9664|Kaninchenfutter
+574|9664|Hamsterfutter
+575|9664|Spielmaus
+576|9664|Knochen
+577|9664|Weidenball
+578|9664|Laufrad
+579|9664|shop
+580|9664|center
+581|9664|gear
+582|9664|[data-tier="¤"]
+583|9664|¤ braucht noch etwas. Hier kannst du es kaufen.
+584|9664|morgen
+585|9664|ab ¤ Uhr
+586|9664|¤ braucht einen eigenen Futternapf.
+587|9664|¤ braucht erst: ¤.
+588|9664|¤ hat das heute schon bekommen.
+589|9664|¤ ist für heute satt. Morgen geht es weiter.
+590|9664|¤ ist noch satt. Zweites Futter ¤.
+591|9664|food
+592|9664|[data-futter="¤"]
+593|9664|Kein ¤ mehr. Hier kannst du welches kaufen.
+594|9664|Zweites Futter ¤.
+595|9664|Mmh, lecker!
+596|9664|Mmh, lecker! Zweites Futter ¤.
+597|9664|Mmh, lecker! Jetzt satt.
+598|9664|Spielzeit!
+599|9664|Gestreichelt.
+600|9664|💚 +1 Fürsorge
+601|9664|¤ wurde der Tierhandlung übergeben.
+602|9664|Wochengeld: +15 🪙
+603|9664|Gut umsorgt: +10 🪙
+604|9664|Neuer Tag: ¤
+605|9664|Zu wenig Leckerlis.
+606|9664|Bruno
+607|9664|Balu
+608|9664|Max
+609|9664|Milo
+610|9664|Rocky
+611|9664|Oskar
+612|9664|Emil
+613|9664|Felix
+614|9664|Sammy
+615|9664|Charly
+616|9664|weiß
+617|9664|hellbraun
+618|9664|braun
+619|9664|dunkelbraun
+620|9664|schwarz
+621|9664|dunkelgrau
+622|9664|hellgrau
+623|9664|elfenbein
+624|9664|taupe
+625|9664|champagner
+626|9664|orange
+627|9664|🌿 In Zuchtrente
+628|9664|❤️ Paarungen
+629|9664|🌿 In Zuchtrente:
+630|9664|¤ von ¤
+631|9664|❤️ Paarungen:
+632|9664|¤ ist in Zuchtrente (¤ von ¤ Paarungen).
+633|9664|¤ ist in Zuchtrente.
+634|9664|Eltern, Kinder und Geschwister können sich nicht paaren.
+635|9664|Paarung erst bei Fürsorge 10/10.
+636|9664|Mit diesem Züchter geht keine Paarung.
+637|9664|Du
+638|9664|¤ (Zoohandlung)
+639|9664|¤ paart sich mit ¤ von ¤ und ist jetzt trächtig.
+640|9664|¤ paart sich mit ¤ und ist jetzt trächtig.
+641|9664|Baby ¤
+642|9664|Der Vater-Besitzer
+643|9664|beforeend
+644|9664|❔ unbekannt
+645|9664|🏪 Tierhandlung
+646|9664|🏠 bei dir
+647|9664|Kind · ¤
+648|9664|gestorben
+649|9664|open
+650|9664|🌳 Nachkommen-Baum ansehen
+651|9664|· mit ¤
+652|9664|¤. Paarung · mit ¤
+653|9664|¤. Paarung
+654|9664|🍼 Kinder (¤)
+655|9664|Keine Eltern bekannt. Gekaufte Tiere haben keinen Stammbaum.
+656|9664|¤ unbekannt
+657|9664|Oma
+658|9664|Opa
+659|9664|¤ Großeltern
+660|9664|Mutter
+661|9664|Vater
+662|9664|¤ Eltern
+663|9664|Jahre
+664|9664|Monate
+665|9664|, ¤ Monat
+666|9664|, ¤ Monate
+667|9664|ist gestorben. Alter: ¤
+668|9664|Abschied 🌈
+669|9664|OK
+670|9664|market/¤_¤
+671|9664|Das Fenster konnte nicht geöffnet werden.
+672|9664|null
+673|9664|Seine Gene sind nicht gespeichert.
+674|9664|Dieses Tier ist gerade in keinem Stall und nicht in der Tierhandlung.
+675|9664|Dieses Tier ist gerade in keinem Stall und nicht in der Tierhandlung. Seine Gene sind nicht gespeichert.
+676|9664|Gestorben · Alter: ¤
+677|9664|Im Stall öffnen
+678|9664|Bella
+679|9664|Baby Hund
+680|9664|Geschenk: Hündin Bella mit 3 Welpen
+681|9664|Deine Tiere sind erwachsen. Hund 7 habe ich nicht gefunden.
+682|9664|Vater ¤ von ¤
+683|9664|Vater Bruno
+684|9664|Geschenk: ¤ hat 5 Welpen (Vater ¤ von ¤)
+685|9664|Geschenk: ¤ hat 5 Welpen (Vater Bruno)
+686|9664|Odin
+687|9664|Geschenk: ¤ hat 5 Welpen von Odin, einem legendären Neufundländer
+688|9664|¤ ist ¤. Für Mops × Neufundländer braucht es Mops oder Neufundländer.
+689|9664|Otto
+690|9664|Geschenk: ¤ hat 5 Welpen Mops × Neufundländer
+691|9664|Bella hat Pokale und Schleifen bekommen
+692|9664|Geschenk: +5000 🪙
+693|9664|Geschenk: +500 🪙
+694|9664|Test-Geschenk: +1000 🍪 Leckerlis
+695|9664|Tage
+696|9664|noch ¤ Tag
+697|9664|noch ¤ Tage
+698|9664|noch ¤ Stunde
+699|9664|noch ¤ Stunden
+700|9664|Reserviert für ¤. Erst die Reservierung aufheben.
+701|9664|Erst muss der Wurf aufgeteilt werden.
+702|9664|Verkauf erst ab dem 4. Tag.
+703|9664|zoo/¤_¤_¤
+704|9664|¤ wurde an die Tierhandlung verkauft. +¤ 🪙
+705|9664|name
+706|9664|type
+707|9664|breed
+708|9664|mix
+709|9664|color
+710|9664|spotc
+711|9664|spots
+712|9664|sex
+713|9664|born
+714|9664|pts
+715|9664|care
+716|9664|mat
+717|9664|cool
+718|9664|preg
+719|9664|mok
+720|9664|fam
+721|9664|kids
+722|9664|rzc
+723|9664|cups
+724|9664|his
+725|9664|pick
+726|9664|reservieren
+727|9664|verkaufen · ¤ 🪙
+728|9664|Züchter suchen
+729|9664|¤ reservieren
+730|9664|Abbrechen
+731|9664|¤ verkaufen · ¤ 🪙
+732|9664|Kein Züchter mit diesem Namen.
+733|9664|Noch keine anderen Züchter angemeldet.
+734|9664|Für ¤ reservieren? Ja
+735|9664|Wirklich an ¤ anbieten? Ja
+736|9664|Reserviert für ¤.
+737|9664|Reservierung aufheben
+738|9664|🔖 Reservieren
+739|9664|¤ hat dein Angebot bekommen.
+740|9664|Angebot fehlgeschlagen.
+741|9664|Angebot abgelehnt.
+742|9664|Ablehnen fehlgeschlagen.
+743|9664|Verkaufssperre: Dieses Tier ist gerade trächtig oder verpaart.
+744|9664|Futternapf gekauft.
+745|9664|¤ gekauft.
+746|9664|ist für das nächste Welpenrennen um ¤ Uhr angemeldet. Es startet ab ¤ Hunden.
+747|9664|ist für das nächste Hunderennen um ¤ Uhr angemeldet. Es startet ab ¤ Hunden.
+748|9664|ist für die heutige ¤-Ausstellung angemeldet. Um 22 Uhr wird entschieden.
+749|9664|ist für die heutige ¤-Abstimmung angemeldet. Um 22 Uhr wird entschieden.
+750|9664|Angemeldet!
+751|9664|¤ ist für das nächste Welpenrennen um ¤ Uhr angemeldet. Es startet ab ¤ Hunden.
+752|9664|¤ ist für das nächste Hunderennen um ¤ Uhr angemeldet. Es startet ab ¤ Hunden.
+753|9664|¤ ist für die heutige ¤-Ausstellung angemeldet. Um 22 Uhr wird entschieden.
+754|9664|¤ ist für die heutige ¤-Abstimmung angemeldet. Um 22 Uhr wird entschieden.
+755|9664||th
+756|9664|¤|¤|th
+757|9664|Paul
+758|9664|Simba
+759|9664|Luna
+760|9664|Mimi
+761|9664|Emma
+762|9664|Nala
+763|9664|Lilly
+764|9664|Frieda
+765|9664|Kira
+766|9664|Molly
+767|9664|Amy
+768|9664|Lotte
+769|9664|Stella
+770|9664|Ronja
+771|9664|zoo¤
+772|9664|Tierhandlung
+773|9664|und eine blaue Schleife
+774|9664|Eine Ausstellung ist entschieden!
+775|9664|Ausstellung braucht eine Internetverbindung.
+776|9664|Richtig! +5 🪙
+777|9664|Leider falsch.
+778|9664|hamster
+779|9664|rabbit
+780|9664|alt
+781|9664|¤_¤|jetzt
+782|9664|💞 Verpaart mit ¤ von ¤, ¤
+783|9664|afterend
+784|9664|Aus der Tierhandlung
+785|9664|🐣 Trächtig von ¤ von ¤, ¤
+786|9664|🐣 Trächtig von ¤, ¤
+787|9664|Dieses Tier gibt es nicht mehr.
+788|9664|❤️ Das ist dein Lieblingstier. Nimm erst das Herz weg, dann kannst du es verkaufen.
+789|9664|Dieses Tier ist reserviert.
+790|9664|❤️ ¤ ist jetzt ein Lieblingstier
+791|9664|¤ ist kein Lieblingstier mehr
+792|9664|Verkaufssperre: Trächtige und verpaarte Tiere können erst nach der Geburt verkauft werden.
+793|9664|Verkaufssperre
+794|9664|Lieblingstier
+795|9664|¤: Angebot zurückgezogen (Verkaufssperre).
+796|9664|¤: Angebot zurückgezogen (Lieblingstier).
+797|9664|✨ Sauber · noch ¤ Std.
+798|9664|🟤 Dreckig · antippen zum Waschen
+799|9664|Dreckige Tiere dürfen nicht teilnehmen. Wasche dein Tier zuerst.
+800|9664|🛁 Erst waschen
+801|9664|done
+802|9664|Sauber
+803|9664|Waschen
+804|9664|Trächtig
+805|9664|toast('Trächtig, ¤')
+806|9664|Paarung
+807|9664|toast('Paarungsreif ab ¤ Monaten.')
+808|9664|Verpaart
+809|9664|toast('Erst wieder frei, wenn die Babys da sind.')
+810|9664|Gesperrt
+811|9664|. Als Vater erst bei Fürsorge 10/10.
+812|9664|tog(¤);toast('Paarung erlaubt. Als Vater erst bei Fürsorge 10/10.')
+813|9664|tog(¤);toast('Paarung erlaubt')
+814|9664|Paaren
+815|9664|suchtInfo(¤)
+816|9664|toast('Paarung erst bei Fürsorge 10/10 (jetzt ¤/10).')
+817|9664|Pause
+818|9664|toast('Erholt sich noch (¤ Tage).')
+819|9664|mate(¤)
+820|9664|Kein Lieblingstier mehr
+821|9664|Name ändern
+822|9664|¤ teilen
+823|9664|neg
+824|9664|🥣 Napf
+825|9664|kein Napf
+826|9664|¤ fehlt
+827|9664|vier
+828|9664|feed
+829|9664|Füttern
+830|9664|Gefüttert
+831|9664|play
+832|9664|Spielen
+833|9664|Gespielt
+834|9664|pet
+835|9664|Streicheln
+836|9664|Gestreichelt
+837|9664|q.id==¤),'¤')"
+838|9664|🐣 Trächtig, ¤
+839|9664|look
+840|9664|Aussehen
+841|9664|Familie
+842|9664|Stammbaum, Gene
+843|9664|gesch
+844|9664|Geschichte
+845|9664|Besitzer und Erfolge
+846|9664|sell
+847|9664|Verkaufen
+848|9664|an Züchter oder Tierhandlung
+849|9664|Verkauf erst ab dem 4. Tag
+850|9664|Wirklich? Ja, ¤ 🪙
+851|9664|Tierhandlung · ¤ 🪙
+852|9664|an ¤
+853|9664|Angebot an ¤ zurückziehen
+854|9664|Angebot zurückziehen
+855|9664|An Züchter verkaufen · ¤ 🪙
+856|9664|Angebot¤ zurückziehen
+857|9664|Kümmere dich bald. Bei -30 Punkten geht das Tier zurück in die Tierhandlung.
+858|9664|Fürsorge ¤/10
+859|9664|Punkte
+860|9664|🥣 Napf · ¤ · ¤: ¤
+861|9664|Tag ¤ · 🪙 ¤ · 🍪 ¤
+862|9664|Stall
+863|9664|Laden
+864|9664|Wettbewerb
+865|9664|quiz
+866|9664|Quiz
+867|9664|Noch kein Tier
+868|9664|Futter
+869|9664|Ein neuer Tag beginnt um 0:00 Uhr. Jeden 7. aktiven Tag gibt es Wochengeld: 15 🪙, wenn du dein Tier besucht hast, dazu 10 🪙 bei guter Fürsorge.
+870|9664|Dein Stall ist leer
+871|9664|Geh in die Tierhandlung und such dir ein Tier aus. Du startest mit 50 🪙.
+872|9664|Zur Tierhandlung
+873|9664|Napf ✓
+874|9664|Napf · 5 🪙
+875|9664|Ausstattung für deine Tiere
+876|9664|Jedes Tier braucht einen eigenen Futternapf (5 🪙) und ein eigenes Spielzeug (8 🪙): Spielmaus, Knochen, Weidenball oder Laufrad.
+877|9664|Kauf am Anfang nur kleine Mengen.
+878|9664|Tier aussuchen
+879|9664|Chancen ohne Wünsche:
+880|9664|Gewöhnlich ca. 53 %, Selten 33 %, Episch 13,5 %, Legendär 0,5 % (Herz, Stern oder Pfote). Weibchen oder Männchen je 50 %. Mit Wünschen ändern sich die Chancen, ein gewünschtes Zeichen macht das Tier sicher legendär. Dazu kann ein Tier ruhende Gene tragen: Legendär ca. 3 %, Episch ca. 8 %.
+881|9664|Box öffnen · ¤ 🪙 + ¤ 🍪
+882|9664|Box öffnen · ¤ 🪙
+883|9664|Kleiner Tipp:
+884|9664|Lies dir die Tier-Infos durch.
+885|9664|📋 Tier-Infos zum Spiel
+886|9664|pp¤
+887|208202|Heute
+888|208202|home
+889|208202|mid
+890|208202|Voriges Tier
+891|208202|Nächstes Tier
+892|208202|🥣 Napf · ¤
+893|208202|kein Napf · ¤
+894|208202|📤 ¤ teilen
+895|208202|Mehr über ¤ ›
+896|208202|nowrap
+897|208202|ZZ
+898|208202|SS
+899|208202|big
+900|208202|für alle Tierarten
+901|208202|Zubehör
+902|208202|Napf und Spielzeug
+903|208202|new
+904|208202|Neues Tier
+905|208202|Abgegeben
+906|208202|suchen ein Zuhause
+907|208202|Zurückgegebene
+908|208202|Ausstattung
+909|208202|Abgegebene Tiere
+910|208202|afterbegin
+911|208202|✅ geschafft
+912|208202|noch ¤ Fragen
+913|208202|❓ Quiz
+914|208202|✅ geschafft ›
+915|208202|noch ¤ Fragen ›
+916|208202|das System entscheidet
+917|208202|die Züchter wählen
+918|208202|alle 6 Stunden
+919|208202|thema
+920|208202|Tagesthema
+921|208202|🎁 Preis abholen!
+922|208202|jeden Tag neu
+923|208202|Ställe ansehen
+924|208202|msg
+925|208202|Nachrichten
+926|208202|schreiben und lesen
+927|208202|offers
+928|208202|Angebote
+929|208202|Gerade hat dir niemand etwas angeboten.
+930|225357|futter
+931|225357|Füttere alle deine Tiere
+932|225357|stimme
+933|225357|Gib eine Stimme bei der Abstimmung ab
+934|225357|spiel
+935|225357|Spiele mit einem Tier
+936|225357|besuch
+937|225357|Besuche einen anderen Züchter
+938|225357|streichel
+939|225357|Streichle ein Tier
+940|225357|Aufgabe geschafft! +¤ 🪙
+941|225357|Tagesaufgaben
+942|225357|Geschafft, +4 🪙
+943|225357|Alle drei geschafft: nochmal
+944|225357|. Morgen gibt es neue Aufgaben.
+945|225357|✅ hast du
+946|225357|blatt
+947|225357|Beide
+948|225357|Diese Eltern können ihn bekommen:
+949|225357|Es klappt nicht bei jedem Baby. Bei den ersten zwei Paarungen wird der Vater ausgelost, ab der 3. suchst du ihn selbst aus.
+950|225357|role="button" style="cursor:pointer" onclick="finder('¤','¤')"
+951|225357|fehlt
+952|225357|¤rassen
+953|225357|¤mischlinge
+954|225357|🔎 Tippe auf einen blassen Mischling. Dann siehst du, welche Eltern er braucht.
+955|225357|Muster
+956|225357|Zeichen
+957|225357|Seltenheit
+958|225357|Sammelalbum
+959|225357|· abholbereit
+960|225357|¤ von ¤ gesammelt
+961|225357|Alles, was einmal in deinem Stall war, bleibt abgehakt.
+962|225357|🎁 Album-Preise · abholbereit
+963|225357|🎁 Album-Preise
+964|225357|Ruhmeshalle
+965|225357|¤, wurde ¤ alt
+966|225357|Abschied am ¤
+967|225357|Noch ist hier niemand.
+968|225357|Deine verstorbenen Tiere mit Pokalen oder Schleifen bleiben hier in Erinnerung.
+969|225357|Champion-Liste
+970|225357|Noch hat kein Tier einen Pokal oder eine Schleife.
+971|225357|Die Tiere mit den meisten Pokalen. Bei Gleichstand zählen Gold, dann Silber, dann Schleifen. Antippen zeigt alles über das Tier.
+972|225357|· ¤ Stimme
+973|225357|· ¤ Stimmen
+974|225357|Siegerehrung
+975|225357|Noch keine Siegerehrung. Nach 22 Uhr stehen hier die Plätze 1 bis 3.
+976|225357|Heute schon gestreichelt.
+977|225357|. Mehr gibt es heute nicht.
+978|225357|🐾 Alle Tiere gestreichelt: +¤ 🪙. Mehr gibt es heute nicht.
+979|225357|🐾 Alle Tiere gestreichelt: +¤ 🪙
+980|225357|Der Besitzer
+981|225357|Gestreichelt! ¤ erfährt davon.
+982|225357|¤ hat ¤ gestreichelt.
+983|225357|¤ hat
+984|225357|¤ Züchter haben
+985|225357|¤ hat ¤ gestreichelt ⌄
+986|225357|¤ hat ¤ gestreichelt ›
+987|225357|¤ Züchter haben ¤ gestreichelt ⌄
+988|225357|¤ Züchter haben ¤ gestreichelt ›
+989|225357|onclick="window.gastAuf=!window.gastAuf;render()" style="cursor:pointer"
+990|225357|Jemand
+991|225357|🐾 ¤ hat ¤ gestreichelt
+992|225357|anl
+993|225357|Hol dir dein erstes Tier
+994|225357|Drei junge Weibchen warten auf dich. Such dir eins aus.
+995|225357|Versorge dein Tier
+996|225357|Napf und Spielzeug bekommst du beim ersten Tier geschenkt. Füttere es zweimal am Tag, spiele mit ihm und streichle es
+997|225357|Wasche es jeden Tag
+998|225357|Um 0 Uhr wird es wieder dreckig. Dreckige Tiere dürfen nicht zum Turnier.
+999|225357|Züchte eigene Tiere
+1000|225357|Männchen und Weibchen ab 10 Monaten, mit Fürsorge 10/10
+1001|225357|Verkaufe Tiere
+1002|225357|Ab dem 4. Tag an andere Züchter, für Münzen
+1003|225357|Gewinne Pokale
+1004|225357|Melde dein sauberes Tier unter „Turniere“ an
+1005|225357|Schritt ¤ von ¤
+1006|225357|Anleitung für neue Züchter
+1007|225357|Los geht's
+1008|225357|Kein Tier gefunden.
+1009|225357|1 Tier ist
+1010|225357|¤ Tiere sind
+1011|225357|✨ 1 Tier ist jetzt blitzsauber!
+1012|225357|✨ ¤ Tiere sind jetzt blitzsauber!
+1013|225357|Futter für ¤
+1014|225357|¤× Napf
+1015|225357|¤× Spielzeug
+1016|225357|Fast alle versorgt. Es fehlt: ¤
+1017|225357|🐾 Alle Tiere sind versorgt! Zweites Futter ¤.
+1018|225357|🐾 Alle Tiere sind versorgt!
+1019|225357|Alle versorgen
+1020|225357|🛁 Alle waschen
+1021|225357|Sortieren
+1022|225357|Name A–Z
+1023|225357|selten
+1024|225357|Babys zuerst
+1025|225357|hunger
+1026|225357|Hungrige zuerst
+1027|225357|Älteste zuerst
+1028|225357|rente
+1029|225357|In Zuchtrente
+1030|225357|selected
+1031|225357|🔍 Tier suchen
+1032|225357|Tier suchen
+1033|225357|beforebegin
+1034|225357|‹ Zurück zur Liste
+1035|225357|🌿 Noch kein Tier ist in Zuchtrente.
+1036|225357|lieb
+1037|225357|❤️ Lieblingstiere
+1038|225357|🐶 Hunde
+1039|225357|🐹 Hamster
+1040|225357|😺 Katzen
+1041|225357|🐰 Kaninchen
+1042|225357|🍖 ¤ hungrig
+1043|225357|✅ alle satt
+1044|225357|aus den Lieblingstieren nehmen
+1045|225357|zu den Lieblingstieren
+1046|225357|Fehlt: ¤ – hier kaufen ›
+1047|225357|¤ aus den Lieblingstieren nehmen
+1048|225357|¤ zu den Lieblingstieren
+1049|225357|🍖 ¤ hungrig ▸
+1050|225357|🍖 ¤ hungrig ▾
+1051|225357|✅ alle satt ▸
+1052|225357|✅ alle satt ▾
+1053|225357|paarKal
+1054|225357|📅 Paarungen
+1055|225357|mehrVerkauf
+1056|225357|💶 Mehrere verkaufen
+1057|225357|✅ Heute alles geschafft
+1058|225357|3 von 3 ›
+1059|225357|Füttere alle Tiere
+1060|225357|Gib eine Stimme ab
+1061|225357|Besuche einen Züchter
+1062|225357|Heute geschafft
+1063|225357|¤ von 3 ›
+1064|225357|¤ Noch offen: ¤
+1065|225357|Alle drei: +3 🪙 extra
+1066|225357|Anleitung ansehen
+1067|225357|📖 Album
+1068|225357|Platz 1 bis 3
+1069|225357|die meisten Pokale
+1070|225357|in Erinnerung
+1071|225357|✅ Heute alle gestreichelt
+1072|225357|🐾 Alle streicheln
+1073|225357|. Du hast heute schon 25 🪙 fürs Streicheln bekommen, morgen gibt es wieder welche.
+1074|225357|¤ von ¤ heute gestreichelt. Du hast heute schon 25 🪙 fürs Streicheln bekommen, morgen gibt es wieder welche.
+1075|225357|¤ von ¤ heute gestreichelt
+1076|225357|✅ Heute gestreichelt
+1077|225357|🐾 Streicheln
+1078|255980|Wirklich? Ja,
+1079|255980|¤ – gedrückt halten
+1080|255980|onclick
+1081|257917|pille
+1082|257917|¤px
+1083|257917|translateX(¤%)
+1084|257917|none
+1085|257917|translateX(¤px)
+1086|259692|Los
+1087|259692|Füttere dein Tier
+1088|259692|Kauf einen Napf und füttere dein Tier
+1089|259692|Zum Napf
+1090|259692|Streichle dein Tier
+1091|259692|🎁 Starterpaket abholen
+1092|259692|Belohnung: Starterpaket mit 5× Futter für jede Tierart
+1093|259692|Erste Schritte · ¤/3
+1094|259692|erste
+1095|259692|card
+1096|259692|🎁 Starterpaket: je 5× Futter für Katze, Hund, Kaninchen und Hamster
+1097|263684|einladung
+1098|263684|Alle Farben
+1099|263684|Alle Muster
+1100|263684|Alle Zeichen
+1101|263684|Alle Seltenheiten
+1102|263684|Alle ¤rassen
+1103|263684|gefleckte Tiere
+1104|263684|epische Tiere
+1105|263684|gewöhnliche Tiere
+1106|263684|gestreifte Tiere
+1107|263684|seltene Tiere
+1108|263684|Tiere mit weißem Fell
+1109|263684|wtb
+1110|263684|wtbl
+1111|263684|wvb
+1112|263684|wvbl
+1113|263684|wtl
+1114|263684|wvl
+1115|263684|Du hast gewonnen!
+1116|263684|¤ 🪙 abholen
+1117|263684|Dafür hast du gerade kein passendes Tier.
+1118|263684|Du hast noch ¤ von 3 Stimmen.
+1119|263684|Noch kein Tier von anderen Züchtern angemeldet.
+1120|263684|✅ Deine Stimme
+1121|263684|✓ Stimme geben
+1122|263684|¤ Platz ¤ · ¤ Stimme
+1123|263684|¤ Platz ¤ · ¤ Stimmen
+1124|263684|¤ Platz ¤
+1125|263684|Letztes Ergebnis
+1126|263684|Heute: ¤
+1127|263684|Jeden Tag um 22 Uhr beginnt ein neues Thema. Morgen: ¤. Gewonnen wird mit den Stimmen der Züchter (je 10 Punkte), der Fürsorge (höchstens 10) und etwas Glück. Ab 3 Teilnehmern: ¤ 🪙, sonst ¤ 🪙.
+1128|263684|Abstimmen
+1129|263684|Das geht bei diesem Züchter nicht.
+1130|263684|Ihr seid jetzt Freunde!
+1131|263684|Anfrage an ¤ geschickt
+1132|263684|📖 Album-Belohnungen
+1133|263684|50 🪙 holen
+1134|263684|Sammle eine ganze Gruppe und hol dir 50 🪙.
+1135|263684|📅 7-Tage-Kalender
+1136|263684|weg
+1137|263684|2 Futter
+1138|263684|Tag ¤
+1139|263684|Heute schon abgeholt. Morgen geht es weiter.
+1140|263684|Heutiges Geschenk holen
+1141|263684|Jeden Tag ein Geschenk, am 7. Tag ein großes. Wenn du mal fehlst, geht nichts verloren.
+1142|263684|🐕 Freunde
+1143|263684|Annehmen
+1144|263684|Anfragen an dich
+1145|263684|hat dir Futter geschenkt
+1146|263684|🍖 Schenken
+1147|263684|Freund entfernen
+1148|263684|Noch keine Freunde.
+1149|263684|Zurückziehen
+1150|263684|Wartet auf Antwort
+1151|263684|Deine Freunde
+1152|263684|Schenke jedem Freund einmal am Tag ein Futter. Es kostet dich nichts.
+1153|263684|Neue Anfrage
+1154|263684|Freundschaftsanfrage senden
+1155|263684|· ¤ von ¤
+1156|263684|🎉 neu
+1157|263684|¤ 🪙 + ¤ 🍪 · ¤ von ¤
+1158|263684|¤ 🪙 · ¤ von ¤
+1159|263684|🏅 Meilensteine
+1160|263684|und ¤ 🍪
+1161|263684|Du bekommst ¤ 🪙 und ¤ 🍪!
+1162|263684|Du bekommst ¤ 🪙!
+1163|263684|¤ von ¤ geschafft
+1164|263684|📋 Tier-Infos
+1165|263684|¤ Tage
+1166|263684|¤ Mon.
+1167|263684|(¤ Tage)
+1168|263684|So ist es im Spiel, nicht im echten Leben.
+1169|263684|Paaren ab
+1170|263684|Babys
+1171|263684|Alter
+1172|263684|1 Tiermonat = 3 echte Tage. Baby ist ein Tier bis 10 Monate (30 Tage). Verkaufen geht ab dem 4. Tag.
+1173|263684|Mutter und Vater müssen alt genug sein und Fürsorge 10/10 haben. Bei den ersten zwei Paarungen lost das Spiel den Vater aus. Ausgelost werden nur Männchen, bei denen die Paarung nicht gesperrt ist. Ab der 3. Paarung suchst du den Partner selbst aus, beim Weibchen und beim Männchen. Gehört er einem anderen Züchter, schickst du eine Anfrage und der Besitzer muss Ja sagen. Das geht auch, während dein Männchen sucht.
+1174|263684|Jedes Tier kann höchstens 4-mal gepaart werden, Weibchen und Männchen. Danach ist es in Zuchtrente: Es bleibt bei dir und darf weiter zu Turnieren.
+1175|263684|Eltern und ihre Kinder können sich nicht paaren. Geschwister auch nicht, wenn sie dieselbe Mutter oder denselben Vater haben.
+1176|263684|Nach der Geburt
+1177|263684|Die Mutter macht 5 Spieltage Pause. Ein neuer Spieltag beginnt um 0:00 Uhr und zählt nur, wenn du das Spiel öffnest.
+1178|263684|Fürsorge
+1179|263684|Fürsorge geht bis 10. Am Tag gibt es höchstens 2 Punkte:
+1180|263684|🍖 1 Punkt, wenn du dein Tier zweimal am Tag fütterst. Dazwischen müssen mindestens 4 Stunden liegen.
+1181|263684|🎾 1 Punkt, wenn du mit ihm spielst und es streichelst.
+1182|263684|Ohne Pflege sinkt die Fürsorge nach ein paar Tagen.
+1183|263684|💌 Freunde einladen
+1184|263684|¤ noch unterwegs (noch keine 3 Tage gespielt)
+1185|263684|Freund
+1186|263684|Freunde
+1187|263684|Abholen
+1188|263684|¤ Freund
+1189|263684|¤ 🍪 Leckerlis
+1190|263684|¤ Freunde
+1191|263684|¤ von 5
+1192|263684|✅ Dein Wunschtier hast du schon bekommen.
+1193|263684|✨ Wunschtier gestalten
+1194|263684|Einladungslink verschicken
+1195|263684|Lade Freunde ein und hol dir Belohnungen. Ein Freund zählt, wenn er über deinen Link neu anfängt, die „Ersten Schritte“ schafft, seine E-Mail bestätigt und an 3 Tagen spielt. Zweitkonten auf demselben Gerät zählen nicht.
+1196|263684|¤ von 5 Freunden
+1197|263684|5 Freunde
+1198|263684|✨ Legendäres Tier ganz nach Wunsch
+1199|263684|✨ Dein Wunschtier
+1200|263684|♀ Weibchen
+1201|263684|♂ Männchen
+1202|263684|Musterfarbe
+1203|263684|Tierart
+1204|263684|Rasse
+1205|263684|Geschlecht
+1206|263684|Fellfarbe 1
+1207|263684|Fellfarbe 2
+1208|263684|Fellfarbe 3
+1209|263684|Zeichen (macht es legendär)
+1210|263684|Zeichenfarbe
+1211|263684|Dieses Tier nehmen
+1212|263684|🐾 Schön, dass du wieder da bist!
+1213|263684|Du warst ¤ Tage weg.
+1214|263684|3× Futter für jede Tierart
+1215|263684|5 Leckerlis
+1216|263684|Alle Tiere sind frisch gewaschen
+1217|263684|Du kannst gleich loslegen
+1218|263684|Alles annehmen
+1219|263684|Du warst ¤ Tage weg. Deine Tiere haben dich vermisst.
+1220|263684|🎁 Alles annehmen
+1221|263684|🎁 Annehmen
+1222|263684|Deine Tiere haben dich vermisst.
+1223|263684|Spielstand lädt noch.
+1224|263684|+2 Futter je Tierart
+1225|263684|¤ ist angemeldet
+1226|263684|Stimme abgegeben
+1227|263684|Diesen Züchter gibt es nicht.
+1228|263684|Futter an ¤ geschickt
+1229|263684|🎁 +3 Futter je Tierart, +5 🍪 und alle sauber
+1230|263684|+3 Futter je Tierart
+1231|263684|¤?einladung=¤
+1232|263684|Spiel mit mir Pfotania! Mein Züchtername ist ¤.
+1233|263684|Pfotania
+1234|263684|Link kopiert
+1235|263684|💌 Dein Link
+1236|263684|💌 Danke fürs Einladen! +¤ 🍪
+1237|263684|✨ Dein legendäres Tier ist da!
+1238|263684|✅ Ihr seid Freunde
+1239|263684|Anfrage gesendet
+1240|263684|Freundschaft annehmen
+1241|263684|🐕 Freundschaft annehmen
+1242|263684|🐕 Freundschaftsanfrage senden
+1243|263684|frk
+1244|263684|¤ neue Anfragen
+1245|263684|¤ neue Anfrage
+1246|263684|Geschenke
+1247|263684|mehrneu
+1248|263684|kalender
+1249|263684|Kalender
+1250|263684|freunde
+1251|263684|einladen
+1252|263684|Ein­laden
+1253|263684|wasch
+1254|263684|Wasch­salon
+1255|263684|ideen
+1256|263684|Ideen
+1257|263684|chef
+1258|263684|Verwal­tung
+1259|263684|meilen
+1260|263684|Meilen­steine
+1261|263684|tierinfo
+1262|263684|Tier-Infos
+1263|263684|🌟 Mehr erleben
+1264|288357|Aktiv Weibchen
+1265|288357|Aktiv Männchen
+1266|288357|Ruht Weibchen
+1267|288357|Ruht Männchen
+1268|288357|🐶 Deine Hunde wurden ersetzt: 2× Gene aktiv, 2× Gene ruhend
+1269|289598|Neu: Schmuck für deine Tiere.
+1270|289598|Halsbänder, Halstuch, Fliege, Perlenkette und Blumenkranz. Tippe beim Tier auf 🖼️ und dann auf „Schmuck“. Ausprobieren kostet nichts.
+1271|289598|Neu: Hintergründe für deine Tiere.
+1272|289598|Tippe beim Tier auf 🖼️ und dann auf „Hintergrund“. Ausprobieren kostet nichts.
+1273|289598|Neu: Zuchtaufträge.
+1274|289598|Jede Woche 3 Aufträge mit Münzen. Du findest sie oben im Stall.
+1275|289598|Neu: Tier der Woche.
+1276|289598|Melde dein Tier unter „Turniere“ an und stimm ab. Am Sonntag um 20 Uhr steht der Gewinner fest.
+1277|289598|Neu: Tagebuch.
+1278|289598|Tippe auf ein Tier und dann auf „Tagebuch“. Du kannst auch selbst etwas hineinschreiben.
+1279|289598|Neu: 4 Minispiele!
+1280|289598|Gewinne jeden Tag Futter und Münzen. Du findest sie oben im Stall.
+1281|289598|Neu: Füttere deine Tiere zweimal am Tag
+1282|289598|, mit 4 Stunden Pause dazwischen.
+1283|289598|Neu: Deine Tiere stehen jetzt im Stall.
+1284|289598|Tippe ein Tier an!
+1285|289598|Neu: Rahmen und Namensschilder
+1286|289598|für deine Tiere. Tippe beim Tier auf 🖼️.
+1287|289598|Zwei neue Rassen:
+1288|289598|das Löwenkopfkaninchen und der Feldhamster. Sie können ab jetzt in der Tierhandlung auftauchen.
+1289|289598|13 neue Mischlinge:
+1290|289598|7 Katzen mit Faltohr, 3 Kaninchen und 3 Hamster. Viele andere Tiere sind neu gezeichnet.
+1291|289598|Neu: Geschwister!
+1292|289598|Tippe auf ein Tier und dann auf „Familie“. Dort siehst du den ganzen Wurf und wo jedes Tier heute lebt.
+1293|289598|Fellnest heißt jetzt Pfotania.
+1294|289598|Deine Tiere, deine Münzen und dein Konto bleiben gleich.
+1295|289598|Pfotania ist in der Testphase
+1296|289598|Schön, dass du schon dabei bist!
+1297|289598|Wenn Pfotania richtig als App startet, fangen alle neu an.
+1298|289598|Deine Tiere von jetzt werden dann gelöscht.
+1299|289598|Bis dahin kannst du alles ausprobieren.
+1300|289598|Verstanden
+1301|289598|testinfo
+1302|289598|✨ Was ist neu?
+1303|289598|Dein Tier hat gewonnen!
+1304|289598|Platz ¤ für dein Tier!
+1305|289598|Super!
+1306|289598|Gewonnen beim Tagesthema!
+1307|289598|¤ 🪙 warten auf dich.
+1308|289598|Später
+1309|294086|file
+1310|294086|Das Foto hat nicht geklappt.
+1311|294086|Foto gespeichert. Andere sehen es, sobald es freigegeben ist.
+1312|294086|Das Foto konnte nicht gelesen werden.
+1313|294086|Foto entfernt.
+1314|295625|kfrage
+1315|295625|Kaufen
+1316|295625|und
+1317|295625|Danach hast du noch ¤
+1318|295625|5 pro richtige Antwort
+1319|295625|bis zu 15 am Tag
+1320|295625|Hunderennen gewinnen
+1321|295625|Zufallsauftrag
+1322|295625|5 am Tag
+1323|295625|Alle Tiere eines Züchters streicheln
+1324|295625|je Züchter 5, bis zu 25 am Tag
+1325|295625|Tier-Memory
+1326|295625|bis zu 5 am Tag
+1327|295625|Zuchtaufträge
+1328|295625|bis zu 70 pro Woche
+1329|295625|5, Tag 7: 20
+1330|295625|Wochengeld
+1331|295625|🪙 So verdienst du Münzen
+1332|295625|Zum Quiz
+1333|295625|frage
+1334|295625|Mio.
+1335|295625|Münzen verdienen
+1336|295625|Leckerli-Shop
+1337|295625|treats
+1338|295625|Neue Tiere laden?
+1339|295625|Alle Tiere der Tierhandlung werden ausgetauscht, bei
+1340|295625|allen Züchtern
+1341|295625|. Die alten sind dann weg.
+1342|295625|Ja, neue Tiere
+1343|295625|Neue Tiere sind da!
+1344|295625|Das hat nicht geklappt. Bist du online?
+1345|295625|episch
+1346|295625|legende
+1347|295625|normal
+1348|295625|Verkauft
+1349|295625|Kaufen · ¤
+1350|295625|laden/¤
+1351|295625|Schon verkauft. Jemand war schneller.
+1352|295625|Dein neues Tier ist da!
+1353|295625|Kauf nicht möglich. Vielleicht war jemand schneller.
+1354|295625|· diesmal ein Mischling
+1355|295625|✨ LEGENDÄR ✨
+1356|295625|Nur 1× zu haben
+1357|295625|Neues Tier samstags um 18 Uhr · diesmal ein Mischling
+1358|295625|Neues Tier samstags um 18 Uhr
+1359|295625|start|¤
+1360|295625|start¤
+1361|295625|start
+1362|295625|starttier|¤|¤
+1363|295625|¤ · 1 Jahr alt
+1364|295625|🧬 Gene ansehen
+1365|295625|Nehmen · ¤ 🪙
+1366|295625|Dein erstes Tier
+1367|295625|Diese drei jungen Weibchen warten auf dich. Schau sie dir in Ruhe an und such dir eins aus. Wenn du dich gut kümmerst, kann es bald Babys bekommen.
+1368|295625|🎲 Neue Tiere laden (für alle)
+1369|295625|Episch · neu alle 2 Tage
+1370|295625|Jedes Tier gibt es nur einmal. Tippe ein Tier an, um seine Gene und Farben zu sehen. Neue Tierbabys gibt es jeden Tag um 0:00 Uhr.
+1371|295625|✨ Besonders
+1372|295625|Tierbabys
+1373|295625|beides
+1374|295625|🎁 Set geholt: besonderes Tier und 100 Münzen
+1375|295625|geburt
+1376|295625|gross
+1377|295625|🎁 Züchter-Set geholt
+1378|295625|foto
+1379|295625|🎁 Meister-Set geholt
+1380|295625|¤ · bald
+1381|295625|Set testen (nur du)
+1382|295625|Set
+1383|295625|1 Tier mit Legendär- und Episch-Gen
+1384|295625|immer legendär, Rasse und Farbe zufällig · nur 1× pro Konto
+1385|295625|setTest()
+1386|295625|Züchter-Set
+1387|295625|250 🍪 Leckerlis
+1388|295625|1 Sofortgeburt-Trank
+1389|295625|1 Erwachsentrank
+1390|295625|nur 1× pro Konto
+1391|295625|set2Test()
+1392|295625|Meister-Set
+1393|295625|500 🍪 Leckerlis
+1394|295625|1 legendäres Tier, Tierart wählst du
+1395|295625|1 eigenes Foto
+1396|295625|Rasse und Farbe zufällig · nur 1× pro Konto
+1397|295625|set3Test('¤')
+1398|295625|Testen mit ¤ (nur du)
+1399|295625|Klein
+1400|295625|Mittel
+1401|295625|Groß
+1402|295625|Riesig
+1403|295625|Neue Züchter-Stufe
+1404|295625|Tier der Woche
+1405|295625|Rangliste der Woche
+1406|295625|5 bis 15 🍪
+1407|295625|Gemeinschaftsziel
+1408|295625|Meilensteine
+1409|295625|10 und 20 🍪
+1410|295625|Freunde einladen
+1411|295625|20 bis 50 🍪
+1412|295625|In der Tierhandlung
+1413|295625|Episches Tier
+1414|295625|Legendäres Tier
+1415|295625|Bei deinem Tier im Stall
+1416|295625|Sofortgeburt-Trank
+1417|295625|Erwachsentrank
+1418|295625|Rahmen
+1419|295625|ab 40 🍪
+1420|295625|Namensschild
+1421|295625|ab 25 🍪
+1422|295625|Hintergrund
+1423|295625|Foto von deinem Haustier
+1424|295625|Umbenennen (ab dem 2. Mal)
+1425|295625|Oben bei ⚙️
+1426|295625|Züchtername ändern
+1427|295625|Bald
+1428|295625|Antippen zum Aufklappen
+1429|295625|Du hast
+1430|295625|🛒 Leckerlis kaufen
+1431|295625|Das Kaufen ist noch nicht möglich, es kommt bald.
+1432|295625|So bekommst du Leckerlis im Spiel
+1433|295625|🏷️ Preisliste
+1434|295625|Neuer Name
+1435|295625|Zufälliger Name
+1436|295625|Umbenennen · ¤ 🍪
+1437|295625|Umbenennen
+1438|295625|Hazel
+1439|295625|Nele
+1440|295625|Maja
+1441|295625|Susi
+1442|295625|Trixi
+1443|295625|Wilma
+1444|295625|Zoe
+1445|295625|Mia
+1446|295625|Peppa
+1447|295625|Fiona
+1448|295625|Greta
+1449|295625|Ivy
+1450|295625|Leni
+1451|295625|Mira
+1452|295625|Polly
+1453|295625|Rosi
+1454|295625|Tilda
+1455|295625|Yuki
+1456|295625|Lola
+1457|295625|Paula
+1458|295625|Daisy
+1459|295625|Ella
+1460|295625|Frida
+1461|295625|Hanni
+1462|295625|Ida
+1463|295625|Jule
+1464|295625|Kaya
+1465|295625|Lucy
+1466|295625|Mathilda
+1467|295625|Nora
+1468|295625|Olivia
+1469|295625|Pia
+1470|295625|Roxy
+1471|295625|Sally
+1472|295625|Tessa
+1473|295625|Ulla
+1474|295625|Vicky
+1475|295625|Biene
+1476|295625|Cleo
+1477|295625|Dana
+1478|295625|Elsa
+1479|295625|Flora
+1480|295625|Gina
+1481|295625|Hedi
+1482|295625|Josie
+1483|295625|Lina
+1484|295625|Maggie
+1485|295625|Anton
+1486|295625|Carlo
+1487|295625|Fritz
+1488|295625|Gismo
+1489|295625|Henry
+1490|295625|Jupiter
+1491|295625|Leo
+1492|295625|Merlin
+1493|295625|Nemo
+1494|295625|Rudi
+1495|295625|Theo
+1496|295625|Watson
+1497|295625|Ole
+1498|295625|Pablo
+1499|295625|Karl
+1500|295625|Lucky
+1501|295625|Findus
+1502|295625|Moritz
+1503|295625|Kuno
+1504|295625|Toni
+1505|295625|Alfred
+1506|295625|Benno
+1507|295625|Diego
+1508|295625|Eddy
+1509|295625|Filou
+1510|295625|Gustav
+1511|295625|Hugo
+1512|295625|Ivan
+1513|295625|Jack
+1514|295625|Kasimir
+1515|295625|Linus
+1516|295625|Mogli
+1517|295625|Neo
+1518|295625|Percy
+1519|295625|Quentin
+1520|295625|Rufus
+1521|295625|Sam
+1522|295625|Tom
+1523|295625|Urmel
+1524|295625|Valentin
+1525|295625|Willi
+1526|295625|Yoshi
+1527|295625|Zorro
+1528|295625|Barney
+1529|295625|Caspar
+1530|295625|Finn
+1531|295625|Jonny
+1532|295625|Pepe
+1533|295625|✏️ Name ändern
+1534|295625|Speichern · ¤ 🍪
+1535|295625|Speichern
+1536|295625|Schreib erst den neuen Namen.
+1537|295625|Umbenennen in „¤“?
+1538|295625|Babys sofort bekommen?
+1539|295625|¤ sofort erwachsen machen?
+1540|295625|Mit Gutschein kostenlos
+1541|295625|Die Babys sind da!
+1542|295625|¤ ist jetzt erwachsen.
+1543|295625|Foto für ¤
+1544|295625|Du kannst es hochladen und 1× ändern, aber nicht löschen.
+1545|295625|Keine Menschen
+1546|295625|auf dem Foto. Nach der Freigabe sehen es alle Züchter. Beim Verkaufen geht es verloren.
+1547|295625|Freigeschaltet. Tippe auf „Foto hochladen“.
+1548|295625|Gutschein
+1549|295625|🐣 Sofortgeburt-Trank · Gutschein
+1550|295625|🐣 Sofortgeburt-Trank · ¤ 🍪
+1551|295625|trank(¤,'geburt')
+1552|295625|🧪 Erwachsentrank · Gutschein
+1553|295625|🧪 Erwachsentrank · ¤ 🍪
+1554|295625|trank(¤,'gross')
+1555|295625|📷 Foto ändern (noch 1×)
+1556|295625|📷 Foto hochladen
+1557|295625|fotoWahl(¤)
+1558|295625|📷 Neues Foto
+1559|295625|📷 Foto von deinem Haustier
+1560|295625|📷 Neues Foto · Gutschein
+1561|295625|📷 Neues Foto · ¤ 🍪
+1562|295625|📷 Foto von deinem Haustier · Gutschein
+1563|295625|📷 Foto von deinem Haustier · ¤ 🍪
+1564|295625|fotoKauf(¤)
+1565|295625|Foto entfernen (nur du)
+1566|295625|fotoWeg(¤)
+1567|295625|✅ Dein Foto ist freigegeben.
+1568|295625|⏳ Dein Foto wird noch geprüft. Andere sehen so lange die Zeichnung.
+1569|295625|Erst wieder in ¤ Tagen.
+1570|295625|🏷️ Neuer Züchtername
+1571|295625|Diesen Namen gibt es schon.
+1572|295625|Du heißt jetzt ¤.
+1573|295625|alle Tiere
+1574|295625|was du dafür bekommst
+1575|295625|Sie suchen ein neues Zuhause, je 30 🪙.
+1576|295625|Lädt …
+1577|326495|fest
+1578|326495|💜 EPISCH 💜
+1579|326495|¤ Männchen
+1580|326495|¤ Weibchen
+1581|326495|¤ neue Tiere sind eingezogen.
+1582|326495|Dein neues Tier ist eingezogen!
+1583|326495|¤ ist eingezogen.
+1584|326495|Wie soll er heißen?
+1585|326495|Wie soll sie heißen?
+1586|326495|Name eingeben
+1587|326495|Name
+1588|326495|🎁 Dein Startgeschenk:
+1589|326495|🥣 Napf und ¤ sind schon dabei!
+1590|326495|Fertig
+1591|326495|Zum Stall
+1592|326495|Glückwunsch!
+1593|326495|Mama
+1594|326495|1 Baby
+1595|326495|¤ Babys
+1596|326495|das Geschenk
+1597|326495|die Geschenke
+1598|326495|Die Babys sind da! 🎉
+1599|326495|hat 1 Baby bekommen. Tippe auf das Geschenk.
+1600|326495|hat 1 Baby bekommen. Tippe auf die Geschenke.
+1601|326495|hat ¤ Babys bekommen. Tippe auf das Geschenk.
+1602|326495|hat ¤ Babys bekommen. Tippe auf die Geschenke.
+1603|326495|button
+1604|326495|Geschenk ¤ öffnen
+1605|326495|Antippen!
+1606|326495|default
+1607|326495|Alle Geschenke sind offen.
+1608|326495|¤ von ¤ geöffnet
+1609|326495|Alle auf einmal öffnen
+1610|326495|b big o
+1611|326495|Alle satt und glücklich!
+1612|326495|Bis morgen 🐾
+1613|326495|Schön!
+1614|334437|bowl
+1615|334437|toy
+1616|335403|Katze ¤
+1617|335403|Geschenk: eine orange Katze, 5000 🪙 und 5000 🍪
+1618|336030|arschloch
+1619|336030|arschgeige
+1620|336030|arschgesicht
+1621|336030|wichs
+1622|336030|wixx
+1623|336030|hurensohn
+1624|336030|hurensoehne
+1625|336030|huren
+1626|336030|fotze
+1627|336030|schlampe
+1628|336030|missgeburt
+1629|336030|fick
+1630|336030|fuck
+1631|336030|bitch
+1632|336030|nigger
+1633|336030|nigga
+1634|336030|kanake
+1635|336030|schwuchtel
+1636|336030|spast
+1637|336030|scheiss
+1638|336030|vollidiot
+1639|336030|hitler
+1640|336030|sieghei
+1641|336030|porno
+1642|336030|titten
+1643|336030|penis
+1644|336030|vagina
+1645|336030|motherf
+1646|336030|asshole
+1647|336030|arsch
+1648|336030|nutte
+1649|336030|nutten
+1650|336030|hure
+1651|336030|nazi
+1652|336030|nazis
+1653|336030|neger
+1654|336030|idiot
+1655|336030|idioten
+1656|336030|depp
+1657|336030|trottel
+1658|336030|penner
+1659|336030|kacke
+1660|336030|wixer
+1661|336030|shit
+1662|336030|dick
+1663|336030|cunt
+1664|337202|Admin Arthur
+1665|337202|Du heißt jetzt Admin Arthur
+1666|337522|füttern
+1667|337522|streicheln
+1668|337522|spielen
+1669|337522|Futterpaket
+1670|337522|30 🪙 und 20 🍪
+1671|337522|Wochen-Abzeichen 🏅
+1672|337522|🐾 Gemeinschaftsziel: ¤
+1673|337522|🐾 Gemeinschaftsziel
+1674|337522|¤ Platz ¤ beim Gemeinschaftsziel! Du warst letzte Woche ¤-mal dabei. Die Medaille ist jetzt in deinem Profil.
+1675|337522|Platz ¤ · ¤×
+1676|337522|Am Ende der Woche kommen die Medaillen ins Profil.
+1677|337522|· ab 10 gibt es Belohnungen
+1678|337522|· du bist dabei
+1679|337522|(du hast ¤)
+1680|337522|¤ Diese Woche zusammen ¤
+1681|337522|Dein Beitrag:
+1682|337522|¤Hälfte (¤): Futterpaket
+1683|337522|¤Ziel (¤): 30 🪙 + 20 🍪
+1684|337522|¤Extra-Ziel (¤): Abzeichen 🏅 (du hast ¤)
+1685|337522|¤Extra-Ziel (¤): Abzeichen 🏅
+1686|337522|gziel
+1687|342976|Besuche heute ¤ Ställe
+1688|342976|Besuche heute einen Stall
+1689|342976|Streichle ein Tier bei einem anderen Züchter
+1690|342976|Beantworte 3 Quizfragen
+1691|342976|Kaufe Futter
+1692|342976|Schau dir heute die Tierhandlung an
+1693|342976|🎲 Zufallsauftrag geschafft: +5 🪙
+1694|342976|Los ›
+1695|342976|Morgen kommt ein neuer Auftrag.
+1696|342976|Belohnung: 5 🪙
+1697|342976|🎲 Zufallsauftrag
+1698|342976|zauf
+1699|346041|Erstes Tier
+1700|346041|wurf
+1701|346041|Erster Wurf
+1702|346041|liebe
+1703|346041|Ein Tier mit Fürsorge 10/10
+1704|346041|pokal
+1705|346041|Erster Pokal oder erste Schleife
+1706|346041|5 Tiere im Stall
+1707|346041|10 Tiere im Stall
+1708|346041|25 Tiere im Stall
+1709|346041|7 Spieltage dabei
+1710|346041|30 Spieltage dabei
+1711|346890|Dein Stall ist jetzt leer.
+1712|347718|✅ Aufgaben
+1713|347718|¤ von ¤ ▴
+1714|347718|¤ von ¤ ▾
+1715|347718|🎯 Aufgaben
+1716|347718|aufg
+1717|350551|Alle deine Tiere sind erwachsen und haben Fürsorge 10/10.
+1718|352250|Dein Baby ist
+1719|352250|Deine ¤ Babys sind
+1720|352250|🍼 Dein Baby ist jetzt alt genug zum Verkaufen.
+1721|352250|🍼 Deine ¤ Babys sind jetzt alt genug zum Verkaufen.
+1722|352250|❤️ Nala ist wieder frei. Tippe bei ihr auf „Paaren“ und such den Vater aus.
+1723|352250|⭐ Nora hat 10 Punkte mehr: jetzt ¤
+1724|352250|🐾 Alle deine Tiere sind erwachsen und haben Fürsorge 10/10
+1725|352250|🐾 Alle deine Tiere sind erwachsen
+1726|352250|💙 Nala hat keine Pause mehr
+1727|355467|Leo ist jetzt erwachsen (10 Punkte, Fürsorge 10)
+1728|358035|samy
+1729|358035|sammy
+1730|358035|semi
+1731|358035|¤ ist jetzt von Leo trächtig.
+1732|359290|✨ sauber, noch ¤ Std.
+1733|359290|🟤 dreckig
+1734|359290|¤ · ✨ sauber, noch ¤ Std.
+1735|359290|¤ · 🟤 dreckig
+1736|359290|Du hast noch kein Tier.
+1737|359290|🛁 Waschsalon
+1738|359290|Wer soll gewaschen werden? Um 0:00 Uhr werden alle Tiere wieder dreckig.
+1739|359290|Rubble mit dem Finger, bis alles sauber ist.
+1740|359290|translateY(-26px)
+1741|359290|block
+1742|359290|¤ % sauber
+1743|359290|Blitzsauber!
+1744|359290|¤ bleibt bis 0:00 Uhr sauber.
+1745|359290|Nächstes dreckiges Tier (¤)
+1746|359290|🎉 Alle Tiere sind sauber!
+1747|359290|¤ ist noch sauber.
+1748|365388|Sitz
+1749|365388|Pfötchen
+1750|365388|Rolle
+1751|365388|Tanzen
+1752|365388|deinen gelernten Trick
+1753|365388|¤ gelernte Tricks
+1754|365388|🎓 +¤ 🪙 für deinen gelernten Trick
+1755|365388|🎓 +¤ 🪙 für ¤ gelernte Tricks
+1756|365388|dein Tier
+1757|365388|andere Farben
+1758|365388|🧬 Das können die Babys werden
+1759|365388|Die Zahlen sind Chancen für jedes einzelne Baby. Muster und Zeichen kommen noch dazu.
+1760|365388|der Vater
+1761|365388|¤ und ¤
+1762|365388|Gerade gibt es keinen passenden Partner.
+1763|365388|🧬 Zucht-Rechner
+1764|365388|Mit wem soll ¤ verglichen werden? Bei den ersten zwei Paarungen wird der Partner ausgelost, ab der 3. suchst du ihn selbst aus.
+1765|365388|kann ich ⭐
+1766|365388|Alle Tricks gelernt! 🎉
+1767|365388|Morgen weiter üben
+1768|365388|Heute üben
+1769|365388|Einmal am Tag. Nach ¤ Übungen sitzt ein Trick und du bekommst ¤ 🪙.
+1770|365388|🎓 Tricks
+1771|365388|Gut geübt!
+1772|365388|¤ kann jetzt ¤! ⭐ +¤ 🪙
+1773|365388|🎓 Kann: ¤
+1774|365388|🎓 Tricks ¤/¤
+1775|374119|bilder/¤.png
+1776|374119|bilder
+1777|380658|nicht mehr da
+1778|380658|Paarung ist gesperrt
+1779|380658|in Zuchtrente
+1780|380658|Fürsorge erst ¤/10
+1781|380658|ist trächtig
+1782|380658|hat noch Pause
+1783|380658|❌ ¤ hat deine Anfrage für ¤ abgelehnt.
+1784|380658|das andere Tier
+1785|380658|¤ ist in Zuchtrente
+1786|380658|¤ ist nicht mehr da
+1787|380658|¤ ist schon verpaart
+1788|380658|¤ ist schon trächtig
+1789|380658|💔 Anfrage an ¤ beendet: ¤.
+1790|380658|einem anderen Weibchen
+1791|380658|💔 Anfrage an ¤ beendet: ¤ ist schon mit ¤ verpaart.
+1792|380658|dem Weibchen
+1793|380658|❤️ ¤ hat Ja gesagt: ¤ ist jetzt mit ¤ verpaart.
+1794|380658|das Männchen
+1795|380658|💔 ¤ hat Ja gesagt, aber ¤ ist nicht mehr frei. Such dir einen anderen Vater aus.
+1796|380658|dem Männchen
+1797|380658|ist jetzt von ¤ trächtig.
+1798|380658|hat Babys von ¤ bekommen.
+1799|380658|❤️ ¤ hat Ja gesagt: ¤ ist jetzt von ¤ trächtig.
+1800|380658|❤️ ¤ hat Ja gesagt: ¤ hat Babys von ¤ bekommen.
+1801|380658|Diese Anfrage gibt es nicht mehr.
+1802|380658|Geht gerade nicht: ¤ von ¤ hat erst Fürsorge ¤/10.
+1803|380658|¤ ist nicht mehr frei
+1804|380658|Geht gerade nicht: ¤.
+1805|380658|¤ ist schon jemandem zugesagt.
+1806|380658|Anfrage abgelehnt.
+1807|380658|Zugesagt! ¤ ist verpaart, sobald ¤ das Spiel öffnet.
+1808|380658|Anfrage zurückgezogen.
+1809|380658|Anfragen geht gerade nicht: ¤: ¤.
+1810|380658|Schon angefragt.
+1811|380658|Du hast für ¤ schon 5 offene Anfragen.
+1812|380658|❤️ Anfrage an ¤ geschickt
+1813|380658|Beide Tiere brauchen Fürsorge 10/10.
+1814|380658|Gehört das Tier jemand anderem, muss der Besitzer erst Ja sagen (3 Tage Zeit). Die Babys: Zuerst wählt der Besitzer der Mutter eins, dann der Besitzer des Vaters eins, der Rest bleibt bei der Mutter.
+1815|380658|¤ Männchen frei
+1816|380658|¤ Weibchen frei
+1817|380658|🔍 Züchter oder Tier suchen
+1818|380658|Züchter oder Tier suchen
+1819|380658|Alle Rassen
+1820|380658|Dein Stall
+1821|380658|🟢 online
+1822|380658|$1 online
+1823|380658|Angefragt
+1824|380658|Anfragen
+1825|380658|Deine Tiere
+1826|380658|Alle anderen Züchter
+1827|380658|Alle anderen Züchter (¤)
+1828|380658|Züchter (¤)
+1829|380658|Mehr Züchter zeigen
+1830|380658|Nichts gefunden.
+1831|380658|ist mit ¤ verwandt (Geschwister)
+1832|380658|ist das Kind von ¤
+1833|380658|ist der Vater von
+1834|380658|ist die Mutter von
+1835|380658|🚫 Für den Zufall gesperrt. Selbst anfragen kannst du trotzdem.
+1836|380658|¤ sucht gerade:
+1837|380658|Andere können ihn zufällig als Vater bekommen. Du kannst trotzdem anfragen. Was zuerst klappt, zählt.
+1838|380658|🔒 Geht gerade nicht: ¤ (¤).
+1839|380658|Gerade ist kein passendes Männchen frei.
+1840|380658|Gerade ist kein passendes Weibchen frei.
+1841|380658|🎲 Zufälliger Vater
+1842|380658|🔎 Wieder suchen lassen
+1843|380658|🚫 Nicht mehr suchen (sperren)
+1844|380658|Gerade nicht möglich (¤)
+1845|380658|❤️ Vater aussuchen
+1846|380658|Das ist die ¤. von ¤ Paarungen von
+1847|380658|. Bild antippen zeigt die Gene.
+1848|380658|ℹ️ Wer bekommt die Babys?
+1849|380658|Gerade ist kein passendes ¤ frei.
+1850|380658|❤️ Mutter aussuchen
+1851|380658|zufall
+1852|380658|¤ sucht nicht mehr. Selbst anfragen geht weiter.
+1853|380658|¤ sucht wieder.
+1854|380658|braucht noch Fürsorge
+1855|380658|Du musst nichts tun. Wenn ein anderer Züchter sein Weibchen paart, kann das Spiel
+1856|380658|als Vater auslosen.
+1857|380658|kann erst mit Fürsorge 10/10 Vater werden (jetzt ¤/10).
+1858|380658|❤️ Paaren
+1859|380658|¤ sucht gerade
+1860|380658|Die ersten 2 Paarungen sind Zufall. Ab der 3. suchst du die Mutter selbst aus.
+1861|380658|Bisher ¤ von ¤ Paarungen
+1862|380658|¤ braucht noch Fürsorge
+1863|380658|¤ sucht nicht mehr.
+1864|380658|🔒 Anfragen geht erst mit Fürsorge 10/10 (jetzt ¤/10)
+1865|380658|🔒 Anfragen geht gerade nicht: ¤
+1866|380658|❤️ Paarung anfragen
+1867|380658|ein Weibchen
+1868|380658|ein Männchen
+1869|380658|bisher ¤-mal gepaart
+1870|380658|Dafür brauchst du ein Weibchen der gleichen Tierart, das schon 2-mal gepaart wurde. Ab der 3. Paarung darfst du den Partner selbst aussuchen.
+1871|380658|Dafür brauchst du ein Männchen der gleichen Tierart, das schon 2-mal gepaart wurde. Ab der 3. Paarung darfst du den Partner selbst aussuchen.
+1872|380658|Zu nah verwandt
+1873|380658|kann gepaart werden
+1874|380658|Mit welchem deiner Tiere soll
+1875|380658|von ¤ gepaart werden?
+1876|380658|Rente
+1877|380658|dein Männchen
+1878|380658|dein Weibchen
+1879|380658|1 Baby, wenn der Besitzer der Mutter zuerst gewählt hat
+1880|380658|die Babys, der Vater-Besitzer darf sich 1 aussuchen, nachdem du zuerst gewählt hast
+1881|380658|möchte dein Männchen
+1882|380658|mit
+1883|380658|Du bekommst 1 Baby, wenn der Besitzer der Mutter zuerst gewählt hat.
+1884|380658|Ja
+1885|380658|Nein
+1886|380658|Du bekommst die Babys, der Vater-Besitzer darf sich 1 aussuchen, nachdem du zuerst gewählt hast.
+1887|380658|möchte dein Weibchen
+1888|380658|✅ ¤ hat Ja gesagt. Die Paarung startet, sobald beide Tiere Fürsorge 10/10 haben und
+1889|380658|keine Pause hat.
+1890|380658|von ¤ für
+1891|380658|angefragt
+1892|380658|❤️ Paarung
+1893|380658|paaranf
+1894|404568|❤️ Lieblingstier
+1895|404568|🔒 trächtig oder verpaart
+1896|404568|🔖 reserviert
+1897|404568|🍼 erst ab dem 4. Tag
+1898|404568|🏷️ schon angeboten
+1899|404568|role="checkbox" aria-checked="¤" tabindex="0" data-w="¤"
+1900|404568|transparent
+1901|404568|Auswahl aufheben
+1902|404568|Alle auswählen, außer die mit ❤️
+1903|404568|Gerade kannst du kein Tier verkaufen.
+1904|404568|Gerade nicht möglich
+1905|404568|Noch nichts ausgewählt
+1906|404568|Tippe die Tiere an, die an die Tierhandlung gehen sollen.
+1907|404568|ist ein besonderes Tier
+1908|404568|sind ¤ besondere Tiere
+1909|404568|⚠️ Dabei ist ein besonderes Tier: ¤
+1910|404568|⚠️ Dabei sind ¤ besondere Tiere: ¤
+1911|404568|Ja, verkaufen
+1912|404568|Zurück
+1913|404568|Wirklich verkaufen?
+1914|404568|¤ für zusammen
+1915|404568|Die Tiere kommen in die Tierhandlung. Dort kann sie jeder kaufen.
+1916|404568|Diese Tiere kannst du gerade nicht verkaufen.
+1917|404568|¤ verkauft. +¤ 🪙
+1918|409436|multiply
+1919|409436|middle
+1920|409436|¤px ¤
+1921|409436|Das ist ¤!
+1922|409436|800 46px ¤
+1923|409436|¤ alt
+1924|409436|🏆 ¤ × Gold
+1925|409436|🥈 ¤ × Silber
+1926|409436|left
+1927|409436|800 58px ¤
+1928|409436|Das Bild wird gemalt …
+1929|409436|Pfotania ¤.png
+1930|409436|Karte von ¤
+1931|409436|📤 Teilen
+1932|409436|Das ist ¤ aus Pfotania 🐾 Spiel kostenlos mit: ¤?einladung=¤
+1933|409436|Das Teilen hat nicht geklappt.
+1934|409436|Zum Speichern: „Teilen“ antippen, dann „Bild sichern“.
+1935|409436|Mach ein Bildschirmfoto, um die Karte zu verschicken.
+1936|409436|Bild speichern
+1937|409436|Das Bild konnte nicht gemalt werden. Prüfe dein Internet und versuch es noch einmal.
+1938|415152|in ¤ Tagen
+1939|415152|aus der Tierhandlung
+1940|415152|(dein Tier)
+1941|415152|einem anderen Züchter
+1942|415152|bekommt Babys · Papa: ¤
+1943|415152|Papa: ¤
+1944|415152|(bei ¤)
+1945|415152|kann wieder, wenn die Babys von ¤ da sind
+1946|415152|wartet auf die Babys von ¤
+1947|415152|kann sich wieder paaren
+1948|415152|ruht sich nach der Geburt aus
+1949|415152|Erlauben
+1950|415152|braucht Fürsorge 10, hat ¤
+1951|415152|du suchst aus
+1952|415152|Partner ist Zufall
+1953|415152|wird zufällig ausgesucht
+1954|415152|¤. von ¤ · du suchst aus
+1955|415152|¤. von ¤ · Partner ist Zufall
+1956|415152|¤. von ¤ · wird zufällig ausgesucht
+1957|415152|pointer
+1958|415152|inherit
+1959|415152|So
+1960|415152|Mo
+1961|415152|Di
+1962|415152|Mi
+1963|415152|Do
+1964|415152|Fr
+1965|415152|Sa
+1966|415152|Morgen
+1967|415152|Tippe auf einen Tag, um die Tiere zu sehen.
+1968|415152|🍼 Bald kommen Babys
+1969|415152|❤️ Kann jetzt
+1970|415152|😴 Macht Pause
+1971|415152|🤍 Noch nicht bereit
+1972|415152|Gerade ist kein Tier für eine Paarung da.
+1973|415152|🐾 Noch zu jung (Paarung ab ¤ Monaten): ¤
+1974|415152|🌿 In Zuchtrente: ¤
+1975|415152|Die Pause wird nur an Tagen kürzer, an denen du ins Spiel schaust.
+1976|415152|📅 Paarungs-Kalender
+1977|415152|🍼 Babys kommen · ❤️ kann wieder
+1978|415152|Paarung erlaubt
+1979|421748|deine Tiere
+1980|421748|deinen Spielstand
+1981|421748|E-Mail
+1982|421748|Passwort (mind. 6 Zeichen)
+1983|421748|🔒 Sichere ¤
+1984|421748|¤ Mit einem kostenlosen Konto geht nichts verloren, auch nicht auf einem neuen Handy. Alles, was du hast, bleibt dabei erhalten.
+1985|421748|Konto anlegen
+1986|421748|Ich habe schon ein Konto
+1987|421748|Mit einem kostenlosen Konto geht nichts verloren, auch nicht auf einem neuen Handy. Alles, was du hast, bleibt dabei erhalten.
+1988|421748|✅ Dein Konto ist angelegt.
+1989|421748|Dein Gast-Tier geht dabei verloren. Trotzdem anmelden?
+1990|421748|Für Turniere brauchst du ein Konto.
+1991|421748|Zum Abstimmen brauchst du ein Konto.
+1992|421748|Zum Verkaufen brauchst du ein Konto.
+1993|421748|Zum Verkaufen und Reservieren brauchst du ein Konto.
+1994|421748|Für weitere Tiere brauchst du ein Konto.
+1995|421748|Für die Paarung brauchst du ein Konto.
+1996|421748|Zum Melden brauchst du ein Konto.
+1997|421748|Für Ideen brauchst du ein Konto.
+1998|421748|Um andere Züchter zu besuchen, brauchst du ein Konto.
+1999|421748|Um andere Züchter zu treffen, brauchst du ein Konto.
+2000|421748|gastkarte
+2001|421748|🔒 Du spielst als Gast
+2002|421748|Ohne Konto kann dein Tier verloren gehen.
+2003|421748|Sichern
+2004|426414|Komm morgen wieder.
+2005|426414|Noch ¤ Tage.
+2006|426414|¤ geht ab deinem ¤. Spieltag. Komm morgen wieder.
+2007|426414|¤ geht ab deinem ¤. Spieltag. Noch ¤ Tage.
+2008|426414|geht erst, wenn deine E-Mail bestätigt ist.
+2009|426414|Bitte bestätige einmal deine E-Mail. Sonst kannst du nicht abstimmen und keine Tiere an andere Züchter verkaufen.
+2010|426414|Tippe auf den Link in der Mail. Schau auch im Spam-Ordner nach.
+2011|426414|Wir schicken dir eine Mail mit einem Link. Den tippst du nur an.
+2012|426414|✉️ E-Mail bestätigen
+2013|426414|geht erst, wenn deine E-Mail bestätigt ist. So bleibt das Spiel für alle fair.
+2014|426414|Mail schicken
+2015|426414|Ich habe den Link angetippt
+2016|426414|Bitte bestätige einmal deine E-Mail. Sonst kannst du nicht abstimmen und keine Tiere an andere Züchter verkaufen. So bleibt das Spiel für alle fair.
+2017|426414|Mail noch einmal schicken
+2018|426414|Die Mail ist unterwegs. Noch einmal schicken geht in ¤ Sekunden.
+2019|426414|Die Mail ist unterwegs. Tippe auf den Link darin. Schau auch im Spam-Ordner nach.
+2020|426414|Noch nicht bestätigt. Tippe zuerst auf den Link in der Mail.
+2021|426414|Keine Internetverbindung.
+2022|426414|✅ Deine E-Mail ist bestätigt. Danke!
+2023|426414|vote
+2024|426414|list
+2025|426414|Verkaufen und Reservieren
+2026|426414|offer
+2027|430238|Flocke
+2028|430238|Krümel
+2029|430238|hs_agb_¤
+2030|430238|Alles startet von vorne …
+2031|431944|Hoppel
+2032|431944|Teddy
+2033|431944|Keks
+2034|431944|Mama Mia
+2035|431944|🐾 ¤ neue Tiere zum Testen
+2036|434636|🐾 Deine Tiere sind wieder da.
+2037|434636|Ein Teil hat nicht geklappt.
+2038|434636|Lieblingstiere sind geblieben.
+2039|434636|abgegebene Tiere sind aus der Tierhandlung raus. Ein Teil hat nicht geklappt.
+2040|434636|abgegebene Tiere sind aus der Tierhandlung raus.
+2041|434636|¤ Tiere aus offenen Würfen verschwinden, sobald alle Züchter gewählt haben.
+2042|434636|🧹 Aufgeräumt
+2043|434636|Tiere sind aus deinem Stall gelöscht.
+2044|434636|🧹 ¤ Babys aus offenen Würfen sind gelöscht.
+2045|443096|Futter fangen
+2046|443096|Bis zu 3 Futter
+2047|443096|Schieb den Napf mit dem Finger und fang das Futter. Je 10 Punkte gibt es 1 Futter, höchstens 3.
+2048|443096|👟 Ein Schuh kostet ein Herz.
+2049|443096|💣 Eine Bombe beendet das Spiel sofort. Was du gefangen hast, behältst du.
+2050|443096|3 oder 5 Münzen
+2051|443096|Finde die 6 Paare. Geschafft gibt es 3 Münzen. Mit höchstens 12 Versuchen sind es 5 Münzen.
+2052|443096|Hamster-Versteck
+2053|443096|Bis zu 2 Futter
+2054|443096|Merk dir den Becher mit dem Hamster. Dann werden die Becher gemischt. Es gibt 5 Runden.
+2055|443096|Ab 3 richtigen gibt es 1 Futter, für alle 5 gibt es 2 Futter.
+2056|443096|Futter sortieren
+2057|443096|Wisch das Futter zum richtigen Tier oder tippe das Tier an. Du hast 30 Sekunden.
+2058|443096|10 richtige: 1 Futter, 20 richtige: 2 Futter. Ein Fehler kostet einen Punkt.
+2059|443096|mf ¤
+2060|443096|Dann gibt es heute keine Münzen für Memory.
+2061|443096|Du bekommst, was du bis jetzt geschafft hast.
+2062|443096|Runde beenden?
+2063|443096|Dann gibt es heute keine Münzen für Memory. Morgen kannst du wieder spielen.
+2064|443096|Weiterspielen
+2065|443096|Beenden
+2066|443096|Du bekommst, was du bis jetzt geschafft hast. Morgen kannst du wieder spielen.
+2067|443096|Beendet
+2068|443096|🎮 Minispiele
+2069|443096|roll
+2070|443096|Morgen wieder
+2071|443096|✓ Fertig
+2072|443096|Jedes Spiel kannst du einmal am Tag spielen.
+2073|443096|Für heute gespielt. Morgen geht es weiter.
+2074|443096|Für wen ist das Futter?
+2075|443096|Spiel starten
+2076|443096|Punkt
+2077|443096|¤ von 5 richtig
+2078|443096|¤ richtige
+2079|443096|Geschafft mit ¤ Versuchen
+2080|443096|Heute leider nichts gewonnen
+2081|443096|Morgen kannst du wieder spielen.
+2082|443096|Weitere Minispiele
+2083|443096|Schieb den Napf mit dem Finger
+2084|443096|🍖 Futter fangen
+2085|443096|translate(¤px,¤px)
+2086|443096|translate(¤px,¤px) rotate(¤deg)
+2087|443096|Keine Herzen mehr
+2088|443096|Bumm! Das war eine Bombe
+2089|443096|Karte
+2090|443096|Finde die gleichen Tiere
+2091|443096|repeat(3,¤px)
+2092|443096|🃏 Memory
+2093|443096|Paare ¤/6
+2094|443096|Versuche ¤
+2095|443096|auf
+2096|443096|paar
+2097|443096|Alle Paare gefunden!
+2098|443096|Becher
+2099|443096|transform ¤ms ease-in-out
+2100|443096|Alle gefunden!
+2101|443096|Gut aufgepasst!
+2102|443096|Schade!
+2103|443096|🐹 Versteck
+2104|443096|Runde ¤/5
+2105|443096|hidden
+2106|443096|Merk dir den Becher mit dem Hamster
+2107|443096|Schau genau hin …
+2108|443096|transform ¤ms ease-in
+2109|443096|transform ¤ms ease-out
+2110|443096|Unter welchem Becher ist der Hamster?
+2111|443096|Richtig, da ist er!
+2112|443096|Leider leer
+2113|443096|right
+2114|443096|bottom
+2115|443096|top
+2116|443096|Wisch das Futter zum richtigen Tier
+2117|443096|🧺 Futter sortieren
+2118|443096|[data-a="¤"]
+2119|443096|translate(¤px,¤px) scale(.4)
+2120|443096|Die Zeit ist um!
+2121|461577|Hündin
+2122|461577|aus zwei Rassen
+2123|461577|mit weißem Fell
+2124|461577|mit 2 oder mehr Farben
+2125|461577|mit der Stufe Selten oder besser
+2126|461577|short
+2127|461577|medium
+2128|461577|ids
+2129|461577|📜 Zuchtauftrag geschafft: +¤ 🪙
+2130|461577|¤-Baby
+2131|461577|Baby
+2132|461577|Züchte ein ¤
+2133|461577|1 Baby, egal welche Tierart
+2134|461577|nur noch heute
+2135|461577|Einen Moment, dein Spielstand lädt.
+2136|461577|Geschafft!
+2137|461577|¤ von ¤ geboren
+2138|461577|✅ Geschafft! +¤ 🪙
+2139|461577|Belohnung: ¤ 🪙
+2140|461577|Passende Eltern suchen
+2141|461577|Auftrag der Woche
+2142|461577|🏅 Insgesamt geschafft:
+2143|461577|Jeden Montag gibt es 3 neue Aufträge.
+2144|461577|Es zählen Babys, die in deinem Stall geboren werden.
+2145|461577|🐣 bekommt schon Babys
+2146|461577|ruht noch ¤ Tag
+2147|461577|ruht noch ¤ Tage
+2148|461577|bereit
+2149|461577|✅ bereit
+2150|461577|· passt gut
+2151|461577|✅ bereit · passt gut
+2152|461577|⏳ ¤ · passt gut
+2153|461577|Du hast gerade kein erwachsenes Tier, das dafür passt. In der Tierhandlung oder bei anderen Züchtern findest du neue Tiere.
+2154|461577|Für ein Baby aus zwei Rassen brauchen Mama und Papa verschiedene Rassen.
+2155|461577|Auch andere Eltern können ein passendes Baby bekommen. Es ist immer etwas Glück dabei.
+2156|461577|Passende Eltern
+2157|461577|heute bis 20 Uhr
+2158|461577|bis morgen, 20 Uhr
+2159|461577|bis So, 20 Uhr
+2160|461577|UTC
+2161|461577|bis So, ¤
+2162|461577|1 Stimme
+2163|461577|¤ Stimmen
+2164|461577|Herzlichen Glückwunsch!
+2165|461577|✓ Gratuliert
+2166|461577|🎉 Gratulieren
+2167|461577|🏠 Besuchen
+2168|461577|Gewinner der letzten Woche
+2169|461577|von ¤ · 1 Stimme · 🎉 ¤
+2170|461577|von ¤ · 1 Stimme
+2171|461577|von ¤ · ¤ Stimmen · 🎉 ¤
+2172|461577|von ¤ · ¤ Stimmen
+2173|461577|Ist diese Woche dabei. Viel Glück!
+2174|461577|Melde ein Tier an. Die anderen Züchter stimmen ab.
+2175|461577|Tier anmelden
+2176|461577|Deine Stimme
+2177|461577|Wen wählst du diese Woche?
+2178|461577|✓ Gewählt
+2179|461577|✓ Du hast schon abgestimmt.
+2180|461577|Am Sonntag um 20 Uhr steht der Gewinner fest.
+2181|461577|¤ meine Stimme geben
+2182|461577|Tippe ein Tier an
+2183|461577|Du hast eine Stimme pro Woche.
+2184|461577|Noch hat kein anderer Züchter ein Tier angemeldet. Schau später noch einmal vorbei.
+2185|461577|Der Gewinner bekommt ¤ 🍪.
+2186|461577|Abstimmen kannst du die ganze Woche, bis Sonntag um 20 Uhr.
+2187|461577|👑 Deine Stimme ist gezählt!
+2188|461577|🎉 Glückwunsch geschickt!
+2189|461577|Dieser Züchter ist gerade nicht da.
+2190|461577|Du hast gerade kein Tier.
+2191|461577|Wen möchtest du anmelden?
+2192|461577|Ein Tier pro Woche. Du kannst es danach nicht mehr tauschen.
+2193|461577|res
+2194|461577|👑 ¤ ist angemeldet!
+2195|461577|1 Züchter hat
+2196|461577|👑 ¤ ist Tier der Woche! Herzlichen Glückwunsch, 1 Züchter hat für dein Tier gestimmt. Du bekommst ¤ 🍪 Leckerlis.
+2197|461577|👑 ¤ ist Tier der Woche! Herzlichen Glückwunsch, ¤ Züchter haben für dein Tier gestimmt. Du bekommst ¤ 🍪 Leckerlis.
+2198|461577|Papa
+2199|461577|Wieder Papa
+2200|461577|Wieder Mama
+2201|461577|Zum ersten Mal Papa
+2202|461577|Zum ersten Mal Mama
+2203|461577|Neuer Trick gelernt
+2204|461577|Rundum glücklich
+2205|461577|Fürsorge 10 von 10
+2206|461577|Jetzt ist ¤ erwachsen
+2207|461577|Löschen
+2208|461577|Hier stehen bald die schönsten Momente.
+2209|461577|📔 Tagebuch
+2210|461577|✏️ Eigenen Eintrag schreiben
+2211|461577|Mehr als 20 eigene Einträge gehen nicht. Lösche erst einen alten.
+2212|461577|Zum Beispiel: Heute haben wir lange gespielt.
+2213|461577|✏️ Was hat ¤ erlebt?
+2214|461577|Nur du kannst deine Einträge lesen. Gibst du das Tier ab, sind sie weg.
+2215|461577|Schreib zuerst etwas.
+2216|461577|📔 Gespeichert
+2217|461577|Eintrag löschen?
+2218|461577|Er ist dann weg und kommt nicht wieder.
+2219|461577|Futter gewinnen
+2220|461577|✓ alle geschafft
+2221|461577|¤ von 3 fertig
+2222|461577|lädt …
+2223|461577|Minispiele
+2224|461577|Melde dein Tier an
+2225|461577|Gib deine Stimme ab
+2226|461577|Dafür brauchst du ein Konto.
+2227|461577|mit Konto
+2228|480067|¤ Platz ¤ der Woche
+2229|480067|1 Punkt
+2230|480067|¤ Punkte
+2231|480067|ab Montag
+2232|480067|noch bis morgen
+2233|480067|¤ bis ¤
+2234|480067|Die erste Runde beginnt am Montag. Alle starten bei 0 Punkten.
+2235|480067|Noch hat niemand Punkte. Hol dir den ersten Platz!
+2236|480067|Du hast diese Woche noch keine Punkte.
+2237|480067|Noch ¤, dann überholst du ¤!
+2238|480067|Du bist ganz vorne! 🎉
+2239|480067|Turnier Platz 1, 2, 3
+2240|480067|Neuer Wurf
+2241|480067|Neue Rasse im Album
+2242|480067|Alle Tiere versorgt (1× am Tag)
+2243|480067|So bekommst du Punkte
+2244|480067|Platz ¤
+2245|480067|Das gibt es zu gewinnen
+2246|480067|Dazu gibt es ein Abzeichen in deinem Profil. Eine Woche lang können es alle sehen. Jeden Montag beginnt eine neue Runde.
+2247|480067|¤ Platz ¤ in der Rangliste der Woche mit ¤! Herzlichen Glückwunsch! Du bekommst ¤ 🍪 Leckerlis und ein Abzeichen in deinem Profil.
+2248|480067|du bist auf Platz ¤
+2249|480067|jede Woche neu
+2250|480067|Rangliste
+2251|487540|So funktioniert Pfotania
+2252|487540|Anleitung in 6 Schritten
+2253|487540|Testphase
+2254|487540|Zum App-Start fangen alle neu an
+2255|487540|Lesen
+2256|487540|E-Mail bestätigen
+2257|487540|Nötig zum Abstimmen und Verkaufen
+2258|487540|Öffnen
+2259|487540|Kurze Umfrage
+2260|487540|3 Fragen, einfach antippen
+2261|487540|hinweise
+2262|487540|Hinweise für dich
+2263|487540|Lies sie, wann du willst
+2264|487540|📬 Hinweise
+2265|487540|Alle gelesen
+2266|490577|Anfänger
+2267|490577|Tierfreund
+2268|490577|Hobbyzüchter
+2269|490577|Erfahrener Züchter
+2270|490577|Profizüchter
+2271|490577|Meisterzüchter
+2272|490577|Legende
+2273|490577|Noch ¤ Punkt bis „¤“
+2274|490577|Noch ¤ Punkte bis „¤“
+2275|490577|Du hast die höchste Stufe erreicht!
+2276|490577|Du bist hier
+2277|490577|ab ¤ ⭐
+2278|490577|Alle Tiere zweimal gefüttert, gespielt und gestreichelt
+2279|490577|+2 am Tag
+2280|490577|Neuer Wurf in deinem Stall
+2281|490577|Turnier Platz 1, 2, 3 (ab 3 Teilnehmern)
+2282|490577|🎀 Deine Stufe
+2283|490577|So bekommst du Punkte ⭐
+2284|490577|Punkte verlierst du nie. Für jede neue Stufe gibt es 10 🍪.
+2285|490577|Alle Tiere versorgt! +2 ⭐
+2286|490577|🎉 Neue Stufe: ¤! +¤ 🍪
+2287|490577|Meine Stufe
+2288|495220|zoo_¤
+2289|495220|gs_¤_¤
+2290|495220|✝ gestorben
+2291|495220|Halbgeschwister
+2292|495220|Geschwister
+2293|495220|Halbgeschwister · ¤
+2294|495220|Geschwister · ¤
+2295|495220|role="button" data-wo="¤" data-k="¤" data-n="¤" data-t="¤" data-y="¤" data-b="¤" data-c="¤" data-l="¤" data-ueber
+2296|495220|Dieses Tier
+2297|495220|· 🏆 ¤ × Gold
+2298|495220|Wurf vom ¤
+2299|495220|Wurf ohne Datum
+2300|495220|¤ Baby · Papa: ¤
+2301|495220|¤ Babys · Papa: ¤
+2302|495220|, geboren am ¤
+2303|495220|Der Wurf von ¤ und ¤, geboren am ¤
+2304|495220|Der Wurf von ¤ und ¤
+2305|495220|⬆️ Ältere Geschwister
+2306|495220|⭐ Der Wurf von ¤
+2307|495220|⬇️ Jüngere Geschwister
+2308|495220|Alle Würfe von ¤
+2309|495220|🐾 Geschwister (¤)
+2310|495220|nk_¤_¤
+2311|495220|Kind
+2312|495220|Kinder
+2313|495220|Züchtern
+2314|495220|· bei ¤
+2315|495220|Enkel
+2316|495220|Enkel (¤)
+2317|495220|Noch ohne eigene Babys
+2318|495220|Noch ohne eigene Babys (¤)
+2319|495220|Kinder (¤)
+2320|495220|Beste Platzierung
+2321|495220|Seltenstes Fell
+2322|495220|🌳 Nachkommen von ¤
+2323|495220|¤ · ¤ Enkel · bei ¤
+2324|495220|Tippe ein Tier an, um es dir anzusehen
+2325|495220|¤ · ¤ Enkel
+2326|510961|✓ Erledigt
+2327|510961|Jetzt möglich
+2328|510961|zweimal gefüttert
+2329|510961|1 von 2, ¤
+2330|510961|Napf fehlt
+2331|510961|Futter fehlt
+2332|510961|zum 2. Mal möglich
+2333|510961|jetzt möglich
+2334|510961|erledigt
+2335|510961|sauber bis 0 Uhr
+2336|510961|onclick="pflege(¤,'¤')"
+2337|510961|data-wasch="¤"
+2338|510961|ab Fürsorge 10/10
+2339|510961|antippen erlaubt es
+2340|510961|bis die Babys da sind
+2341|510961|ab ¤ Monaten
+2342|510961|onclick="¤"
+2343|510961|Uhr
+2344|510961|pflege
+2345|510961|Pflege
+2346|510961|familie
+2347|510961|erfolge
+2348|510961|Tagebuch
+2349|510961|handel
+2350|510961|Verkauf
+2351|510961|Noch keine. Melde dein Tier unter „Turniere“ an.
+2352|510961|Pokale und Schleifen
+2353|510961|ontoggle
+2354|510961|Reservieren
+2355|510961|Tricks
+2356|510961|heute geübt
+2357|510961|jetzt üben
+2358|510961|data-tricks="¤"
+2359|510961|die Mutter
+2360|510961|den Vater
+2361|510961|Du darfst die Mutter jetzt selbst aussuchen
+2362|510961|Du darfst den Vater jetzt selbst aussuchen
+2363|510961|Ab der 3. Paarung suchst du die Mutter selbst aus
+2364|510961|Ab der 3. Paarung suchst du den Vater selbst aus
+2365|510961|🔖 Reserviert für
+2366|510961|💚 Fürsorge
+2367|510961|¤ von 10
+2368|510961|⭐ Punkte
+2369|510961|✨ Sauber
+2370|510961|🟤 Dreckig
+2371|510961|noch ¤ Std.
+2372|510961|width="¤" height="¤"
+2373|510961|translate(¤)
+2374|510961|viewBox="-14 -16 ¤" width="¤" height="¤"
+2375|510961|src
+2376|510961|sil
+2377|510961|laedt
+2378|510961|data-w="¤"
+2379|510961|hgd
+2380|510961|lang
+2381|510961|stift
+2382|510961|liebling
+2383|510961|tierTeilen
+2384|510961|Rahmen, Schild, Hintergrund und Schmuck
+2385|510961|dekoFenster
+2386|510961|tkr
+2387|510961|0 auto 0 0
+2388|510961|true
+2389|510961|Napf
+2390|510961|¤: Es fehlt noch ¤.
+2391|510961|🐾 ¤ ist versorgt!
+2392|510961|Alles versorgen
+2393|510961|Tricks üben
+2394|510961|Familie ansehen
+2395|510961|Bild teilen
+2396|510961|Daneben tippen zum Schließen
+2397|510961|scroll
+2398|510961|Geschenk abgeholt
+2399|510961|Dein Geschenk wartet
+2400|510961|Holen
+2401|510961|Tierquiz
+2402|510961|Morgen gibt es neue Fragen
+2403|510961|Noch 1 Frage
+2404|510961|Noch ¤ Fragen
+2405|510961|Noch 1 Frage, 5 🪙 pro richtige
+2406|510961|Noch ¤ Fragen, 5 🪙 pro richtige
+2407|510961|Tiere versorgen
+2408|510961|Für heute alles erledigt
+2409|510961|Zweites Futter ¤
+2410|510961|später
+2411|510961|Alle sind glücklich
+2412|510961|1 Tier wartet auf dich
+2413|510961|¤ Tiere warten auf dich
+2414|510961|Angemeldet, Start um ¤ Uhr
+2415|510961|Dafür brauchst du einen erwachsenen Hund
+2416|510961|Melde deinen Hund an, Start um ¤ Uhr
+2417|510961|Wasche erst einen Hund
+2418|510961|onclick="nav2('show');seite('¤')"
+2419|510961|Heute geschlossen
+2420|510961|ab 0 Uhr
+2421|510961|Dafür brauchst du ein Tier
+2422|510961|Anmelden und Stimme abgeben
+2423|510961|Gib deine Stimmen ab
+2424|510961|Melde ein Tier an
+2425|510961|1 Tier angemeldet
+2426|510961|¤ Tiere angemeldet
+2427|510961|Wird um 22 Uhr entschieden
+2428|510961|Schau, wer gewonnen hat
+2429|510961|ab 22 Uhr
+2430|510961|Babys von ¤
+2431|510961|bald
+2432|510961|onclick="nav2('stall');zeigTier(¤)"
+2433|510961|💡 Halte ein Tier gedrückt für das Schnellmenü
+2434|510961|❓ So geht’s
+2435|536756|dra
+2436|536756|rahmen
+2437|536756|einen Rahmen
+2438|536756|dsa
+2439|536756|schild
+2440|536756|ein Namensschild
+2441|536756|hga
+2442|536756|einen Hintergrund
+2443|536756|sma
+2444|536756|Schmuck
+2445|536756|neuen Schmuck
+2446|536756|🖼️ Rahmen
+2447|536756|🔖 Schilder
+2448|536756|🌄 Hintergrund
+2449|536756|🎀 Schmuck
+2450|536756|🏆 Turniersieg
+2451|536756|deko
+2452|536756|eig
+2453|536756|👀 Probe, noch nicht gekauft
+2454|536756|So sieht es aus. Noch nicht gekauft.
+2455|536756|Hintergründe
+2456|536756|¤ zeigt gerade ein eigenes Foto. Schmuck gibt es nur für die Zeichnungen.
+2457|536756|¤ zeigt gerade ein eigenes Foto. Hintergründe gibt es nur für die Zeichnungen.
+2458|536756|Dein Rahmen „¤“ bleibt gespeichert.
+2459|536756|Pass-Rahmen
+2460|536756|Gekauft: ¤
+2461|536756|Kein Rahmen
+2462|536756|Was soll man sehen?
+2463|536756|Wechseln ist immer kostenlos. Dein Rahmen „¤“ bleibt gespeichert.
+2464|536756|Wechseln ist immer kostenlos.
+2465|536756|Gekauft, gerade ausgeblendet
+2466|536756|Gekauft, für alle sichtbar
+2467|536756|Zeigen
+2468|536756|Ausblenden
+2469|536756|mut
+2470|536756|✓ Gekauft
+2471|536756|Die Krone bekommen nur Tiere, die eine Ausstellung oder Abstimmung gewonnen haben.
+2472|536756|Noch kein Turniersieg
+2473|536756|Kostenlos nehmen
+2474|536756|¤ zeigt gerade ein eigenes Foto. ¤ gibt es nur für die Zeichnungen.
+2475|536756|Wechseln ist immer kostenlos.¤
+2476|536756|Zieh zuerst das Verkaufsangebot zurück.
+2477|536756|Danach hast du noch ¤ 🍪
+2478|536756|Danach hast du noch ¤ 🪙
+2479|536756|Der alte Rahmen
+2480|536756|Der alte Hintergrund
+2481|536756|Der alte Schmuck
+2482|536756|Das alte Schild
+2483|536756|⚠️ ¤ hat schon „¤“. Der alte Rahmen ist danach weg.
+2484|536756|⚠️ ¤ hat schon „¤“. Der alte Hintergrund ist danach weg.
+2485|536756|⚠️ ¤ hat schon „¤“. Der alte Schmuck ist danach weg.
+2486|536756|⚠️ ¤ hat schon „¤“. Das alte Schild ist danach weg.
+2487|536756|¤ „¤“ für ¤?
+2488|536756|✨ ¤ hat jetzt ¤!
+2489|536756|🖼️ Rahmen, Schmuck und mehr
+2490|544862|Züchter-Pass
+2491|544862|für ¤ Tage
+2492|544862|🍪 ¤ Leckerlis vom Züchter-Pass für ¤ Tage
+2493|544862|🍪 ¤ Leckerlis vom Züchter-Pass
+2494|544862|Alle Tiere zeigen den Pass-Rahmen.
+2495|544862|Alle Tiere zeigen wieder ihren eigenen Rahmen.
+2496|544862|Dein Züchter-Pass läuft.
+2497|544862|Probe: Später sucht der Knopf deinen Kauf bei Google oder Apple.
+2498|544862|Du hast gerade keinen Pass.
+2499|544862|passabo
+2500|544862|Kündigung zurücknehmen
+2501|544862|Kündigen
+2502|544862|Abo verwalten
+2503|544862|Probe: In der App öffnet sich hier später Google Play oder der App Store.
+2504|544862|Monat sofort beenden
+2505|544862|Gekündigt. Der Pass läuft bis ¤.
+2506|544862|Der Pass läuft weiter.
+2507|544862|Der Pass ist zu Ende.
+2508|544862|Gekündigt. Er endet am ¤.
+2509|544862|Er verlängert sich am ¤.
+2510|544862|✓ Dein Pass läuft
+2511|544862|So sieht es mit dem Pass aus
+2512|544862|Bei allen zeigen
+2513|544862|alle
+2514|544862|Bei allen aus
+2515|544862|keine
+2516|544862|🖼️ Pass-Rahmen
+2517|544862|Gerade bei ¤ von ¤ Tieren. Einzeln änderst du das beim Tier über 🖼️. Gekaufte Rahmen bleiben gespeichert.
+2518|544862|¤ Leckerlis jeden Tag
+2519|544862|Verpasste Tage bekommst du beim nächsten Öffnen
+2520|544862|Goldenes Pfoten-Abzeichen
+2521|544862|Steht an deinem Namen, alle sehen es
+2522|544862|Pass-Rahmen für alle deine Tiere
+2523|544862|Bei jedem Tier an oder aus, dein gekaufter Rahmen bleibt
+2524|544862|Zur Probe einschalten
+2525|544862|abo
+2526|544862|Käufe wiederherstellen
+2527|544862|wieder
+2528|544862|🔧 Probe, nur du siehst das.
+2529|544862|Hier wird nichts bezahlt. Abzeichen und Pass-Rahmen sehen andere noch nicht.
+2530|544862|Der Pass bringt keine Vorteile bei Turnieren.
+2531|544862|im Monat
+2532|544862|Das Abo läuft 1 Monat und verlängert sich automatisch um je 1 Monat für ¤, bis du kündigst. Kündigen kannst du jederzeit bei Google Play oder im App Store. Der Pass bleibt dann bis zum Ende des bezahlten Monats. Deine Leckerlis behältst du.
+2533|544862|Nutzungsbedingungen
+2534|544862|Datenschutzerklärung
+2535|544862|läuft
+2536|544862|Probe, nur du
+2537|553037|hilfe
+2538|553037|both
+2539|553037|translateX(-60px)
+2540|553037|touchmove
+2541|553037|popstate
+2542|online|version.json?t=¤
+2543|online|reload
+2544|online|login
+2545|online|Firebase fehlt
+2546|online|Bitte die Werte in firebase-config.js eintragen.
+2547|online|Kein Internet
+2548|online|Bitte Internet einschalten.
+2549|online|Nochmal versuchen
+2550|online|Diese E-Mail hat schon ein Konto. Tippe auf „Anmelden“.
+2551|online|Die E-Mail-Adresse stimmt nicht.
+2552|online|Das Passwort braucht mindestens 6 Zeichen.
+2553|online|E-Mail oder Passwort ist falsch.
+2554|online|In Firebase ist „E-Mail-Adresse/Passwort“ noch nicht aktiviert.
+2555|online|In Firebase ist die Anmeldung (Authentication) noch nicht eingerichtet.
+2556|online|Hol dir dein erstes Tier und kümmere dich darum. Kostenlos und ohne Anmeldung.
+2557|online|Sofort losspielen
+2558|online|Es gelten unsere
+2559|online|Impressum
+2560|online|Das geht gerade nur mit Konto. Es ist kostenlos.
+2561|online|Bitte E-Mail und Passwort eintragen.
+2562|online|Diese E-Mail hat schon ein Konto. Nimm eine andere oder tippe unten auf „Ich habe schon ein Konto“.
+2563|online|Das hat nicht geklappt (¤).
+2564|online|Bitte melde dich neu an.
+2565|online|Zu viele Mails. Bitte warte ein bisschen und versuch es dann noch einmal.
+2566|online|Das hat nicht geklappt. Prüfe dein Internet.
+2567|online|Neues Konto erstellen
+2568|online|Passwort vergessen
+2569|online|Wenn es ein Konto gibt, kommt jetzt eine E-Mail zum Zurücksetzen.
+2570|online|ok/¤
+2571|online|antrag/¤
+2572|online|Dein Name
+2573|online|Die Anmeldung ist gerade geschlossen
+2574|online|Anfrage senden
+2575|online|Abmelden
+2576|online|Deine Anfrage ist angekommen. Sobald du freigeschaltet bist, geht es hier von selbst weiter.
+2577|online|Neue Züchter werden gerade einzeln freigeschaltet. Schreib deinen Namen, damit man dich erkennt.
+2578|online|Namen mit „Admin“ sind nicht erlaubt.
+2579|online|Nicht gesendet. Bitte versuch es nochmal.
+2580|online|Wirklich abmelden?
+2581|online|Kein Internet – nicht abgemeldet
+2582|online|sold
+2583|online|buyer
+2584|online|declined
+2585|online|got
+2586|online|kauf/¤
+2587|online|grenze
+2588|online|gast
+2589|online|zoo/¤_
+2590|chat|Willkommen in Pfotania! 🐾 Schön, dass du da bist. Bei Fragen schreib mir einfach hier. Viel Spaß!
+2591|chat|span
+2592|chat|msgn
+2593|chat|div
+2594|chat|msgbox
+2595|chat|✉️ Nachricht schreiben
+2596|chat|Nachrichten sind noch nicht freigeschaltet.
+2597|chat|Noch keine Nachrichten. Zum Schreiben bei „Alle Züchter“ jemanden antippen.
+2598|chat|• ¤ neu
+2599|chat|Du:
+2600|chat|¤ wieder freigeben
+2601|chat|Noch keine Nachrichten.
+2602|chat|chat
+2603|chat|Blockieren
+2604|chat|Melden
+2605|chat|input
+2606|chat|text
+2607|chat|Nachricht schreiben
+2608|chat|Senden
+2609|chat|Wirklich?
+2610|chat|Keine Verbindung. Die Nachricht wird gesendet, sobald du wieder online bist.
+2611|chat|Nicht gesendet. Bitte versuch es gleich noch einmal.
+2612|chat|from
+2613|recht|recht
+2614|recht|¤ melden
+2615|recht|select
+2616|recht|Beleidigung oder Belästigung
+2617|recht|Unangemessener Name
+2618|recht|Werbung oder Betrug
+2619|recht|Etwas anderes
+2620|recht|option
+2621|recht|textarea
+2622|recht|Was ist passiert? (freiwillig)
+2623|recht|Meldung senden
+2624|recht|Keine Verbindung. Bitte später nochmal.
+2625|recht|Danke, die Meldung ist angekommen.
+2626|recht|Melden ist noch nicht freigeschaltet.
+2627|recht|¤ ist blockiert.
+2628|recht|¤ ist wieder freigegeben.
+2629|recht|zoo/¤_w¤_¤
+2630|recht|save
+2631|recht|push
+2632|recht|data/users/¤/¤
+2633|recht|ideas
+2634|recht|votes
+2635|recht|uid
+2636|recht|gifts
+2637|recht|Spielstand löschen
+2638|recht|Konto löschen
+2639|recht|Dein Konto, deine Münzen, Nachrichten und Angebote werden für immer gelöscht. Tiere mit Foto werden ganz gelöscht. Deine anderen Tiere kommen ohne deinen Namen in die Tierhandlung. Das lässt sich nicht rückgängig machen.
+2640|recht|password
+2641|recht|Dein Passwort zur Bestätigung
+2642|recht|Alles endgültig löschen
+2643|recht|Konto endgültig löschen
+2644|recht|Bitte gib dein Passwort ein.
+2645|recht|Wird geprüft …
+2646|recht|Wird gelöscht …
+2647|recht|Das Passwort ist falsch.
+2648|recht|Löschen ist noch nicht freigeschaltet. Bitte schreib an die Adresse im Impressum.
+2649|recht|Regeln und Datenschutz
+2650|recht|einst
+2651|recht|⚙️ Einstellungen
+2652|recht|Du spielst als Gast. Sichere deine Tiere
+2653|recht|Mein Profil
+2654|recht|so sehen dich andere
+2655|recht|Benachrichtigungen
+2656|recht|an oder aus
+2657|recht|Nachtmodus
+2658|recht|Hell
+2659|recht|dunkel
+2660|recht|Dunkel
+2661|recht|auto
+2662|recht|Wie mein Handy
+2663|recht|Fehler melden
+2664|recht|Etwas klappt nicht?
+2665|recht|Nutzung, Datenschutz, Impressum
+2666|recht|zahn
+2667|recht|Einstellungen
+2668|recht|agb
+2669|recht|Bevor es losgeht
+2670|recht|Sei freundlich: keine Beleidigungen, nichts Sexuelles oder Gewaltsames, keine privaten Daten, kein Schummeln.
+2671|recht|Nutzungsbedingungen lesen
+2672|recht|Ich stimme den Nutzungsbedingungen zu
+2673|recht|🚩 Züchter melden
+2674|recht|Blockierung aufheben
+2675|recht|🚫 Züchter blockieren
+2676|admin|Das hat nicht geklappt. Bitte versuch es gleich noch einmal.
+2677|admin|Endet in ¤
+2678|admin|Die Abstimmung ist schon vorbei.
+2679|admin|votes/¤_¤
+2680|admin|Stimme gezählt.
+2681|admin|¤ · ¤ Stimme ✅
+2682|admin|¤ · ¤ Stimme
+2683|admin|¤ · ¤ Stimmen ✅
+2684|admin|¤ · ¤ Stimmen
+2685|admin|Abstimmung beenden
+2686|admin|polls/¤
+2687|admin|Abstimmung wirklich löschen?
+2688|admin|votes/¤
+2689|admin|💡 Ideen & Abstimmung
+2690|admin|Gerade läuft keine Abstimmung.
+2691|admin|Dein Vorschlag
+2692|admin|Was wünschst du dir? Nur der Betreiber liest das.
+2693|admin|Deine Idee …
+2694|admin|Vorschlag senden
+2695|admin|Schreib erst deine Idee auf.
+2696|admin|Warte kurz bis zum nächsten Vorschlag.
+2697|admin|Danke, dein Vorschlag ist angekommen.
+2698|admin|iPhone
+2699|admin|iPad
+2700|admin|Android
+2701|admin|Computer
+2702|admin|Melde dich erst an.
+2703|admin|🛠️ Fehler melden
+2704|admin|Was klappt nicht? Schreib es einfach kurz auf.
+2705|admin|Wo ist es passiert?
+2706|admin|Sonstiges
+2707|admin|Zum Beispiel: Ich tippe auf Füttern, aber es passiert nichts.
+2708|admin|Mitgeschickt werden dein Züchtername, die Version vom Spiel und ob du iPhone, Android oder Computer benutzt.
+2709|admin|Abschicken
+2710|admin|Schreib kurz auf, was nicht klappt.
+2711|admin|Warte kurz bis zur nächsten Meldung.
+2712|admin|App
+2713|admin|[Fehler · ¤] ¤ — ¤, Version ¤
+2714|admin|Danke! Deine Meldung ist angekommen.
+2715|admin|🛠️ Fehlermeldungen
+2716|admin|Keine Fehlermeldungen. Alles gut!
+2717|admin|¤ Uhr
+2718|admin|Erledigt (löschen)
+2719|admin|ideas/¤
+2720|admin|Spaß
+2721|admin|😊 Was macht dir Spaß?
+2722|admin|Züchten
+2723|admin|Tiere pflegen
+2724|admin|Rennen
+2725|admin|Handeln
+2726|admin|Sammeln
+2727|admin|Nervt
+2728|admin|😕 Was nervt dich?
+2729|admin|Zu viel zu tippen
+2730|admin|Zu wenig Münzen
+2731|admin|Zu lange Wartezeiten
+2732|admin|Zu unübersichtlich
+2733|admin|Fehler im Spiel
+2734|admin|Zu wenig los
+2735|admin|Fehlt
+2736|admin|💡 Was fehlt dir noch?
+2737|admin|Mehr Tierarten
+2738|admin|Mehr Rassen
+2739|admin|Mehr Spiele
+2740|admin|Mehr mit anderen
+2741|admin|Stall einrichten
+2742|admin|Bessere Erklärung
+2743|admin|📝 Kurze Umfrage
+2744|admin|Tippe an, was für dich passt. Mehrere Antworten sind okay. Sei ruhig ehrlich!
+2745|admin|Möchtest du noch etwas sagen? (freiwillig)
+2746|admin|Nur der Betreiber liest das. Er sieht deinen Züchternamen dazu.
+2747|admin|Tippe erst etwas an.
+2748|admin|[Umfrage] ¤
+2749|admin|Danke für deine ehrliche Meinung! 💙
+2750|admin|📝 Umfrage
+2751|admin|Noch keine Antworten. Die Umfrage kommt bei jedem Züchter einmal beim Einloggen.
+2752|admin|1 Züchter hat geantwortet.
+2753|admin|¤ Züchter haben geantwortet.
+2754|admin|Einzeln
+2755|admin|Antwort wirklich löschen?
+2756|admin|🛠️ Verwaltung
+2757|admin|geschlossen
+2758|admin|offen
+2759|admin|🔑 Anmeldung: geschlossen (¤)
+2760|admin|🔑 Anmeldung: geschlossen
+2761|admin|🔑 Anmeldung: offen (¤)
+2762|admin|🔑 Anmeldung: offen
+2763|admin|🚩 Meldungen (¤)
+2764|admin|🚩 Meldungen
+2765|admin|🛠️ Fehlermeldungen (¤)
+2766|admin|📝 Umfrage (¤)
+2767|admin|📷 Fotos prüfen (¤)
+2768|admin|📷 Fotos prüfen
+2769|admin|👥 Züchter: Münzen, Leckerlis, Tiere, Sperren
+2770|admin|🐾 Alle meine Tiere erwachsen (¤)
+2771|admin|🐾 Alle meine Tiere erwachsen
+2772|admin|Du hast gerade keine Babys.
+2773|admin|¤ Tiere sind jetzt erwachsen.
+2774|admin|✉️ Kontaktanfragen (¤)
+2775|admin|✉️ Kontaktanfragen
+2776|admin|💡 Vorschläge lesen
+2777|admin|🗳️ Abstimmungen
+2778|admin|👥 Züchter
+2779|admin|Admin
+2780|admin|⭐ Ich selbst (¤)
+2781|admin|Niemand gefunden.
+2782|admin|Meine Tiere
+2783|admin|Tippe auf das Tier, das gelöscht werden soll.
+2784|admin|Keine Tiere.
+2785|admin|· wird gelöscht
+2786|admin|Tier löschen?
+2787|admin|Das Tier ist sofort weg.
+2788|admin|Das Tier von ¤ verschwindet, sobald ¤ das Spiel öffnet. ¤ bekommt einen Hinweis.
+2789|admin|Das Tier ist sofort weg. Das lässt sich nicht rückgängig machen.
+2790|admin|Das Tier von ¤ verschwindet, sobald ¤ das Spiel öffnet. ¤ bekommt einen Hinweis. Das lässt sich nicht rückgängig machen.
+2791|admin|🗑️ Endgültig löschen
+2792|admin|¤ ist gelöscht.
+2793|admin|Geht gerade nicht: Erst muss der Wurf aufgeteilt werden.
+2794|admin|Das Tier ist nicht mehr da.
+2795|admin|¤ wird gelöscht.
+2796|admin|Dieser Züchter ist gesperrt.
+2797|admin|Sperre aufheben
+2798|admin|bans/¤
+2799|admin|Wie viele Münzen?
+2800|admin|🪙 Münzen geben
+2801|admin|Bitte eine Zahl von 1 bis 100000.
+2802|admin|¤ bekommt ¤ Münzen.
+2803|admin|Wie viele Leckerlis?
+2804|admin|🍪 Leckerlis geben
+2805|admin|¤ bekommt ¤ Leckerlis.
+2806|admin|🗑️ Tiere löschen
+2807|admin|⭐ Tester-Abzeichen wegnehmen
+2808|admin|⭐ Tester-Abzeichen geben
+2809|admin|tester/¤
+2810|admin|Abzeichen weggenommen.
+2811|admin|¤ ist jetzt Tester ⭐
+2812|admin|🚫 Züchter sperren
+2813|admin|¤ wirklich sperren?
+2814|admin|🚩 Neue Meldung. Schau in die Verwaltung.
+2815|admin|Keine offenen Meldungen.
+2816|admin|Gemeldet: ¤
+2817|admin|🚫 Schon gesperrt.
+2818|admin|✅ Erledigt
+2819|admin|¤ ist gesperrt.
+2820|admin|tester/foto_¤
+2821|admin|Foto freigegeben.
+2822|admin|Foto abgelehnt.
+2823|admin|img
+2824|admin|✅ Freigeben
+2825|admin|❌ Doch wieder wegnehmen
+2826|admin|❌ Ablehnen
+2827|admin|Foto von ¤ ablehnen?
+2828|admin|Gerade wartet kein Foto.
+2829|admin|Schon freigegeben
+2830|admin|📷 Ein Foto wartet. Schau in die Verwaltung.
+2831|admin|📷 Foto nicht freigegeben
+2832|admin|Das Foto von ¤ wurde nicht freigegeben. Du kannst kostenlos ein anderes hochladen.
+2833|admin|Keine offenen Anfragen.
+2834|admin|✉️ Per E-Mail antworten
+2835|admin|Deine Nachricht an Pfotania
+2836|admin|mailto:¤?subject=¤
+2837|admin|✅ Erledigt (löschen)
+2838|admin|Anfrage wirklich löschen?
+2839|admin|💡 Vorschläge
+2840|admin|Noch keine Vorschläge.
+2841|admin|Frage
+2842|admin|Antwort ¤ (freiwillig)
+2843|admin|Antwort ¤
+2844|admin|Wie lange läuft sie?
+2845|admin|1 Stunde
+2846|admin|6 Stunden
+2847|admin|1 Woche
+2848|admin|Ohne Ende (ich beende sie selbst)
+2849|admin|Abstimmung starten
+2850|admin|Frage und mindestens zwei Antworten fehlen.
+2851|admin|Abstimmung läuft.
+2852|admin|🔑 Anmeldung
+2853|admin|Die Anmeldung ist geschlossen. Neue Züchter kommen nur mit deiner Freischaltung rein.
+2854|admin|Die Anmeldung ist offen. Jeder kann sofort mitspielen.
+2855|admin|🔓 Anmeldung öffnen
+2856|admin|🔒 Anmeldung schließen
+2857|admin|Anmeldung geschlossen.
+2858|admin|Anmeldung offen.
+2859|admin|Gerade wartet niemand.
+2860|admin|Ohne Namen
+2861|admin|✅ Freischalten
+2862|admin|Freigeschaltet.
+2863|admin|gesperrt
+2864|admin|🚫 Du bist gesperrt
+2865|admin|Der Betreiber hat dein Konto gesperrt. Wenn du das für einen Fehler hältst, schreib an die Adresse im Impressum.
+2866|admin|Tier entfernt
+2867|admin|Der Betreiber hat dein Tier „¤“ gelöscht. Wenn du das für einen Fehler hältst, schreib an die Adresse im Impressum.
+2868|admin|🎁 Geschenk vom Betreiber:
+2869|admin|⭐ Du hast das Tester-Abzeichen bekommen!
+2870|admin|✉️ Neue Kontaktanfrage. Schau in die Verwaltung.
+2871|admin|🛠️ Neue Fehlermeldung. Schau in die Verwaltung.
+2872|admin|🔑 Jemand möchte mitspielen. Schau in die Verwaltung.
+2873|push|serviceWorker
+2874|push|PushManager
+2875|push|Notification
+2876|push|data/users/¤/push
+2877|push|Nicht erlaubt. Du kannst es in den Einstellungen deines Handys ändern.
+2878|push|Benachrichtigungen sind an.
+2879|push|Lädt … bitte gleich nochmal tippen.
+2880|push|Auf dem iPhone: In Safari unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Öffne das Spiel danach über das neue Symbol und melde dich an.
+2881|push|Dieser Browser kann keine Benachrichtigungen.
+2882|push|Noch nicht freigeschaltet.
+2883|push|In den Einstellungen deines Handys blockiert. Erlaube dort Mitteilungen für das Spiel.
+2884|push|An: Geburt, Hunger, Turniere, Quiz, Nachrichten und Angebote.
+2885|push|Ausschalten
+2886|push|Bei Geburt, Hunger, Turnieren, Quiz, Nachrichten und Angeboten Bescheid bekommen.
+2887|push|Einschalten
+2888|push|pushfrage
+2889|push|🔔 Benachrichtigungen erlauben?
+2890|push|Dann erfährst du, wenn ein Baby geboren wird, ein Tier Hunger hat oder dir jemand schreibt.
+2891|push|Ja, erlauben
+2892|hilfe|Manche Knöpfe erscheinen erst, wenn du genug Tiere hast. Du hast gerade
+2893|hilfe|. Heute ist dein
+2894|hilfe|¤. Spieltag
+2895|hilfe|Knöpfe im Stall
+2896|hilfe|💶 Mehrere Tiere auf einmal verkaufen
+2897|hilfe|ab 5 Tieren
+2898|hilfe|🔍 Tiere suchen und sortieren
+2899|hilfe|ab 10 Tieren
+2900|hilfe|🍖 Alle versorgen (Füttern, Spielen, Streicheln)
+2901|hilfe|ab 15 Tieren
+2902|hilfe|„Mehrere verkaufen“ siehst du nur, wenn du mindestens 2 Tiere gerade verkaufen darfst. „Alle versorgen“ und „Alle waschen“ siehst du nur, wenn es etwas zu tun gibt.
+2903|hilfe|Für dein Konto
+2904|hilfe|🗳️ Bei Turnieren abstimmen
+2905|hilfe|mit bestätigter E-Mail
+2906|hilfe|🤝 An andere Züchter verkaufen und Tiere reservieren
+2907|hilfe|E-Mail bestätigt, 3 Spieltage
+2908|hilfe|Für jedes Tier
+2909|hilfe|💶 Verkaufen
+2910|hilfe|ab dem 4. Tag
+2911|hilfe|ab 10 Monaten (30 Tage)
+2912|hilfe|💞 Partner selbst aussuchen
+2913|hilfe|ab der 3. Paarung
+2914|hilfe|Der Anfang
+2915|hilfe|Erste Schritte
+2916|hilfe|Du startest mit 50 🪙 und etwas Futter.
+2917|hilfe|Such dir im Laden dein erstes Tier aus. Es kostet 30 🪙. Napf und Spielzeug bekommst du dazu geschenkt.
+2918|hilfe|Füttere es, spiele mit ihm, streichle es und wasche es.
+2919|hilfe|Schau jeden Tag unter „Heute“ nach. Dort steht alles, was du gerade machen kannst.
+2920|hilfe|Hat dein Tier Fürsorge 10, kann es Babys bekommen.
+2921|hilfe|Die Knöpfe unten
+2922|hilfe|🛍️ Laden
+2923|hilfe|Futter, Zubehör, Tiere
+2924|hilfe|andere Spieler besuchen
+2925|hilfe|🏠 Stall
+2926|hilfe|🏆 Turniere
+2927|hilfe|Wettkämpfe
+2928|hilfe|📅 Heute
+2929|hilfe|Aufgaben und Geschenke
+2930|hilfe|Tipp: Halte ein Tier in der Liste gedrückt, dann öffnet sich ein Schnellmenü.
+2931|hilfe|Ab wann geht was?
+2932|hilfe|massenverkauf mehrere verkaufen automatisch waschen alle waschen alle füttern alle versorgen freischalten suchen sortieren
+2933|hilfe|Gast und Konto
+2934|hilfe|Du kannst als Gast anfangen. Als Gast geht noch nicht: Turniere, andere Züchter besuchen, paaren, verkaufen und ein zweites Tier kaufen.
+2935|hilfe|Mit einem kostenlosen Konto geht alles, und dein Spielstand ist auch auf einem neuen Handy da. Alles, was du als Gast hast, bleibt erhalten.
+2936|hilfe|Bestätige auch deine E-Mail. Vorher kannst du nicht abstimmen und nicht an andere Züchter verkaufen.
+2937|hilfe|Deine Tiere versorgen
+2938|hilfe|Füttern, Spielen, Streicheln
+2939|hilfe|Füttern:
+2940|hilfe|zweimal am Tag. Dazwischen müssen mindestens 4 Stunden liegen.
+2941|hilfe|Spielen und Streicheln:
+2942|hilfe|je einmal am Tag.
+2943|hilfe|Um 0 Uhr beginnt ein neuer Tag, dann geht alles von vorne los.
+2944|hilfe|Was du dafür brauchst
+2945|hilfe|🍖 1 Futter
+2946|hilfe|🥣 Napf, einmal je Tier
+2947|hilfe|🧶 Spielzeug, einmal je Tier
+2948|hilfe|Jede Tierart hat ihr eigenes Futter. Alles bekommst du im Laden.
+2949|hilfe|futter napf spielzeug hunger kosten preis hund katze kaninchen hamster
+2950|hilfe|Fürsorge und Punkte
+2951|hilfe|geht bis 10. Du brauchst Fürsorge 10, damit sich dein Tier paaren kann. Am Tag bekommst du höchstens 2 dazu:
+2952|hilfe|🍖 Zweimal gefüttert
+2953|hilfe|🧶 Gespielt und gestreichelt
+2954|hilfe|Kümmerst du dich nicht, sinkt die Fürsorge ab dem 3. Tag um 1 am Tag.
+2955|hilfe|Punkte ⭐
+2956|hilfe|sammelt dein Tier, wenn du es versorgst: 1 am Tag, Hamster bis zu 2. Ab 30 Punkten ist es beim Verkaufen mehr wert.
+2957|hilfe|Steht die Fürsorge auf 0, verliert dein Tier Punkte. Bei -30 Punkten geht es zurück in die Tierhandlung.
+2958|hilfe|Es zählen nur Tage, an denen du das Spiel öffnest.
+2959|hilfe|pflege vernachlässigt
+2960|hilfe|Um 0 Uhr werden alle Tiere wieder dreckig.
+2961|hilfe|Tippe auf „Waschen“ und rubble mit dem Finger, bis alles sauber ist.
+2962|hilfe|Nur saubere Tiere dürfen zu Turnieren und zum Rennen.
+2963|hilfe|Ab 15 Tieren gibt es im Stall den Knopf „Alle waschen“. Dann sind alle auf einmal sauber.
+2964|hilfe|Waschen kostet nichts.
+2965|hilfe|dreckig sauber automatisch waschsalon
+2966|hilfe|1 Tiermonat dauert 3 echte Tage. 1 Tierjahr sind also 36 Tage.
+2967|hilfe|Bis 10 Monate ist dein Tier ein Baby. Danach ist es erwachsen.
+2968|hilfe|So alt werden Tiere
+2969|hilfe|🐶 Hund
+2970|hilfe|15 bis 18 Jahre
+2971|hilfe|😺 Katze
+2972|hilfe|13 bis 16 Jahre
+2973|hilfe|5 bis 7 Jahre
+2974|hilfe|3 bis 5 Jahre
+2975|hilfe|Mit guter Fürsorge leben Tiere länger. Das sind Tierjahre: Ein Hund wird im Spiel über 500 echte Tage alt.
+2976|hilfe|Hatte ein verstorbenes Tier Pokale oder Schleifen, findest du es unter „Turniere“ in der Ruhmeshalle.
+2977|hilfe|hund katze kaninchen hamster sterben tod erwachsen baby monate jahre
+2978|hilfe|Jedes Tier kann 4 Tricks lernen. Übe einmal am Tag. Nach 5 Übungen kann es den Trick, und du bekommst
+2979|hilfe|sitz pfötchen rolle üben
+2980|hilfe|Tiere paaren
+2981|hilfe|Beide Tiere brauchen:
+2982|hilfe|10 Monate oder älter
+2983|hilfe|Fürsorge 10
+2984|hilfe|die gleiche Tierart
+2985|hilfe|Wer ist der Partner?
+2986|hilfe|1. und 2. Paarung:
+2987|hilfe|Das Spiel lost den Vater für dein Weibchen aus. Er kommt von einem anderen Züchter oder aus der Tierhandlung.
+2988|hilfe|Ab der 3. Paarung:
+2989|hilfe|Du suchst den Partner selbst aus. Gehört er einem anderen Züchter, bekommt der eine Anfrage und muss innerhalb von 3 Tagen Ja sagen.
+2990|hilfe|Was nicht geht
+2991|hilfe|Jedes Tier kann höchstens
+2992|hilfe|gepaart werden. Danach ist es in Zuchtrente. Es bleibt bei dir und darf weiter zu Turnieren.
+2993|hilfe|Nach der Geburt macht die Mutter 5 Spieltage Pause.
+2994|hilfe|Das Männchen ist vergeben, bis die Babys da sind.
+2995|hilfe|Du willst nicht, dass dein Männchen ausgelost wird? Tippe bei ihm auf „Paaren“, dort kannst du es sperren.
+2996|hilfe|Mit dem Zucht-Rechner 🧬 siehst du vorher, was die Babys werden können.
+2997|hilfe|paarung züchten zucht kreuzen vater mutter zuchtrente rechner
+2998|hilfe|Trächtig und Geburt
+2999|hilfe|7 Tage, 2 bis 4 Babys
+3000|hilfe|5 Tage, 2 bis 5 Babys
+3001|hilfe|3 Tage, 2 bis 6 Babys
+3002|hilfe|Trächtige Tiere kannst du nicht verkaufen. Der Sofortgeburt-Trank kostet 60 🍪, damit kommen die Babys gleich.
+3003|hilfe|Wem gehören die Babys?
+3004|hilfe|Gehören Mutter und Vater dir oder kommt der Vater aus der Tierhandlung, behältst du alle. Gehört der Vater einem anderen Züchter, wird geteilt:
+3005|hilfe|Zuerst sucht sich der Besitzer der Mutter ein Baby aus. Er hat 3 Tage Zeit.
+3006|hilfe|Danach darf sich der Besitzer des Vaters eins aussuchen. Er hat auch 3 Tage Zeit.
+3007|hilfe|Alle anderen Babys bleiben bei der Mutter.
+3008|hilfe|Achtung:
+3009|hilfe|Wählt der Besitzer der Mutter nicht rechtzeitig, bekommt der andere Züchter alle Babys.
+3010|hilfe|Dein ausgesuchtes Baby darf sofort zu Turnieren und Rennen. Die anderen Babys kannst du erst anmelden oder verkaufen, wenn der Wurf aufgeteilt ist. Umbenennen geht bei allen erst danach.
+3011|hilfe|hund katze kaninchen hamster schwanger wurf babys aufteilen dauer sofortgeburt
+3012|hilfe|Farben, Rassen und Seltenheit
+3013|hilfe|Babys erben Farben und Muster von beiden Eltern. Bei zwei verschiedenen Rassen kann auch ein Mischling herauskommen.
+3014|hilfe|1 bis 2 Farben
+3015|hilfe|3 Farben
+3016|hilfe|4 Farben
+3017|hilfe|Herz, Stern oder Pfote im Fell
+3018|hilfe|Ein Muster (gefleckt oder gestreift) zählt wie eine Farbe.
+3019|hilfe|Chance auf ein episches Baby
+3020|hilfe|Beide Eltern episch
+3021|hilfe|Ein Elternteil episch
+3022|hilfe|Kein Elternteil
+3023|hilfe|Chance auf ein legendäres Baby
+3024|hilfe|Beide Eltern legendär
+3025|hilfe|Ein Elternteil legendär
+3026|hilfe|Manche Tiere tragen ein
+3027|hilfe|ruhendes Gen 💤
+3028|hilfe|. Man sieht es nicht am Fell, aber es kann bei den Babys aufwachen. Dann sind die Chancen höher. Du findest es beim Tier unter „Gene“.
+3029|hilfe|episch legendär selten gewöhnlich gene vererbung chance mischling prozent
+3030|hilfe|Kaufen und verkaufen
+3031|hilfe|Tiere kaufen
+3032|hilfe|Im Laden unter „Tierhandlung“:
+3033|hilfe|Tierbabys, jeden Tag um 0 Uhr neu
+3034|hilfe|Abgegebene Tiere von Züchtern
+3035|hilfe|Episches Tier, alle 2 Tage neu
+3036|hilfe|Legendäres Tier, jeden Samstag um 18 Uhr neu
+3037|hilfe|Jedes Tier gibt es nur einmal. Wer zuerst kauft, bekommt es. Tippe ein Tier an, dann siehst du seine Gene.
+3038|hilfe|Am Tag kannst du höchstens 30 Tiere kaufen. Andere Züchter können dir auch Tiere anbieten. Das Angebot findest du dann unter „Züchter“.
+3039|hilfe|laden tierhandlung preis kosten
+3040|hilfe|Tiere verkaufen
+3041|hilfe|Öffne dein Tier und tippe auf „Verkauf“. Das geht ab dem 4. Tag.
+3042|hilfe|An die Tierhandlung
+3043|hilfe|An einen anderen Züchter
+3044|hilfe|Hat dein Tier 30 Punkte ⭐ oder mehr, bekommst du bei beiden so viele Münzen, wie es Punkte hat. Mit 45 Punkten sind es also 45 🪙.
+3045|hilfe|Ein anderer Züchter muss dein Angebot erst annehmen. Solange bleibt das Tier bei dir.
+3046|hilfe|Mehrere auf einmal
+3047|hilfe|Ab 5 Tieren gibt es im Stall den Knopf „Mehrere verkaufen“. Diese Tiere gehen an die Tierhandlung.
+3048|hilfe|Diese Tiere kannst du nicht verkaufen
+3049|hilfe|Lieblingstiere mit ❤️
+3050|hilfe|trächtige und verpaarte Tiere
+3051|hilfe|Tiere, die du reserviert oder schon angeboten hast. An den Züchter, für den es reserviert ist, geht es.
+3052|hilfe|Babys, solange der Wurf nicht aufgeteilt ist
+3053|hilfe|Willst du ein Tier nicht aus Versehen verkaufen, gib ihm ein Herz ❤️.
+3054|hilfe|verkauf massenverkauf reservieren angebot preis
+3055|hilfe|❓ Quiz, 3 Fragen am Tag
+3056|hilfe|je 5 🪙
+3057|hilfe|📋 Tagesaufgaben
+3058|hilfe|bis 15 🪙 am Tag
+3059|hilfe|5 🪙 am Tag
+3060|hilfe|🐾 Alle Tiere eines Züchters streicheln
+3061|hilfe|5 🪙 je Züchter, bis 25 🪙 am Tag
+3062|hilfe|🐕 Hunderennen gewonnen
+3063|hilfe|15 🪙, Welpen 5 🪙
+3064|hilfe|🃏 Tier-Memory
+3065|hilfe|3 oder 5 🪙
+3066|hilfe|🎓 Trick gelernt
+3067|hilfe|5 🪙 oder Futter, am 7. Tag 20 🪙
+3068|hilfe|bis 50 🪙
+3069|hilfe|📜 Zuchtaufträge
+3070|hilfe|40, 15 und 15 🪙 pro Woche
+3071|hilfe|🗓️ Wochengeld, jeden 7. Spieltag
+3072|hilfe|15 🪙, mit guter Fürsorge 25 🪙
+3073|hilfe|📖 Gruppe im Album voll
+3074|hilfe|🤝 Gemeinschaftsziel
+3075|hilfe|Auch der Verkauf von Tieren und die Meilensteine bringen Münzen.
+3076|hilfe|geld verdienen wochengeld quiz streicheln
+3077|hilfe|Leckerlis bekommen und ausgeben
+3078|hilfe|So bekommst du sie
+3079|hilfe|⭐ Neue Züchter-Stufe
+3080|hilfe|👑 Tier der Woche
+3081|hilfe|📊 Rangliste, Platz 1, 2, 3
+3082|hilfe|20 und 50 🍪
+3083|hilfe|Dafür kannst du sie ausgeben
+3084|hilfe|Episches oder legendäres Tier
+3085|hilfe|80 oder 150 🍪
+3086|hilfe|Schmuck, Rahmen, Hintergrund
+3087|hilfe|Erwachsentrank für Babys
+3088|hilfe|Eigenes Foto
+3089|hilfe|Tier umbenennen, ab dem 2. Mal
+3090|hilfe|kosten preis kekse cookies trank erwachsentrank
+3091|hilfe|Spielen und gewinnen
+3092|hilfe|Dein Tier muss sauber sein. Für Babys gibt es eigene Turniere. Ist ein Wurf noch nicht aufgeteilt, darf nur das Baby mitmachen, das du dir ausgesucht hast.
+3093|hilfe|Ausstellung und Abstimmung
+3094|hilfe|Beides gibt es jeden Tag für jede Tierart. Anmelden kannst du dich von 0 bis 22 Uhr, dann wird entschieden. Du darfst je Turnier ein Tier anmelden.
+3095|hilfe|Ausstellung:
+3096|hilfe|Fürsorge, Punkte und etwas Glück entscheiden.
+3097|hilfe|Abstimmung:
+3098|hilfe|Die Züchter entscheiden. Du hast 3 Stimmen.
+3099|hilfe|Platz 1, 2, 3
+3100|hilfe|Das gilt ab 3 Teilnehmern. Sonst gibt es einen kleinen Trostpreis.
+3101|hilfe|Jeden Tag um 22 Uhr beginnt ein neues Thema, zum Beispiel „gefleckte Tiere“. Es gibt die gleichen Preise.
+3102|hilfe|Melde ein Tier an und gib eine Stimme ab. Am Sonntag um 20 Uhr steht der Gewinner fest. Er bekommt 20 🍪.
+3103|hilfe|Hier zählen deine Züchter-Punkte von Montag bis Sonntag.
+3104|hilfe|ausstellung abstimmung wettkampf pokal schleife tagesthema rangliste
+3105|hilfe|Alle 6 Stunden startet ein Rennen unter Züchtern: um 0, 6, 12 und 18 Uhr. Melde vorher einen Hund an. Alle angemeldeten Hunde laufen mit. Für Welpen gibt es ein eigenes Rennen.
+3106|hilfe|Sieger
+3107|hilfe|15 🪙 und 5 ⭐
+3108|hilfe|Sieger bei den Welpen
+3109|hilfe|5 🪙 und 5 ⭐
+3110|hilfe|Alle anderen Plätze bekommen nichts. Das Rennen startet ab 5 Hunden. Sind es weniger, bleiben alle für das nächste Rennen angemeldet.
+3111|hilfe|Gute Fürsorge und Rennpunkte (⭐) machen deinen Hund schneller, dazu kommt etwas Glück. Trächtige und dreckige Hunde dürfen nicht mitlaufen. Unter „Letzte Rennen“ kannst du dir jedes Rennen ansehen.
+3112|hilfe|rennen anmelden welpen rennpunkte
+3113|hilfe|Es gibt 4 Spiele. Du findest sie oben im Stall. Jedes geht einmal am Tag.
+3114|hilfe|bis 3 Futter
+3115|hilfe|bis 2 Futter
+3116|hilfe|memory futter fangen hamster versteck
+3117|hilfe|Zuchtaufträge und Gemeinschaftsziel
+3118|hilfe|Zuchtaufträge:
+3119|hilfe|Jeden Montag bekommst du 3 neue. Es zählen Babys, die in deinem Stall geboren werden. Dafür gibt es 40, 15 und 15 🪙.
+3120|hilfe|Gemeinschaftsziel:
+3121|hilfe|Alle Züchter schaffen zusammen eine Aufgabe in der Woche. Mach mindestens 10-mal mit, dann bekommst du auch die Belohnung:
+3122|hilfe|Halb geschafft
+3123|hilfe|3 Futter je Tierart
+3124|hilfe|Ganz geschafft
+3125|hilfe|Weit übertroffen (150 %)
+3126|hilfe|Wochen-Abzeichen
+3127|hilfe|Die drei Fleißigsten bekommen eine Medaille ins Profil.
+3128|hilfe|auftrag medaille woche
+3129|hilfe|Züchter-Stufen
+3130|hilfe|Mit Züchter-Punkten steigst du auf, vom Anfänger bis zur Legende. Punkte verlierst du nie. Jede neue Stufe bringt 10 🍪.
+3131|hilfe|Alle Tiere versorgt, einmal am Tag
+3132|hilfe|Deine Stufe findest du unter „Züchter“.
+3133|hilfe|level aufsteigen punkte legende
+3134|hilfe|Und sonst
+3135|hilfe|Zurück wischen
+3136|hilfe|Wische mit dem Finger von links nach rechts, dann kommst du eine Seite zurück. Lass erst los, wenn der Pfeil blau ist.
+3137|hilfe|Hast du ein Tier geöffnet, blättert Wischen zum nächsten Tier. Willst du dort zurück, fang ganz am linken Rand an.
+3138|hilfe|Beim Waschen und während eines Minispiels geht das nicht, damit nichts aus Versehen zugeht.
+3139|hilfe|zurück swipen wischen seite blättern bedienung
+3140|hilfe|Tiere schöner machen
+3141|hilfe|Tippe beim Tier auf 🖼️. Du kannst alles zuerst ausprobieren, das kostet nichts.
+3142|hilfe|200 🪙 oder ab 40 🍪
+3143|hilfe|200 🪙 oder ab 25 🍪
+3144|hilfe|Für Münzen gibt es jeweils ein Stück, alle anderen kosten Leckerlis. Es gilt immer für das eine Tier und geht beim Verkauf mit.
+3145|hilfe|Name:
+3146|hilfe|Tippe auf ✏️. Das erste Mal ist kostenlos.
+3147|hilfe|Eigenes Foto:
+3148|hilfe|Es kostet 200 🍪. Andere sehen es erst, wenn es geprüft ist.
+3149|hilfe|kosten preis schmuck halsband rahmen schild hintergrund foto name umbenennen
+3150|hilfe|Freunde und andere Züchter
+3151|hilfe|Besuche andere Ställe unter „Züchter“ und streichle dort die Tiere. Hast du alle Tiere eines Züchters gestreichelt, bekommst du
+3152|hilfe|. Das geht bei jedem Züchter einmal am Tag, zusammen höchstens 25 🪙 am Tag.
+3153|hilfe|Seid ihr Freunde, könnt ihr euch jeden Tag ein Futter schenken. Das kostet nichts.
+3154|hilfe|Lade neue Freunde ein: für den ersten gibt es 20 🍪, für 3 Freunde 50 🍪, und bei 5 Freunden darfst du dir ein legendäres Wunschtier gestalten.
+3155|hilfe|Ein eingeladener Freund zählt, wenn er neu ist, die ersten Schritte schafft, seine E-Mail bestätigt und an 3 Tagen spielt.
+3156|hilfe|einladen besuchen schenken freund
+3157|hilfe|Hilfe und Fehler melden
+3158|hilfe|Etwas geht nicht oder du hast eine Frage? Tippe oben auf ⚙️. Dort kannst du einen Fehler melden.
+3159|hilfe|Benimmt sich ein Züchter schlecht? Öffne sein Profil. Ganz unten kannst du ihn melden oder blockieren.
+3160|hilfe|problem kontakt support melden blockieren
+3161|hilfe|dialog
+3162|hilfe|Spielanleitung
+3163|hilfe|🔍 Suchen, zum Beispiel: Waschen
+3164|hilfe|In der Anleitung suchen
+3165|hilfe|So geht’s
+3166|hilfe|Dazu habe ich nichts gefunden. Probiere ein anderes Wort.
+3167|hilfe|hilfeknopf
+3168|pfotania-deko|nacht
+3169|pfotania-deko|bogen
+3170|pfotania-deko|stein
+3171|pfotania-deko|rosa
+3172|pfotania-deko|karamell
+3173|pfotania-deko|bluete
+3174|pfotania-deko|blau
+3175|pfotania-deko|textLength="146" lengthAdjust="spacingAndGlyphs"
+3176|pfotania-deko|stroke="¤" stroke-width="5" paint-order="stroke" stroke-linejoin="round"
+3177|pfotania-deko|Pfoten
+3178|pfotania-deko|Blüten
+3179|pfotania-deko|Herzen
+3180|pfotania-deko|Regenbogen
+3181|pfotania-deko|Edelstein
+3182|pfotania-deko|nur mit Pass
+3183|pfotania-deko|25 Leckerlis
+3184|pfotania-deko|Krone
+3185|schmuck|rotate(¤)
+3186|schmuck|¤Q¤Q¤Z
+3187|schmuck|sc¤
+3188|schmuck|so¤
+3189|kontakt|Bitte gib deine E-Mail-Adresse richtig ein.
+3190|kontakt|Bitte schreib kurz, worum es geht.
+3191|kontakt|Bitte warte eine Minute bis zur nächsten Nachricht.
+3192|kontakt|Wird gesendet …
+3193|kontakt|zeit
+3194|kontakt|¤app-compat.js
+3195|kontakt|¤auth-compat.js
+3196|kontakt|¤firestore-compat.js
+3197|kontakt|kontakt
+3198|kontakt|[Kontakt ¤/¤] ¤
+3199|kontakt|✅ Danke! Deine Nachricht ist angekommen.
+3200|kontakt|Das hat nicht geklappt. Schreib uns bitte an pfotania@web.de.
