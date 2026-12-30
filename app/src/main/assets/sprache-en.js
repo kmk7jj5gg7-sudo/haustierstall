@@ -2468,4 +2468,5 @@
 "Gerade gibt es keinen Wurf zum Aufteilen.":"There is no litter to share out right now.",
 "Wurf mit ¤ von ¤.":"Litter with ¤ from ¤.",
 "⚠️ Noch nicht bei dir angekommen. ¤ muss Pfotania einmal schließen und neu öffnen.":"⚠️ Has not reached you yet. ¤ needs to close and reopen Pfotania once.",
-"Im Stall zeigt der Knopf „🍼 Würfe“ alle Würfe, die noch aufgeteilt werden müssen. Dort kannst du auch aussuchen.":"In the stable, the “🍼 Litters” button shows all litters that still need to be shared out. You can also choose there."});
+"Im Stall zeigt der Knopf „🍼 Würfe“ alle Würfe, die noch aufgeteilt werden müssen. Dort kannst du auch aussuchen.":"In the stable, the “🍼 Litters” button shows all litters that still need to be shared out. You can also choose there.",
+"Hat dein Tier mehr Punkte ⭐, bekommst du so viele Münzen, wie es Punkte hat. Mit 60 Punkten sind es bei beiden 60 🪙.":"If your pet has more points ⭐, you get as many coins as it has points. With 60 points, both pay 60 🪙."});

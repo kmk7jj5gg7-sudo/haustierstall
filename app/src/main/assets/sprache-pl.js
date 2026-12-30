@@ -2468,4 +2468,5 @@
 "Gerade gibt es keinen Wurf zum Aufteilen.":"Teraz nie ma miotu do podziału.",
 "Wurf mit ¤ von ¤.":"Miot z ¤ od ¤.",
 "⚠️ Noch nicht bei dir angekommen. ¤ muss Pfotania einmal schließen und neu öffnen.":"⚠️ Jeszcze do ciebie nie dotarł. ¤ musi raz zamknąć i ponownie otworzyć Pfotanię.",
-"Im Stall zeigt der Knopf „🍼 Würfe“ alle Würfe, die noch aufgeteilt werden müssen. Dort kannst du auch aussuchen.":"W stajni przycisk „🍼 Mioty” pokazuje wszystkie mioty, które trzeba jeszcze podzielić. Tam też możesz wybierać."});
+"Im Stall zeigt der Knopf „🍼 Würfe“ alle Würfe, die noch aufgeteilt werden müssen. Dort kannst du auch aussuchen.":"W stajni przycisk „🍼 Mioty” pokazuje wszystkie mioty, które trzeba jeszcze podzielić. Tam też możesz wybierać.",
+"Hat dein Tier mehr Punkte ⭐, bekommst du so viele Münzen, wie es Punkte hat. Mit 60 Punkten sind es bei beiden 60 🪙.":"Jeśli zwierzę ma więcej punktów ⭐, dostajesz tyle monet, ile ma punktów. Przy 60 punktach w obu przypadkach jest to 60 🪙."});
