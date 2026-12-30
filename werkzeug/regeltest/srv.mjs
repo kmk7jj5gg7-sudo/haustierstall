@@ -1,0 +1,7 @@
+import https from 'https';import http from 'http';import fs from 'fs';import path from 'path';
+export const stand={ordner:'/home/claude/haustierstall/docs/',log:[]};const T={html:'text/html; charset=utf-8',js:'text/javascript',json:'application/json',webp:'image/webp',png:'image/png'};
+export const srv=https.createServer({key:fs.readFileSync('k.pem'),cert:fs.readFileSync('c.pem')},(q,r)=>{const h=q.headers.host.split(':')[0],u=new URL(q.url,'https://x');
+ if(h==='www.gstatic.com'){const f='/home/claude/haustierstall/app/src/main/assets/'+path.basename(u.pathname);r.writeHead(200,{'content-type':T.js});return r.end(fs.readFileSync(f))}
+ if(h==='pf.test'){let f=path.join(stand.ordner,decodeURIComponent(u.pathname));if(f.endsWith('/'))f+='index.html';if(!fs.existsSync(f)){r.writeHead(404);return r.end()}let b=fs.readFileSync(f);if(f.endsWith('firebase-config.js'))b=b.toString().replace(/haustierstall-501a5/g,'demo-pf');r.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream','cache-control':'no-store'});return r.end(b)}
+ stand.log.push(h+u.pathname.slice(0,50));const auth=/identitytoolkit|securetoken/.test(h);if(!auth&&h!=='firestore.googleapis.com'){r.writeHead(404);return r.end()}
+ const p=http.request({host:'127.0.0.1',port:auth?9099:8199,method:q.method,path:(auth?'/'+h:'')+q.url,headers:{...q.headers,host:'127.0.0.1'}},a=>{r.writeHead(a.statusCode,a.headers);a.pipe(r)});p.on('error',()=>{try{r.writeHead(502);r.end()}catch{}});r.on('close',()=>p.destroy());q.pipe(p)});

@@ -3,3 +3,4 @@ build/
 app/build/
 node_modules/
 *.jks
+*.pem
