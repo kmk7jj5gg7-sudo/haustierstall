@@ -232,19 +232,15 @@ Futter sortieren:|Sort the food:|Sortuj karmę:|Сортуй корм:
 🍼 Würfe: jetzt aussuchen|🍼 Litters: choose now|🍼 Mioty: wybierz teraz|🍼 Виводки: обирай зараз
 Jetzt aussuchen|Choose now|Wybierz teraz|Обери зараз
 Noch nicht aufgeteilt|Not shared out yet|Jeszcze niepodzielone|Ще не поділені
-Schon aufgeteilt|Already shared out|Już podzielone|Уже поділені
-Tippe ein Baby an, um es zu öffnen.|Tap a baby to open it.|Dotknij młode, aby je otworzyć.|Торкнись малюка, щоб відкрити його.
-Noch keine Babys in deinem Stall.|No babies in your stable yet.|W twojej stajni nie ma jeszcze młodych.|У твоїй стайні ще немає малюків.
 ⏳ ¤ wählt gerade ein Baby.|⏳ ¤ is choosing a baby.|⏳ ¤ wybiera teraz młode.|⏳ ¤ зараз обирає малюка.
 Zeit bis ¤ Uhr|Time until ¤|Czas do ¤|Час до ¤
 Du wählst zuerst, danach ¤.|You choose first, then ¤.|Najpierw wybierasz ty, potem ¤.|Спершу обираєш ти, потім ¤.
 Wurf mit ¤ von ¤. Du bist dran.|Litter with ¤ from ¤. It's your turn.|Miot z ¤ od ¤. Twoja kolej.|Виводок з ¤ від ¤. Твоя черга.
 Wurf mit ¤. ⏳ ¤ wählt zuerst, dann du.|Litter with ¤. ⏳ ¤ chooses first, then you.|Miot z ¤. ⏳ Najpierw wybiera ¤, potem ty.|Виводок з ¤. ⏳ Спершу обирає ¤, потім ти.
-1 Wurf|1 litter|1 miot|1 виводок
-¤ Würfe|¤ litters|Mioty: ¤|Виводків: ¤
-1 Baby bei dir|1 baby with you|1 młode u ciebie|1 малюк у тебе
-¤ Babys bei dir|¤ babies with you|Młode u ciebie: ¤|Малюків у тебе: ¤
 Einen Moment, deine Wahl wird gespeichert.|One moment, your choice is being saved.|Chwileczkę, zapisujemy twój wybór.|Зачекай, твій вибір зберігається.
 Deine Wahl wird gespeichert …|Saving your choice …|Zapisujemy twój wybór …|Зберігаємо твій вибір …
 Keine Verbindung. Versuch es gleich noch einmal.|No connection. Try again in a moment.|Brak połączenia. Spróbuj ponownie za chwilę.|Немає зв'язку. Спробуй ще раз за мить.
-Im Stall zeigt der Knopf „🍼 Würfe“ alle deine Tiere mit Babys untereinander. Dort kannst du auch aussuchen.|In the stable, the “🍼 Litters” button shows all your pets with babies, one below the other. You can also choose there.|W stajni przycisk „🍼 Mioty” pokazuje wszystkie twoje zwierzęta z młodymi, jedno pod drugim. Tam też możesz wybierać.|У стайні кнопка «🍼 Виводки» показує всіх твоїх тварин з малюками одне під одним. Там також можна обирати.
+Gerade gibt es keinen Wurf zum Aufteilen.|There is no litter to share out right now.|Teraz nie ma miotu do podziału.|Зараз немає виводка для поділу.
+Wurf mit ¤ von ¤.|Litter with ¤ from ¤.|Miot z ¤ od ¤.|Виводок з ¤ від ¤.
+⚠️ Noch nicht bei dir angekommen. ¤ muss Pfotania einmal schließen und neu öffnen.|⚠️ Has not reached you yet. ¤ needs to close and reopen Pfotania once.|⚠️ Jeszcze do ciebie nie dotarł. ¤ musi raz zamknąć i ponownie otworzyć Pfotanię.|⚠️ Ще не надійшов до тебе. ¤ має один раз закрити й знову відкрити Pfotania.
+Im Stall zeigt der Knopf „🍼 Würfe“ alle Würfe, die noch aufgeteilt werden müssen. Dort kannst du auch aussuchen.|In the stable, the “🍼 Litters” button shows all litters that still need to be shared out. You can also choose there.|W stajni przycisk „🍼 Mioty” pokazuje wszystkie mioty, które trzeba jeszcze podzielić. Tam też możesz wybierać.|У стайні кнопка «🍼 Виводки» показує всі виводки, які ще треба поділити. Там також можна обирати.
