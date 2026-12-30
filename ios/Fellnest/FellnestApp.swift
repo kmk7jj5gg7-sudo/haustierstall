@@ -39,9 +39,9 @@ struct Spielfenster: UIViewRepresentable {
     // Firebase sucht beim Start ein Google-Anmeldefenster, das wir nicht benutzen und das ausserhalb von https lange haengt
     static let ohneGoogleFenster = #"[{"trigger":{"url-filter":"^https://apis\\.google\\.com/"},"action":{"type":"block"}}]"#
 
-    // In der iPhone-App darf nichts mit Geld-Preisen stehen (Apple erlaubt nur eigene In-App-Kaeufe)
+    // Solange das Kaufen aus ist (KAUF_AN), steht in der iPhone-App nichts mit Geld-Preisen
     static let ohneGeld = """
-    (function(){function weg(){document.querySelectorAll('button[disabled]').forEach(function(b){
+    (function(){if(window.KAUF_AN)return;function weg(){var l=document.getElementById('lkauf');if(l)l.style.display='none';document.querySelectorAll('button[disabled]').forEach(function(b){
     if(b.textContent.indexOf('€')>-1){(b.closest('.card')||b).style.display='none'}});
     document.querySelectorAll('.card.mut').forEach(function(c){
     if(c.textContent.indexOf('Bezahlen mit Geld')>-1&&c.innerHTML.indexOf('Bezahlen mit Geld geht noch nicht.')>-1)
@@ -55,8 +55,13 @@ struct Spielfenster: UIViewRepresentable {
         let einstellungen = WKWebViewConfiguration()
         einstellungen.userContentController.addUserScript(
             WKUserScript(source: Self.ohneGeld, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        let kauf = context.coordinator.kauf
+        einstellungen.userContentController.addUserScript(
+            WKUserScript(source: Kauf.bruecke, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        einstellungen.userContentController.add(kauf, name: Kauf.name)
         einstellungen.setURLSchemeHandler(Spieldateien(), forURLScheme: Spieldateien.schema)
         let web = WKWebView(frame: .zero, configuration: einstellungen)
+        kauf.web = web
         web.navigationDelegate = context.coordinator
         web.uiDelegate = context.coordinator
         web.scrollView.contentInsetAdjustmentBehavior = .never
@@ -74,7 +79,10 @@ struct Spielfenster: UIViewRepresentable {
     func updateUIView(_ web: WKWebView, context: Context) {}
 }
 
+@MainActor
 final class Waechter: NSObject, WKNavigationDelegate, WKUIDelegate {
+    let kauf = Kauf()
+
     // Fremde Links oeffnen in Safari bzw. Mail
     func webView(_ web: WKWebView, decidePolicyFor aktion: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
