@@ -97,7 +97,7 @@
   };
   G.sprachKnoepfe = function () {
     var r = document.createElement('div'); r.setAttribute('translate', 'no'); r.setAttribute('role', 'group'); r.setAttribute('aria-label', 'Sprache / Language / Język / Мова'); r.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px';
-    G.SPRACHEN.forEach(function (x) { var an = x[0] === l, b = document.createElement('button'); b.type = 'button'; b.lang = x[0]; b.className = an ? 'b' : 'b o'; b.textContent = x[1]; b.style.cssText = 'padding:10px 4px;font-size:14px'; b.setAttribute('aria-pressed', an); b.onclick = function () { G.spracheSetzen(x[0]); }; r.appendChild(b); });
+    G.SPRACHEN.forEach(function (x) { var an = x[0] === l, b = document.createElement('button'); b.type = 'button'; b.lang = x[0]; b.className = an ? 'b' : 'b o'; b.textContent = x[1]; b.style.cssText = 'padding:10px 4px;font:800 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; b.setAttribute('aria-pressed', an); b.onclick = function () { G.spracheSetzen(x[0]); }; r.appendChild(b); });
     return r;
   };
   // Rechtstexte liegen je Sprache als eigene Seite vor
@@ -105,6 +105,8 @@
   G.W = function (s) { return s; };
   if (l === 'de') return;
   document.documentElement.lang = l;
+  // Avenir Next kennt keine kyrillischen Buchstaben, sonst mischt das Handy zwei Schriften (30.12.2026)
+  if (l === 'uk') { var sf = document.createElement('style'); sf.textContent = 'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}'; document.head.appendChild(sf); }
   G.spracheLos = function (buch) {
     // Namen von Spielern und Tieren nie uebersetzen
     var namen = new Set(), stand = 0;
