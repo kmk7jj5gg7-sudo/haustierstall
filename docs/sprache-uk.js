@@ -2520,4 +2520,4 @@
 "Neu: Schweine und Pferde!":"Новинка: свині та коні!",
 "Drei Schweinerassen und vier Pferderassen mit vielen Mischlingen. Du findest sie in der Tierhandlung.":"Три породи свиней і чотири породи коней та багато метисів. Знайдеш їх у зоомагазині.",
 "Drei neue Rassen:":"Три нові породи:",
-"Pekinese, German Rex und Heilige Birma, dazu 26 neue Mischlinge.":"Пекінес, німецький рекс і священна бірма, а також 26 нових метисів."});
+"Pekinese, German Rex und Heilige Birma, dazu 27 neue Mischlinge.":"Пекінес, німецький рекс і священна бірма, а також 27 нових метисів."});

@@ -2520,4 +2520,4 @@
 "Neu: Schweine und Pferde!":"New: pigs and horses!",
 "Drei Schweinerassen und vier Pferderassen mit vielen Mischlingen. Du findest sie in der Tierhandlung.":"Three pig breeds and four horse breeds with lots of mixes. You can find them in the pet shop.",
 "Drei neue Rassen:":"Three new breeds:",
-"Pekinese, German Rex und Heilige Birma, dazu 26 neue Mischlinge.":"Pekingese, German Rex and Birman, plus 26 new mixes."});
+"Pekinese, German Rex und Heilige Birma, dazu 27 neue Mischlinge.":"Pekingese, German Rex and Birman, plus 27 new mixes."});
