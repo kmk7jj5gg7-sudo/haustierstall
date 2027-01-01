@@ -2516,4 +2516,8 @@
 "1 Pferde-Baby":"1 foal",
 "Eingezogen bei":"Moved in with",
 "sucht gerade":"is looking right now",
-"Trächtig von":"Pregnant by"});
+"Trächtig von":"Pregnant by",
+"Neu: Schweine und Pferde!":"New: pigs and horses!",
+"Drei Schweinerassen und vier Pferderassen mit vielen Mischlingen. Du findest sie in der Tierhandlung.":"Three pig breeds and four horse breeds with lots of mixes. You can find them in the pet shop.",
+"Drei neue Rassen:":"Three new breeds:",
+"Pekinese, German Rex und Heilige Birma, dazu 26 neue Mischlinge.":"Pekingese, German Rex and Birman, plus 26 new mixes."});

@@ -2516,4 +2516,8 @@
 "1 Pferde-Baby":"1 źrebię",
 "Eingezogen bei":"Nowy dom u:",
 "sucht gerade":"szuka partnera",
-"Trächtig von":"W ciąży, tata:"});
+"Trächtig von":"W ciąży, tata:",
+"Neu: Schweine und Pferde!":"Nowość: świnie i konie!",
+"Drei Schweinerassen und vier Pferderassen mit vielen Mischlingen. Du findest sie in der Tierhandlung.":"Trzy rasy świń i cztery rasy koni oraz wiele mieszańców. Znajdziesz je w sklepie zoologicznym.",
+"Drei neue Rassen:":"Trzy nowe rasy:",
+"Pekinese, German Rex und Heilige Birma, dazu 26 neue Mischlinge.":"Pekińczyk, rex niemiecki i kot birmański oraz 26 nowych mieszańców."});

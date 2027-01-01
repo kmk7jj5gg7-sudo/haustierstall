@@ -292,3 +292,7 @@ Jedes Tier braucht einen eigenen Futternapf (5 🪙) und ein eigenes Spielzeug (
 Eingezogen bei|Moved in with|Nowy dom u:|Новий дім у:
 sucht gerade|is looking right now|szuka partnera|шукає пару
 Trächtig von|Pregnant by|W ciąży, tata:|Вагітна, тато:
+Neu: Schweine und Pferde!|New: pigs and horses!|Nowość: świnie i konie!|Новинка: свині та коні!
+Drei Schweinerassen und vier Pferderassen mit vielen Mischlingen. Du findest sie in der Tierhandlung.|Three pig breeds and four horse breeds with lots of mixes. You can find them in the pet shop.|Trzy rasy świń i cztery rasy koni oraz wiele mieszańców. Znajdziesz je w sklepie zoologicznym.|Три породи свиней і чотири породи коней та багато метисів. Знайдеш їх у зоомагазині.
+Drei neue Rassen:|Three new breeds:|Trzy nowe rasy:|Три нові породи:
+Pekinese, German Rex und Heilige Birma, dazu 26 neue Mischlinge.|Pekingese, German Rex and Birman, plus 26 new mixes.|Pekińczyk, rex niemiecki i kot birmański oraz 26 nowych mieszańców.|Пекінес, німецький рекс і священна бірма, а також 26 нових метисів.
