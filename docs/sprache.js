@@ -10,7 +10,7 @@
   function bau(l, buch, tabu) {
     var genau = new Map(), muster = [], merk = new Map(); var eigen = tabu || function () { return false; };
     // Automatische Namen wie „Katze 12“ und Rassen sind keine selbst gewaehlten Namen: immer uebersetzen
-    tabu = function (x) { return eigen(x) && !/^(Baby )?(Katze|Hund|Kaninchen|Hamster|Tier|Welpe)( \d+)?$/.test(x) && !/^(Windhund|Dackel|Mops|Hauskatze|Siamkatze|Perserkatze|Goldhamster|Zwerghamster|Teddyhamster|Widderkaninchen|Deutscher Riese|Löwenkopfkaninchen|Feldhamster|Neufundländer|Schottische Faltohrkatze)$/.test(x); };
+    tabu = function (x) { return eigen(x) && !/^(Baby )?(Katze|Hund|Kaninchen|Hamster|Schwein|Pferd|Tier|Welpe)( \d+)?$/.test(x) && !/^(Windhund|Dackel|Mops|Hauskatze|Siamkatze|Perserkatze|Goldhamster|Zwerghamster|Teddyhamster|Widderkaninchen|Deutscher Riese|Löwenkopfkaninchen|Feldhamster|Neufundländer|Schottische Faltohrkatze|Pekinese|German Rex|Heilige Birma|Deutsches Edelschwein|Deutsches Landschwein|Schwäbisch-Hällisches Schwein|Araber|Friese|Haflinger|Shetlandpony)$/.test(x); };
     var norm = function (s) { return s.replace(/­/g, '').replace(/\s+/g, ' ').trim(); };
     for (var k in buch) {
       var n = norm(k); if (n.indexOf('¤') < 0) { genau.set(n, buch[k]); continue; }
@@ -31,7 +31,7 @@
         if (x === 1 || (l === 'uk' && x % 10 === 1 && x % 100 !== 11)) return f[0]; if (f.length < 3) return f[1];
         return x % 10 >= 2 && x % 10 <= 4 && !(x % 100 >= 12 && x % 100 <= 14) ? f[1] : f[2];
       }).replace(/¤/g, function () { var x = w[i++]; if (x === undefined) return ''; var u = tabu(x) ? null : W0(x, 1); return u === null ? tausend(x) : u; });
-      if (l === 'en') z = z.replace(/\b(Dog|Cat|Rabbit|Hamster)s (show|vote|cup|tournament|babies|baby|breeds|mixes)/g, '$1 $2');
+      if (l === 'en') z = z.replace(/\b(Dog|Cat|Rabbit|Hamster|Pig|Horse)s (show|vote|cup|tournament|babies|baby|breeds|mixes)/g, '$1 $2');
       return z.replace(/(\d{1,2}:\d\d):00/g, '$1');
     }
     // erst genaue Treffer, dann lange Muster, zuletzt kurze wie „¤ und ¤“

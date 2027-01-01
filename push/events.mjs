@@ -1,8 +1,8 @@
 // Welche Benachrichtigungen sind gerade faellig? Reine Rechnung ohne Datenbank.
 const H = 36e5, TAG = 24 * H, RUNDE = 5 * H;
-const TIER = { cat: 'Katzen', dog: 'Hunde', rabbit: 'Kaninchen', hamster: 'Hamster' };
+const TIER = { cat: 'Katzen', dog: 'Hunde', rabbit: 'Kaninchen', hamster: 'Hamster', pig: 'Schweine', horse: 'Pferde' };
 // Babyklassen haben den Schluessel 'cat_baby' usw.
-const BABY = { cat: 'Katzenbaby', dog: 'Hundebaby', rabbit: 'Kaninchenbaby', hamster: 'Hamsterbaby' };
+const BABY = { cat: 'Katzenbaby', dog: 'Hundebaby', rabbit: 'Kaninchenbaby', hamster: 'Hamsterbaby', pig: 'Schweinebaby', horse: 'Pferdebaby' };
 for (const [k, v] of Object.entries(BABY)) TIER[k + '_baby'] = v;
 const kurz = (s, n = 60) => String(s ?? '').slice(0, n);
 

@@ -247,3 +247,48 @@ Im Stall zeigt der Knopf „🍼 Würfe“ alle Würfe, die noch aufgeteilt werd
 Hat dein Tier mehr Punkte ⭐, bekommst du so viele Münzen, wie es Punkte hat. Mit 60 Punkten sind es bei beiden 60 🪙.|If your pet has more points ⭐, you get as many coins as it has points. With 60 points, both pay 60 🪙.|Jeśli zwierzę ma więcej punktów ⭐, dostajesz tyle monet, ile ma punktów. Przy 60 punktach w obu przypadkach jest to 60 🪙.|Якщо тварина має більше очок ⭐, ти отримуєш стільки монет, скільки в неї очок. За 60 очок в обох випадках це 60 🪙.
 Einen Moment, der Kauf läuft noch.|One moment, the purchase is still in progress.|Chwileczkę, zakup jeszcze trwa.|Зачекай, покупка ще триває.
 Die Babys sind jetzt in deinem Stall.|The babies are now in your stable.|Młode są teraz w twojej stajni.|Малюки тепер у твоїй стайні.
+Schwein|Pig|Świnia|Свиня
+Pferd|Horse|Koń|Кінь
+Schweine|Pigs|Świnie|Свині
+Pferde|Horses|Konie|Коні
+Schweine (¤)|Pigs (¤)|Świnie (¤)|Свині (¤)
+Pferde (¤)|Horses (¤)|Konie (¤)|Коні (¤)
+Schwein ¤|Pig ¤|Świnia ¤|Свиня ¤
+Pferd ¤|Horse ¤|Koń ¤|Кінь ¤
+Baby Schwein|Piglet|Prosiaczek|Порося
+Baby Pferd|Foal|Źrebię|Лоша
+Schweinebaby|Piglet|Prosięta|Поросята
+Schweinebabys|Piglets|Prosięta|Поросята
+Pferdebaby|Foal|Źrebięta|Лошата
+Pferdebabys|Foals|Źrebięta|Лошата
+Schweinefutter|Pig food|Karma dla świni|Корм для свиней
+Pferdefutter|Horse food|Karma dla konia|Корм для коней
++¤ Schweinefutter|+¤ pig food|+¤ karma dla świni|+¤ корм для свиней
++¤ Pferdefutter|+¤ horse food|+¤ karma dla konia|+¤ корм для коней
+Wühlball|Rooting ball|Piłka do rycia|М'яч для риття
+Spielseil|Play rope|Lina do zabawy|Ігрова мотузка
+Sau|Sow|Locha|Свиноматка
+Stute|Mare|Klacz|Кобила
+Pekinese|Pekingese|Pekińczyk|Пекінес
+German Rex|German Rex|Rex niemiecki|Німецький рекс
+Heilige Birma|Birman|Kot birmański|Священна бірма
+Deutsches Edelschwein|German Large White|Niemiecka świnia wielka biała|Німецька велика біла свиня
+Deutsches Landschwein|German Landrace|Niemiecka świnia landrace|Німецький ландрас
+Schwäbisch-Hällisches Schwein|Swabian-Hall pig|Świnia szwabska|Швабсько-галльська свиня
+Araber|Arabian|Koń arabski|Арабський кінь
+Friese|Friesian|Koń fryzyjski|Фризький кінь
+Haflinger|Haflinger|Koń hafliński|Гафлінгер
+Shetlandpony|Shetland pony|Kuc szetlandzki|Шетландський поні
+rosa|pink|różowy|рожевий
+Rosa|Pink|Różowy|Рожевий
+Starterpaket: je 5× Futter für jede Tierart|Starter pack: 5× food for every kind of pet|Pakiet startowy: po 5× karmy dla każdego gatunku|Стартовий набір: по 5× корму для кожного виду тварин
+Jedes Tier braucht einen eigenen Futternapf (5 🪙) und ein eigenes Spielzeug (8 🪙): Spielmaus, Knochen, Weidenball, Laufrad, Wühlball oder Spielseil.|Every pet needs its own food bowl (5 🪙) and its own toy (8 🪙): toy mouse, bone, willow ball, running wheel, rooting ball or play rope.|Każde zwierzę potrzebuje własnej miski (5 🪙) i własnej zabawki (8 🪙): myszki, kości, piłki z wikliny, kołowrotka, piłki do rycia lub liny.|Кожній тварині потрібна власна миска (5 🪙) і власна іграшка (8 🪙): мишка, кістка, м'ячик із лози, бігове колесо, м'яч для риття або мотузка.
+1 Hunde-Baby|1 puppy|1 szczenię|1 цуценя
+1 Katzen-Baby|1 kitten|1 kocię|1 кошеня
+1 Kaninchen-Baby|1 baby rabbit|1 mały królik|1 кроленя
+1 Hamster-Baby|1 baby hamster|1 mały chomik|1 хом'яченя
+1 Schweine-Baby|1 piglet|1 prosię|1 порося
+1 Pferde-Baby|1 foal|1 źrebię|1 лоша
+Eingezogen bei|Moved in with|Nowy dom u:|Новий дім у:
+sucht gerade|is looking right now|szuka partnera|шукає пару
+Trächtig von|Pregnant by|W ciąży, tata:|Вагітна, тато:
