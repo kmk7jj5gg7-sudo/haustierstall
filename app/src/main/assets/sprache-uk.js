@@ -2469,4 +2469,6 @@
 "Wurf mit ¤ von ¤.":"Виводок з ¤ від ¤.",
 "⚠️ Noch nicht bei dir angekommen. ¤ muss Pfotania einmal schließen und neu öffnen.":"⚠️ Ще не надійшов до тебе. ¤ має один раз закрити й знову відкрити Pfotania.",
 "Im Stall zeigt der Knopf „🍼 Würfe“ alle Würfe, die noch aufgeteilt werden müssen. Dort kannst du auch aussuchen.":"У стайні кнопка «🍼 Виводки» показує всі виводки, які ще треба поділити. Там також можна обирати.",
-"Hat dein Tier mehr Punkte ⭐, bekommst du so viele Münzen, wie es Punkte hat. Mit 60 Punkten sind es bei beiden 60 🪙.":"Якщо тварина має більше очок ⭐, ти отримуєш стільки монет, скільки в неї очок. За 60 очок в обох випадках це 60 🪙."});
+"Hat dein Tier mehr Punkte ⭐, bekommst du so viele Münzen, wie es Punkte hat. Mit 60 Punkten sind es bei beiden 60 🪙.":"Якщо тварина має більше очок ⭐, ти отримуєш стільки монет, скільки в неї очок. За 60 очок в обох випадках це 60 🪙.",
+"Einen Moment, der Kauf läuft noch.":"Зачекай, покупка ще триває.",
+"Die Babys sind jetzt in deinem Stall.":"Малюки тепер у твоїй стайні."});

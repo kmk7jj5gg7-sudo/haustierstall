@@ -1,0 +1,1 @@
+export PW=$(npm root -g) NO_PROXY="localhost,127.0.0.1,::1,.test,.googleapis.com,.gstatic.com"; export no_proxy="$NO_PROXY"; cd /home/claude/regeltest; for a in "$@"; do echo "--- $a"; ART=$a timeout 170 node geraete.mjs 2>&1 | tail -20 | cut -c1-1300; done
