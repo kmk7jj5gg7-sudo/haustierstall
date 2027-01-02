@@ -12,7 +12,7 @@
   var nameOf = function (u) {
     if (PL[u] && PL[u].name) return PL[u].name;
     var m = post().filter(function (x) { return x.from === u; }).pop();
-    return (m && m.name) || 'Züchter';
+    return m && m.name && (u === CHEF || !/admin/i.test(String(m.name).normalize('NFKC').replace(/\s+/g, ''))) ? m.name : 'Züchter';
   };
   var neu = function (u) {
     var seen = (S.seen && S.seen[u]) || 0;

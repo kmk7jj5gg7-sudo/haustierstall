@@ -16,14 +16,17 @@ const fotoH = d => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < d.l
 // Browser bekommen Web-Push, die Android-App (sub.fcm) bekommt es ueber Firebase
 const schicken = (sub, n, ttl) => sub.fcm
   ? admin.messaging().send({ token: sub.fcm, notification: { title: n.title, body: n.body }, android: { priority: 'high', ttl: ttl * 1000, notification: { tag: String(n.tag).slice(0, 200), channelId: 'pfotania' } } })
-  : webpush.sendNotification(sub, JSON.stringify(n), { TTL: ttl });
+  : webpush.sendNotification(sub, JSON.stringify(n), { TTL: ttl, timeout: 10000 });
 const verfallen = e => e.statusCode === 404 || e.statusCode === 410 || e.code === 'messaging/registration-token-not-registered';
 const lesen = s => { try { if (!s.exists) return null; const d = s.data(), o = JSON.parse(d.j);
   // Angebote: r ist die Antwort des Empfaengers
   if (typeof d.r === 'string') { const a = JSON.parse(d.r); for (const k of ['sold', 'buyer', 'declined', 'got']) if (a && a[k] !== undefined) o[k] = a[k]; }
   return o; } catch { return null; } };
 const packen = o => ({ j: JSON.stringify(o) });
-const alle = async name => Object.fromEntries((await db.collection(name).get()).docs.map(x => [x.id, lesen(x) || {}]));
+const alle = async name => Object.fromEntries((await db.collection(name).get()).docs.map(x => [x.id, globalThis.REIN(name, x.id, lesen(x) || {})]).filter(x => x[1] !== undefined));
+// Nur echte Mitteilungs-Dienste anschreiben, hoechstens 8 Geraete je Spieler: die Adresse kommt vom Spieler und koennte sonst irgendwohin zeigen
+const DIENST = /^https:\/\/(fcm\.googleapis\.com|[a-z0-9.-]+\.push\.services\.mozilla\.com|[a-z0-9.-]*push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com)\//;
+const geraete = l => (Array.isArray(l) ? l : []).filter(s => s && typeof s === 'object' && (typeof s.fcm === 'string' ? s.fcm.length < 4096 : typeof s.endpoint === 'string' && DIENST.test(s.endpoint))).slice(-8);
 
 try {
   // Schluessel einmalig erzeugen: der private Teil liegt nur fuer den Server lesbar in der Datenbank
@@ -36,7 +39,7 @@ try {
   const stand = lesen(await db.doc('server/pushstate').get()) || { sent: {}, seit: now - 6e5 };
   // Meldungen als E-Mail an die Spielleitung (nur wenn das Secret RESEND_KEY gesetzt ist)
   if (process.env.RESEND_KEY) {
-    const post = lesen(await db.doc('server/mailstate').get()) || {};
+    const post = lesen(await db.doc('server/mailstate').get()) || {}, MAILS = 30; // hoechstens 30 Mails am Tag, damit niemand das Postfach flutet. Im Spiel steht trotzdem jede Meldung
     // eigene Domain seit 28.12.2026. Klappt sie einmal nicht, geht es ueber den alten Weg an die Anmeldeadresse, damit keine Meldung verloren geht
     const mailen = async (subject, text, antwort) => {
       let res; for (const [von, an] of [['meldung@pfotania-spiel.de', 'pfotania@web.de'], ['onboarding@resend.dev', 'gossmann-arthur@web.de']]) {
@@ -50,7 +53,7 @@ try {
       const p = await mailen('Pfotania: Probe-Mail', 'Hallo Arthur,\n\ndas ist eine Probe. Nachrichten aus dem Kontaktformular und Meldungen kommen ab jetzt an pfotania@web.de.\n\nPfotania');
       if (p.ok) { post.umzug = now; await db.doc('server/mailstate').set(packen(post)); }
     }
-    const neu = (await db.collection('reports').where('t', '>', now - 7 * 864e5).get()).docs.filter(x => !post[x.id]).slice(0, 10);
+    const neu = (await db.collection('reports').where('t', '>', now - 7 * 864e5).get()).docs.filter(x => !post[x.id]).slice(0, Math.max(0, Math.min(10, MAILS - Object.values(post).filter(t => now - t < 864e5).length)));
     for (const x of neu) {
       const r = x.data();
       const text = `Gemeldet: ${r.name}\nGrund: ${r.grund}\nText: ${r.text || '-'}\nKennung Gemeldeter: ${r.about}\nKennung Melder: ${r.from}\n`
@@ -64,13 +67,14 @@ try {
     }
     // Kontaktformular: seit 28.12.2026, 17:56 (Arthur: Ja) zusaetzlich als E-Mail, „Antworten“ geht direkt an den Absender
     const anfragen = kontaktPost((await db.collection('ideas').where('t', '>', Math.max(now - 7 * 864e5, 1798477200000)).get()).docs.map(x => x.data()), post);
-    for (const a of anfragen) if ((await mailen('Pfotania: Nachricht über das Kontaktformular', a.text, a.mail)).ok) post[a.key] = now;
+    for (const a of anfragen.slice(0, Math.max(0, MAILS - Object.values(post).filter(t => now - t < 864e5).length))) if ((await mailen('Pfotania: Nachricht über das Kontaktformular', a.text, a.mail)).ok) post[a.key] = now;
     if (neu.length || anfragen.length) await db.doc('server/mailstate').set(packen(post));
   }
   const users = {}, spieler = await alle('players');
   const admins = ['70UWGhoOOsefhZNwZ1leEXUgKly2'].filter(u => spieler[u]); // bekommt Hinweise auf Meldungen
   for (const uid of Object.keys(spieler)) {
-    const subs = lesen(await db.doc(`data/users/${uid}/push`).get())?.subs || [];
+    const roh = lesen(await db.doc(`data/users/${uid}/push`).get())?.subs;
+    const subs = geraete(roh);
     if (!subs.length) continue;
     const s = lesen(await db.doc(`data/users/${uid}/save`).get());
     let save = null; try { save = JSON.parse(s.s); } catch {}

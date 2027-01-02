@@ -1,4 +1,18 @@
 // Welche Benachrichtigungen sind gerade faellig? Reine Rechnung ohne Datenbank.
+import '../docs/schutz.js'; // derselbe Tuersteher wie im Spiel: kaputte oder gefaelschte Daten eines Spielers duerfen den Versand nicht stoppen
+const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const sammlung = (name, docs) => Object.fromEntries(Object.entries(docs || {}).map(([id, x]) => [id, globalThis.REIN(name, id, x)]).filter(x => x[1] !== undefined));
+function sauber(d) {
+  const users = {};
+  for (const [uid, u] of Object.entries(d.users)) {
+    const s = obj(u && u.save) ? u.save : null;
+    users[uid] = { ...u, save: s && { ...s, pets: (globalThis.REIN('players', uid, { pets: s.pets }) || {}).pets || [], haus: obj(s.haus) ? s.haus : null,
+      vis: obj(s.vis) ? Object.fromEntries(Object.entries(s.vis).filter(x => Number.isFinite(x[1]) && x[1] > 0 && x[1] < 4e12)) : {}, blocked: Array.isArray(s.blocked) ? s.blocked : [] } };
+  }
+  const zeit = docs => { for (const x of Object.values(docs)) x.e = x.e.filter(e => e.t > 0 && e.t < 4e12); return docs; };
+  return { ...d, users, players: sammlung('players', d.players), market: sammlung('market', d.market), shows: zeit(sammlung('shows', d.shows)), entries: zeit(sammlung('entries', d.entries)),
+    messages: (d.messages || []).filter(m => typeof m.from === 'string' && typeof m.to === 'string') };
+}
 const H = 36e5, TAG = 24 * H, RUNDE = 5 * H;
 const TIER = { cat: 'Katzen', dog: 'Hunde', rabbit: 'Kaninchen', hamster: 'Hamster', pig: 'Schweine', horse: 'Pferde' };
 // Babyklassen haben den Schluessel 'cat_baby' usw.
@@ -17,7 +31,8 @@ export function ruhezeit(now) {
 
 // d = { users: {uid:{save}}, market: {id:doc}, entries: {uid:doc}, shows: {uid:doc}, messages: [..], reports: [..], admins: [uid] }
 // Ergebnis: [{uid, key, title, body}] – key verhindert doppelte Meldungen
-export function faellig(d, now) {
+export function faellig(roh, now) {
+  const d = sauber(roh);
   const out = [], leise = ruhezeit(now);
   const neu = (uid, key, title, body) => { if (d.users[uid]) out.push({ uid, key: uid + '|' + key, title, body }); };
   const runde = Math.floor(now / RUNDE);
@@ -120,9 +135,12 @@ export function faellig(d, now) {
     }
   }
 
-  for (const m of d.messages) {
+  // Je Absender nur die neueste Nachricht (gegen Massen-Mitteilungen). Der Name kommt aus dem Profil, nicht aus der Nachricht (gegen falsche Namen)
+  const post = new Map();
+  for (const m of d.messages) { const k = m.from + '|' + m.to, a = post.get(k); if (!a || m.t > a.t) post.set(k, m); }
+  for (const m of post.values()) {
     const blockiert = d.users[m.to]?.save?.blocked || [];
-    if (!blockiert.includes(m.from)) neu(m.to, `post|${m.id}`, `✉️ ${kurz(m.name, 24)}`, kurz(m.text, 120));
+    if (!blockiert.includes(m.from)) neu(m.to, `post|${m.id}`, `✉️ ${kurz(d.players?.[m.from]?.name || 'Züchter', 24)}`, kurz(m.text, 120));
   }
   // Meldungen: nur ein Hinweis an die Spielleitung, ohne Namen und Text
   for (const r of d.reports || []) for (const uid of d.admins || [])

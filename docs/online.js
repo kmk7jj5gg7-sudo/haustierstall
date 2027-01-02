@@ -184,8 +184,13 @@
       .then(function () { localStorage.removeItem('hs1'); location.reload(); })
       .catch(function () { btn.textContent = 'Kein Internet – nicht abgemeldet'; });
   };
+  // Unlesbares oder Gefaelschtes von anderen Spielern kommt gar nicht erst ins Spiel (schutz.js)
   var wrap = function (s) {
-    return { id: s.id, exists: s.exists, data: function () { return s.exists ? lesen(s.data()) : undefined; } };
+    var da = false, o;
+    return { id: s.id, exists: s.exists, data: function () {
+      if (!da) { da = true; try { o = s.exists ? lesen(s.data()) : undefined; } catch (e) { o = undefined; } if (o !== undefined) o = window.REIN(s.ref.parent.id, s.id, o); }
+      return o;
+    } };
   };
   // Angebote: j schreibt nur der Verkaeufer, r ist die eine Antwort des Empfaengers (an). So prueft es auch firestore.rules
   function lesen(d) {
@@ -220,7 +225,7 @@
     return versuch(false).catch(function (e) { if (!nein(e)) throw e; return versuch(true); });
   }
   var pack = function (o) { return { j: JSON.stringify(o) }; };
-  var list = function (q) { return { docs: q.docs.map(wrap) }; };
+  var list = function (q) { return { docs: q.docs.map(wrap).filter(function (d) { return d.data() !== undefined; }) }; };
   var db = {
     doc: function (path) {
       var r = fs.doc(path), zu = function () { return !!window.GAST && !/^data\/users\//.test(path); }; // Gaeste schreiben nur ihren eigenen Spielstand
