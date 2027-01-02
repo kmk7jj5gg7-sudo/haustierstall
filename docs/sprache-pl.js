@@ -2748,4 +2748,6 @@
 "Dein Apfelbaum ist fertig.":"Twoja jabłoń jest gotowa.",
 "Dein Teich ist fertig.":"Twój staw jest gotowy.",
 "Deine Gartenlaube ist fertig.":"Twoja altana jest gotowa.",
-"Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.":"Jeśli budowa trwa godzinę lub dłużej, dostaniesz powiadomienie, gdy się skończy. Powiadomienia muszą być włączone."});
+"Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.":"Jeśli budowa trwa godzinę lub dłużej, dostaniesz powiadomienie, gdy się skończy. Powiadomienia muszą być włączone.",
+"Neu: Mein Zuhause!":"Nowość: Mój dom!",
+"Bau dir mit Münzen ein Haus mit Garten. Mit jeder Stufe gibt es neue Deko und neue Sachen für deine Tiere. Du findest es oben im Stall.":"Zbuduj za monety dom z ogrodem. Z każdym poziomem pojawiają się nowe ozdoby i nowe rzeczy dla zwierząt. Znajdziesz to u góry zagrody."});

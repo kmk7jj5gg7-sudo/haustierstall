@@ -2748,4 +2748,6 @@
 "Dein Apfelbaum ist fertig.":"Твоя яблуня готова.",
 "Dein Teich ist fertig.":"Твій ставок готовий.",
 "Deine Gartenlaube ist fertig.":"Твоя альтанка готова.",
-"Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.":"Якщо будівництво триває годину або довше, ти отримаєш сповіщення, коли все буде готово. Для цього сповіщення мають бути ввімкнені."});
+"Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.":"Якщо будівництво триває годину або довше, ти отримаєш сповіщення, коли все буде готово. Для цього сповіщення мають бути ввімкнені.",
+"Neu: Mein Zuhause!":"Новинка: Мій дім!",
+"Bau dir mit Münzen ein Haus mit Garten. Mit jeder Stufe gibt es neue Deko und neue Sachen für deine Tiere. Du findest es oben im Stall.":"Збудуй за монети дім із садом. З кожним рівнем з'являється новий декор і нові речі для твоїх тварин. Шукай угорі на фермі."});

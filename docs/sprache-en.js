@@ -2748,4 +2748,6 @@
 "Dein Apfelbaum ist fertig.":"Your apple tree is finished.",
 "Dein Teich ist fertig.":"Your pond is finished.",
 "Deine Gartenlaube ist fertig.":"Your garden gazebo is finished.",
-"Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.":"If building takes 1 hour or longer, you get a notification when it is finished. Notifications must be switched on for this."});
+"Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.":"If building takes 1 hour or longer, you get a notification when it is finished. Notifications must be switched on for this.",
+"Neu: Mein Zuhause!":"New: My home!",
+"Bau dir mit Münzen ein Haus mit Garten. Mit jeder Stufe gibt es neue Deko und neue Sachen für deine Tiere. Du findest es oben im Stall.":"Use coins to build yourself a house with a garden. Each level brings new decor and new things for your pets. You'll find it at the top of the barn."});
