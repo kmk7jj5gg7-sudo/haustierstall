@@ -338,3 +338,23 @@ ab ¤ Uhr|from ¤:00|od ¤:00|з ¤:00
 alle 4 Stunden|every 4 hours|co 4 godziny|кожні 4 години
 zweimal am Tag neu|new twice a day|nowe dwa razy dziennie|нова двічі на день
 Jetzt: ¤|Now: ¤|Teraz: ¤|Зараз: ¤
+Karottenernte|Carrot harvest|Zbiór marchewek|Збір моркви
+Karottenernte:|Carrot harvest:|Zbiór marchewek:|Збір моркви:
+🥕 Ernte|🥕 Harvest|🥕 Zbiór|🥕 Збір
+Karotten: ¤|Carrots: ¤|Marchewki: ¤|Морква: ¤
+Reif:|Ripe:|Dojrzała:|Стигла:
+schnell nach oben wischen. Gibt 1 Punkt.|swipe up quickly. Gives 1 point.|szybko przesuń w górę. Daje 1 punkt.|швидко проведи вгору. Дає 1 бал.
+Noch klein:|Still small:|Jeszcze mała:|Ще мала:
+stehen lassen, sonst ist 1 Punkt weg.|leave it, or you lose 1 point.|zostaw ją, inaczej tracisz 1 punkt.|не чіпай, інакше втратиш 1 бал.
+Maulwurf:|Mole:|Kret:|Кріт:
+nicht wischen, sonst ist ein Herz weg.|don't swipe, or you lose a heart.|nie przesuwaj, inaczej tracisz serce.|не проводь, інакше втратиш серце.
+Karotten schnell nach oben wischen!|Swipe the carrots up quickly!|Szybko przesuwaj marchewki w górę!|Швидко проводь моркву вгору!
+Gezogen!|Pulled!|Wyciągnięta!|Є!
+Die war noch nicht reif|That one wasn't ripe yet|Ta jeszcze nie była dojrzała|Ця ще не достигла
+Vorsicht, ein Maulwurf!|Careful, a mole!|Uwaga, kret!|Обережно, кріт!
+Nicht tippen, schnell nach oben wischen!|Don't tap, swipe up quickly!|Nie dotykaj, szybko przesuń w górę!|Не натискай, швидко проведи вгору!
+Es gibt 5 Spiele. Du findest sie oben im Stall. Jedes geht einmal am Tag.|There are 5 games. You'll find them at the top of the barn. Each can be played once a day.|Jest 5 gier. Znajdziesz je u góry zagrody. W każdą zagrasz raz dziennie.|Є 5 ігор. Вони вгорі на фермі. У кожну можна грати раз на день.
+Zieh reife Karotten mit schnellem Wischen nach oben aus dem Beet. Lass kleine stehen, sonst ist ein Punkt weg. Wischst du beim Maulwurf, ist eins von 3 Herzen weg. 10 Karotten geben 1 Futter, 18 geben 2 und 25 geben 3.|Pull ripe carrots out of the bed with a quick swipe up. Leave small ones, or you lose a point. If you swipe on the mole, you lose one of 3 hearts. 10 carrots give 1 food, 18 give 2 and 25 give 3.|Wyciągaj dojrzałe marchewki z grządki szybkim ruchem w górę. Małe zostaw, inaczej tracisz punkt. Jeśli przesuniesz na krecie, tracisz jedno z 3 serc. 10 marchewek daje 1 karmę, 18 daje 2, a 25 daje 3.|Витягуй стиглу моркву з грядки швидким рухом угору. Малу не чіпай, інакше втратиш бал. Якщо проведеш на кроті, втратиш одне з 3 сердець. 10 морквин дають 1 корм, 18 дають 2, а 25 дають 3.
+1 Futter|1 food|1 karma|1 корм
+2 Futter|2 food|2 karmy|2 корми
+3 Futter|3 food|3 karmy|3 корми
