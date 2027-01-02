@@ -82,7 +82,7 @@
     var u = auth.currentUser;
     if (!u || !mail || !pass) return Promise.reject('Bitte E-Mail und Passwort eintragen.');
     if (!u.isAnonymous) { window.GAST = false; return Promise.resolve(); }
-    return u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(mail, pass)).then(function () { window.GAST = false; erstMail(); }, function (e) {
+    return u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(mail, pass)).then(function () { window.GAST = false; erstMail(); nachladen(); }, function (e) {
       return Promise.reject(/already/.test(e.code || '') ? 'Diese E-Mail hat schon ein Konto. Nimm eine andere oder tippe unten auf „Ich habe schon ein Konto“.' : ERR[e.code] || 'Das hat nicht geklappt (' + (e.code || e.message) + ').');
     });
   };
@@ -226,6 +226,8 @@
   }
   var pack = function (o) { return { j: JSON.stringify(o) }; };
   var list = function (q) { return { docs: q.docs.map(wrap).filter(function (d) { return d.data() !== undefined; }) }; };
+  var spaeter = [];
+  function nachladen() { spaeter.splice(0).forEach(function (los) { los(); }); }
   var db = {
     doc: function (path) {
       var r = fs.doc(path), zu = function () { return !!window.GAST && !/^data\/users\//.test(path); }; // Gaeste schreiben nur ihren eigenen Spielstand
@@ -263,7 +265,12 @@
       var c = fs.collection(name);
       return {
         get: function () { return c.get().then(list); },
-        onSnapshot: function (ok, fail) { return c.onSnapshot(function (q) { if (name === 'market') nachtragen(q); ok(list(q)); }, fail); }
+        onSnapshot: function (ok, fail) {
+          var los = function () { return c.onSnapshot(function (q) { if (name === 'market') nachtragen(q); ok(list(q)); }, fail); };
+          // Gaeste koennen Zuechter, Turniere und Angebote nicht oeffnen: erst mit Konto laden (spart Abrufe)
+          if (window.GAST && /^(players|shows|entries|ballots|market)$/.test(name)) { spaeter.push(los); return function () {}; }
+          return los();
+        }
       };
     }
   };

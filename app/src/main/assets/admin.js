@@ -51,6 +51,7 @@
       if (!ergebnis) {
         box.appendChild(knopf(o, function () {
           if (!laeuft(p)) { toast('Die Abstimmung ist schon vorbei.'); return malen(); }
+          if (window.GAST) { zu(); return window.gastFrage('Zum Abstimmen brauchst du ein Konto.'); }
           fs.doc('votes/' + p.id + '_' + me).set({ poll: p.id, uid: me, choice: i }).then(function () { toast('Stimme gezählt.'); }).catch(fehlt);
         }, true));
         return;
