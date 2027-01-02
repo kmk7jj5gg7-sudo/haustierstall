@@ -21,6 +21,9 @@ service cloud.firestore {
     // richtiges Konto, kein Gast
     function konto() { return request.auth.token.firebase.sign_in_provider != 'anonymous' || request.auth.token.get('email', '') != ''; }
     // nur das Textfeld j und nicht groesser als noetig (gegen zugemuellte Datenbank)
+    // wie klein, dazu t = Serverzeit der Aenderung, damit Handys nur Neues laden muessen
+    function kleinT(n) { return request.resource.data.keys().hasOnly(['j', 't']) && request.resource.data.j is string && request.resource.data.j.size() <= n
+      && (!('t' in request.resource.data) || request.resource.data.t == request.time); }
     function klein(n) { return request.resource.data.keys().hasOnly(['j']) && request.resource.data.j is string && request.resource.data.j.size() <= n; }
     // Der Kaufzaehler wurde im selben Schritt fuer genau dieses Tier hochgezaehlt
     function kaufOk() { return request.resource.data.keys().hasOnly(['t', 'n', 'k']) && request.resource.data.t == request.time
@@ -32,10 +35,10 @@ service cloud.firestore {
       allow read, delete: if an() && request.auth.uid == uid;
       allow create, update: if an() && request.auth.uid == uid && doc in ['save', 'push'] && request.resource.data.size() <= 3;
     }
-    match /players/{uid} { allow read: if (an() && request.auth.uid == uid) || drin(); allow create, update: if frei() && konto() && request.auth.uid == uid && klein(1000000); allow delete: if (an() && request.auth.uid == uid) || chef(); }
-    match /entries/{uid} { allow read: if drin(); allow create, update: if frei() && konto() && request.auth.uid == uid && klein(300000); allow delete: if (an() && request.auth.uid == uid) || chef(); }
-    match /ballots/{uid} { allow read: if drin(); allow create, update: if frei() && request.auth.uid == uid && konto() && bestaetigt() && klein(300000); allow delete: if (an() && request.auth.uid == uid) || chef(); }
-    match /shows/{uid}   { allow read: if drin(); allow create, update: if frei() && konto() && request.auth.uid == uid && klein(300000); allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /players/{uid} { allow read: if (an() && request.auth.uid == uid) || drin(); allow create, update: if frei() && konto() && request.auth.uid == uid && kleinT(1000000); allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /entries/{uid} { allow read: if drin(); allow create, update: if frei() && konto() && request.auth.uid == uid && kleinT(300000); allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /ballots/{uid} { allow read: if drin(); allow create, update: if frei() && request.auth.uid == uid && konto() && bestaetigt() && kleinT(300000); allow delete: if (an() && request.auth.uid == uid) || chef(); }
+    match /shows/{uid}   { allow read: if drin(); allow create, update: if frei() && konto() && request.auth.uid == uid && kleinT(300000); allow delete: if (an() && request.auth.uid == uid) || chef(); }
     // Nachrichten: nur Absender und Empfaenger duerfen lesen, nichts nachtraeglich aendern
     match /messages/{id} {
       allow read: if an() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
