@@ -5,7 +5,7 @@ await p.route('**/*',r=>{const n=decodeURIComponent(new URL(r.request().url()).p
 await p.goto('https://f.test/crawl.html');await p.waitForTimeout(1800);const aus=await p.evaluate(async()=>{const W=n=>new Promise(o=>setTimeout(o,n)),log=[],text=new Set();S.neu=NEU.id;S.testinfo=1;let n0=S.pets.length,geb=0,tot=0,kal=0;
  const sauber=()=>document.querySelectorAll('#blatt,.tierkarte,#news,#fest,#pick,#abschied').forEach(e=>e.remove());
  for(let d=1;d<=60;d++){window.__plus=d*864e5;const vor=new Set(S.pets.map(x=>x.id));try{tick();chk()}catch(e){log.push('Tag '+d+' tick '+e.message)}
-  S.pets.forEach(x=>{x.care=10;x.sauber=Date.now()});const w=S.pets.find(x=>x.sex==='w'&&!x.preg&&!(x.cool>0)&&ageM(x)>=10&&(x.mat||0)<4);if(w&&d%4===1)try{mate(w.id,'zufall')}catch(e){log.push('Tag '+d+' mate '+e.message)}
+  S.pets.forEach(x=>{x.care=10;x.sauber=Date.now()});const w=S.pets.find(x=>x.sex==='w'&&!x.preg&&!(x.cool>0)&&ageM(x)>=7&&(x.mat||0)<4);if(w&&d%4===1)try{mate(w.id,'zufall')}catch(e){log.push('Tag '+d+' mate '+e.message)}
   for(const t of ['stall','shop','show','players','home','heute']){try{tab=t;render()}catch(e){log.push('Tag '+d+' '+t+' '+e.message)}const m=document.getElementById('m').innerText.match(/.{0,25}(undefined|NaN|\[object|Infinity).{0,25}/);if(m)text.add(m[0])}
   const k=document.querySelector('[data-i="tagholen"]');if(k){k.click();kal++}S.pets.forEach(x=>vor.has(x.id)||geb++);tot+=[...vor].filter(i=>!S.pets.some(x=>x.id===i)).length;sauber();await W(25)}
  const schlecht=S.pets.filter(x=>!Number.isFinite(x.pts)||!Number.isFinite(x.care)||x.care>10||x.care<0||!x.born).length;tab='stall';
