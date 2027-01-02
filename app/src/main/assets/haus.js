@@ -132,8 +132,8 @@ window.hausTu=was=>{const [t,k,i]=was.split(':'),h=H(),st=()=>{save();render()};
  if(t==='tier')return fuerTier(k,i);
  if(t==='ja'&&aus&&!lauf){const a=aus,x=info(a);if(x.zu)return render();if(S.money<x.p)return toast('Zu wenig Münzen.');if(a.t==='bau')return h.bk?render():bauen(a.k,x.p);
   if(a.t==='deko'){if(a.k in h.d)return;h.d[a.k]=1}else{if(h.k[a.k+a.i])return;h.k[a.k+a.i]=1;h.f[a.k]=a.i}S.money-=x.p;aus=null;zeigen();st();scrollTo(0,0);toast('✨ '+x.n+' gehört dir!')}};
-function fuerTier(f,k){if(hausAb(f,k))return;if(!S.pets.length)return toast('Dafür brauchst du erst ein Tier.');
- const o=auf(`<h2>${TSW[f](k).name}</h2><div>Für welches Tier?</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0">${S.pets.map(p=>`<button data-p="${Number(p.id)}" style="border:2px solid var(--l2);border-radius:16px;background:var(--w);color:inherit;font:inherit;font-weight:800;padding:8px;min-width:0;overflow-wrap:anywhere;cursor:pointer"><div style="pointer-events:none">${art(ik(p),p)}</div>${esc(p.name)}</button>`).join('')}</div>`);
+function fuerTier(f,k){if(hausAb(f,k))return;const da=festeT();if(!da.length)return toast('Dafür brauchst du erst ein Tier.');
+ const o=auf(`<h2>${TSW[f](k).name}</h2><div>Für welches Tier?</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0">${da.map(p=>`<button data-p="${Number(p.id)}" style="border:2px solid var(--l2);border-radius:16px;background:var(--w);color:inherit;font:inherit;font-weight:800;padding:8px;min-width:0;overflow-wrap:anywhere;cursor:pointer"><div style="pointer-events:none">${art(ik(p),p)}</div>${esc(p.name)}</button>`).join('')}</div>`);
  o.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{o.remove();dekoFenster(+b.dataset.p,f,k)})}
 // Zuhause eines Zuechters ansehen (nur schauen)
 window.zuhause=async u=>{const ich=u===UID,n=ich?S.pname:(PL[u]&&PL[u].name);let x=null;
