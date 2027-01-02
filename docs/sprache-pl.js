@@ -2738,4 +2738,14 @@
 "Deko, Farben und Tiersachen sind sofort da. Sachen für Tiere gelten immer für ein Tier.":"Ozdoby, kolory i rzeczy dla zwierząt są od razu. Rzeczy dla zwierząt są zawsze dla jednego zwierzęcia.",
 "Andere Züchter sehen dein Zuhause auf deinem Profil. Ändern kannst nur du es.":"Inni hodowcy widzą twój dom na twoim profilu. Zmieniać możesz go tylko ty.",
 "ab ¤ 🪙 oder ab ¤ 🍪":"od ¤ 🪙 lub od ¤ 🍪",
-"Die anderen Sachen für Münzen schaltest du mit „Mein Zuhause“ frei. Es gilt immer für das eine Tier und geht beim Verkauf mit.":"Pozostałe rzeczy za monety odblokujesz w „Mój dom”. Każda rzecz jest dla tego jednego zwierzęcia i przechodzi z nim przy sprzedaży."});
+"Die anderen Sachen für Münzen schaltest du mit „Mein Zuhause“ frei. Es gilt immer für das eine Tier und geht beim Verkauf mit.":"Pozostałe rzeczy za monety odblokujesz w „Mój dom”. Każda rzecz jest dla tego jednego zwierzęcia i przechodzi z nim przy sprzedaży.",
+"Dein Großes Haus ist fertig.":"Twój duży dom jest gotowy.",
+"Dein Traumhaus ist fertig.":"Twój wymarzony dom jest gotowy.",
+"Dein Weißer Zaun ist fertig.":"Twój biały płot jest gotowy.",
+"Deine Steinmauer ist fertig.":"Twój kamienny mur jest gotowy.",
+"Die Blumen am Zaun sind fertig.":"Kwiaty przy płocie są gotowe.",
+"Dein Gemüsegarten ist fertig.":"Twój warzywnik jest gotowy.",
+"Dein Apfelbaum ist fertig.":"Twoja jabłoń jest gotowa.",
+"Dein Teich ist fertig.":"Twój staw jest gotowy.",
+"Deine Gartenlaube ist fertig.":"Twoja altana jest gotowa.",
+"Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.":"Jeśli budowa trwa godzinę lub dłużej, dostaniesz powiadomienie, gdy się skończy. Powiadomienia muszą być włączone."});

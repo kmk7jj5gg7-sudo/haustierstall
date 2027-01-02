@@ -2738,4 +2738,14 @@
 "Deko, Farben und Tiersachen sind sofort da. Sachen für Tiere gelten immer für ein Tier.":"Decor, colours and pet items arrive at once. Pet items are always for one pet.",
 "Andere Züchter sehen dein Zuhause auf deinem Profil. Ändern kannst nur du es.":"Other breeders see your home on your profile. Only you can change it.",
 "ab ¤ 🪙 oder ab ¤ 🍪":"from ¤ 🪙 or from ¤ 🍪",
-"Die anderen Sachen für Münzen schaltest du mit „Mein Zuhause“ frei. Es gilt immer für das eine Tier und geht beim Verkauf mit.":"You unlock the other coin items with “My home”. Each item is for that one pet and goes with it when you sell it."});
+"Die anderen Sachen für Münzen schaltest du mit „Mein Zuhause“ frei. Es gilt immer für das eine Tier und geht beim Verkauf mit.":"You unlock the other coin items with “My home”. Each item is for that one pet and goes with it when you sell it.",
+"Dein Großes Haus ist fertig.":"Your big house is finished.",
+"Dein Traumhaus ist fertig.":"Your dream house is finished.",
+"Dein Weißer Zaun ist fertig.":"Your white fence is finished.",
+"Deine Steinmauer ist fertig.":"Your stone wall is finished.",
+"Die Blumen am Zaun sind fertig.":"The flowers by the fence are finished.",
+"Dein Gemüsegarten ist fertig.":"Your vegetable garden is finished.",
+"Dein Apfelbaum ist fertig.":"Your apple tree is finished.",
+"Dein Teich ist fertig.":"Your pond is finished.",
+"Deine Gartenlaube ist fertig.":"Your garden gazebo is finished.",
+"Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.":"If building takes 1 hour or longer, you get a notification when it is finished. Notifications must be switched on for this."});

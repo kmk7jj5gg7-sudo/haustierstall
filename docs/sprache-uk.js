@@ -2738,4 +2738,14 @@
 "Deko, Farben und Tiersachen sind sofort da. Sachen für Tiere gelten immer für ein Tier.":"Декор, кольори й речі для тварин з'являються одразу. Кожна річ – лише для однієї тварини.",
 "Andere Züchter sehen dein Zuhause auf deinem Profil. Ändern kannst nur du es.":"Інші заводчики бачать твій дім у профілі. Змінювати його можеш лише ти.",
 "ab ¤ 🪙 oder ab ¤ 🍪":"від ¤ 🪙 або від ¤ 🍪",
-"Die anderen Sachen für Münzen schaltest du mit „Mein Zuhause“ frei. Es gilt immer für das eine Tier und geht beim Verkauf mit.":"Інші речі за монети відкриваєш у розділі «Мій дім». Річ належить лише цій тварині й переходить разом із нею під час продажу."});
+"Die anderen Sachen für Münzen schaltest du mit „Mein Zuhause“ frei. Es gilt immer für das eine Tier und geht beim Verkauf mit.":"Інші речі за монети відкриваєш у розділі «Мій дім». Річ належить лише цій тварині й переходить разом із нею під час продажу.",
+"Dein Großes Haus ist fertig.":"Твій великий дім готовий.",
+"Dein Traumhaus ist fertig.":"Твій дім мрії готовий.",
+"Dein Weißer Zaun ist fertig.":"Твій білий паркан готовий.",
+"Deine Steinmauer ist fertig.":"Твій кам'яний мур готовий.",
+"Die Blumen am Zaun sind fertig.":"Квіти біля паркану готові.",
+"Dein Gemüsegarten ist fertig.":"Твій город готовий.",
+"Dein Apfelbaum ist fertig.":"Твоя яблуня готова.",
+"Dein Teich ist fertig.":"Твій ставок готовий.",
+"Deine Gartenlaube ist fertig.":"Твоя альтанка готова.",
+"Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.":"Якщо будівництво триває годину або довше, ти отримаєш сповіщення, коли все буде готово. Для цього сповіщення мають бути ввімкнені."});

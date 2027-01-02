@@ -6,6 +6,10 @@ const BABY = { cat: 'Katzenbaby', dog: 'Hundebaby', rabbit: 'Kaninchenbaby', ham
 for (const [k, v] of Object.entries(BABY)) TIER[k + '_baby'] = v;
 const kurz = (s, n = 60) => String(s ?? '').slice(0, n);
 
+// Mein Zuhause: nur Bauten ab 1 Stunde (Arthur 2.1.2027, 12:05). [Minuten, Text] je Stufe, Zeiten wie in docs/haus.js
+const BAU = { haus: [0, [480, 'Dein Großes Haus ist fertig.'], [1440, 'Dein Traumhaus ist fertig.']], zaun: [0, [60, 'Dein Weißer Zaun ist fertig.'], [240, 'Deine Steinmauer ist fertig.']],
+  blumen: [0, [90, 'Die Blumen am Zaun sind fertig.']], gem: [[120, 'Dein Gemüsegarten ist fertig.']], baum: [[180, 'Dein Apfelbaum ist fertig.']], teich: [[360, 'Dein Teich ist fertig.']], laube: [[720, 'Deine Gartenlaube ist fertig.']] };
+
 export function ruhezeit(now) {
   const h = +new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', hourCycle: 'h23' }).format(now).slice(0, 2);
   return h < 8 || h >= 22;
@@ -29,6 +33,9 @@ export function faellig(d, now) {
       }
     }
     if (leise) continue;
+    // bk ist leer, sobald der Spieler den fertigen Bau im Spiel gesehen hat
+    const hs = save.haus, bau = hs && Object.hasOwn(BAU, hs.bk) && BAU[hs.bk][(hs.b && +hs.b[hs.bk]) || 0];
+    if (bau && hs.bt > 0 && hs.bt + bau[0] * 6e4 <= now && now - hs.bt < 7 * TAG) neu(uid, `bau|${hs.bk}|${hs.bt}`, '🏡 Fertig gebaut!', bau[1]);
     if (pets.length && save.dayAt && now - save.dayAt >= TAG)
       neu(uid, `hunger|${save.dayAt}`, '🍖 Hunger!', 'Deine Tiere haben Hunger und warten auf dich.');
     if (save.quizAt && now - save.quizAt >= TAG)
