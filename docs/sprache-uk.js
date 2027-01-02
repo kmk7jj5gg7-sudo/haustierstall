@@ -2770,4 +2770,7 @@
 "Es gibt 6 Spiele. Du findest sie oben im Stall. Jedes geht einmal am Tag.":"Є 6 ігор. Вони вгорі на фермі. У кожну можна грати раз на день.",
 "Der Hund zeigt dir Tricks. Tippe sie danach in der gleichen Reihenfolge an. Jede Runde kommt ein Trick dazu. Ein Fehler kostet eins von 3 Herzen. 3 Runden geben 1 Futter, 5 geben 2 und alle 8 geben 3.":"Собака показує тобі трюки. Потім торкнися їх у тому самому порядку. Щораунду додається один трюк. Помилка коштує одне з 3 сердець. 3 раунди дають 1 корм, 5 – 2, а всі 8 – 3.",
 "Neu: Tricks merken!":"Новинка: Запам'ятай трюки!",
-"Ein neues Minispiel. Der Hund zeigt dir Tricks, und du tippst sie in der gleichen Reihenfolge an. Du findest es oben im Stall unter „Minispiele“.":"Нова мінігра. Собака показує тобі трюки, а ти торкаєшся їх у тому самому порядку. Вона вгорі на фермі в розділі «Мініігри»."});
+"Ein neues Minispiel. Der Hund zeigt dir Tricks, und du tippst sie in der gleichen Reihenfolge an. Du findest es oben im Stall unter „Minispiele“.":"Нова мінігра. Собака показує тобі трюки, а ти торкаєшся їх у тому самому порядку. Вона вгорі на фермі в розділі «Мініігри».",
+"Napf, Spielzeug und Erwachsentrank gibt es erst, wenn der Wurf aufgeteilt ist.":"Миска, іграшка та еліксир дорослішання доступні лише після поділу приплоду.",
+"nach dem Aufteilen":"після поділу",
+"Auch Napf, Spielzeug und Erwachsentrank gibt es für die anderen Babys erst nach dem Aufteilen. Bis dahin haben sie keinen Hunger und verlieren keine Fürsorge. Deinem ausgesuchten Baby kannst du alles sofort kaufen.":"Миска, іграшка та еліксир дорослішання для інших малюків теж доступні лише після поділу. До того вони не голодні й не втрачають турботи. Обраному малюкові можна купити все одразу."});
