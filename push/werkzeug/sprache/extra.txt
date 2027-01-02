@@ -531,3 +531,24 @@ Deine Gartenlaube ist fertig.|Your garden gazebo is finished.|Twoja altana jest 
 Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.|If building takes 1 hour or longer, you get a notification when it is finished. Notifications must be switched on for this.|Jeśli budowa trwa godzinę lub dłużej, dostaniesz powiadomienie, gdy się skończy. Powiadomienia muszą być włączone.|Якщо будівництво триває годину або довше, ти отримаєш сповіщення, коли все буде готово. Для цього сповіщення мають бути ввімкнені.
 Neu: Mein Zuhause!|New: My home!|Nowość: Mój dom!|Новинка: Мій дім!
 Bau dir mit Münzen ein Haus mit Garten. Mit jeder Stufe gibt es neue Deko und neue Sachen für deine Tiere. Du findest es oben im Stall.|Use coins to build yourself a house with a garden. Each level brings new decor and new things for your pets. You'll find it at the top of the barn.|Zbuduj za monety dom z ogrodem. Z każdym poziomem pojawiają się nowe ozdoby i nowe rzeczy dla zwierząt. Znajdziesz to u góry zagrody.|Збудуй за монети дім із садом. З кожним рівнем з'являється новий декор і нові речі для твоїх тварин. Шукай угорі на фермі.
+Tricks merken|Trick memory|Zapamiętaj sztuczki|Запам'ятай трюки
+Der Hund zeigt dir Tricks. Tippe sie danach in der gleichen Reihenfolge an.|The dog shows you tricks. Then tap them in the same order.|Pies pokazuje ci sztuczki. Potem dotknij ich w tej samej kolejności.|Собака показує тобі трюки. Потім торкнися їх у тому самому порядку.
+Jede Runde kommt ein Trick dazu. Ein Fehler kostet eins von 3 Herzen.|Each round adds one trick. A mistake costs one of your 3 hearts.|W każdej rundzie dochodzi jedna sztuczka. Błąd kosztuje jedno z 3 serc.|Щораунду додається один трюк. Помилка коштує одне з 3 сердець.
+Tricks|Tricks|Sztuczki|Трюки
+Runde ¤|Round ¤|Runda ¤|Раунд ¤
+¤ Runden|¤ rounds|¤ [1:runda/rundy/rund]|¤ [1:раунд/раунди/раундів]
+Schau genau hin!|Watch closely!|Patrz uważnie!|Дивись уважно!
+Jetzt du!|Your turn!|Teraz ty!|Тепер ти!
+Noch 1 Trick|1 trick left|Jeszcze 1 sztuczka|Ще 1 трюк
+Noch ¤ Tricks|¤ tricks left|Zostało sztuczek: ¤|Залишилось трюків: ¤
+Runde geschafft!|Round complete!|Runda zaliczona!|Раунд пройдено!
+Alle Runden geschafft!|All rounds complete!|Wszystkie rundy zaliczone!|Усі раунди пройдено!
+Richtig!|Correct!|Dobrze!|Правильно!
+Leider falsch|Sorry, wrong|Niestety źle|На жаль, ні
+Schau noch einmal zu.|Watch one more time.|Popatrz jeszcze raz.|Подивись іще раз.
+¤ Runde geschafft|¤ round completed|Zaliczone rundy: ¤|Пройдено раундів: ¤
+¤ Runden geschafft|¤ rounds completed|Zaliczone rundy: ¤|Пройдено раундів: ¤
+Es gibt 6 Spiele. Du findest sie oben im Stall. Jedes geht einmal am Tag.|There are 6 games. You'll find them at the top of the barn. Each can be played once a day.|Jest 6 gier. Znajdziesz je u góry zagrody. W każdą można grać raz dziennie.|Є 6 ігор. Вони вгорі на фермі. У кожну можна грати раз на день.
+Der Hund zeigt dir Tricks. Tippe sie danach in der gleichen Reihenfolge an. Jede Runde kommt ein Trick dazu. Ein Fehler kostet eins von 3 Herzen. 3 Runden geben 1 Futter, 5 geben 2 und alle 8 geben 3.|The dog shows you tricks. Then tap them in the same order. Each round adds one trick. A mistake costs one of your 3 hearts. 3 rounds give 1 food, 5 give 2 and all 8 give 3.|Pies pokazuje ci sztuczki. Potem dotknij ich w tej samej kolejności. W każdej rundzie dochodzi jedna sztuczka. Błąd kosztuje jedno z 3 serc. 3 rundy dają 1 karmę, 5 daje 2, a wszystkie 8 daje 3.|Собака показує тобі трюки. Потім торкнися їх у тому самому порядку. Щораунду додається один трюк. Помилка коштує одне з 3 сердець. 3 раунди дають 1 корм, 5 – 2, а всі 8 – 3.
+Neu: Tricks merken!|New: Trick memory!|Nowość: Zapamiętaj sztuczki!|Новинка: Запам'ятай трюки!
+Ein neues Minispiel. Der Hund zeigt dir Tricks, und du tippst sie in der gleichen Reihenfolge an. Du findest es oben im Stall unter „Minispiele“.|A new mini-game. The dog shows you tricks and you tap them in the same order. You'll find it at the top of the barn under “Mini-games”.|Nowa minigra. Pies pokazuje ci sztuczki, a ty dotykasz ich w tej samej kolejności. Znajdziesz ją u góry zagrody w „Minigry”.|Нова мінігра. Собака показує тобі трюки, а ти торкаєшся їх у тому самому порядку. Вона вгорі на фермі в розділі «Мініігри».

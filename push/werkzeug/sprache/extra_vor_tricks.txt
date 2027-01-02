@@ -1,0 +1,533 @@
+Sprache|Language|Język|Мова
+Uhr|||
+¤ Uhr|¤:00|¤:00|¤:00
+Welpen|Puppies|Szczenięta|Цуценята
+Zurück zum Spiel|Back to the game|Wróć do gry|Назад до гри
+‹ Zurück zum Spiel|‹ Back to the game|‹ Wróć do gry|‹ Назад до гри
+Angaben gemäß § 5 DDG|Information according to § 5 DDG (German law)|Informacje zgodnie z § 5 DDG (prawo niemieckie)|Відомості згідно з § 5 DDG (право Німеччини)
+Deutschland|Germany|Niemcy|Німеччина
+E-Mail:|Email:|E-mail:|Ел. пошта:
+Oder direkt über das|Or directly via the|Albo bezpośrednio przez|Або безпосередньо тут:
+Kontaktformular|contact form|formularz kontaktowy|Форма зв'язку
+auf dieser Seite|on this page|na tej stronie|на цій сторінці
+Verantwortlich für den Inhalt|Responsible for the content|Odpowiedzialny za treść|Відповідальний за зміст
+Arthur Gossmann, Anschrift wie oben|Arthur Gossmann, address as above|Arthur Gossmann, adres jak wyżej|Arthur Gossmann, адреса вказана вище
+Verstöße kannst du im Spiel mit „Melden“, über das Kontaktformular oder per E-Mail melden.|You can report violations in the game with “Report”, via the contact form or by email.|Naruszenia możesz zgłosić w grze przez „Zgłoś”, przez formularz kontaktowy lub e-mailem.|Про порушення можна повідомити в грі через «Поскаржитися», через форму зв'язку або електронною поштою.
+Meldungen|Reports|Zgłoszenia|Повідомлення про порушення
+Schreib uns direkt. Du brauchst dafür kein Konto. Wir antworten dir per E-Mail.|Write to us directly. You don't need an account. We'll reply by email.|Napisz do nas bezpośrednio. Nie potrzebujesz konta. Odpowiemy e-mailem.|Напиши нам безпосередньо. Обліковий запис не потрібен. Ми відповімо електронною поштою.
+Name (freiwillig)|Name (optional)|Imię (opcjonalnie)|Ім'я (за бажанням)
+Deine E-Mail|Your email|Twój e-mail|Твоя ел. пошта
+Deine Nachricht|Your message|Twoja wiadomość|Твоє повідомлення
+Bitte leer lassen|Please leave empty|Zostaw puste|Залиш порожнім
+von 1000 Zeichen. Deine Angaben nutzen wir nur, um dir zu antworten. Mehr steht in der|of 1000 characters. We only use your details to reply to you. You can find more in the|z 1000 znaków. Twoich danych używamy tylko, by ci odpowiedzieć. Więcej znajdziesz tu:|з 1000 символів. Твої дані ми використовуємо лише для відповіді. Докладніше:
+Nachricht senden|Send message|Wyślij wiadomość|Надіслати повідомлення
+Pfotania – Impressum|Pfotania – Legal notice|Pfotania – Dane wydawcy|Pfotania – Правова інформація
+¤ hat Babys bekommen.|¤ has had babies.|¤ ma młode.|¤ має малюків.
+¤ ist Vater geworden. Der Besitzer der Mutter wählt zuerst.|¤ is a father. The mother's owner chooses first.|¤ został ojcem. Najpierw wybiera właściciel matki.|¤ став татом. Спершу обирає власник матері.
+¤ ist Vater geworden. ¤ wählt zuerst.|¤ is a father. ¤ chooses first.|¤ został ojcem. Najpierw wybiera ¤.|¤ став татом. Спершу обирає ¤.
+Hunger!|Hungry!|Głód!|Голод!
+Deine Tiere haben Hunger und warten auf dich.|Your pets are hungry and waiting for you.|Twoje zwierzęta są głodne i czekają na ciebie.|Твої тварини зголодніли й чекають на тебе.
+Das Quiz ist wieder da: 3 neue Fragen.|The quiz is back: 3 new questions.|Quiz znów jest: 3 nowe pytania.|Вікторина знову тут: 3 нові запитання.
+Besuch|Visit|Odwiedziny|Візит
+¤ deiner Tiere|¤ of your pets|twoje zwierzęta (¤)|твої тварини (¤)
+¤ hat ¤ deiner Tiere gestreichelt.|¤ petted ¤ of your pets.|¤ głaska twoje zwierzęta (¤).|¤ гладить твоїх тварин (¤).
+Turnier entschieden|Tournament decided|Turniej rozstrzygnięty|Турнір завершено
+Turniere entschieden|Tournaments decided|Turnieje rozstrzygnięte|Турніри завершено
+Ausstellung entschieden|Show decided|Wystawa rozstrzygnięta|Виставку завершено
+Abstimmung entschieden|Vote decided|Głosowanie rozstrzygnięte|Голосування завершено
+Dein Ergebnis bei der ¤-Ausstellung ist da.|Your result in the ¤ show is here.|Jest twój wynik wystawy: ¤.|Є твій результат виставки: ¤.
+Dein Ergebnis bei der ¤-Abstimmung ist da.|Your result in the ¤ vote is here.|Jest twój wynik głosowania: ¤.|Є твій результат голосування: ¤.
+Schau dir deine ¤ Ergebnisse an.|Have a look at your ¤ results.|Zobacz swoje wyniki: ¤.|Переглянь свої результати: ¤.
+Hunderennen gelaufen|Dog race finished|Wyścig psów zakończony|Собачі перегони відбулися
+Rennen gewonnen!|Race won!|Wyścig wygrany!|Перегони виграно!
+¤ ist Platz ¤ von ¤. Schau dir das Rennen an.|¤ is in place ¤ of ¤. Watch the race.|¤: miejsce ¤ z ¤. Obejrzyj wyścig.|¤: місце ¤ з ¤. Подивися перегони.
+¤ hat gegen ¤ Hunde gewonnen.|¤ won against ¤ dogs.|¤ wygrywa, pokonane psy: ¤.|¤ перемагає, суперників: ¤.
+Neue Tiere warten auf deine Stimme.|New pets are waiting for your vote.|Nowe zwierzęta czekają na twój głos.|Нові тварини чекають на твій голос.
+Wähle dein Baby|Choose your baby|Wybierz swoje młode|Обери свого малюка
+Sonst gehören alle Babys von ¤ dem Vater-Besitzer.|Otherwise all of ¤'s babies go to the father's owner.|Inaczej wszystkie młode (¤) dostanie właściciel ojca.|Інакше всіх малюків (¤) отримає власник батька.
+Alle Babys gehören dir|All babies are yours|Wszystkie młode są twoje|Усі малюки твої
+¤ hat nicht rechtzeitig gewählt. Öffne das Spiel.|¤ didn't choose in time. Open the game.|¤ nie wybrał(a) na czas. Otwórz grę.|¤ не обирає вчасно. Відкрий гру.
+Du bist dran|It's your turn|Twoja kolej|Твоя черга
+Such dir ein Baby aus dem Wurf von ¤ aus.|Choose a baby from ¤'s litter.|Wybierz młode z miotu: ¤.|Обери малюка з виводка: ¤.
+¤ wurde gekauft: +¤ 🪙|¤ was bought: +¤ 🪙|¤ sprzedane: +¤ 🪙|¤ – продано: +¤ 🪙
+Abgelehnt|Declined|Odrzucone|Відхилено
+Kaufangebot|Offer|Oferta|Пропозиція
+¤ bietet dir ¤ für ¤ 🪙 an.|¤ offers you ¤ for ¤ 🪙.|¤ oferuje ci: ¤ za ¤ 🪙.|¤ пропонує тобі: ¤ за ¤ 🪙.
+Paarungsanfrage|Mating request|Prośba o krycie|Запит на парування
+¤ möchte ¤ mit ¤ paaren.|¤ would like to mate ¤ with ¤.|¤ prosi o krycie: ¤ i ¤.|¤ просить про парування: ¤ і ¤.
+Ja zur Paarung|Yes to the mating|Zgoda na krycie|Згода на парування
+Anfrage abgelehnt|Request declined|Prośba odrzucona|Запит відхилено
+¤ hat auf deine Paarungsanfrage geantwortet.|¤ has answered your mating request.|¤ odpowiada na twoją prośbę o krycie.|¤ відповідає на твій запит про парування.
+Test: Die Benachrichtigungen funktionieren.|Test: notifications are working.|Test: powiadomienia działają.|Тест: сповіщення працюють.
+¤ Jahr|¤ [1:year/years]|¤ [1:rok/lata/lat]|¤ [1:рік/роки/років]
+¤ Jahre|¤ [1:year/years]|¤ [1:rok/lata/lat]|¤ [1:рік/роки/років]
+¤ Tag|¤ [1:day/days]|¤ [1:dzień/dni/dni]|¤ [1:день/дні/днів]
+¤ Tagen|¤ [1:day/days]|¤ dni|¤ [1:день/дні/днів]
+¤ Stunde|¤ [1:hour/hours]|¤ godz.|¤ год
+¤ Stunden|¤ [1:hour/hours]|¤ godz.|¤ год
+¤ Minute|¤ [1:minute/minutes]|¤ min|¤ хв
+¤ Minuten|¤ [1:minute/minutes]|¤ min|¤ хв
+¤ Monaten|¤ [1:month/months]|¤ mies.|¤ міс.
+¤ Münzen|¤ [1:coin/coins]|¤ [1:moneta/monety/monet]|¤ [1:монета/монети/монет]
+¤ Leckerlis|¤ [1:treat/treats]|¤ [1:przysmak/przysmaki/przysmaków]|¤ [1:смаколик/смаколики/смаколиків]
+Münzen|Coins|Monety|Монети
+Leckerlis|Treats|Przysmaki|Смаколики
+weiß|white|biały|білий
+hellbraun|light brown|jasnobrązowy|світло-коричневий
+braun|brown|brązowy|коричневий
+dunkelbraun|dark brown|ciemnobrązowy|темно-коричневий
+schwarz|black|czarny|чорний
+dunkelgrau|dark gray|ciemnoszary|темно-сірий
+hellgrau|light gray|jasnoszary|світло-сірий
+elfenbein|ivory|kość słoniowa|слонова кістка
+taupe|taupe|taupe|тауп
+creme|cream|kremowy|кремовий
+grau|gray|szary|сірий
+champagner|champagne|szampański|шампань
+orange|orange|pomarańczowy|помаранчевий
+gefleckt|spotted|w łaty|плямиста
+gestreift|striped|w paski|смугаста
+ohne|none|bez|без
+keins|none|brak|немає
+keine|none|brak|немає
+aktiv|active|aktywny|активний
+ruht|dormant|uśpiony|спить
+bald|soon|wkrótce|скоро
+heute|today|dziś|сьогодні
+gestern|yesterday|wczoraj|вчора
+morgen|tomorrow|jutro|завтра
+unbekannt|unknown|nieznane|невідомо
+geschlossen|closed|zamknięte|закрито
+gesperrt|blocked|zablokowane|заблоковано
+fehlt|missing|brak|бракує
+erledigt|done|zrobione|зроблено
+bereit|ready|gotowe|готова
+neu|new|nowe|нове
+selten|rare|rzadkie|рідкісна
+episch|epic|epickie|епічна
+Gefleckt|Spotted|W łaty|Плямиста
+Gestreift|Striped|W paski|Смугаста
+Ohne|None|Bez|Без
+Paar|Pair|Para|Пара
+Farbe|Color|Kolor|Колір
+und|and|i|і
+oder|or|lub|або
+von|from|od|від
+bitte waschen|please wash|umyj mnie|помий мене
+extra|extra|extra|додатково
+4-mal|4 times|4 razy|4 рази
+Hier beginnt die Geschichte, bei|The story begins here, with|Tu zaczyna się historia, u:|Тут починається історія:
+gedrückt halten|press and hold|przytrzymaj|утримуй
+Ein ruhendes Gen 💤 sieht man nicht am Fell. Es kann bei den Babys aufwachen (Legendär 1 %, bei beiden Eltern 1,5 %; Episch 4 %, bei beiden Eltern 6 %) oder ruhend weitergegeben werden (Legendär 15 %, Episch 30 %).|You can't see a dormant gene 💤 in the fur. It can wake up in the babies (legendary 1 %, with both parents 1.5 %; epic 4 %, with both parents 6 %) or be passed on dormant (legendary 15 %, epic 30 %).|Uśpionego genu 💤 nie widać na futrze. Może obudzić się u młodych (legendarny 1 %, przy obojgu rodzicach 1,5 %; epicki 4 %, przy obojgu rodzicach 6 %) albo zostać przekazany jako uśpiony (legendarny 15 %, epicki 30 %).|Сплячий ген 💤 не видно на хутрі. Він може прокинутися в малюків (легендарний 1 %, від обох батьків 1,5 %; епічний 4 %, від обох батьків 6 %) або передатися сплячим (легендарний 15 %, епічний 30 %).
+¤ darf sich jetzt ein Baby aussuchen (bis ¤). Wählt niemand, bleiben alle bei dir.|¤ may now choose a baby (until ¤). If nobody chooses, all stay with you.|¤ może teraz wybrać młode (do ¤). Jeśli nikt nie wybierze, wszystkie zostają u ciebie.|¤ тепер може обрати малюка (до ¤). Якщо ніхто не обере, усі залишаться в тебе.
+Wurf von ¤ (¤). Such dir ein Baby aus.|¤'s litter (¤). Choose a baby.|Miot: ¤ (¤). Wybierz młode.|Виводок: ¤ (¤). Обери малюка.
+Wurf von ¤ (¤). ¤ wählt zuerst, danach bist du dran. Wird nicht rechtzeitig gewählt, bekommst du alle Babys.|¤'s litter (¤). ¤ chooses first, then it's your turn. If they don't choose in time, you get all the babies.|Miot: ¤ (¤). Najpierw wybiera ¤, potem ty. Jeśli nie wybierze na czas, dostajesz wszystkie młode.|Виводок: ¤ (¤). Спершу обирає ¤, потім ти. Якщо не обере вчасно, усі малюки будуть твої.
+¤: Angebot zurückgezogen (Verkaufssperre).|¤: offer withdrawn (can't be sold).|¤: oferta wycofana (blokada sprzedaży).|¤: пропозицію відкликано (продаж заблоковано).
+¤: Angebot zurückgezogen (Lieblingstier).|¤: offer withdrawn (favorite).|¤: oferta wycofana (ulubione).|¤: пропозицію відкликано (улюблена).
+Erst wieder frei, wenn die Babys da sind.|Free again once the babies are here.|Znów wolny, gdy urodzą się młode.|Знову вільний, коли народяться малюки.
+Paarung erlaubt. Als Vater erst bei Fürsorge 10/10.|Mating allowed. As a father only with care 10/10.|Krycie dozwolone. Jako ojciec dopiero przy opiece 10/10.|Парування дозволено. Як батько лише з доглядом 10/10.
+Paarung erst bei Fürsorge 10/10 (jetzt ¤/10).|Mating only with care 10/10 (now ¤/10).|Krycie dopiero przy opiece 10/10 (teraz ¤/10).|Парування лише з доглядом 10/10 (зараз ¤/10).
+Erholt sich noch (¤ Tage).|Still resting (¤ days).|Jeszcze odpoczywa (¤ dni).|Ще відпочиває (¤ дн.).
+Erholt sich noch (¤ Tag).|Still resting (¤ day).|Jeszcze odpoczywa (¤ dzień).|Ще відпочиває (¤ день).
+Gewöhnlich ca. 53 %, Selten 33 %, Episch 13,5 %, Legendär 0,5 % (Herz, Stern oder Pfote). Weibchen oder Männchen je 50 %. Mit Wünschen ändern sich die Chancen, ein gewünschtes Zeichen macht das Tier sicher legendär. Dazu kann ein Tier ruhende Gene tragen: Legendär ca. 3 %, Episch ca. 8 %.|Common about 53 %, rare 33 %, epic 13.5 %, legendary 0.5 % (heart, star or paw). Female or male 50 % each. Wishes change the chances; a chosen mark makes the pet legendary for sure. A pet can also carry dormant genes: legendary about 3 %, epic about 8 %.|Zwykłe ok. 53 %, rzadkie 33 %, epickie 13,5 %, legendarne 0,5 % (serce, gwiazda lub łapa). Samica lub samiec po 50 %. Życzenia zmieniają szanse, wybrany znak daje na pewno legendarne zwierzę. Zwierzę może też mieć uśpione geny: legendarny ok. 3 %, epicki ok. 8 %.|Звичайна прибл. 53 %, рідкісна 33 %, епічна 13,5 %, легендарна 0,5 % (серце, зірка або лапа). Самка чи самець по 50 %. Побажання змінюють шанси, обраний знак точно робить тварину легендарною. Тварина також може мати сплячі гени: легендарний прибл. 3 %, епічний прибл. 8 %.
+1 Tiermonat = 3 echte Tage. Baby ist ein Tier bis 10 Monate (30 Tage). Verkaufen geht ab dem 4. Tag.|1 pet month = 3 real days. A pet is a baby up to 10 months (30 days). Selling is possible from day 4.|1 miesiąc zwierzęcia = 3 prawdziwe dni. Zwierzę jest młode do 10 miesięcy (30 dni). Sprzedaż od 4. dnia.|1 місяць тварини = 3 справжні дні. До 10 місяців (30 днів) тварина ще малюк. Продавати можна з 4-го дня.
+Gehört das Tier jemand anderem, muss der Besitzer erst Ja sagen (3 Tage Zeit). Die Babys: Zuerst wählt der Besitzer der Mutter eins, dann der Besitzer des Vaters eins, der Rest bleibt bei der Mutter.|If the pet belongs to someone else, the owner must say yes first (within 3 days). The babies: first the mother's owner chooses one, then the father's owner, the rest stay with the mother.|Jeśli zwierzę należy do kogoś innego, właściciel musi się najpierw zgodzić (ma 3 dni). Młode: najpierw wybiera właściciel matki, potem właściciel ojca, reszta zostaje przy matce.|Якщо тварина належить комусь іншому, власник має спершу погодитися (є 3 дні). Малюки: спершу одного обирає власник матері, потім одного власник батька, решта залишається з матір'ю.
+Geht gerade nicht: ¤ (¤).|Not possible right now: ¤ (¤).|Teraz się nie da: ¤ (¤).|Зараз не можна: ¤ (¤).
+kann erst mit Fürsorge 10/10 Vater werden (jetzt ¤/10).|can only become a father with care 10/10 (now ¤/10).|może zostać ojcem dopiero przy opiece 10/10 (teraz ¤/10).|може стати батьком лише з доглядом 10/10 (зараз ¤/10).
+Das hat nicht geklappt (¤).|That didn't work (¤).|Nie udało się (¤).|Не вийшло (¤).
+Keine Fehlermeldungen. Alles gut!|No problem reports. All good!|Brak zgłoszeń. Wszystko dobrze!|Немає повідомлень про помилки. Усе добре!
+mehr|more|więcej|більше
+¤-Babys|¤ babies|młode: ¤|малюків: ¤
+¤ ¤-Babys|¤ ¤ babies|¤ młode: ¤|¤ малюків: ¤
+morgen wieder|again tomorrow|jutro znów|завтра знову
+fehlt noch|still missing|jeszcze brakuje|ще бракує
+¤ Diese Woche zusammen ¤|¤ Together this week: ¤|¤ Razem w tym tygodniu: ¤|¤ Цього тижня разом: ¤
+Diese Woche zusammen ¤|Together this week: ¤|Razem w tym tygodniu: ¤|Цього тижня разом: ¤
+streicheln|pet animals|głaskanie|гладіння
+füttern|feeding|karmienie|годування
+züchten|breeding|hodowla|розведення
+waschen|washing|mycie|миття
+spielen|playing|zabawa|ігри
+besuchen|visiting|odwiedziny|відвідування
+dich|you|ciebie|тебе
+an dich|to you|dla ciebie|для тебе
+¤ Kind|¤ child|¤ dziecko|¤ дитина
+¤ Kinder|¤ children|dzieci: ¤|дітей: ¤
+¤ Enkel|¤ grandchildren|wnuki: ¤|онуків: ¤
+bei ¤ Züchter|with ¤ breeder|u ¤ hodowcy|у ¤ заводчика
+bei ¤ Züchtern|with ¤ breeders|u ¤ hodowców|у ¤ заводчиків
+¤-Baby|¤ baby|młode (¤)|малюк (¤)
+Züchte ein ¤-Baby|Breed a ¤ baby|Wyhoduj młode (¤)|Виведи малюка (¤)
+Züchte ein ¤-Baby aus zwei Rassen|Breed a ¤ baby from two breeds|Wyhoduj młode (¤) z dwóch ras|Виведи малюка (¤) із двох порід
+Züchte ein ¤-Baby mit weißem Fell|Breed a ¤ baby with white fur|Wyhoduj młode (¤) z białym futrem|Виведи малюка (¤) з білим хутром
+Züchte ein ¤-Baby mit 2 oder mehr Farben|Breed a ¤ baby with 2 or more colors|Wyhoduj młode (¤) z 2 lub więcej kolorami|Виведи малюка (¤) із 2 або більше кольорами
+Züchte ein ¤-Baby mit der Stufe Selten oder besser|Breed a ¤ baby of rarity Rare or better|Wyhoduj młode (¤) o rzadkości „Rzadkie” lub lepszej|Виведи малюка (¤) рідкісності «Рідкісна» або вище
+¤-Baby aus zwei Rassen|¤ baby from two breeds|młode (¤) z dwóch ras|малюк (¤) із двох порід
+¤-Baby mit weißem Fell|¤ baby with white fur|młode (¤) z białym futrem|малюк (¤) з білим хутром
+¤-Baby mit 2 oder mehr Farben|¤ baby with 2 or more colors|młode (¤) z 2 lub więcej kolorami|малюк (¤) із 2 або більше кольорами
+¤-Baby mit der Stufe Selten oder besser|¤ baby of rarity Rare or better|młode (¤) o rzadkości „Rzadkie” lub lepszej|малюк (¤) рідкісності «Рідкісна» або вище
+Züchte ein Baby aus zwei Rassen|Breed a baby from two breeds|Wyhoduj młode z dwóch ras|Виведи малюка із двох порід
+Züchte ein Baby mit weißem Fell|Breed a baby with white fur|Wyhoduj młode z białym futrem|Виведи малюка з білим хутром
+Züchte ein Baby mit 2 oder mehr Farben|Breed a baby with 2 or more colors|Wyhoduj młode z 2 lub więcej kolorami|Виведи малюка із 2 або більше кольорами
+Züchte ein Baby mit der Stufe Selten oder besser|Breed a baby of rarity Rare or better|Wyhoduj młode o rzadkości „Rzadkie” lub lepszej|Виведи малюка рідкісності «Рідкісна» або вище
+bis zu ¤|up to ¤|do ¤|до ¤
+bis zu ¤ am Tag|up to ¤ per day|do ¤ dziennie|до ¤ на день
+¤ am Tag|¤ per day|¤ dziennie|¤ на день
+Gekauft von|Bought by|Kupione przez|Покупець:
+in der Tierhandlung|at the pet shop|w sklepie zoologicznym|у зоомагазині
+Mehr über ¤ ›|More about ¤ ›|Więcej: ¤ ›|Більше: ¤ ›
+Hamster (¤)|Hamsters (¤)|Chomiki (¤)|Хом'яки (¤)
+Kaninchen (¤)|Rabbits (¤)|Króliki (¤)|Кролики (¤)
+Hunde (¤)|Dogs (¤)|Psy (¤)|Собаки (¤)
+Katzen (¤)|Cats (¤)|Koty (¤)|Коти (¤)
+¤ Züchter|¤ [1:breeder/breeders]|¤ [1:hodowca/hodowców/hodowców]|¤ [1:заводчик/заводчики/заводчиків]
+und die|and the|i|і
+und|and|i|і
+Hundebaby|Puppy|Szczenięta|Цуценята
+Katzenbaby|Kitten|Kocięta|Кошенята
+Kaninchenbaby|Baby rabbit|Małe króliki|Кроленята
+Hamsterbaby|Baby hamster|Małe chomiki|Хом'ячата
+Hundebabys|Puppies|Szczenięta|Цуценята
+Katzenbabys|Kittens|Kocięta|Кошенята
+Kaninchenbabys|Baby rabbits|Małe króliki|Кроленята
+Hamsterbabys|Baby hamsters|Małe chomiki|Хом'ячата
+Katze ¤|Cat ¤|Kot ¤|Кіт ¤
+Hund ¤|Dog ¤|Pies ¤|Собака ¤
+Kaninchen ¤|Rabbit ¤|Królik ¤|Кролик ¤
+Hamster ¤|Hamster ¤|Chomik ¤|Хом'як ¤
+Tier ¤|Pet ¤|Zwierzę ¤|Тварина ¤
+Baby Katze|Kitten|Kociątko|Кошеня
+Baby Hund|Puppy|Szczeniak|Цуценя
+Baby Kaninchen|Baby rabbit|Króliczek|Кроленя
+Baby Hamster|Baby hamster|Chomiczek|Хом'яченя
+Neu: Sprachen.|New: languages.|Nowość: języki.|Нове: мови.
+Spiel jetzt auf Deutsch, English, Polski oder Українська. Tippe oben auf ⚙️ und wähle deine Sprache.|Play now in Deutsch, English, Polski or Українська. Tap ⚙️ at the top and choose your language.|Graj teraz w języku Deutsch, English, Polski lub Українська. Dotknij u góry ⚙️ i wybierz swój język.|Грай тепер мовами Deutsch, English, Polski або Українська. Торкнись угорі ⚙️ й обери свою мову.
+Futter, das vorbeifliegt, kostet ein Herz.|Food that gets past you costs one heart.|Karma, której nie złapiesz, kosztuje jedno serce.|Корм, який пролетів повз, коштує одне серце.
+Ein Schuh im Napf kostet auch ein Herz.|A shoe in the bowl costs one heart too.|But w misce też kosztuje jedno serce.|Черевик у мисці теж коштує одне серце.
+Eine Bombe im Napf beendet das Spiel sofort. Was du gefangen hast, behältst du.|A bomb in the bowl ends the game immediately. You keep what you've caught.|Bomba w misce od razu kończy grę. To, co złapiesz, zostaje twoje.|Бомба в мисці відразу завершує гру. Те, що зловиш, залишається твоїм.
+Fang alles Futter! Vorbei kostet ein Herz.|Catch all the food! A miss costs one heart.|Złap całą karmę! Pudło kosztuje serce.|Лови весь корм! Промах коштує серце.
+Futter fangen:|Catch the food:|Łap karmę:|Лови корм:
+Du hast 3 Herzen. Fliegt Futter vorbei oder landet ein Schuh im Napf, ist ein Herz weg. Eine Bombe im Napf beendet das Spiel sofort.|You have 3 hearts. If food gets past you or a shoe lands in the bowl, you lose one heart. A bomb in the bowl ends the game immediately.|Masz 3 serca. Gdy karma przeleci obok albo but wpadnie do miski, tracisz jedno serce. Bomba w misce od razu kończy grę.|У тебе 3 серця. Якщо корм пролетів повз або черевик потрапив у миску, одне серце зникає. Бомба в мисці відразу завершує гру.
+memory futter fangen hamster versteck herz bombe schuh|memory catch food hamster hideout heart bomb shoe|memory łap karmę chomik kryjówka serce bomba but|меморі лови корм хом'як схованка серце бомба черевик
+Finde die 8 Paare. Pass auf: Manche Tiere sehen fast gleich aus!|Find the 8 pairs. Watch out: some pets look almost the same!|Znajdź 8 par. Uwaga: niektóre zwierzęta wyglądają prawie tak samo!|Знайди 8 пар. Увага: деякі тварини майже однакові!
+Geschafft gibt es 3 Münzen. Mit höchstens 16 Versuchen sind es 5 Münzen.|You get 3 coins for finishing. With 16 tries or fewer it's 5 coins.|Za ukończenie są 3 monety. Przy najwyżej 16 próbach jest 5 monet.|За завершення – 3 монети. Якщо спроб не більше 16, то 5 монет.
+Paare ¤/8|Pairs ¤/8|Pary ¤/8|Пари ¤/8
+Bis zu 5 Futter|Up to 5 food|Do 5 karm|До 5 кормів
+Schaffst du 25 richtige in 30 Sekunden? Wisch das Futter zum richtigen Tier oder tippe das Tier an.|Can you get 25 right in 30 seconds? Swipe the food to the right pet or tap the pet.|Uda ci się 25 trafień w 30 sekund? Przesuń karmę do właściwego zwierzęcia albo dotknij zwierzęcia.|Зможеш 25 правильних за 30 секунд? Проведи корм до правильної тварини або торкнись тварини.
+25 richtige: 5 Futter|25 correct: 5 food|25 trafień: 5 karm|25 правильних: 5 кормів
+ab 10 richtigen: 3 Futter|from 10 correct: 3 food|od 10 trafień: 3 karmy|від 10 правильних: 3 корми
+weniger: 1 Futter|fewer: 1 food|mniej: 1 karma|менше: 1 корм
+Ein Fehler kostet einen Punkt. Die Tiere tauschen immer wieder die Plätze!|A mistake costs one point. The pets keep swapping places!|Błąd kosztuje jeden punkt. Zwierzęta ciągle zamieniają się miejscami!|Помилка коштує один бал. Тварини постійно міняються місцями!
+Schaffst du 25 richtige?|Can you get 25 right?|Uda ci się 25 trafień?|Зможеш 25 правильних?
+1, 3 oder 5 Futter|1, 3 or 5 food|1, 3 lub 5 karm|1, 3 або 5 кормів
+Tier-Memory:|Pet memory:|Memory ze zwierzętami:|Меморі з тваринами:
+8 Paare. Mit höchstens 16 Versuchen gibt es 5 🪙, sonst 3 🪙.|8 pairs. With 16 tries or fewer you get 5 🪙, otherwise 3 🪙.|8 par. Przy najwyżej 16 próbach jest 5 🪙, inaczej 3 🪙.|8 пар. Якщо спроб не більше 16, буде 5 🪙, інакше 3 🪙.
+Futter sortieren:|Sort the food:|Sortuj karmę:|Сортуй корм:
+25 richtige in 30 Sekunden geben 5 Futter, ab 10 richtigen gibt es 3, sonst 1.|25 correct in 30 seconds give 5 food, from 10 correct you get 3, otherwise 1.|25 trafień w 30 sekund daje 5 karm, od 10 trafień są 3, inaczej 1.|25 правильних за 30 секунд дають 5 кормів, від 10 правильних – 3, інакше 1.
++¤ Hundefutter|+¤ dog food|+¤ karma dla psa|+¤ корм для собак
++¤ Katzenfutter|+¤ cat food|+¤ karma dla kota|+¤ корм для котів
++¤ Kaninchenfutter|+¤ rabbit food|+¤ karma dla królika|+¤ корм для кроликів
++¤ Hamsterfutter|+¤ hamster food|+¤ karma dla chomika|+¤ корм для хом'яків
+🍼 Würfe|🍼 Litters|🍼 Mioty|🍼 Виводки
+🍼 Würfe: jetzt aussuchen|🍼 Litters: choose now|🍼 Mioty: wybierz teraz|🍼 Виводки: обирай зараз
+Jetzt aussuchen|Choose now|Wybierz teraz|Обери зараз
+Noch nicht aufgeteilt|Not shared out yet|Jeszcze niepodzielone|Ще не поділені
+⏳ ¤ wählt gerade ein Baby.|⏳ ¤ is choosing a baby.|⏳ ¤ wybiera teraz młode.|⏳ ¤ зараз обирає малюка.
+Zeit bis ¤ Uhr|Time until ¤|Czas do ¤|Час до ¤
+Du wählst zuerst, danach ¤.|You choose first, then ¤.|Najpierw wybierasz ty, potem ¤.|Спершу обираєш ти, потім ¤.
+Wurf mit ¤ von ¤. Du bist dran.|Litter with ¤ from ¤. It's your turn.|Miot z ¤ od ¤. Twoja kolej.|Виводок з ¤ від ¤. Твоя черга.
+Wurf mit ¤. ⏳ ¤ wählt zuerst, dann du.|Litter with ¤. ⏳ ¤ chooses first, then you.|Miot z ¤. ⏳ Najpierw wybiera ¤, potem ty.|Виводок з ¤. ⏳ Спершу обирає ¤, потім ти.
+Einen Moment, deine Wahl wird gespeichert.|One moment, your choice is being saved.|Chwileczkę, zapisujemy twój wybór.|Зачекай, твій вибір зберігається.
+Deine Wahl wird gespeichert …|Saving your choice …|Zapisujemy twój wybór …|Зберігаємо твій вибір …
+Keine Verbindung. Versuch es gleich noch einmal.|No connection. Try again in a moment.|Brak połączenia. Spróbuj ponownie za chwilę.|Немає зв'язку. Спробуй ще раз за мить.
+Gerade gibt es keinen Wurf zum Aufteilen.|There is no litter to share out right now.|Teraz nie ma miotu do podziału.|Зараз немає виводка для поділу.
+Wurf mit ¤ von ¤.|Litter with ¤ from ¤.|Miot z ¤ od ¤.|Виводок з ¤ від ¤.
+⚠️ Noch nicht bei dir angekommen. ¤ muss Pfotania einmal schließen und neu öffnen.|⚠️ Has not reached you yet. ¤ needs to close and reopen Pfotania once.|⚠️ Jeszcze do ciebie nie dotarł. ¤ musi raz zamknąć i ponownie otworzyć Pfotanię.|⚠️ Ще не надійшов до тебе. ¤ має один раз закрити й знову відкрити Pfotania.
+Im Stall zeigt der Knopf „🍼 Würfe“ alle Würfe, die noch aufgeteilt werden müssen. Dort kannst du auch aussuchen.|In the stable, the “🍼 Litters” button shows all litters that still need to be shared out. You can also choose there.|W stajni przycisk „🍼 Mioty” pokazuje wszystkie mioty, które trzeba jeszcze podzielić. Tam też możesz wybierać.|У стайні кнопка «🍼 Виводки» показує всі виводки, які ще треба поділити. Там також можна обирати.
+Hat dein Tier mehr Punkte ⭐, bekommst du so viele Münzen, wie es Punkte hat. Mit 60 Punkten sind es bei beiden 60 🪙.|If your pet has more points ⭐, you get as many coins as it has points. With 60 points, both pay 60 🪙.|Jeśli zwierzę ma więcej punktów ⭐, dostajesz tyle monet, ile ma punktów. Przy 60 punktach w obu przypadkach jest to 60 🪙.|Якщо тварина має більше очок ⭐, ти отримуєш стільки монет, скільки в неї очок. За 60 очок в обох випадках це 60 🪙.
+Einen Moment, der Kauf läuft noch.|One moment, the purchase is still in progress.|Chwileczkę, zakup jeszcze trwa.|Зачекай, покупка ще триває.
+Die Babys sind jetzt in deinem Stall.|The babies are now in your stable.|Młode są teraz w twojej stajni.|Малюки тепер у твоїй стайні.
+Schwein|Pig|Świnia|Свиня
+Pferd|Horse|Koń|Кінь
+Schweine|Pigs|Świnie|Свині
+Pferde|Horses|Konie|Коні
+Schweine (¤)|Pigs (¤)|Świnie (¤)|Свині (¤)
+Pferde (¤)|Horses (¤)|Konie (¤)|Коні (¤)
+Schwein ¤|Pig ¤|Świnia ¤|Свиня ¤
+Pferd ¤|Horse ¤|Koń ¤|Кінь ¤
+Baby Schwein|Piglet|Prosiaczek|Порося
+Baby Pferd|Foal|Źrebię|Лоша
+Schweinebaby|Piglet|Prosięta|Поросята
+Schweinebabys|Piglets|Prosięta|Поросята
+Pferdebaby|Foal|Źrebięta|Лошата
+Pferdebabys|Foals|Źrebięta|Лошата
+Schweinefutter|Pig food|Karma dla świni|Корм для свиней
+Pferdefutter|Horse food|Karma dla konia|Корм для коней
++¤ Schweinefutter|+¤ pig food|+¤ karma dla świni|+¤ корм для свиней
++¤ Pferdefutter|+¤ horse food|+¤ karma dla konia|+¤ корм для коней
+Wühlball|Rooting ball|Piłka do rycia|М'яч для риття
+Spielseil|Play rope|Lina do zabawy|Ігрова мотузка
+Sau|Sow|Locha|Свиноматка
+Stute|Mare|Klacz|Кобила
+Pekinese|Pekingese|Pekińczyk|Пекінес
+German Rex|German Rex|Rex niemiecki|Німецький рекс
+Heilige Birma|Birman|Kot birmański|Священна бірма
+Deutsches Edelschwein|German Large White|Niemiecka świnia wielka biała|Німецька велика біла свиня
+Deutsches Landschwein|German Landrace|Niemiecka świnia landrace|Німецький ландрас
+Schwäbisch-Hällisches Schwein|Swabian-Hall pig|Świnia szwabska|Швабсько-галльська свиня
+Araber|Arabian|Koń arabski|Арабський кінь
+Friese|Friesian|Koń fryzyjski|Фризький кінь
+Haflinger|Haflinger|Koń hafliński|Гафлінгер
+Shetlandpony|Shetland pony|Kuc szetlandzki|Шетландський поні
+rosa|pink|różowy|рожевий
+Rosa|Pink|Różowy|Рожевий
+Starterpaket: je 5× Futter für jede Tierart|Starter pack: 5× food for every kind of pet|Pakiet startowy: po 5× karmy dla każdego gatunku|Стартовий набір: по 5× корму для кожного виду тварин
+Jedes Tier braucht einen eigenen Futternapf (5 🪙) und ein eigenes Spielzeug (8 🪙): Spielmaus, Knochen, Weidenball, Laufrad, Wühlball oder Spielseil.|Every pet needs its own food bowl (5 🪙) and its own toy (8 🪙): toy mouse, bone, willow ball, running wheel, rooting ball or play rope.|Każde zwierzę potrzebuje własnej miski (5 🪙) i własnej zabawki (8 🪙): myszki, kości, piłki z wikliny, kołowrotka, piłki do rycia lub liny.|Кожній тварині потрібна власна миска (5 🪙) і власна іграшка (8 🪙): мишка, кістка, м'ячик із лози, бігове колесо, м'яч для риття або мотузка.
+1 Hunde-Baby|1 puppy|1 szczenię|1 цуценя
+1 Katzen-Baby|1 kitten|1 kocię|1 кошеня
+1 Kaninchen-Baby|1 baby rabbit|1 mały królik|1 кроленя
+1 Hamster-Baby|1 baby hamster|1 mały chomik|1 хом'яченя
+1 Schweine-Baby|1 piglet|1 prosię|1 порося
+1 Pferde-Baby|1 foal|1 źrebię|1 лоша
+Eingezogen bei|Moved in with|Nowy dom u:|Новий дім у:
+sucht gerade|is looking right now|szuka partnera|шукає пару
+Trächtig von|Pregnant by|W ciąży, tata:|Вагітна, тато:
+Neu: Schweine und Pferde!|New: pigs and horses!|Nowość: świnie i konie!|Новинка: свині та коні!
+Drei Schweinerassen und vier Pferderassen mit vielen Mischlingen. Du findest sie in der Tierhandlung.|Three pig breeds and four horse breeds with lots of mixes. You can find them in the pet shop.|Trzy rasy świń i cztery rasy koni oraz wiele mieszańców. Znajdziesz je w sklepie zoologicznym.|Три породи свиней і чотири породи коней та багато метисів. Знайдеш їх у зоомагазині.
+Drei neue Rassen:|Three new breeds:|Trzy nowe rasy:|Три нові породи:
+Pekinese, German Rex und Heilige Birma, dazu 52 neue Mischlinge.|Pekingese, German Rex and Birman, plus 52 new mixes.|Pekińczyk, rex niemiecki i kot birmański oraz 52 nowe mieszańce.|Пекінес, німецький рекс і священна бірма, а також 52 нові метиси.
+Alle 4 Stunden startet ein Rennen: um 0, 4, 8, 12, 16 und 20 Uhr. Alle angemeldeten Hunde laufen mit, los geht es ab ¤ Hunden. Nur der Sieger gewinnt: ¤ 🪙 und ¤ Rennpunkte. Rennpunkte und gute Fürsorge machen deinen Hund schneller, dazu kommt etwas Glück.|A race starts every 4 hours: at 0:00, 4:00, 8:00, 12:00, 16:00 and 20:00. All entered dogs run, it starts from ¤ dogs. Only the winner gets a prize: ¤ 🪙 and ¤ race points. Race points and good care make your dog faster, plus a bit of luck.|Wyścig rusza co 4 godziny: o 0:00, 4:00, 8:00, 12:00, 16:00 i 20:00. Biegną wszystkie zgłoszone psy, start od ¤ psów. Nagrodę dostaje tylko zwycięzca: ¤ 🪙 i ¤ punktów wyścigowych. Punkty wyścigowe i dobra opieka sprawiają, że pies biega szybciej, do tego trochę szczęścia.|Кожні 4 години стартують перегони: о 0:00, 4:00, 8:00, 12:00, 16:00 і 20:00. Біжать усі заявлені собаки, старт від ¤ собак. Приз отримує лише переможець: ¤ 🪙 і ¤ балів за перегони. Бали за перегони й добрий догляд роблять собаку швидшим, і ще трохи везіння.
+Alle 4 Stunden startet ein Rennen unter Züchtern: um 0, 4, 8, 12, 16 und 20 Uhr. Melde vorher einen Hund an. Alle angemeldeten Hunde laufen mit. Für Welpen gibt es ein eigenes Rennen.|A race between breeders starts every 4 hours: at 0:00, 4:00, 8:00, 12:00, 16:00 and 20:00. Enter a dog beforehand. All entered dogs run. Puppies have their own race.|Co 4 godziny rusza wyścig między hodowcami: o 0:00, 4:00, 8:00, 12:00, 16:00 i 20:00. Wcześniej zgłoś psa. Biegną wszystkie zgłoszone psy. Szczenięta mają własny wyścig.|Кожні 4 години стартують перегони між заводчиками: о 0:00, 4:00, 8:00, 12:00, 16:00 і 20:00. Заздалегідь заяви собаку. Біжать усі заявлені собаки. Для цуценят є окремі перегони.
+Zweimal am Tag gibt es eine Ausstellung je Tierart. Um 14 und um 22 Uhr wird entschieden. Bis dahin kannst du dich anmelden, dann vergibt das System die Plätze nach Pflege, Punkten und Zufall. Du darfst nur ein Tier anmelden. Ab 3 Teilnehmern: Platz 1: ¤ 🪙 und eine blaue Schleife, Platz 2: ¤ 🪙, Platz 3: ¤ 🪙. Bei weniger Teilnehmern gibt es ¤ 🪙 Trostpreis.|There is a show for every species twice a day. It is decided at 14:00 and at 22:00. You can enter until then, then the system assigns places by care, points and luck. You may enter only one pet. From 3 participants: 1st place: ¤ 🪙 and a blue ribbon, 2nd place: ¤ 🪙, 3rd place: ¤ 🪙. With fewer participants there is a ¤ 🪙 consolation prize.|Dwa razy dziennie jest wystawa dla każdego gatunku. Rozstrzygnięcie o 14:00 i o 22:00. Do tego czasu możesz się zgłosić, potem system przyznaje miejsca według opieki, punktów i szczęścia. Możesz zgłosić tylko jedno zwierzę. Od 3 uczestników: 1. miejsce: ¤ 🪙 i niebieska wstęga, 2. miejsce: ¤ 🪙, 3. miejsce: ¤ 🪙. Przy mniejszej liczbie jest nagroda pocieszenia ¤ 🪙.|Двічі на день є виставка для кожного виду. Рішення о 14:00 і о 22:00. До того часу можна заявити тварину, потім система розподіляє місця за доглядом, балами й везінням. Можна заявити лише одну тварину. Від 3 учасників: 1 місце: ¤ 🪙 і синя стрічка, 2 місце: ¤ 🪙, 3 місце: ¤ 🪙. Якщо учасників менше, є втішний приз ¤ 🪙.
+Zweimal am Tag gibt es eine Abstimmung je Tierart. Um 14 und um 22 Uhr wird entschieden. Bis dahin kannst du anmelden und abstimmen. Ausgewachsene Tiere (ab 7 Monaten) und Babys treten getrennt an. Du darfst hier nur ein Tier anmelden. Du hast drei Stimmen. Ab 3 Teilnehmern: Pokale in Gold, Silber und Bronze. Platz 1: ¤ 🪙, Platz 2: ¤ 🪙, Platz 3: ¤ 🪙. Bei weniger Teilnehmern gibt es ¤ 🪙 Trostpreis.|There is a vote for every species twice a day. It is decided at 14:00 and at 22:00. You can enter and vote until then. Adult pets (from 7 months) and babies compete separately. You may enter only one pet here. You have three votes. From 3 participants: cups in gold, silver and bronze. 1st place: ¤ 🪙, 2nd place: ¤ 🪙, 3rd place: ¤ 🪙. With fewer participants there is a ¤ 🪙 consolation prize.|Dwa razy dziennie jest głosowanie dla każdego gatunku. Rozstrzygnięcie o 14:00 i o 22:00. Do tego czasu możesz zgłaszać i głosować. Dorosłe zwierzęta (od 7 miesięcy) i młode startują osobno. Możesz tu zgłosić tylko jedno zwierzę. Masz trzy głosy. Od 3 uczestników: puchary złoty, srebrny i brązowy. 1. miejsce: ¤ 🪙, 2. miejsce: ¤ 🪙, 3. miejsce: ¤ 🪙. Przy mniejszej liczbie jest nagroda pocieszenia ¤ 🪙.|Двічі на день є голосування для кожного виду. Рішення о 14:00 і о 22:00. До того часу можна заявляти й голосувати. Дорослі тварини (від 7 місяців) і малюки змагаються окремо. Тут можна заявити лише одну тварину. У тебе три голоси. Від 3 учасників: золотий, срібний і бронзовий кубки. 1 місце: ¤ 🪙, 2 місце: ¤ 🪙, 3 місце: ¤ 🪙. Якщо учасників менше, є втішний приз ¤ 🪙.
+Männchen und Weibchen ab 7 Monaten, mit Fürsorge 10/10|Male and female from 7 months, with care 10/10|Samiec i samica od 7 miesięcy, z opieką 10/10|Самець і самка від 7 місяців, з доглядом 10/10
+Um 14 und um 22 Uhr beginnt ein neues Thema. Danach: ¤. Gewonnen wird mit den Stimmen der Züchter (je 10 Punkte), der Fürsorge (höchstens 10) und etwas Glück. Ab 3 Teilnehmern: ¤ 🪙, sonst ¤ 🪙.|A new topic starts at 14:00 and at 22:00. Next: ¤. Winning depends on breeders' votes (10 points each), care (up to 10) and a bit of luck. From 3 participants: ¤ 🪙, otherwise ¤ 🪙.|O 14:00 i o 22:00 zaczyna się nowy temat. Potem: ¤. O wygranej decydują głosy hodowców (po 10 punktów), opieka (najwyżej 10) i trochę szczęścia. Od 3 uczestników: ¤ 🪙, inaczej ¤ 🪙.|О 14:00 і о 22:00 починається нова тема. Далі: ¤. Перемогу визначають голоси заводчиків (по 10 балів), догляд (щонайбільше 10) і трохи везіння. Від 3 учасників: ¤ 🪙, інакше ¤ 🪙.
+Um 14 und um 22 Uhr beginnt ein neues Thema, zum Beispiel „gefleckte Tiere“. Es gibt die gleichen Preise.|A new topic starts at 14:00 and at 22:00, for example “spotted pets”. The prizes are the same.|O 14:00 i o 22:00 zaczyna się nowy temat, na przykład „zwierzęta w łaty”. Nagrody są takie same.|О 14:00 і о 22:00 починається нова тема, наприклад «плямисті тварини». Призи такі самі.
+Die Mutter macht 3 Spieltage Pause. Ein neuer Spieltag beginnt um 0:00 Uhr und zählt nur, wenn du das Spiel öffnest.|The mother rests for 3 game days. A new game day starts at midnight and only counts if you open the game.|Matka odpoczywa 3 dni gry. Nowy dzień gry zaczyna się o północy i liczy się tylko, gdy otworzysz grę.|Мати відпочиває 3 ігрові дні. Новий ігровий день починається о 0:00 і рахується, лише якщо ти відкриєш гру.
+Nach der Geburt macht die Mutter 3 Spieltage Pause.|After the birth the mother rests for 3 game days.|Po porodzie matka odpoczywa 3 dni gry.|Після пологів мати відпочиває 3 ігрові дні.
+1 Punkt, wenn du dein Tier zweimal am Tag fütterst. Dazwischen müssen mindestens 3 Stunden liegen.|1 point if you feed your pet twice a day. There must be at least 3 hours in between.|1 punkt, jeśli nakarmisz zwierzę dwa razy dziennie. Między posiłkami muszą minąć co najmniej 3 godziny.|1 бал, якщо нагодуєш тварину двічі на день. Між годуваннями має минути щонайменше 3 години.
+zweimal am Tag. Dazwischen müssen mindestens 3 Stunden liegen.|twice a day. There must be at least 3 hours in between.|dwa razy dziennie. Między posiłkami muszą minąć co najmniej 3 godziny.|двічі на день. Між годуваннями має минути щонайменше 3 години.
+mit 3 Stunden Pause dazwischen.|with a 3-hour break in between.|z 3 godzinami przerwy.|з перервою 3 години.
+ab 7 Monaten (21 Tage)|from 7 months (21 days)|od 7 miesięcy (21 dni)|з 7 місяців (21 день)
+Bis 7 Monate ist dein Tier ein Baby. Danach ist es erwachsen.|Up to 7 months your pet is a baby. After that it's an adult.|Do 7 miesięcy zwierzę jest młode. Potem jest dorosłe.|До 7 місяців тварина ще малюк. Потім вона доросла.
+7 Monate oder älter|7 months or older|7 miesięcy lub więcej|7 місяців або більше
+1 Tiermonat = 3 echte Tage. Baby ist ein Tier bis 7 Monate (21 Tage). Verkaufen geht ab dem 4. Tag.|1 pet month = 3 real days. A pet is a baby up to 7 months (21 days). Selling is possible from day 4.|1 miesiąc zwierzęcia = 3 prawdziwe dni. Zwierzę jest młode do 7 miesięcy (21 dni). Sprzedaż od 4. dnia.|1 місяць тварини = 3 справжні дні. До 7 місяців (21 день) тварина ще малюк. Продавати можна з 4-го дня.
+Du suchst den Partner selbst aus. Gehört er einem anderen Züchter, bekommt der eine Anfrage und muss innerhalb von 2 Tagen Ja sagen.|You choose the partner yourself. If it belongs to another breeder, they get a request and must say yes within 2 days.|Partnera wybierasz sam. Jeśli należy do innego hodowcy, dostaje on prośbę i musi zgodzić się w ciągu 2 dni.|Партнера обираєш ти. Якщо він належить іншому заводчику, той отримує запит і має погодитися протягом 2 днів.
+Gehört das Tier jemand anderem, muss der Besitzer erst Ja sagen (2 Tage Zeit). Die Babys: Zuerst wählt der Besitzer der Mutter eins, dann der Besitzer des Vaters eins, der Rest bleibt bei der Mutter.|If the pet belongs to someone else, the owner must say yes first (within 2 days). The babies: first the mother's owner chooses one, then the father's owner, the rest stay with the mother.|Jeśli zwierzę należy do kogoś innego, właściciel musi się najpierw zgodzić (ma 2 dni). Młode: najpierw wybiera właściciel matki, potem właściciel ojca, reszta zostaje przy matce.|Якщо тварина належить комусь іншому, власник має спершу погодитися (є 2 дні). Малюки: спершу одного обирає власник матері, потім одного власник батька, решта залишається з матір'ю.
+Zuerst sucht sich der Besitzer der Mutter ein Baby aus. Er hat 2 Tage Zeit.|First the mother's owner chooses a baby. They have 2 days.|Najpierw młode wybiera właściciel matki. Ma na to 2 dni.|Спершу малюка обирає власник матері. У нього 2 дні.
+Danach darf sich der Besitzer des Vaters eins aussuchen. Er hat auch 2 Tage Zeit.|Then the father's owner may choose one. They also have 2 days.|Potem jedno może wybrać właściciel ojca. Też ma 2 dni.|Потім одного може обрати власник батька. У нього теж 2 дні.
+5 Tage, 2 bis 4 Babys|5 days, 2 to 4 babies|5 dni, 2 do 4 młodych|5 днів, 2–4 малюки
+4 Tage, 2 bis 5 Babys|4 days, 2 to 5 babies|4 dni, 2 do 5 młodych|4 дні, 2–5 малюків
+2 Tage, 2 bis 6 Babys|2 days, 2 to 6 babies|2 dni, 2 do 6 młodych|2 дні, 2–6 малюків
+5 Tage, 2 bis 6 Babys|5 days, 2 to 6 babies|5 dni, 2 do 6 młodych|5 днів, 2–6 малюків
+7 Tage, 2 bis 3 Babys|7 days, 2 to 3 babies|7 dni, 2 do 3 młodych|7 днів, 2–3 малюки
+2 Tage|2 days|2 dni|2 дні
+4 Tage|4 days|4 dni|4 дні
+Beides gibt es zweimal am Tag für jede Tierart. Um 14 und um 22 Uhr wird entschieden. Von 22 bis 0 Uhr ist Pause. Du darfst je Turnier ein Tier anmelden.|Both take place twice a day for every species. They are decided at 14:00 and at 22:00. There is a break from 22:00 to 0:00. You may enter one pet per tournament.|Jedno i drugie jest dwa razy dziennie dla każdego gatunku. Rozstrzygnięcie o 14:00 i o 22:00. Od 22:00 do 0:00 jest przerwa. Do każdego turnieju możesz zgłosić jedno zwierzę.|Обидва двічі на день для кожного виду. Рішення о 14:00 і о 22:00. З 22:00 до 0:00 перерва. На кожен турнір можна заявити одну тварину.
+ist für die ¤-Ausstellung angemeldet. Um ¤ Uhr wird entschieden.|is entered in the ¤ show. The decision is at ¤:00.|zgłoszone do wystawy: ¤. Rozstrzygnięcie o ¤:00.|заявлено на виставку: ¤. Рішення о ¤:00.
+ist für die ¤-Abstimmung angemeldet. Um ¤ Uhr wird entschieden.|is entered in the ¤ vote. The decision is at ¤:00.|zgłoszone do głosowania: ¤. Rozstrzygnięcie o ¤:00.|заявлено на голосування: ¤. Рішення о ¤:00.
+ist für diese Runde angemeldet.|is entered for this round.|zgłoszone do tej rundy.|заявлено на цей раунд.
+¤ ist für die ¤-Ausstellung angemeldet. Um ¤ Uhr wird entschieden.|¤ is entered in the ¤ show. The decision is at ¤:00.|¤ zgłoszone do wystawy: ¤. Rozstrzygnięcie o ¤:00.|¤ заявлено на виставку: ¤. Рішення о ¤:00.
+¤ ist für die ¤-Abstimmung angemeldet. Um ¤ Uhr wird entschieden.|¤ is entered in the ¤ vote. The decision is at ¤:00.|¤ zgłoszone do głosowania: ¤. Rozstrzygnięcie o ¤:00.|¤ заявлено на голосування: ¤. Рішення о ¤:00.
+¤ ist für diese Runde angemeldet.|¤ is entered for this round.|¤ zgłoszone do tej rundy.|¤ заявлено на цей раунд.
+Noch keine Siegerehrung. Um 14 und um 22 Uhr wird entschieden, danach stehen hier die Plätze 1 bis 3.|No award ceremony yet. It is decided at 14:00 and at 22:00, then you'll find places 1 to 3 here.|Jeszcze bez dekoracji. Rozstrzygnięcie o 14:00 i o 22:00, potem zobaczysz tu miejsca 1–3.|Нагородження ще не було. Рішення о 14:00 і о 22:00, потім тут будуть місця 1–3.
+¤Bald gibt es das nächste Turnier. ¤|¤The next tournament is coming soon. ¤|¤Wkrótce następny turniej. ¤|¤Незабаром наступний турнір. ¤
+Bald gibt es das nächste Turnier.|The next tournament is coming soon.|Wkrótce następny turniej.|Незабаром наступний турнір.
+Nächste Entscheidung um ¤ Uhr|Next decision at ¤:00|Następne rozstrzygnięcie o ¤:00|Наступне рішення о ¤:00
+ab ¤ Uhr|from ¤:00|od ¤:00|з ¤:00
+alle 4 Stunden|every 4 hours|co 4 godziny|кожні 4 години
+zweimal am Tag neu|new twice a day|nowe dwa razy dziennie|нова двічі на день
+Jetzt: ¤|Now: ¤|Teraz: ¤|Зараз: ¤
+Karottenernte|Carrot harvest|Zbiór marchewek|Збір моркви
+Karottenernte:|Carrot harvest:|Zbiór marchewek:|Збір моркви:
+🥕 Ernte|🥕 Harvest|🥕 Zbiór|🥕 Збір
+Karotten: ¤|Carrots: ¤|Marchewki: ¤|Морква: ¤
+Reif:|Ripe:|Dojrzała:|Стигла:
+schnell nach oben wischen. Gibt 1 Punkt.|swipe up quickly. Gives 1 point.|szybko przesuń w górę. Daje 1 punkt.|швидко проведи вгору. Дає 1 бал.
+Noch klein:|Still small:|Jeszcze mała:|Ще мала:
+stehen lassen, sonst ist 1 Punkt weg.|leave it, or you lose 1 point.|zostaw ją, inaczej tracisz 1 punkt.|не чіпай, інакше втратиш 1 бал.
+Maulwurf:|Mole:|Kret:|Кріт:
+nicht wischen, sonst ist ein Herz weg.|don't swipe, or you lose a heart.|nie przesuwaj, inaczej tracisz serce.|не проводь, інакше втратиш серце.
+Karotten schnell nach oben wischen!|Swipe the carrots up quickly!|Szybko przesuwaj marchewki w górę!|Швидко проводь моркву вгору!
+Gezogen!|Pulled!|Wyciągnięta!|Є!
+Die war noch nicht reif|That one wasn't ripe yet|Ta jeszcze nie była dojrzała|Ця ще не достигла
+Vorsicht, ein Maulwurf!|Careful, a mole!|Uwaga, kret!|Обережно, кріт!
+Nicht tippen, schnell nach oben wischen!|Don't tap, swipe up quickly!|Nie dotykaj, szybko przesuń w górę!|Не натискай, швидко проведи вгору!
+Es gibt 5 Spiele. Du findest sie oben im Stall. Jedes geht einmal am Tag.|There are 5 games. You'll find them at the top of the barn. Each can be played once a day.|Jest 5 gier. Znajdziesz je u góry zagrody. W każdą zagrasz raz dziennie.|Є 5 ігор. Вони вгорі на фермі. У кожну можна грати раз на день.
+Zieh reife Karotten mit schnellem Wischen nach oben aus dem Beet. Lass kleine stehen, sonst ist ein Punkt weg. Wischst du beim Maulwurf, ist eins von 3 Herzen weg. 10 Karotten geben 1 Futter, 18 geben 2 und 25 geben 3.|Pull ripe carrots out of the bed with a quick swipe up. Leave small ones, or you lose a point. If you swipe on the mole, you lose one of 3 hearts. 10 carrots give 1 food, 18 give 2 and 25 give 3.|Wyciągaj dojrzałe marchewki z grządki szybkim ruchem w górę. Małe zostaw, inaczej tracisz punkt. Jeśli przesuniesz na krecie, tracisz jedno z 3 serc. 10 marchewek daje 1 karmę, 18 daje 2, a 25 daje 3.|Витягуй стиглу моркву з грядки швидким рухом угору. Малу не чіпай, інакше втратиш бал. Якщо проведеш на кроті, втратиш одне з 3 сердець. 10 морквин дають 1 корм, 18 дають 2, а 25 дають 3.
+1 Futter|1 food|1 karma|1 корм
+2 Futter|2 food|2 karmy|2 корми
+3 Futter|3 food|3 karmy|3 корми
+Neu: Karottenernte!|New: Carrot harvest!|Nowość: zbiór marchewek!|Новинка: збір моркви!
+Ein neues Minispiel. Zieh reife Karotten aus dem Beet und pass auf den Maulwurf auf. Du findest es oben im Stall unter „Minispiele“.|A new mini-game. Pull ripe carrots out of the bed and watch out for the mole. You'll find it at the top of the barn under “Mini-games”.|Nowa minigra. Wyciągaj dojrzałe marchewki z grządki i uważaj na kreta. Znajdziesz ją u góry zagrody w „Minigry”.|Нова мінігра. Витягуй стиглу моркву з грядки й стережися крота. Вона вгорі на фермі в розділі «Мініігри».
+Alles geht schneller:|Everything is faster:|Wszystko idzie szybciej:|Усе відбувається швидше:
+Ausstellung, Abstimmung und Tagesthema gibt es zweimal am Tag. Um 14 und um 22 Uhr wird entschieden. Das Hunderennen startet alle 4 Stunden.|Show, vote and topic of the day now take place twice a day. They are decided at 14:00 and at 22:00. The dog race starts every 4 hours.|Wystawa, głosowanie i temat dnia są dwa razy dziennie. Rozstrzygnięcie o 14:00 i o 22:00. Wyścig psów rusza co 4 godziny.|Виставка, голосування й тема дня тепер двічі на день. Рішення о 14:00 і о 22:00. Собачі перегони стартують кожні 4 години.
+Babys kommen früher.|Babies arrive sooner.|Młode rodzą się szybciej.|Малюки з'являються раніше.
+Die Mütter sind kürzer trächtig und ruhen danach nur 3 Spieltage. Babys sind schon mit 21 Tagen erwachsen.|Mothers are pregnant for a shorter time and then rest for only 3 game days. Babies are grown up after just 21 days.|Matki są krócej w ciąży i potem odpoczywają tylko 3 dni gry. Młode są dorosłe już po 21 dniach.|Матері вагітні коротше й потім відпочивають лише 3 ігрові дні. Малюки дорослішають уже за 21 день.
+Neu: Minispiele!|New: mini-games!|Nowość: minigry!|Новинка: мініігри!
+Mein Zuhause|My home|Mój dom|Мій дім
+Bau dein eigenes Haus|Build your own house|Zbuduj własny dom|Збудуй власний дім
+Bau dein eigenes Haus mit Garten.|Build your own house with a garden.|Zbuduj własny dom z ogrodem.|Збудуй власний дім із садом.
+Dafür brauchst du ein kostenloses Konto.|You need a free account for this.|Potrzebujesz do tego darmowego konta.|Для цього потрібен безкоштовний акаунт.
+Dein Zuhause|Your home|Twój dom|Твій дім
+Haus mit Garten|House with garden|Dom z ogrodem|Дім із садом
+Vorschau|Preview|Podgląd|Перегляд
+Bauen|Build|Buduj|Будувати
+Deko|Decor|Ozdoby|Декор
+Tiere|Pets|Zwierzęta|Тварини
+Stufe ¤ von ¤|Level ¤ of ¤|Poziom ¤ z ¤|Рівень ¤ з ¤
+Bauplatz|Building site|Plac budowy|Ділянка
+Kleines Haus|Small house|Mały dom|Маленький дім
+Ein Dach über dem Kopf.|A roof over your head.|Dach nad głową.|Дах над головою.
+Großes Haus|Big house|Duży dom|Великий дім
+Zwei Stockwerke mit Fensterläden.|Two floors with shutters.|Dwa piętra z okiennicami.|Два поверхи з віконницями.
+Traumhaus|Dream house|Wymarzony dom|Дім мрії
+Mit Turm, Balkon und Kletterrosen.|With a tower, balcony and climbing roses.|Z wieżą, balkonem i pnącymi różami.|З вежею, балконом і виткими трояндами.
+Holzzaun|Wooden fence|Drewniany płot|Дерев'яний паркан
+Ein einfacher brauner Zaun.|A simple brown fence.|Prosty brązowy płot.|Простий коричневий паркан.
+Weißer Zaun|White fence|Biały płot|Білий паркан
+Frisch gestrichen.|Freshly painted.|Świeżo malowany.|Щойно пофарбований.
+Steinmauer|Stone wall|Kamienny mur|Кам'яний мур
+Mit grüner Hecke.|With a green hedge.|Z zielonym żywopłotem.|Із зеленим живоплотом.
+Blumenbeete|Flower beds|Rabaty kwiatowe|Клумби
+Bunte Blumen vor dem Haus.|Colourful flowers in front of the house.|Kolorowe kwiaty przed domem.|Барвисті квіти перед домом.
+Blumen am Zaun|Flowers by the fence|Kwiaty przy płocie|Квіти біля паркану
+Eine ganze Reihe am Zaun entlang.|A whole row along the fence.|Cały rząd wzdłuż płotu.|Цілий ряд уздовж паркану.
+Gartenweg|Garden path|Ścieżka w ogrodzie|Садова доріжка
+Mit großen Trittsteinen.|With big stepping stones.|Z dużymi kamieniami.|З великим камінням.
+Gemüsegarten|Vegetable garden|Warzywnik|Город
+Karotten, Salat und Kürbisse.|Carrots, lettuce and pumpkins.|Marchewki, sałata i dynie.|Морква, салат і гарбузи.
+Apfelbaum|Apple tree|Jabłoń|Яблуня
+Ein großer Baum mit roten Äpfeln.|A big tree with red apples.|Duże drzewo z czerwonymi jabłkami.|Велике дерево з червоними яблуками.
+Teich|Pond|Staw|Ставок
+Mit Schilf und Seerosen.|With reeds and water lilies.|Z trzciną i liliami wodnymi.|З очеретом і лататтям.
+Gartenlaube|Garden gazebo|Altana|Альтанка
+Ein schattiger Platz.|A shady spot.|Miejsce w cieniu.|Затишне місце в тіні.
+Pfoten-Fußmatte|Paw doormat|Wycieraczka z łapkami|Килимок із лапками
+Liegt vor der Haustür.|Lies in front of the door.|Leży przed drzwiami.|Лежить перед дверима.
+Türkranz|Door wreath|Wianek na drzwi|Вінок на двері
+Ein Kranz aus Blättern und Beeren.|A wreath of leaves and berries.|Wianek z liści i jagód.|Вінок із листя та ягід.
+Blumenkästen|Flower boxes|Skrzynki z kwiatami|Ящики з квітами
+Blühende Kästen unter den Fenstern.|Blooming boxes under the windows.|Kwitnące skrzynki pod oknami.|Квітучі ящики під вікнами.
+Briefkasten|Mailbox|Skrzynka na listy|Поштова скринька
+Blau mit roter Fahne.|Blue with a red flag.|Niebieska z czerwoną chorągiewką.|Синя з червоним прапорцем.
+Gartenzwerg|Garden gnome|Krasnal ogrodowy|Садовий гном
+Mit roter Mütze und weißem Bart.|With a red hat and a white beard.|W czerwonej czapce i z białą brodą.|У червоній шапці та з білою бородою.
+Wandlampen|Wall lamps|Lampy ścienne|Настінні лампи
+Zwei Lampen neben der Haustür.|Two lamps beside the front door.|Dwie lampy przy drzwiach.|Дві лампи біля дверей.
+Vogelhaus|Birdhouse|Domek dla ptaków|Шпаківня
+Ein Häuschen für die Vögel im Garten.|A little house for the birds in the garden.|Domek dla ptaków w ogrodzie.|Будиночок для птахів у саду.
+Gartenlaterne|Garden lantern|Latarnia ogrodowa|Садовий ліхтар
+Leuchtet am Weg.|Lights up the path.|Świeci przy ścieżce.|Світить біля доріжки.
+Gartenbank|Garden bench|Ławka ogrodowa|Садова лавка
+Ein Platz in der Sonne.|A place in the sun.|Miejsce w słońcu.|Місце на сонечку.
+Windrad|Pinwheel|Wiatraczek|Вітрячок
+Bunte Flügel auf einem Stab.|Colourful blades on a stick.|Kolorowe skrzydełka na patyku.|Барвисті крильця на паличці.
+Wegleuchten|Path lights|Lampki przy ścieżce|Ліхтарики вздовж доріжки
+Kleine Lichter am Gartenweg.|Small lights along the garden path.|Małe światełka przy ścieżce.|Маленькі вогники вздовж доріжки.
+Hundehütte|Doghouse|Buda dla psa|Собача будка
+Mit Pfote über dem Eingang.|With a paw above the entrance.|Z łapką nad wejściem.|З лапкою над входом.
+Reifenschaukel|Tire swing|Huśtawka z opony|Гойдалка з шини
+Hängt am Apfelbaum.|Hangs from the apple tree.|Wisi na jabłoni.|Висить на яблуні.
+Vogelscheuche|Scarecrow|Strach na wróble|Опудало
+Passt auf das Gemüse auf.|Watches over the vegetables.|Pilnuje warzyw.|Стереже овочі.
+Vogeltränke|Bird bath|Poidełko dla ptaków|Напувалка для птахів
+Aus Stein, mit frischem Wasser.|Made of stone, with fresh water.|Z kamienia, ze świeżą wodą.|З каменю, зі свіжою водою.
+Rosenbogen|Rose arch|Łuk z róż|Арка з троянд
+Steht über dem Gartentor.|Stands over the garden gate.|Stoi nad furtką.|Стоїть над хвірткою.
+Lichterkette|String lights|Girlanda świetlna|Гірлянда
+Bunte Lichter am Dach.|Colourful lights on the roof.|Kolorowe światełka na dachu.|Барвисті вогники на даху.
+Wetterhahn|Weathercock|Kogucik na dachu|Флюгер-півник
+Sitzt ganz oben auf dem Dach.|Sits at the very top of the roof.|Siedzi na samym szczycie dachu.|Сидить на самій верхівці даху.
+Teich-Springbrunnen|Pond fountain|Fontanna w stawie|Фонтан у ставку
+Wasser plätschert im Teich.|Water splashes in the pond.|Woda pluska w stawie.|Вода плюскоче у ставку.
+Dach in Rot|Red roof|Czerwony dach|Червоний дах
+Dach in Blau|Blue roof|Niebieski dach|Синій дах
+Dach in Grün|Green roof|Zielony dach|Зелений дах
+Dach in Anthrazit|Anthracite roof|Antracytowy dach|Антрацитовий дах
+Haustür in Braun|Brown front door|Brązowe drzwi|Коричневі двері
+Haustür in Rot|Red front door|Czerwone drzwi|Червоні двері
+Haustür in Türkis|Turquoise front door|Turkusowe drzwi|Бірюзові двері
+Haustür in Gelb|Yellow front door|Żółte drzwi|Жовті двері
+Neue Farbe|New colour|Nowy kolor|Новий колір
+Neue Farbe. Du kannst danach jederzeit wechseln.|New colour. You can switch at any time afterwards.|Nowy kolor. Potem możesz zmieniać w każdej chwili.|Новий колір. Потім можна змінювати будь-коли.
+Ausgewählt|Selected|Wybrane|Вибрано
+Antippen zum Wechseln|Tap to switch|Dotknij, by zmienić|Торкнись, щоб змінити
+Antippen zum Wegstellen|Tap to put away|Dotknij, by schować|Торкнись, щоб прибрати
+Antippen zum Hinstellen|Tap to put out|Dotknij, by postawić|Торкнись, щоб поставити
+steht|placed|stoi|стоїть
+weg|put away|schowane|прибрано
+Bauzeit: ¤|Building time: ¤|Czas budowy: ¤|Час будівництва: ¤
+¤ Std. ¤ Min.|¤ hr ¤ min|¤ godz. ¤ min|¤ год ¤ хв
+¤ Min.|¤ min|¤ min|¤ хв
+noch ¤ Min.|¤ min left|jeszcze ¤ min|ще ¤ хв
+noch ¤ Std. ¤ Min.|¤ hr ¤ min left|jeszcze ¤ godz. ¤ min|ще ¤ год ¤ хв
+noch 1 Tag|1 day left|jeszcze 1 dzień|ще 1 день
+gleich fertig|almost done|zaraz gotowe|ось-ось готово
+Wird gerade gebaut|Being built right now|Trwa budowa|Зараз будується
+Höchste Stufe|Highest level|Najwyższy poziom|Найвищий рівень
+Steht in deinem Garten|Is in your garden|Stoi w twoim ogrodzie|Стоїть у твоєму саду
+Erst ein Haus bauen|Build a house first|Najpierw zbuduj dom|Спершу збудуй дім
+Braucht: ¤|Needs: ¤|Wymaga: ¤|Потрібно: ¤
+Ab Stufe ¤|From level ¤|Od poziomu ¤|Від рівня ¤
+Ab Haus-Stufe ¤|From house level ¤|Od poziomu domu ¤|Від рівня дому ¤
+Das bekommst du ab Stufe ¤ bei „Mein Zuhause“ im Stall.|You get this from level ¤ in “My home” in the barn.|Dostaniesz to od poziomu ¤ w „Mój dom” w zagrodzie.|Це буде доступно з рівня ¤ у розділі «Мій дім» на фермі.
+Erst muss fertig werden: ¤|Has to be finished first: ¤|Najpierw musi być gotowe: ¤|Спершу треба добудувати: ¤
+Kostet ¤ 🪙, dir fehlen ¤|Costs ¤ 🪙, you need ¤ more|Kosztuje ¤ 🪙, brakuje ci ¤|Коштує ¤ 🪙, тобі бракує ¤
+Bauen für ¤ 🪙|Build for ¤ 🪙|Zbuduj za ¤ 🪙|Збудувати за ¤ 🪙
+Kaufen für ¤ 🪙|Buy for ¤ 🪙|Kup za ¤ 🪙|Купити за ¤ 🪙
+Einen Moment …|One moment …|Chwileczkę …|Хвилинку …
+Zurück zur Liste|Back to the list|Wróć do listy|Назад до списку
+So sehen es andere Züchter|How other breeders see it|Tak widzą to inni hodowcy|Так це бачать інші заводчики
+So steht es auf deinem Profil. Andere können nur schauen, nichts ändern.|This is how it looks on your profile. Others can only look, not change anything.|Tak wygląda to na twoim profilu. Inni mogą tylko oglądać, nic nie zmienią.|Так це виглядає у твоєму профілі. Інші можуть лише дивитися, нічого не змінюючи.
+Zuhause ansehen|View home|Zobacz dom|Подивитися дім
+Baut gerade: ¤|Now building: ¤|Teraz buduje: ¤|Зараз будує: ¤
+Hier wurde noch nichts gebaut.|Nothing has been built here yet.|Tu jeszcze nic nie zbudowano.|Тут ще нічого не збудовано.
+Fertig gebaut!|Finished building!|Budowa skończona!|Збудовано!
+Fertig gebaut: ¤|Finished building: ¤|Zbudowano: ¤|Збудовано: ¤
+Neu im Laden:|New in the shop:|Nowości w sklepie:|Нове в крамниці:
+Die Baustelle ist eröffnet!|Building has started!|Budowa rozpoczęta!|Будівництво почалося!
+Du baust schon etwas.|You are already building something.|Już coś budujesz.|Ти вже щось будуєш.
+Das hat nicht geklappt. Prüfe dein Internet.|That didn't work. Check your internet.|Nie udało się. Sprawdź internet.|Не вийшло. Перевір інтернет.
+¤ gehört dir!|¤ is yours!|¤ – to już twoje!|¤ – тепер твоє!
+Für welches Tier?|For which pet?|Dla którego zwierzęcia?|Для якої тварини?
+Dafür brauchst du erst ein Tier.|You need a pet first.|Najpierw potrzebujesz zwierzęcia.|Спершу потрібна тварина.
+Namensschild für ein Tier|Name plate for one pet|Tabliczka dla jednego zwierzęcia|Табличка для однієї тварини
+Rahmen für ein Tier|Frame for one pet|Ramka dla jednego zwierzęcia|Рамка для однієї тварини
+Schmuck für ein Tier|Jewellery for one pet|Ozdoba dla jednego zwierzęcia|Прикраса для однієї тварини
+Hintergrund für ein Tier|Background for one pet|Tło dla jednego zwierzęcia|Тло для однієї тварини
+Holzbrett|Wooden board|Drewniana deska|Дерев'яна дошка
+Gärtner-Halstuch|Gardener's scarf|Chustka ogrodnika|Хустинка садівника
+Halsband mit Apfel|Collar with apple|Obroża z jabłkiem|Нашийник з яблуком
+Rosenkette|Rose necklace|Naszyjnik z róż|Намисто з троянд
+Vorgarten|Front garden|Ogródek przed domem|Садок перед домом
+Am Teich|By the pond|Nad stawem|Біля ставка
+Vor dem Traumhaus|In front of the dream house|Przed wymarzonym domem|Перед домом мрії
+Oben im Stall findest du „Mein Zuhause“. Dort baust du dir mit Münzen ein Haus mit Garten.|You'll find “My home” at the top of the barn. There you use coins to build a house with a garden.|U góry zagrody znajdziesz „Mój dom”. Tam za monety zbudujesz dom z ogrodem.|Угорі на фермі є «Мій дім». Там ти за монети будуєш дім із садом.
+Es wird immer nur ein Teil gleichzeitig gebaut. Du bezahlst, wenn der Bau anfängt.|Only one part is built at a time. You pay when building starts.|Naraz buduje się tylko jedną rzecz. Płacisz, gdy zaczyna się budowa.|Водночас будується лише одна частина. Платиш, коли починається будівництво.
+Jedes fertige Teil ist eine Stufe. Es gibt 13 Stufen.|Every finished part is one level. There are 13 levels.|Każda gotowa rzecz to jeden poziom. Jest 13 poziomów.|Кожна готова частина – це один рівень. Усього 13 рівнів.
+Mit jeder Stufe kommt Neues in den Laden.|Each level brings new things to the shop.|Z każdym poziomem w sklepie pojawiają się nowości.|З кожним рівнем у крамниці з'являється нове.
+¤ 🪙, ¤ Min.|¤ 🪙, ¤ min|¤ 🪙, ¤ min|¤ 🪙, ¤ хв
+¤ 🪙, ¤ Std.|¤ 🪙, ¤ hr|¤ 🪙, ¤ godz.|¤ 🪙, ¤ год
+¤ 🪙, ¤ Std. ¤ Min.|¤ 🪙, ¤ hr ¤ min|¤ 🪙, ¤ godz. ¤ min|¤ 🪙, ¤ год ¤ хв
+¤ 🪙, 1 Tag|¤ 🪙, 1 day|¤ 🪙, 1 dzień|¤ 🪙, 1 день
+Schöner machen|Make it prettier|Upiększanie|Зробити гарніше
+Farben für Dach und Haustür|Colours for roof and front door|Kolory dachu i drzwi|Кольори для даху та дверей
+Sachen für deine Tiere|Things for your pets|Rzeczy dla zwierząt|Речі для твоїх тварин
+¤ bis ¤ 🪙|¤ to ¤ 🪙|¤ do ¤ 🪙|від ¤ до ¤ 🪙
+Deko, Farben und Tiersachen sind sofort da. Sachen für Tiere gelten immer für ein Tier.|Decor, colours and pet items arrive at once. Pet items are always for one pet.|Ozdoby, kolory i rzeczy dla zwierząt są od razu. Rzeczy dla zwierząt są zawsze dla jednego zwierzęcia.|Декор, кольори й речі для тварин з'являються одразу. Кожна річ – лише для однієї тварини.
+Andere Züchter sehen dein Zuhause auf deinem Profil. Ändern kannst nur du es.|Other breeders see your home on your profile. Only you can change it.|Inni hodowcy widzą twój dom na twoim profilu. Zmieniać możesz go tylko ty.|Інші заводчики бачать твій дім у профілі. Змінювати його можеш лише ти.
+ab ¤ 🪙 oder ab ¤ 🍪|from ¤ 🪙 or from ¤ 🍪|od ¤ 🪙 lub od ¤ 🍪|від ¤ 🪙 або від ¤ 🍪
+Die anderen Sachen für Münzen schaltest du mit „Mein Zuhause“ frei. Es gilt immer für das eine Tier und geht beim Verkauf mit.|You unlock the other coin items with “My home”. Each item is for that one pet and goes with it when you sell it.|Pozostałe rzeczy za monety odblokujesz w „Mój dom”. Każda rzecz jest dla tego jednego zwierzęcia i przechodzi z nim przy sprzedaży.|Інші речі за монети відкриваєш у розділі «Мій дім». Річ належить лише цій тварині й переходить разом із нею під час продажу.
+Dein Großes Haus ist fertig.|Your big house is finished.|Twój duży dom jest gotowy.|Твій великий дім готовий.
+Dein Traumhaus ist fertig.|Your dream house is finished.|Twój wymarzony dom jest gotowy.|Твій дім мрії готовий.
+Dein Weißer Zaun ist fertig.|Your white fence is finished.|Twój biały płot jest gotowy.|Твій білий паркан готовий.
+Deine Steinmauer ist fertig.|Your stone wall is finished.|Twój kamienny mur jest gotowy.|Твій кам'яний мур готовий.
+Die Blumen am Zaun sind fertig.|The flowers by the fence are finished.|Kwiaty przy płocie są gotowe.|Квіти біля паркану готові.
+Dein Gemüsegarten ist fertig.|Your vegetable garden is finished.|Twój warzywnik jest gotowy.|Твій город готовий.
+Dein Apfelbaum ist fertig.|Your apple tree is finished.|Twoja jabłoń jest gotowa.|Твоя яблуня готова.
+Dein Teich ist fertig.|Your pond is finished.|Twój staw jest gotowy.|Твій ставок готовий.
+Deine Gartenlaube ist fertig.|Your garden gazebo is finished.|Twoja altana jest gotowa.|Твоя альтанка готова.
+Dauert ein Bau 1 Stunde oder länger, bekommst du eine Mitteilung, wenn er fertig ist. Dafür müssen Mitteilungen eingeschaltet sein.|If building takes 1 hour or longer, you get a notification when it is finished. Notifications must be switched on for this.|Jeśli budowa trwa godzinę lub dłużej, dostaniesz powiadomienie, gdy się skończy. Powiadomienia muszą być włączone.|Якщо будівництво триває годину або довше, ти отримаєш сповіщення, коли все буде готово. Для цього сповіщення мають бути ввімкнені.
+Neu: Mein Zuhause!|New: My home!|Nowość: Mój dom!|Новинка: Мій дім!
+Bau dir mit Münzen ein Haus mit Garten. Mit jeder Stufe gibt es neue Deko und neue Sachen für deine Tiere. Du findest es oben im Stall.|Use coins to build yourself a house with a garden. Each level brings new decor and new things for your pets. You'll find it at the top of the barn.|Zbuduj za monety dom z ogrodem. Z każdym poziomem pojawiają się nowe ozdoby i nowe rzeczy dla zwierząt. Znajdziesz to u góry zagrody.|Збудуй за монети дім із садом. З кожним рівнем з'являється новий декор і нові речі для твоїх тварин. Шукай угорі на фермі.
