@@ -126,6 +126,32 @@ service cloud.firestore {
       allow create: if chef();
       allow read, delete: if an() && (resource.data.to == request.auth.uid || chef());
     }
+    // Mein Zuhause: lesen darf jeder Mitspieler, aendern nur der Besitzer. Bauteile gehen nur einzeln, der Reihe nach und erst nach der Bauzeit hoch
+    match /haus/{uid} {
+      function neu() { return request.resource.data; }
+      function alt() { return resource.data; }
+      function teile() { return ['haus', 'zaun', 'blumen', 'weg', 'gem', 'baum', 'teich', 'laube']; }
+      function stufe(b) { return b.haus + b.zaun + b.blumen + b.weg + b.gem + b.baum + b.teich + b.laube; }
+      // Bauzeit in Minuten und ab welcher Stufe (gleiche Zahlen wie in haus.js)
+      function minuten() { return {'haus': [5, 480, 1440], 'zaun': [10, 60, 240], 'blumen': [15, 90], 'weg': [30], 'gem': [120], 'baum': [180], 'teich': [360], 'laube': [720]}; }
+      function ab() { return {'haus': [0, 5, 9], 'zaun': [1, 3, 7], 'blumen': [1, 4], 'weg': [2], 'gem': [3], 'baum': [4], 'teich': [6], 'laube': [8]}; }
+      function schoen() { return neu().d is list && neu().d.size() <= 19
+        && neu().d.hasOnly(['matte', 'kranz', 'kasten', 'brief', 'zwerg', 'lampe', 'vogel', 'laterne', 'bank', 'windrad', 'leuchten', 'huette', 'schaukel', 'scheuche', 'traenke', 'bogen', 'kette', 'hahn', 'font'])
+        && neu().f.keys().hasOnly(['dach', 'tuer']) && neu().f.dach in [0, 1, 2, 3] && neu().f.tuer in [0, 1, 2, 3]; }
+      function beginnt() { return alt().bk == '' && neu().b == alt().b && neu().bk in teile() && neu().bt == request.time
+        && alt().b[neu().bk] < ab()[neu().bk].size() && stufe(alt().b) >= ab()[neu().bk][alt().b[neu().bk]]; }
+      function fertig() { return alt().bk != '' && neu().bk == '' && neu().bt == alt().bt
+        && neu().b.diff(alt().b).affectedKeys().hasOnly([alt().bk]) && neu().b[alt().bk] == alt().b[alt().bk] + 1
+        && request.time >= alt().bt + duration.value(minuten()[alt().bk][alt().b[alt().bk]], 'm'); }
+      function nurSchoen() { return neu().b == alt().b && neu().bk == alt().bk && neu().bt == alt().bt; }
+      allow read: if drin();
+      allow create: if frei() && konto() && request.auth.uid == uid && neu().keys().hasOnly(['b', 'bk', 'bt', 'd', 'f'])
+        && neu().b == {'haus': 0, 'zaun': 0, 'blumen': 0, 'weg': 0, 'gem': 0, 'baum': 0, 'teich': 0, 'laube': 0}
+        && neu().bk == 'haus' && neu().bt == request.time && neu().d == [] && neu().f == {'dach': 0, 'tuer': 0};
+      allow update: if frei() && konto() && request.auth.uid == uid && neu().keys().hasOnly(['b', 'bk', 'bt', 'd', 'f']) && schoen()
+        && (beginnt() || fertig() || nurSchoen());
+      allow delete: if (an() && request.auth.uid == uid) || chef();
+    }
     // Vorschlaege: jeder darf schreiben, lesen nur der Betreiber (und man selbst)
     match /ideas/{id} {
       allow create: if frei()
