@@ -2579,4 +2579,11 @@
 "Nicht tippen, schnell nach oben wischen!":"Nie dotykaj, szybko przesuń w górę!",
 "Es gibt 5 Spiele. Du findest sie oben im Stall. Jedes geht einmal am Tag.":"Jest 5 gier. Znajdziesz je u góry zagrody. W każdą zagrasz raz dziennie.",
 "Zieh reife Karotten mit schnellem Wischen nach oben aus dem Beet. Lass kleine stehen, sonst ist ein Punkt weg. Wischst du beim Maulwurf, ist eins von 3 Herzen weg. 10 Karotten geben 1 Futter, 18 geben 2 und 25 geben 3.":"Wyciągaj dojrzałe marchewki z grządki szybkim ruchem w górę. Małe zostaw, inaczej tracisz punkt. Jeśli przesuniesz na krecie, tracisz jedno z 3 serc. 10 marchewek daje 1 karmę, 18 daje 2, a 25 daje 3.",
-"3 Futter":"3 karmy"});
+"3 Futter":"3 karmy",
+"Neu: Karottenernte!":"Nowość: zbiór marchewek!",
+"Ein neues Minispiel. Zieh reife Karotten aus dem Beet und pass auf den Maulwurf auf. Du findest es oben im Stall unter „Minispiele“.":"Nowa minigra. Wyciągaj dojrzałe marchewki z grządki i uważaj na kreta. Znajdziesz ją u góry zagrody w „Minigry”.",
+"Alles geht schneller:":"Wszystko idzie szybciej:",
+"Ausstellung, Abstimmung und Tagesthema gibt es zweimal am Tag. Um 14 und um 22 Uhr wird entschieden. Das Hunderennen startet alle 4 Stunden.":"Wystawa, głosowanie i temat dnia są dwa razy dziennie. Rozstrzygnięcie o 14:00 i o 22:00. Wyścig psów rusza co 4 godziny.",
+"Babys kommen früher.":"Młode rodzą się szybciej.",
+"Die Mütter sind kürzer trächtig und ruhen danach nur 3 Spieltage. Babys sind schon mit 21 Tagen erwachsen.":"Matki są krócej w ciąży i potem odpoczywają tylko 3 dni gry. Młode są dorosłe już po 21 dniach.",
+"Neu: Minispiele!":"Nowość: minigry!"});

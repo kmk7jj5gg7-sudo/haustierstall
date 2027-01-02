@@ -2579,4 +2579,11 @@
 "Nicht tippen, schnell nach oben wischen!":"Don't tap, swipe up quickly!",
 "Es gibt 5 Spiele. Du findest sie oben im Stall. Jedes geht einmal am Tag.":"There are 5 games. You'll find them at the top of the barn. Each can be played once a day.",
 "Zieh reife Karotten mit schnellem Wischen nach oben aus dem Beet. Lass kleine stehen, sonst ist ein Punkt weg. Wischst du beim Maulwurf, ist eins von 3 Herzen weg. 10 Karotten geben 1 Futter, 18 geben 2 und 25 geben 3.":"Pull ripe carrots out of the bed with a quick swipe up. Leave small ones, or you lose a point. If you swipe on the mole, you lose one of 3 hearts. 10 carrots give 1 food, 18 give 2 and 25 give 3.",
-"3 Futter":"3 food"});
+"3 Futter":"3 food",
+"Neu: Karottenernte!":"New: Carrot harvest!",
+"Ein neues Minispiel. Zieh reife Karotten aus dem Beet und pass auf den Maulwurf auf. Du findest es oben im Stall unter „Minispiele“.":"A new mini-game. Pull ripe carrots out of the bed and watch out for the mole. You'll find it at the top of the barn under “Mini-games”.",
+"Alles geht schneller:":"Everything is faster:",
+"Ausstellung, Abstimmung und Tagesthema gibt es zweimal am Tag. Um 14 und um 22 Uhr wird entschieden. Das Hunderennen startet alle 4 Stunden.":"Show, vote and topic of the day now take place twice a day. They are decided at 14:00 and at 22:00. The dog race starts every 4 hours.",
+"Babys kommen früher.":"Babies arrive sooner.",
+"Die Mütter sind kürzer trächtig und ruhen danach nur 3 Spieltage. Babys sind schon mit 21 Tagen erwachsen.":"Mothers are pregnant for a shorter time and then rest for only 3 game days. Babies are grown up after just 21 days.",
+"Neu: Minispiele!":"New: mini-games!"});

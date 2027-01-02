@@ -2579,4 +2579,11 @@
 "Nicht tippen, schnell nach oben wischen!":"Не натискай, швидко проведи вгору!",
 "Es gibt 5 Spiele. Du findest sie oben im Stall. Jedes geht einmal am Tag.":"Є 5 ігор. Вони вгорі на фермі. У кожну можна грати раз на день.",
 "Zieh reife Karotten mit schnellem Wischen nach oben aus dem Beet. Lass kleine stehen, sonst ist ein Punkt weg. Wischst du beim Maulwurf, ist eins von 3 Herzen weg. 10 Karotten geben 1 Futter, 18 geben 2 und 25 geben 3.":"Витягуй стиглу моркву з грядки швидким рухом угору. Малу не чіпай, інакше втратиш бал. Якщо проведеш на кроті, втратиш одне з 3 сердець. 10 морквин дають 1 корм, 18 дають 2, а 25 дають 3.",
-"3 Futter":"3 корми"});
+"3 Futter":"3 корми",
+"Neu: Karottenernte!":"Новинка: збір моркви!",
+"Ein neues Minispiel. Zieh reife Karotten aus dem Beet und pass auf den Maulwurf auf. Du findest es oben im Stall unter „Minispiele“.":"Нова мінігра. Витягуй стиглу моркву з грядки й стережися крота. Вона вгорі на фермі в розділі «Мініігри».",
+"Alles geht schneller:":"Усе відбувається швидше:",
+"Ausstellung, Abstimmung und Tagesthema gibt es zweimal am Tag. Um 14 und um 22 Uhr wird entschieden. Das Hunderennen startet alle 4 Stunden.":"Виставка, голосування й тема дня тепер двічі на день. Рішення о 14:00 і о 22:00. Собачі перегони стартують кожні 4 години.",
+"Babys kommen früher.":"Малюки з'являються раніше.",
+"Die Mütter sind kürzer trächtig und ruhen danach nur 3 Spieltage. Babys sind schon mit 21 Tagen erwachsen.":"Матері вагітні коротше й потім відпочивають лише 3 ігрові дні. Малюки дорослішають уже за 21 день.",
+"Neu: Minispiele!":"Новинка: мініігри!"});
