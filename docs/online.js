@@ -262,6 +262,32 @@
       };
     }
   };
+  // Mein Zuhause: haus/UID mit einzelnen Feldern, damit firestore.rules Bauzeit und Reihenfolge pruefen kann
+  window.hausDb = (function () {
+    var ref = function (u) { return fs.doc('haus/' + u); }, ich = function () { return ref(auth.currentUser.uid); }, zeit = firebase.firestore.FieldValue.serverTimestamp;
+    var les = function (s) { var d = s.exists && s.data(); return d ? { b: d.b || {}, bk: d.bk || '', bt: d.bt && d.bt.toMillis ? d.bt.toMillis() : 0, d: d.d || [], f: d.f || {} } : null; };
+    return {
+      lies: function (u) { return ref(u).get().then(les); },
+      start: function (k) {
+        return fs.runTransaction(function (t) {
+          return t.get(ich()).then(function (s) {
+            if (!s.exists) { if (k !== 'haus') throw new Error('fehlt'); t.set(ich(), { b: { haus: 0, zaun: 0, blumen: 0, weg: 0, gem: 0, baum: 0, teich: 0, laube: 0 }, bk: k, bt: zeit(), d: [], f: { dach: 0, tuer: 0 } }); return; }
+            if (s.data().bk) throw new Error('baut');
+            t.update(ich(), { bk: k, bt: zeit() });
+          });
+        });
+      },
+      fertig: function (k) {
+        return fs.runTransaction(function (t) {
+          return t.get(ich()).then(function (s) {
+            var x = les(s); if (!x || x.bk !== k) return x;
+            x.b[k] = (x.b[k] || 0) + 1; x.bk = ''; t.update(ich(), { b: x.b, bk: '' }); return x;
+          });
+        });
+      },
+      deko: function (d, f) { return window.gesperrt ? Promise.resolve() : ich().update({ d: d, f: f }); }
+    };
+  })();
   // Eigene aeltere Angebote ohne Empfaenger-Feld ergaenzen
   var nach = {};
   function nachtragen(q) {

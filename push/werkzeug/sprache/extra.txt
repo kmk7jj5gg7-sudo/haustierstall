@@ -365,3 +365,157 @@ Ausstellung, Abstimmung und Tagesthema gibt es zweimal am Tag. Um 14 und um 22 U
 Babys kommen früher.|Babies arrive sooner.|Młode rodzą się szybciej.|Малюки з'являються раніше.
 Die Mütter sind kürzer trächtig und ruhen danach nur 3 Spieltage. Babys sind schon mit 21 Tagen erwachsen.|Mothers are pregnant for a shorter time and then rest for only 3 game days. Babies are grown up after just 21 days.|Matki są krócej w ciąży i potem odpoczywają tylko 3 dni gry. Młode są dorosłe już po 21 dniach.|Матері вагітні коротше й потім відпочивають лише 3 ігрові дні. Малюки дорослішають уже за 21 день.
 Neu: Minispiele!|New: mini-games!|Nowość: minigry!|Новинка: мініігри!
+Mein Zuhause|My home|Mój dom|Мій дім
+Bau dein eigenes Haus|Build your own house|Zbuduj własny dom|Збудуй власний дім
+Bau dein eigenes Haus mit Garten.|Build your own house with a garden.|Zbuduj własny dom z ogrodem.|Збудуй власний дім із садом.
+Dafür brauchst du ein kostenloses Konto.|You need a free account for this.|Potrzebujesz do tego darmowego konta.|Для цього потрібен безкоштовний акаунт.
+Dein Zuhause|Your home|Twój dom|Твій дім
+Haus mit Garten|House with garden|Dom z ogrodem|Дім із садом
+Vorschau|Preview|Podgląd|Перегляд
+Bauen|Build|Buduj|Будувати
+Deko|Decor|Ozdoby|Декор
+Tiere|Pets|Zwierzęta|Тварини
+Stufe ¤ von ¤|Level ¤ of ¤|Poziom ¤ z ¤|Рівень ¤ з ¤
+Bauplatz|Building site|Plac budowy|Ділянка
+Kleines Haus|Small house|Mały dom|Маленький дім
+Ein Dach über dem Kopf.|A roof over your head.|Dach nad głową.|Дах над головою.
+Großes Haus|Big house|Duży dom|Великий дім
+Zwei Stockwerke mit Fensterläden.|Two floors with shutters.|Dwa piętra z okiennicami.|Два поверхи з віконницями.
+Traumhaus|Dream house|Wymarzony dom|Дім мрії
+Mit Turm, Balkon und Kletterrosen.|With a tower, balcony and climbing roses.|Z wieżą, balkonem i pnącymi różami.|З вежею, балконом і виткими трояндами.
+Holzzaun|Wooden fence|Drewniany płot|Дерев'яний паркан
+Ein einfacher brauner Zaun.|A simple brown fence.|Prosty brązowy płot.|Простий коричневий паркан.
+Weißer Zaun|White fence|Biały płot|Білий паркан
+Frisch gestrichen.|Freshly painted.|Świeżo malowany.|Щойно пофарбований.
+Steinmauer|Stone wall|Kamienny mur|Кам'яний мур
+Mit grüner Hecke.|With a green hedge.|Z zielonym żywopłotem.|Із зеленим живоплотом.
+Blumenbeete|Flower beds|Rabaty kwiatowe|Клумби
+Bunte Blumen vor dem Haus.|Colourful flowers in front of the house.|Kolorowe kwiaty przed domem.|Барвисті квіти перед домом.
+Blumen am Zaun|Flowers by the fence|Kwiaty przy płocie|Квіти біля паркану
+Eine ganze Reihe am Zaun entlang.|A whole row along the fence.|Cały rząd wzdłuż płotu.|Цілий ряд уздовж паркану.
+Gartenweg|Garden path|Ścieżka w ogrodzie|Садова доріжка
+Mit großen Trittsteinen.|With big stepping stones.|Z dużymi kamieniami.|З великим камінням.
+Gemüsegarten|Vegetable garden|Warzywnik|Город
+Karotten, Salat und Kürbisse.|Carrots, lettuce and pumpkins.|Marchewki, sałata i dynie.|Морква, салат і гарбузи.
+Apfelbaum|Apple tree|Jabłoń|Яблуня
+Ein großer Baum mit roten Äpfeln.|A big tree with red apples.|Duże drzewo z czerwonymi jabłkami.|Велике дерево з червоними яблуками.
+Teich|Pond|Staw|Ставок
+Mit Schilf und Seerosen.|With reeds and water lilies.|Z trzciną i liliami wodnymi.|З очеретом і лататтям.
+Gartenlaube|Garden gazebo|Altana|Альтанка
+Ein schattiger Platz.|A shady spot.|Miejsce w cieniu.|Затишне місце в тіні.
+Pfoten-Fußmatte|Paw doormat|Wycieraczka z łapkami|Килимок із лапками
+Liegt vor der Haustür.|Lies in front of the door.|Leży przed drzwiami.|Лежить перед дверима.
+Türkranz|Door wreath|Wianek na drzwi|Вінок на двері
+Ein Kranz aus Blättern und Beeren.|A wreath of leaves and berries.|Wianek z liści i jagód.|Вінок із листя та ягід.
+Blumenkästen|Flower boxes|Skrzynki z kwiatami|Ящики з квітами
+Blühende Kästen unter den Fenstern.|Blooming boxes under the windows.|Kwitnące skrzynki pod oknami.|Квітучі ящики під вікнами.
+Briefkasten|Mailbox|Skrzynka na listy|Поштова скринька
+Blau mit roter Fahne.|Blue with a red flag.|Niebieska z czerwoną chorągiewką.|Синя з червоним прапорцем.
+Gartenzwerg|Garden gnome|Krasnal ogrodowy|Садовий гном
+Mit roter Mütze und weißem Bart.|With a red hat and a white beard.|W czerwonej czapce i z białą brodą.|У червоній шапці та з білою бородою.
+Wandlampen|Wall lamps|Lampy ścienne|Настінні лампи
+Zwei Lampen neben der Haustür.|Two lamps beside the front door.|Dwie lampy przy drzwiach.|Дві лампи біля дверей.
+Vogelhaus|Birdhouse|Domek dla ptaków|Шпаківня
+Ein Häuschen für die Vögel im Garten.|A little house for the birds in the garden.|Domek dla ptaków w ogrodzie.|Будиночок для птахів у саду.
+Gartenlaterne|Garden lantern|Latarnia ogrodowa|Садовий ліхтар
+Leuchtet am Weg.|Lights up the path.|Świeci przy ścieżce.|Світить біля доріжки.
+Gartenbank|Garden bench|Ławka ogrodowa|Садова лавка
+Ein Platz in der Sonne.|A place in the sun.|Miejsce w słońcu.|Місце на сонечку.
+Windrad|Pinwheel|Wiatraczek|Вітрячок
+Bunte Flügel auf einem Stab.|Colourful blades on a stick.|Kolorowe skrzydełka na patyku.|Барвисті крильця на паличці.
+Wegleuchten|Path lights|Lampki przy ścieżce|Ліхтарики вздовж доріжки
+Kleine Lichter am Gartenweg.|Small lights along the garden path.|Małe światełka przy ścieżce.|Маленькі вогники вздовж доріжки.
+Hundehütte|Doghouse|Buda dla psa|Собача будка
+Mit Pfote über dem Eingang.|With a paw above the entrance.|Z łapką nad wejściem.|З лапкою над входом.
+Reifenschaukel|Tire swing|Huśtawka z opony|Гойдалка з шини
+Hängt am Apfelbaum.|Hangs from the apple tree.|Wisi na jabłoni.|Висить на яблуні.
+Vogelscheuche|Scarecrow|Strach na wróble|Опудало
+Passt auf das Gemüse auf.|Watches over the vegetables.|Pilnuje warzyw.|Стереже овочі.
+Vogeltränke|Bird bath|Poidełko dla ptaków|Напувалка для птахів
+Aus Stein, mit frischem Wasser.|Made of stone, with fresh water.|Z kamienia, ze świeżą wodą.|З каменю, зі свіжою водою.
+Rosenbogen|Rose arch|Łuk z róż|Арка з троянд
+Steht über dem Gartentor.|Stands over the garden gate.|Stoi nad furtką.|Стоїть над хвірткою.
+Lichterkette|String lights|Girlanda świetlna|Гірлянда
+Bunte Lichter am Dach.|Colourful lights on the roof.|Kolorowe światełka na dachu.|Барвисті вогники на даху.
+Wetterhahn|Weathercock|Kogucik na dachu|Флюгер-півник
+Sitzt ganz oben auf dem Dach.|Sits at the very top of the roof.|Siedzi na samym szczycie dachu.|Сидить на самій верхівці даху.
+Teich-Springbrunnen|Pond fountain|Fontanna w stawie|Фонтан у ставку
+Wasser plätschert im Teich.|Water splashes in the pond.|Woda pluska w stawie.|Вода плюскоче у ставку.
+Dach in Rot|Red roof|Czerwony dach|Червоний дах
+Dach in Blau|Blue roof|Niebieski dach|Синій дах
+Dach in Grün|Green roof|Zielony dach|Зелений дах
+Dach in Anthrazit|Anthracite roof|Antracytowy dach|Антрацитовий дах
+Haustür in Braun|Brown front door|Brązowe drzwi|Коричневі двері
+Haustür in Rot|Red front door|Czerwone drzwi|Червоні двері
+Haustür in Türkis|Turquoise front door|Turkusowe drzwi|Бірюзові двері
+Haustür in Gelb|Yellow front door|Żółte drzwi|Жовті двері
+Neue Farbe|New colour|Nowy kolor|Новий колір
+Neue Farbe. Du kannst danach jederzeit wechseln.|New colour. You can switch at any time afterwards.|Nowy kolor. Potem możesz zmieniać w każdej chwili.|Новий колір. Потім можна змінювати будь-коли.
+Ausgewählt|Selected|Wybrane|Вибрано
+Antippen zum Wechseln|Tap to switch|Dotknij, by zmienić|Торкнись, щоб змінити
+Antippen zum Wegstellen|Tap to put away|Dotknij, by schować|Торкнись, щоб прибрати
+Antippen zum Hinstellen|Tap to put out|Dotknij, by postawić|Торкнись, щоб поставити
+steht|placed|stoi|стоїть
+weg|put away|schowane|прибрано
+Bauzeit: ¤|Building time: ¤|Czas budowy: ¤|Час будівництва: ¤
+¤ Std. ¤ Min.|¤ hr ¤ min|¤ godz. ¤ min|¤ год ¤ хв
+¤ Min.|¤ min|¤ min|¤ хв
+noch ¤ Min.|¤ min left|jeszcze ¤ min|ще ¤ хв
+noch ¤ Std. ¤ Min.|¤ hr ¤ min left|jeszcze ¤ godz. ¤ min|ще ¤ год ¤ хв
+noch 1 Tag|1 day left|jeszcze 1 dzień|ще 1 день
+gleich fertig|almost done|zaraz gotowe|ось-ось готово
+Wird gerade gebaut|Being built right now|Trwa budowa|Зараз будується
+Höchste Stufe|Highest level|Najwyższy poziom|Найвищий рівень
+Steht in deinem Garten|Is in your garden|Stoi w twoim ogrodzie|Стоїть у твоєму саду
+Erst ein Haus bauen|Build a house first|Najpierw zbuduj dom|Спершу збудуй дім
+Braucht: ¤|Needs: ¤|Wymaga: ¤|Потрібно: ¤
+Ab Stufe ¤|From level ¤|Od poziomu ¤|Від рівня ¤
+Ab Haus-Stufe ¤|From house level ¤|Od poziomu domu ¤|Від рівня дому ¤
+Das bekommst du ab Stufe ¤ bei „Mein Zuhause“ im Stall.|You get this from level ¤ in “My home” in the barn.|Dostaniesz to od poziomu ¤ w „Mój dom” w zagrodzie.|Це буде доступно з рівня ¤ у розділі «Мій дім» на фермі.
+Erst muss fertig werden: ¤|Has to be finished first: ¤|Najpierw musi być gotowe: ¤|Спершу треба добудувати: ¤
+Kostet ¤ 🪙, dir fehlen ¤|Costs ¤ 🪙, you need ¤ more|Kosztuje ¤ 🪙, brakuje ci ¤|Коштує ¤ 🪙, тобі бракує ¤
+Bauen für ¤ 🪙|Build for ¤ 🪙|Zbuduj za ¤ 🪙|Збудувати за ¤ 🪙
+Kaufen für ¤ 🪙|Buy for ¤ 🪙|Kup za ¤ 🪙|Купити за ¤ 🪙
+Einen Moment …|One moment …|Chwileczkę …|Хвилинку …
+Zurück zur Liste|Back to the list|Wróć do listy|Назад до списку
+So sehen es andere Züchter|How other breeders see it|Tak widzą to inni hodowcy|Так це бачать інші заводчики
+So steht es auf deinem Profil. Andere können nur schauen, nichts ändern.|This is how it looks on your profile. Others can only look, not change anything.|Tak wygląda to na twoim profilu. Inni mogą tylko oglądać, nic nie zmienią.|Так це виглядає у твоєму профілі. Інші можуть лише дивитися, нічого не змінюючи.
+Zuhause ansehen|View home|Zobacz dom|Подивитися дім
+Baut gerade: ¤|Now building: ¤|Teraz buduje: ¤|Зараз будує: ¤
+Hier wurde noch nichts gebaut.|Nothing has been built here yet.|Tu jeszcze nic nie zbudowano.|Тут ще нічого не збудовано.
+Fertig gebaut!|Finished building!|Budowa skończona!|Збудовано!
+Fertig gebaut: ¤|Finished building: ¤|Zbudowano: ¤|Збудовано: ¤
+Neu im Laden:|New in the shop:|Nowości w sklepie:|Нове в крамниці:
+Die Baustelle ist eröffnet!|Building has started!|Budowa rozpoczęta!|Будівництво почалося!
+Du baust schon etwas.|You are already building something.|Już coś budujesz.|Ти вже щось будуєш.
+Das hat nicht geklappt. Prüfe dein Internet.|That didn't work. Check your internet.|Nie udało się. Sprawdź internet.|Не вийшло. Перевір інтернет.
+¤ gehört dir!|¤ is yours!|¤ – to już twoje!|¤ – тепер твоє!
+Für welches Tier?|For which pet?|Dla którego zwierzęcia?|Для якої тварини?
+Dafür brauchst du erst ein Tier.|You need a pet first.|Najpierw potrzebujesz zwierzęcia.|Спершу потрібна тварина.
+Namensschild für ein Tier|Name plate for one pet|Tabliczka dla jednego zwierzęcia|Табличка для однієї тварини
+Rahmen für ein Tier|Frame for one pet|Ramka dla jednego zwierzęcia|Рамка для однієї тварини
+Schmuck für ein Tier|Jewellery for one pet|Ozdoba dla jednego zwierzęcia|Прикраса для однієї тварини
+Hintergrund für ein Tier|Background for one pet|Tło dla jednego zwierzęcia|Тло для однієї тварини
+Holzbrett|Wooden board|Drewniana deska|Дерев'яна дошка
+Gärtner-Halstuch|Gardener's scarf|Chustka ogrodnika|Хустинка садівника
+Halsband mit Apfel|Collar with apple|Obroża z jabłkiem|Нашийник з яблуком
+Rosenkette|Rose necklace|Naszyjnik z róż|Намисто з троянд
+Vorgarten|Front garden|Ogródek przed domem|Садок перед домом
+Am Teich|By the pond|Nad stawem|Біля ставка
+Vor dem Traumhaus|In front of the dream house|Przed wymarzonym domem|Перед домом мрії
+Oben im Stall findest du „Mein Zuhause“. Dort baust du dir mit Münzen ein Haus mit Garten.|You'll find “My home” at the top of the barn. There you use coins to build a house with a garden.|U góry zagrody znajdziesz „Mój dom”. Tam za monety zbudujesz dom z ogrodem.|Угорі на фермі є «Мій дім». Там ти за монети будуєш дім із садом.
+Es wird immer nur ein Teil gleichzeitig gebaut. Du bezahlst, wenn der Bau anfängt.|Only one part is built at a time. You pay when building starts.|Naraz buduje się tylko jedną rzecz. Płacisz, gdy zaczyna się budowa.|Водночас будується лише одна частина. Платиш, коли починається будівництво.
+Jedes fertige Teil ist eine Stufe. Es gibt 13 Stufen.|Every finished part is one level. There are 13 levels.|Każda gotowa rzecz to jeden poziom. Jest 13 poziomów.|Кожна готова частина – це один рівень. Усього 13 рівнів.
+Mit jeder Stufe kommt Neues in den Laden.|Each level brings new things to the shop.|Z każdym poziomem w sklepie pojawiają się nowości.|З кожним рівнем у крамниці з'являється нове.
+¤ 🪙, ¤ Min.|¤ 🪙, ¤ min|¤ 🪙, ¤ min|¤ 🪙, ¤ хв
+¤ 🪙, ¤ Std.|¤ 🪙, ¤ hr|¤ 🪙, ¤ godz.|¤ 🪙, ¤ год
+¤ 🪙, ¤ Std. ¤ Min.|¤ 🪙, ¤ hr ¤ min|¤ 🪙, ¤ godz. ¤ min|¤ 🪙, ¤ год ¤ хв
+¤ 🪙, 1 Tag|¤ 🪙, 1 day|¤ 🪙, 1 dzień|¤ 🪙, 1 день
+Schöner machen|Make it prettier|Upiększanie|Зробити гарніше
+Farben für Dach und Haustür|Colours for roof and front door|Kolory dachu i drzwi|Кольори для даху та дверей
+Sachen für deine Tiere|Things for your pets|Rzeczy dla zwierząt|Речі для твоїх тварин
+¤ bis ¤ 🪙|¤ to ¤ 🪙|¤ do ¤ 🪙|від ¤ до ¤ 🪙
+Deko, Farben und Tiersachen sind sofort da. Sachen für Tiere gelten immer für ein Tier.|Decor, colours and pet items arrive at once. Pet items are always for one pet.|Ozdoby, kolory i rzeczy dla zwierząt są od razu. Rzeczy dla zwierząt są zawsze dla jednego zwierzęcia.|Декор, кольори й речі для тварин з'являються одразу. Кожна річ – лише для однієї тварини.
+Andere Züchter sehen dein Zuhause auf deinem Profil. Ändern kannst nur du es.|Other breeders see your home on your profile. Only you can change it.|Inni hodowcy widzą twój dom na twoim profilu. Zmieniać możesz go tylko ty.|Інші заводчики бачать твій дім у профілі. Змінювати його можеш лише ти.
+ab ¤ 🪙 oder ab ¤ 🍪|from ¤ 🪙 or from ¤ 🍪|od ¤ 🪙 lub od ¤ 🍪|від ¤ 🪙 або від ¤ 🍪
+Die anderen Sachen für Münzen schaltest du mit „Mein Zuhause“ frei. Es gilt immer für das eine Tier und geht beim Verkauf mit.|You unlock the other coin items with “My home”. Each item is for that one pet and goes with it when you sell it.|Pozostałe rzeczy za monety odblokujesz w „Mój dom”. Każda rzecz jest dla tego jednego zwierzęcia i przechodzi z nim przy sprzedaży.|Інші речі за монети відкриваєш у розділі «Мій дім». Річ належить лише цій тварині й переходить разом із нею під час продажу.
