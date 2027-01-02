@@ -226,6 +226,60 @@
   }
   var pack = function (o) { return { j: JSON.stringify(o) }; };
   var list = function (q) { return { docs: q.docs.map(wrap).filter(function (d) { return d.data() !== undefined; }) }; };
+  // Umbau fuer viele Spieler, Schritt 1 (2.1.2027): Das Handy merkt sich Zuechter und Turniere (IndexedDB) und holt nur, was seitdem
+  // geaendert wurde (Feld t = Serverzeit der letzten Aenderung). Einmal am Tag wird alles neu geholt, damit Geloeschtes verschwindet.
+  var MERK = /^(players|shows|entries|ballots)$/, TAGMS = 864e5, merkDb = null;
+  function lager() {
+    if (!merkDb) merkDb = new Promise(function (ok, nein) {
+      var r = indexedDB.open('pf-merk', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('d'); };
+      r.onsuccess = function () { ok(r.result); }; r.onerror = r.onblocked = function () { nein(r.error); };
+      setTimeout(function () { nein(new Error('zeit')); }, 3000);
+    });
+    return merkDb;
+  }
+  function merkLies(k) { return lager().then(function (d) { return new Promise(function (ok, nein) { var r = d.transaction('d').objectStore('d').get(k); r.onsuccess = function () { ok(r.result); }; r.onerror = function () { nein(r.error); }; }); }); }
+  function merkSchreib(k, v) { return lager().then(function (d) { d.transaction('d', 'readwrite').objectStore('d').put(v, k); }).catch(function () {}); }
+  window.merkWeg = function () { return lager().then(function (d) { d.transaction('d', 'readwrite').objectStore('d').clear(); }).catch(function () {}); };
+  var merkStand = {}; window.ABRUFE = 0; // gezaehlte Abrufe der vier grossen Listen seit dem Oeffnen
+  // liefert wie ein normales onSnapshot immer die ganze Sammlung
+  function gemerkt(name, ok, fail) {
+    var c = fs.collection(name), docs = {}, voll = 0, ms = function (t) { return t && t.toMillis ? t.toMillis() : 0; }, sp = 0, letzte = 0, fehler = 0;
+    var eins = function (id, d) { return wrap({ id: id, exists: true, ref: { parent: { id: name } }, data: function () { return d; } }); }, fertig = {};
+    var raus = function () {
+      var l = Object.keys(docs).map(function (id) { return fertig[id] || (fertig[id] = eins(id, docs[id])); }).filter(function (d) { return d.data() !== undefined; });
+      merkStand[name] = l; ok({ docs: l });
+    };
+    var setz = function (s) { var d = s.data(); docs[s.id] = { j: d.j, t: ms(d.t) }; delete fertig[s.id]; };
+    var sichern = function () { clearTimeout(sp); sp = setTimeout(function () { merkSchreib(name, { voll: voll, docs: docs }); }, 4000); };
+    var hoeren = function () {
+      var ab = 0, neu = true; Object.keys(docs).forEach(function (id) { if (docs[id].t > ab) ab = docs[id].t; });
+      letzte = Date.now();
+      c.where('t', '>', firebase.firestore.Timestamp.fromMillis(Math.max(0, ab - 60000))).onSnapshot({ includeMetadataChanges: true }, function (q) {
+        fehler = 0;
+        if (neu && q.metadata.fromCache) return; // noch nicht beim Server gewesen: nicht mit altem Stand rechnen
+        // beim ersten Mal alles nehmen: was schon vor der Bestaetigung da war, steht nicht mehr unter den Aenderungen
+        var neues = neu ? q.docs.map(function (d) { return { type: 'added', doc: d }; }) : q.docChanges();
+        window.ABRUFE += neues.length;
+        neues.forEach(function (x) {
+          if (x.type !== 'removed') { setz(x.doc); return; }
+          var id = x.doc.id; // geloescht, oder ein altes Spiel hat ohne Zeitfeld gespeichert
+          c.doc(id).get().then(function (s) { if (s.exists) setz(s); else { delete docs[id]; delete fertig[id]; } sichern(); raus(); }).catch(function () {});
+        });
+        var erst = neu; neu = false; if (!q.metadata.hasPendingWrites && (erst || neues.length)) sichern();
+        if (erst || neues.length) raus();
+      }, function (e) { if (++fehler > 3) return fail && fail(e); setTimeout(hoeren, 3000 * fehler); });
+    };
+    var alles = function () {
+      return c.get({ source: 'server' }).then(function (q) { window.ABRUFE += q.docs.length; docs = {}; fertig = {}; q.docs.forEach(setz); voll = Date.now(); sichern(); fehler = 0; hoeren(); })
+        .catch(function (e) { if (++fehler > 20) return fail && fail(e); setTimeout(alles, Math.min(30000, 250 * Math.pow(2, fehler))); });
+    };
+    merkLies(name).catch(function () { return null; }).then(function (m) {
+      var da = Date.now();
+      if (m && m.docs && m.voll <= da && da - m.voll < TAGMS) { docs = m.docs; voll = m.voll; hoeren(); } else alles();
+    });
+    return function () {};
+  }
   var spaeter = [];
   function nachladen() { spaeter.splice(0).forEach(function (los) { los(); }); }
   var db = {
@@ -237,7 +291,7 @@
           if (window.gesperrt) return Promise.resolve();
           if (zu()) return Promise.reject(new Error('gast'));
           if (/^laden\//.test(path)) return kaufen(path, function (t, x) { t.set(x, pack(o)); }).catch(function (e) { if (e && e.code === 'permission-denied') return r.set(pack(o)); throw e; });
-          return r.set(markt(path) ? Object.assign(pack(o), { an: empfaenger(o) }) : pack(o));
+          return r.set(markt(path) ? Object.assign(pack(o), { an: empfaenger(o) }) : MERK.test(path.split('/')[0]) ? Object.assign(pack(o), { t: firebase.firestore.FieldValue.serverTimestamp() }) : pack(o));
         },
         update: function (patch) {
           if (window.gesperrt) return Promise.resolve();
@@ -264,9 +318,9 @@
     collection: function (name) {
       var c = fs.collection(name);
       return {
-        get: function () { return c.get().then(list); },
+        get: function () { return merkStand[name] ? Promise.resolve({ docs: merkStand[name] }) : c.get().then(list); },
         onSnapshot: function (ok, fail) {
-          var los = function () { return c.onSnapshot(function (q) { if (name === 'market') nachtragen(q); ok(list(q)); }, fail); };
+          var los = function () { return MERK.test(name) ? gemerkt(name, ok, fail) : c.onSnapshot(function (q) { if (name === 'market') nachtragen(q); ok(list(q)); }, fail); };
           // Gaeste koennen Zuechter, Turniere und Angebote nicht oeffnen: erst mit Konto laden (spart Abrufe)
           if (window.GAST && /^(players|shows|entries|ballots|market)$/.test(name)) { spaeter.push(los); return function () {}; }
           return los();

@@ -41,6 +41,7 @@ try {
       s.upd = jetzt;
       daten = pack(daten, { ...stand, u: jetzt, s: JSON.stringify(s) });
     }
+    if (/^players\//.test(e.pfad)) daten = { ...daten, t: admin.firestore.FieldValue.serverTimestamp() }; // sonst merken die Handys die Aenderung nicht
     await db.doc(e.pfad).set(daten);
   }
   console.log('Zurueckgeholt:', ziele.length);

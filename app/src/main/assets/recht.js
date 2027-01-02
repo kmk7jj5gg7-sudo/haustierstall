@@ -102,6 +102,7 @@
         window.gesperrt = true; SYNC = false; info.textContent = 'Wird gelöscht …';
         return allesLoeschen().then(function () { return u.delete().catch(function (e) { if (!gast) throw e; return auth.signOut(); }); }).then(function () {
           try { ['hs1', 'hs_uid', 'hs_push_aus'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+          if (window.merkWeg) window.merkWeg();
           window.addEventListener('beforeunload', function () { try { localStorage.removeItem('hs1'); } catch (e) {} });
           location.reload();
         });
