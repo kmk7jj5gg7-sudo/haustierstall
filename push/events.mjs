@@ -64,11 +64,12 @@ export function faellig(d, now) {
   const AUSAB = 1798002000000;
   ergebnis(Object.fromEntries(Object.entries(d.shows).map(([u, x]) => [u, { e: (x.e || []).filter(e => e.t < AUSAB) }])), 'aus');
   const istRennen = e => String(e.k).startsWith('rennen');
-  const tagVon = t => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(t + 2 * H);
+  // Seit 2.1.2027, 22 Uhr, zwei Runden am Tag (Ende 14 und 22 Uhr), wie rundS in index.html
+  const tagVon = t => { const [d, h] = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit' }).format(t + 2 * H).split(' '); return d >= '2027-01-03' && +h >= 16 ? d + 'b' : d; };
   for (const [uid, x] of Object.entries(d.shows)) for (const e of x.e || [])
     if (!istRennen(e) && e.t >= AUSAB && tagVon(e.t) < tagVon(now) && now - e.t < 2 * TAG)
       neu(uid, `aus|${e.k}|${e.t}`, '🏆 Ausstellung entschieden', `Dein Ergebnis bei der ${TIER[e.k] || ''}-Ausstellung ist da.`);
-  // Hunderennen: alle 6 Stunden, ab 5 Hunden. Gleiche Rechnung wie rplan in index.html. Nachts nicht, dann kommt die Nachricht ab 8 Uhr
+  // Hunderennen: alle 4 Stunden, ab 5 Hunden. Gleiche Rechnung wie rplan in index.html. Nachts nicht, dann kommt die Nachricht ab 8 Uhr
   if (!leise) for (const r of rennen(d.shows, now)) if (now - r.ab < 20 * H) r.g.forEach((e, i) =>
     neu(e.u, `rennen|${e.k}|${e.t}`, i ? '🐕 Hunderennen gelaufen' : '🥇 Rennen gewonnen!', i ? `${kurz(e.n, 20)} ist Platz ${i + 1} von ${r.g.length}. Schau dir das Rennen an.` : `${kurz(e.n, 20)} hat gegen ${r.g.length - 1} Hunde gewonnen.`));
   // Abstimmung: eine pro Tag, entschieden um 22 Uhr (aeltere Anmeldungen wie frueher)
@@ -79,7 +80,7 @@ export function faellig(d, now) {
       neu(uid, `ab|${e.k}|${e.t}`, '🏆 Abstimmung entschieden', `Dein Ergebnis bei der ${TIER[e.k] || ''}-Abstimmung ist da.`);
   if (!leise) {
     const offen = Object.entries(d.entries).flatMap(([u, x]) => (x.e || []).filter(e => tagVon(e.t) === tagVon(now)).map(() => u));
-    for (const uid of Object.keys(d.users)) if (offen.some(u => u !== uid)) neu(uid, `stimme|${tagVon(now)}`, '🗳️ Abstimmung', 'Neue Tiere warten auf deine Stimme.');
+    for (const uid of Object.keys(d.users)) if (offen.some(u => u !== uid)) neu(uid, `stimme|${tagVon(now).slice(0, 10)}`, '🗳️ Abstimmung', 'Neue Tiere warten auf deine Stimme.');
   }
 
   for (const [id, l] of Object.entries(d.market)) {
@@ -104,7 +105,7 @@ export function faellig(d, now) {
   // Paarungsanfragen: stehen im Profil des Fragenden (da), Antworten im Profil des Gefragten (dw)
   if (!leise) for (const [u, p] of Object.entries(d.players || {})) {
     for (const r of (Array.isArray(p.da) ? p.da : []).slice(0, 60)) {
-      if (!r || typeof r.k !== 'string' || !r.k.startsWith(u + '_') || typeof r.to !== 'string' || r.to === u || !(now - r.t < 3 * TAG)) continue;
+      if (!r || typeof r.k !== 'string' || !r.k.startsWith(u + '_') || typeof r.to !== 'string' || r.to === u || !(now - r.t < 2 * TAG)) continue;
       if ((d.users[r.to]?.save?.blocked || []).includes(u)) continue;
       const a = (d.players[r.to]?.dw || {})[r.k];
       if (!a) neu(r.to, `paar|${r.k}`, '❤️ Paarungsanfrage', `${kurz(p.name, 24)} möchte ${kurz(r.von === 'w' ? r.mn : r.wn)} mit ${kurz(r.von === 'w' ? r.wn : r.mn)} paaren.`);
@@ -150,7 +151,7 @@ export function kontaktPost(docs, erledigt, hoechstens = 10) {
 }
 
 export function rennen(shows, now) {
-  const slot = t => { const [d, h] = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit' }).format(t).split(' '); return d + '|' + Math.floor(+h / 6); };
+  const slot = t => { const [d, h] = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit' }).format(t).split(' '); const s = d + '|' + h >= '2027-01-02|18' ? 4 : 6; return d + '|' + String((Math.floor(+h / s) + 1) * s).padStart(2, '0'); };
   const jetzt = slot(now - 6e4), raus = [], w = e => Math.max(0, Math.min(1.7, +e.w || 0));
   let vor = now; while (slot(vor) === slot(now)) vor -= 6e4; // Beginn des laufenden Abschnitts = Start des letzten Rennens
   for (const k of ['rennen', 'rennen_baby']) {
@@ -159,7 +160,7 @@ export function rennen(shows, now) {
       .sort((x, y) => x.t - y.t || (x.u < y.u ? -1 : 1)).forEach(e => { (ein[slot(+e.t)] ||= []).push(e); });
     for (const s of Object.keys(ein).sort()) {
       for (const e of ein[s]) if (!pool.some(x => x.u === e.u)) pool.push(e);
-      if (s < jetzt && pool.length >= 5) { const l = pool.reduce((a, e) => Math.max(a, +e.t), 0); raus.push({ s, ab: Math.min(vor, l + 6 * H), g: pool.sort((x, y) => w(y) - w(x) || x.t - y.t || (x.u < y.u ? -1 : 1)) }); pool = []; }
+      if (s < jetzt && pool.length >= 5) { const l = pool.reduce((a, e) => Math.max(a, +e.t), 0); raus.push({ s, ab: Math.min(vor, l + (slot(l) > '2027-01-02|18' ? 4 : 6) * H), g: pool.sort((x, y) => w(y) - w(x) || x.t - y.t || (x.u < y.u ? -1 : 1)) }); pool = []; }
     }
   }
   return raus;
